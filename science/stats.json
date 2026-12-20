@@ -1,0 +1,676 @@
+{
+ "D": {
+  "status": {
+   "conditional": 24
+  },
+  "operators": {
+   "image": 10,
+   "adjunction": 45,
+   "adjunction_reverse": 42,
+   "preimage": 13,
+   "reduce": 21,
+   "branch": 10,
+   "compact_image": 10,
+   "compact_criterion": 10,
+   "compact_complete": 10,
+   "lemma": 13,
+   "subset_intersection": 10
+  },
+  "pairs": {
+   "11": 24
+  },
+  "conditional": [
+   0,
+   0.0,
+   0.0
+  ],
+  "changed_routes": 0,
+  "expanded": [
+   131,
+   [
+    0,
+    0.0,
+    0.0
+   ]
+  ],
+  "wall": [
+   9.7662,
+   [
+    0.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "cpu": [
+   6.23564,
+   [
+    0.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "obstacles": [
+   12,
+   [
+    0,
+    0.0,
+    0.0
+   ]
+  ],
+  "inv": [
+   72,
+   [
+    0,
+    0.0,
+    0.0
+   ]
+  ],
+  "lemmas": [
+   35,
+   [
+    0,
+    0.0,
+    0.0
+   ]
+  ]
+ },
+ "C": {
+  "status": {
+   "conditional": 24
+  },
+  "operators": {
+   "image": 10,
+   "adjunction": 45,
+   "adjunction_reverse": 42,
+   "preimage": 13,
+   "reduce": 21,
+   "branch": 10,
+   "compact_image": 10,
+   "compact_criterion": 10,
+   "compact_complete": 10,
+   "lemma": 13,
+   "subset_intersection": 10
+  },
+  "pairs": {
+   "11": 24
+  },
+  "conditional": [
+   0,
+   0.0,
+   0.0
+  ],
+  "changed_routes": 4,
+  "expanded": [
+   131,
+   [
+    0,
+    0.0,
+    0.0
+   ]
+  ],
+  "wall": [
+   10.62152,
+   [
+    -0.035638,
+    -0.08756,
+    0.000517
+   ]
+  ],
+  "cpu": [
+   6.27709,
+   [
+    -0.001727,
+    -0.008882,
+    0.0054
+   ]
+  ],
+  "obstacles": [
+   12,
+   [
+    0,
+    0.0,
+    0.0
+   ]
+  ],
+  "inv": [
+   72,
+   [
+    0,
+    0.0,
+    0.0
+   ]
+  ],
+  "lemmas": [
+   35,
+   [
+    0,
+    0.0,
+    0.0
+   ]
+  ]
+ },
+ "policy": {
+  "status": {
+   "conditional": 24
+  },
+  "operators": {
+   "image": 10,
+   "adjunction": 45,
+   "adjunction_reverse": 42,
+   "preimage": 13,
+   "reduce": 21,
+   "branch": 10,
+   "compact_image": 10,
+   "compact_criterion": 10,
+   "compact_complete": 10,
+   "lemma": 13,
+   "subset_intersection": 10
+  },
+  "pairs": {
+   "11": 24
+  },
+  "conditional": [
+   0,
+   0.0,
+   0.0
+  ],
+  "changed_routes": 4,
+  "expanded": [
+   131,
+   [
+    0,
+    0.0,
+    0.0
+   ]
+  ],
+  "wall": [
+   10.93288,
+   [
+    -0.048612,
+    -0.172758,
+    0.04856
+   ]
+  ],
+  "cpu": [
+   6.14194,
+   [
+    0.003904,
+    -0.008229,
+    0.014142
+   ]
+  ],
+  "obstacles": [
+   12,
+   [
+    0,
+    0.0,
+    0.0
+   ]
+  ],
+  "inv": [
+   72,
+   [
+    0,
+    0.0,
+    0.0
+   ]
+  ],
+  "lemmas": [
+   35,
+   [
+    0,
+    0.0,
+    0.0
+   ]
+  ]
+ },
+ "induced": {
+  "status": {
+   "conditional": 24
+  },
+  "operators": {
+   "image": 10,
+   "adjunction": 45,
+   "adjunction_reverse": 42,
+   "preimage": 13,
+   "reduce": 21,
+   "branch": 10,
+   "compact_image": 10,
+   "compact_criterion": 10,
+   "compact_complete": 10,
+   "lemma": 13,
+   "subset_intersection": 10
+  },
+  "pairs": {
+   "11": 24
+  },
+  "conditional": [
+   0,
+   0.0,
+   0.0
+  ],
+  "changed_routes": 0,
+  "expanded": [
+   131,
+   [
+    0,
+    0.0,
+    0.0
+   ]
+  ],
+  "wall": [
+   10.12174,
+   [
+    -0.014814,
+    -0.063164,
+    0.026429
+   ]
+  ],
+  "cpu": [
+   6.05068,
+   [
+    0.007706,
+    -0.002439,
+    0.016235
+   ]
+  ],
+  "obstacles": [
+   12,
+   [
+    0,
+    0.0,
+    0.0
+   ]
+  ],
+  "inv": [
+   72,
+   [
+    0,
+    0.0,
+    0.0
+   ]
+  ],
+  "lemmas": [
+   35,
+   [
+    0,
+    0.0,
+    0.0
+   ]
+  ]
+ },
+ "memory": {
+  "status": {
+   "conditional": 24
+  },
+  "operators": {
+   "image": 10,
+   "adjunction": 45,
+   "adjunction_reverse": 42,
+   "preimage": 13,
+   "reduce": 21,
+   "branch": 10,
+   "compact_image": 10,
+   "compact_criterion": 10,
+   "compact_complete": 10,
+   "lemma": 13,
+   "subset_intersection": 10
+  },
+  "pairs": {
+   "11": 24
+  },
+  "conditional": [
+   0,
+   0.0,
+   0.0
+  ],
+  "changed_routes": 0,
+  "expanded": [
+   131,
+   [
+    0,
+    0.0,
+    0.0
+   ]
+  ],
+  "wall": [
+   11.5432,
+   [
+    -0.074042,
+    -0.14764,
+    -0.009522
+   ]
+  ],
+  "cpu": [
+   6.43893,
+   [
+    -0.00847,
+    -0.0198,
+    0.003651
+   ]
+  ],
+  "obstacles": [
+   12,
+   [
+    0,
+    0.0,
+    0.0
+   ]
+  ],
+  "inv": [
+   72,
+   [
+    0,
+    0.0,
+    0.0
+   ]
+  ],
+  "lemmas": [
+   35,
+   [
+    0,
+    0.0,
+    0.0
+   ]
+  ]
+ },
+ "analogy": {
+  "status": {
+   "conditional": 24
+  },
+  "operators": {
+   "image": 10,
+   "adjunction": 45,
+   "adjunction_reverse": 42,
+   "preimage": 13,
+   "reduce": 21,
+   "branch": 10,
+   "compact_image": 10,
+   "compact_criterion": 10,
+   "compact_complete": 10,
+   "lemma": 13,
+   "subset_intersection": 10
+  },
+  "pairs": {
+   "11": 24
+  },
+  "conditional": [
+   0,
+   0.0,
+   0.0
+  ],
+  "changed_routes": 0,
+  "expanded": [
+   131,
+   [
+    0,
+    0.0,
+    0.0
+   ]
+  ],
+  "wall": [
+   10.39972,
+   [
+    -0.026397,
+    -0.088097,
+    0.029814
+   ]
+  ],
+  "cpu": [
+   5.98013,
+   [
+    0.010646,
+    -0.001199,
+    0.023613
+   ]
+  ],
+  "obstacles": [
+   12,
+   [
+    0,
+    0.0,
+    0.0
+   ]
+  ],
+  "inv": [
+   72,
+   [
+    0,
+    0.0,
+    0.0
+   ]
+  ],
+  "lemmas": [
+   35,
+   [
+    0,
+    0.0,
+    0.0
+   ]
+  ]
+ },
+ "lemma": {
+  "status": {
+   "conditional": 24
+  },
+  "operators": {
+   "image": 10,
+   "adjunction": 45,
+   "adjunction_reverse": 42,
+   "preimage": 13,
+   "reduce": 18,
+   "branch": 10,
+   "compact_image": 10,
+   "compact_criterion": 10,
+   "compact_complete": 10,
+   "subset_intersection": 10
+  },
+  "pairs": {
+   "11": 24
+  },
+  "conditional": [
+   0,
+   0.0,
+   0.0
+  ],
+  "changed_routes": 4,
+  "expanded": [
+   128,
+   [
+    0.125,
+    0.0,
+    0.375
+   ]
+  ],
+  "wall": [
+   11.26749,
+   [
+    -0.062554,
+    -0.114965,
+    -0.00785
+   ]
+  ],
+  "cpu": [
+   6.15909,
+   [
+    0.003189,
+    -0.010316,
+    0.015325
+   ]
+  ],
+  "obstacles": [
+   12,
+   [
+    0,
+    0.0,
+    0.0
+   ]
+  ],
+  "inv": [
+   72,
+   [
+    0,
+    0.0,
+    0.0
+   ]
+  ],
+  "lemmas": [
+   0,
+   [
+    1.458333,
+    0.583333,
+    2.291667
+   ]
+  ]
+ },
+ "invariant": {
+  "status": {
+   "conditional": 24
+  },
+  "operators": {
+   "image": 10,
+   "adjunction": 45,
+   "adjunction_reverse": 42,
+   "preimage": 13,
+   "reduce": 21,
+   "branch": 10,
+   "compact_image": 10,
+   "compact_criterion": 10,
+   "compact_complete": 10,
+   "lemma": 13,
+   "subset_intersection": 10
+  },
+  "pairs": {
+   "11": 24
+  },
+  "conditional": [
+   0,
+   0.0,
+   0.0
+  ],
+  "changed_routes": 0,
+  "expanded": [
+   131,
+   [
+    0,
+    0.0,
+    0.0
+   ]
+  ],
+  "wall": [
+   0.96004,
+   [
+    0.366923,
+    0.334529,
+    0.405018
+   ]
+  ],
+  "cpu": [
+   0.40191,
+   [
+    0.243072,
+    0.233954,
+    0.251214
+   ]
+  ],
+  "obstacles": [
+   12,
+   [
+    0,
+    0.0,
+    0.0
+   ]
+  ],
+  "inv": [
+   0,
+   [
+    3,
+    3.0,
+    3.0
+   ]
+  ],
+  "lemmas": [
+   35,
+   [
+    0,
+    0.0,
+    0.0
+   ]
+  ]
+ },
+ "adapt": {
+  "status": {
+   "conditional": 24
+  },
+  "operators": {
+   "image": 10,
+   "adjunction": 45,
+   "adjunction_reverse": 42,
+   "preimage": 13,
+   "reduce": 21,
+   "branch": 10,
+   "compact_image": 10,
+   "compact_criterion": 10,
+   "compact_complete": 10,
+   "lemma": 13,
+   "subset_intersection": 10
+  },
+  "pairs": {
+   "11": 24
+  },
+  "conditional": [
+   0,
+   0.0,
+   0.0
+  ],
+  "changed_routes": 0,
+  "expanded": [
+   131,
+   [
+    0,
+    0.0,
+    0.0
+   ]
+  ],
+  "wall": [
+   10.42829,
+   [
+    -0.027587,
+    -0.08067,
+    0.017459
+   ]
+  ],
+  "cpu": [
+   6.18955,
+   [
+    0.00192,
+    -0.006649,
+    0.009042
+   ]
+  ],
+  "obstacles": [
+   12,
+   [
+    0,
+    0.0,
+    0.0
+   ]
+  ],
+  "inv": [
+   72,
+   [
+    0,
+    0.0,
+    0.0
+   ]
+  ],
+  "lemmas": [
+   35,
+   [
+    0,
+    0.0,
+    0.0
+   ]
+  ]
+ }
+}

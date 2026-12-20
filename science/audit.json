@@ -1,0 +1,3230 @@
+{
+ "check": {
+  "version": "1.0.0",
+  "release": {
+   "version": "1.0.0",
+   "status": "Scientific Validation Pending",
+   "files": 519
+  },
+  "base": {
+   "version": "6.0.0-rc1+operators.1",
+   "files": 168
+  },
+  "sqlite": "ok"
+ },
+ "session": {
+  "cache": true,
+  "resume": [
+   "last",
+   "learning",
+   "mission"
+  ],
+  "status": "conditional",
+  "lemmas": [
+   {
+    "kind": "cut",
+    "assume": [
+     [
+      "le",
+      "A",
+      "B"
+     ],
+     [
+      "le",
+      "B",
+      "f0"
+     ]
+    ],
+    "conclusion": [
+     "le",
+     "A",
+     "f0"
+    ],
+    "via": "B",
+    "dependencies": [
+     0,
+     1
+    ],
+    "reason": "shared endpoint",
+    "open": [
+     "same ordered carrier or set universe",
+     "shared lexical scope",
+     "discharge both premises"
+    ],
+    "status": "candidate",
+    "cut": [
+     [
+      [],
+      [
+       "le",
+       "A",
+       "f0"
+      ]
+     ],
+     [
+      [
+       [
+        "le",
+        "A",
+        "f0"
+       ]
+      ],
+      [
+       "le",
+       "A",
+       "f0"
+      ]
+     ]
+    ]
+   }
+  ],
+  "objects": {
+   "definitions": [
+    [
+     "fiber",
+     "f",
+     [
+      "app",
+      "f",
+      "x"
+     ]
+    ],
+    [
+     "kernel_relation",
+     "f",
+     [
+      "iff",
+      [
+       "related",
+       "x",
+       "y"
+      ],
+      [
+       "eq",
+       [
+        "app",
+        "f",
+        "x"
+       ],
+       [
+        "app",
+        "f",
+        "y"
+       ]
+      ]
+     ]
+    ],
+    [
+     "quotient",
+     [
+      "domain",
+      "f"
+     ],
+     [
+      "kernel",
+      "f"
+     ]
+    ],
+    [
+     "defect",
+     "f",
+     [
+      "sub",
+      [
+       "app",
+       "f",
+       "y"
+      ],
+      [
+       "app",
+       "f",
+       "x"
+      ]
+     ]
+    ]
+   ],
+   "open": [
+    "common domain",
+    "well-defined equivalence and factorization",
+    "additive codomain for defect"
+   ]
+  }
+ },
+ "invariants": [
+  [
+   "x + y",
+   "0"
+  ],
+  [
+   "x**2 + 2*x*y + y**2",
+   "0"
+  ]
+ ],
+ "capture": [
+  "forall",
+  "y_",
+  "T",
+  [
+   "P",
+   "y",
+   "y_"
+  ]
+ ],
+ "conflict": [
+  "given",
+  {
+   "required": {
+    "f": "Function",
+    "A": "Set"
+   },
+   "conflicts": [
+    [
+     "f",
+     "Function",
+     "Set"
+    ],
+    [
+     "f",
+     "Function",
+     "Set"
+    ]
+   ],
+   "open": [
+    "resolve carrier identities, map domains and binder scopes"
+   ]
+  }
+ ],
+ "fresh": [
+  "open",
+  {
+   "required": {},
+   "conflicts": [],
+   "open": [
+    "resolve carrier identities, map domains and binder scopes"
+   ]
+  }
+ ],
+ "empty": [
+  "open",
+  {
+   "required": {},
+   "conflicts": [],
+   "open": [
+    "resolve carrier identities, map domains and binder scopes"
+   ]
+  }
+ ],
+ "wrong_direction": [
+  "open",
+  {
+   "required": {
+    "f": "Function",
+    "A": "Set",
+    "B": "Set"
+   },
+   "conflicts": [],
+   "open": [
+    "resolve carrier identities, map domains and binder scopes"
+   ]
+  }
+ ],
+ "100": "restored",
+ "200": "restored",
+ "release/training": [
+  1137,
+  0
+ ],
+ "deep/cost": [
+  1560,
+  0
+ ],
+ "grounding/binder-model": [
+  2080,
+  0
+ ],
+ "deep/model": [
+  744,
+  0
+ ],
+ "semantic/experimental": [
+  35147,
+  0
+ ],
+ "checkpoints/756": [
+  34182,
+  0
+ ],
+ "relations": {
+  "< <": [
+   true,
+   0
+  ],
+  "< < <": [
+   true,
+   0
+  ],
+  "< < < <": [
+   true,
+   0
+  ],
+  "< < < <=": [
+   true,
+   0
+  ],
+  "< < < =": [
+   true,
+   0
+  ],
+  "< < <=": [
+   true,
+   0
+  ],
+  "< < =": [
+   true,
+   0
+  ],
+  "< < = <=": [
+   true,
+   0
+  ],
+  "< <=": [
+   true,
+   0
+  ],
+  "< <= <": [
+   true,
+   0
+  ],
+  "< <= <=": [
+   true,
+   0
+  ],
+  "< <= <= <": [
+   true,
+   0
+  ],
+  "< <= <= =": [
+   true,
+   0
+  ],
+  "< <= =": [
+   true,
+   0
+  ],
+  "< <= = <=": [
+   true,
+   0
+  ],
+  "< =": [
+   true,
+   0
+  ],
+  "< = <": [
+   true,
+   0
+  ],
+  "< = <=": [
+   true,
+   0
+  ],
+  "< = <= <=": [
+   true,
+   0
+  ],
+  "< = <= =": [
+   true,
+   0
+  ],
+  "< = =": [
+   true,
+   0
+  ],
+  "< = = =": [
+   true,
+   0
+  ],
+  "<= <": [
+   true,
+   0
+  ],
+  "<= < <": [
+   true,
+   0
+  ],
+  "<= < < <": [
+   true,
+   0
+  ],
+  "<= < < <=": [
+   true,
+   0
+  ],
+  "<= < <=": [
+   true,
+   0
+  ],
+  "<= < <= <": [
+   true,
+   0
+  ],
+  "<= < <= <=": [
+   true,
+   0
+  ],
+  "<= < =": [
+   true,
+   0
+  ],
+  "<= <=": [
+   true,
+   0
+  ],
+  "<= <= <": [
+   true,
+   0
+  ],
+  "<= <= < <": [
+   true,
+   0
+  ],
+  "<= <= < <=": [
+   true,
+   0
+  ],
+  "<= <= <=": [
+   true,
+   0
+  ],
+  "<= <= <= <": [
+   true,
+   0
+  ],
+  "<= <= <= <=": [
+   true,
+   0
+  ],
+  "<= <= <= =": [
+   true,
+   0
+  ],
+  "<= <= =": [
+   true,
+   0
+  ],
+  "<= <= = <": [
+   true,
+   0
+  ],
+  "<= <= = <=": [
+   true,
+   0
+  ],
+  "<= =": [
+   true,
+   0
+  ],
+  "<= = <": [
+   true,
+   0
+  ],
+  "<= = < <": [
+   true,
+   0
+  ],
+  "<= = < <=": [
+   true,
+   0
+  ],
+  "<= = <=": [
+   true,
+   0
+  ],
+  "<= = <= =": [
+   true,
+   0
+  ],
+  "<= = =": [
+   true,
+   0
+  ],
+  "= <": [
+   true,
+   0
+  ],
+  "= < <": [
+   true,
+   0
+  ],
+  "= < < <": [
+   true,
+   0
+  ],
+  "= < < =": [
+   true,
+   0
+  ],
+  "= < <=": [
+   true,
+   0
+  ],
+  "= < <= <": [
+   true,
+   0
+  ],
+  "= < <= =": [
+   true,
+   0
+  ],
+  "= < =": [
+   true,
+   0
+  ],
+  "= <=": [
+   true,
+   0
+  ],
+  "= <= <": [
+   true,
+   0
+  ],
+  "= <= <=": [
+   true,
+   0
+  ],
+  "= <= <= =": [
+   true,
+   0
+  ],
+  "= <= =": [
+   true,
+   0
+  ],
+  "= <= = <=": [
+   true,
+   0
+  ],
+  "= <= = =": [
+   true,
+   0
+  ],
+  "= =": [
+   true,
+   0
+  ],
+  "= = <": [
+   true,
+   0
+  ],
+  "= = <=": [
+   true,
+   0
+  ],
+  "= = <= =": [
+   true,
+   0
+  ],
+  "= = =": [
+   true,
+   0
+  ],
+  "= = = =": [
+   true,
+   0
+  ]
+ },
+ "preorders": 29,
+ "manual": {
+  "image": {
+   "match": true,
+   "domain": "typed function and compatible subsets",
+   "target": [
+    "subset",
+    [
+     "image",
+     "f",
+     "A"
+    ],
+    [
+     "image",
+     "f",
+     "B"
+    ]
+   ],
+   "premises": [
+    [
+     "subset",
+     "A",
+     "B"
+    ]
+   ]
+  },
+  "reflect_image": {
+   "match": true,
+   "domain": "typed function and compatible subsets",
+   "target": [
+    "subset",
+    "A",
+    "B"
+   ],
+   "premises": [
+    [
+     "subset",
+     [
+      "image",
+      "f",
+      "A"
+     ],
+     [
+      "image",
+      "f",
+      "B"
+     ]
+    ],
+    [
+     "injective",
+     "f"
+    ]
+   ]
+  },
+  "preimage": {
+   "match": true,
+   "domain": "typed function and compatible subsets",
+   "target": [
+    "subset",
+    [
+     "preimage",
+     "f",
+     "A"
+    ],
+    [
+     "preimage",
+     "f",
+     "B"
+    ]
+   ],
+   "premises": [
+    [
+     "subset",
+     "A",
+     "B"
+    ]
+   ]
+  },
+  "reflect_preimage": {
+   "match": true,
+   "domain": "typed function and compatible subsets",
+   "target": [
+    "subset",
+    "A",
+    "B"
+   ],
+   "premises": [
+    [
+     "subset",
+     [
+      "preimage",
+      "f",
+      "A"
+     ],
+     [
+      "preimage",
+      "f",
+      "B"
+     ]
+    ],
+    [
+     "surjective",
+     "f"
+    ]
+   ]
+  },
+  "fiber_condition": {
+   "match": true,
+   "domain": "function X to Y, A and B subsets of X",
+   "target": [
+    "subset",
+    "A",
+    "B"
+   ],
+   "premises": [
+    [
+     "subset",
+     [
+      "image",
+      "f",
+      "A"
+     ],
+     [
+      "image",
+      "f",
+      "B"
+     ]
+    ],
+    [
+     "subset",
+     [
+      "intersection",
+      "A",
+      [
+       "preimage",
+       "f",
+       [
+        "image",
+        "f",
+        "B"
+       ]
+      ]
+     ],
+     "B"
+    ]
+   ]
+  },
+  "range_condition": {
+   "match": true,
+   "domain": "function X to Y, A and B subsets of Y",
+   "target": [
+    "subset",
+    "A",
+    "B"
+   ],
+   "premises": [
+    [
+     "subset",
+     [
+      "preimage",
+      "f",
+      "A"
+     ],
+     [
+      "preimage",
+      "f",
+      "B"
+     ]
+    ],
+    [
+     "subset",
+     [
+      "difference",
+      "A",
+      [
+       "range",
+       "f"
+      ]
+     ],
+     "B"
+    ]
+   ]
+  },
+  "adjunction": {
+   "match": true,
+   "domain": "function X to Y",
+   "target": [
+    "subset",
+    [
+     "image",
+     "f",
+     "A"
+    ],
+    "B"
+   ],
+   "premises": [
+    [
+     "subset",
+     "A",
+     [
+      "preimage",
+      "f",
+      "B"
+     ]
+    ]
+   ]
+  },
+  "adjunction_reverse": {
+   "match": true,
+   "domain": "function X to Y",
+   "target": [
+    "subset",
+    "A",
+    [
+     "preimage",
+     "f",
+     "B"
+    ]
+   ],
+   "premises": [
+    [
+     "subset",
+     [
+      "image",
+      "f",
+      "A"
+     ],
+     "B"
+    ]
+   ]
+  },
+  "cancel": {
+   "match": true,
+   "domain": "function X to Y",
+   "target": [
+    "eq",
+    "x",
+    "y"
+   ],
+   "premises": [
+    [
+     "eq",
+     [
+      "app",
+      "f",
+      "x"
+     ],
+     [
+      "app",
+      "f",
+      "y"
+     ]
+    ],
+    [
+     "injective",
+     "f"
+    ]
+   ]
+  },
+  "compact_image": {
+   "match": true,
+   "domain": "topological spaces",
+   "target": [
+    "compact",
+    [
+     "image",
+     "f",
+     "K"
+    ]
+   ],
+   "premises": [
+    [
+     "compact",
+     "K"
+    ],
+    [
+     "continuous_on",
+     "f",
+     "K"
+    ]
+   ]
+  },
+  "extremum": {
+   "match": true,
+   "domain": "real valued function on a topological space",
+   "target": [
+    "attains_max",
+    "f",
+    "K"
+   ],
+   "premises": [
+    [
+     "nonempty",
+     "K"
+    ],
+    [
+     "compact",
+     "K"
+    ],
+    [
+     "continuous_on",
+     "f",
+     "K"
+    ]
+   ]
+  },
+  "glue": {
+   "match": true,
+   "domain": "open cover of X",
+   "target": [
+    "continuous",
+    "f"
+   ],
+   "premises": [
+    [
+     "open_cover",
+     "U",
+     "X"
+    ],
+    [
+     "domain",
+     "f",
+     "X"
+    ],
+    [
+     "continuous_on_each",
+     "f",
+     "U"
+    ]
+   ]
+  },
+  "duality": {
+   "match": true,
+   "domain": "finite dimensional vector space over a field",
+   "target": [
+    "eq",
+    "x",
+    "y"
+   ],
+   "premises": [
+    [
+     "forall_linear_forms_equal",
+     "x",
+     "y"
+    ]
+   ]
+  },
+  "quotient_lift": {
+   "match": true,
+   "domain": "set quotient",
+   "target": [
+    "exists_unique_factor",
+    "f",
+    "R"
+   ],
+   "premises": [
+    [
+     "equivalence",
+     "R"
+    ],
+    [
+     "constant_on_classes",
+     "f",
+     "R"
+    ]
+   ]
+  },
+  "descent": {
+   "match": true,
+   "domain": "relation R on X",
+   "target": [
+    "forall_on",
+    "X",
+    "P"
+   ],
+   "premises": [
+    [
+     "well_founded",
+     "R",
+     "X"
+    ],
+    [
+     "progressive",
+     "P",
+     "R",
+     "X"
+    ]
+   ]
+  },
+  "preserve": {
+   "match": true,
+   "domain": "transition system",
+   "target": [
+    "always",
+    "P"
+   ],
+   "premises": [
+    [
+     "initial_implies",
+     "I",
+     "P"
+    ],
+    [
+     "initial_set",
+     "I"
+    ],
+    [
+     "step_closed",
+     "P"
+    ]
+   ]
+  },
+  "product_integrable": {
+   "match": true,
+   "domain": "real functions with common measure",
+   "target": [
+    "integrable",
+    [
+     "mul",
+     "f",
+     "g"
+    ],
+    "mu"
+   ],
+   "premises": [
+    [
+     "integrable",
+     "f",
+     "mu"
+    ],
+    [
+     "measurable",
+     "g"
+    ],
+    [
+     "bounded",
+     "g"
+    ]
+   ]
+  },
+  "convex_pullback": {
+   "match": true,
+   "domain": "real vector spaces",
+   "target": [
+    "convex",
+    [
+     "preimage",
+     "f",
+     "C"
+    ]
+   ],
+   "premises": [
+    [
+     "convex",
+     "C"
+    ],
+    [
+     "affine",
+     "f"
+    ]
+   ]
+  },
+  "banach": {
+   "match": true,
+   "domain": "nonempty complete metric space",
+   "target": [
+    "unique_fixed_point",
+    "f"
+   ],
+   "premises": [
+    [
+     "selfmap",
+     "f",
+     "X"
+    ],
+    [
+     "complete",
+     "X"
+    ],
+    [
+     "nonempty",
+     "X"
+    ],
+    [
+     "contraction",
+     "f",
+     "X"
+    ]
+   ]
+  },
+  "limit": {
+   "match": true,
+   "domain": "real normed spaces",
+   "target": [
+    "continuous_at",
+    "f",
+    "x"
+   ],
+   "premises": [
+    [
+     "differentiable_at",
+     "f",
+     "x"
+    ]
+   ]
+  },
+  "factor": {
+   "match": true,
+   "domain": "probability space, measurable real random variables",
+   "target": [
+    "expectation_product_factors",
+    "X",
+    "Y"
+   ],
+   "premises": [
+    [
+     "independent",
+     "X",
+     "Y"
+    ],
+    [
+     "integrable",
+     "X"
+    ],
+    [
+     "integrable",
+     "Y"
+    ]
+   ]
+  },
+  "monotone": {
+   "match": true,
+   "domain": "preorders",
+   "target": [
+    "le",
+    [
+     "app",
+     "f",
+     "x"
+    ],
+    [
+     "app",
+     "f",
+     "y"
+    ]
+   ],
+   "premises": [
+    [
+     "monotone",
+     "f"
+    ],
+    [
+     "le",
+     "x",
+     "y"
+    ]
+   ]
+  },
+  "opposite": {
+   "match": true,
+   "domain": "preorder with its opposite",
+   "target": [
+    "dual_le",
+    "x",
+    "y"
+   ],
+   "premises": [
+    [
+     "le",
+     "y",
+     "x"
+    ]
+   ]
+  },
+  "image_universal_necessity": {
+   "match": true,
+   "domain": "all subsets of the appropriate carrier",
+   "target": [
+    "injective",
+    "f"
+   ],
+   "premises": [
+    [
+     "reflects_all_inclusions",
+     "image",
+     "f"
+    ]
+   ]
+  },
+  "image_universal_sufficiency": {
+   "match": true,
+   "domain": "all subsets of the appropriate carrier",
+   "target": [
+    "reflects_all_inclusions",
+    "image",
+    "f"
+   ],
+   "premises": [
+    [
+     "injective",
+     "f"
+    ]
+   ]
+  },
+  "preimage_universal_necessity": {
+   "match": true,
+   "domain": "all subsets of the appropriate carrier",
+   "target": [
+    "surjective",
+    "f"
+   ],
+   "premises": [
+    [
+     "reflects_all_inclusions",
+     "preimage",
+     "f"
+    ]
+   ]
+  },
+  "preimage_universal_sufficiency": {
+   "match": true,
+   "domain": "all subsets of the appropriate carrier",
+   "target": [
+    "reflects_all_inclusions",
+    "preimage",
+    "f"
+   ],
+   "premises": [
+    [
+     "surjective",
+     "f"
+    ]
+   ]
+  },
+  "reassociate": {
+   "match": true,
+   "domain": "binary operation on a common carrier",
+   "target": [
+    "eq",
+    [
+     "op",
+     "m",
+     [
+      "op",
+      "m",
+      "a",
+      "b"
+     ],
+     "c"
+    ],
+    [
+     "op",
+     "m",
+     "a",
+     [
+      "op",
+      "m",
+      "b",
+      "c"
+     ]
+    ]
+   ],
+   "premises": [
+    [
+     "associative",
+     "m"
+    ]
+   ]
+  },
+  "commute": {
+   "match": true,
+   "domain": "binary operation on a common carrier",
+   "target": [
+    "eq",
+    [
+     "op",
+     "m",
+     "a",
+     "b"
+    ],
+    [
+     "op",
+     "m",
+     "b",
+     "a"
+    ]
+   ],
+   "premises": [
+    [
+     "commutative",
+     "m"
+    ]
+   ]
+  },
+  "compact_subcover": {
+   "match": true,
+   "domain": "topological space",
+   "target": [
+    "finite_subcover",
+    "K",
+    "U"
+   ],
+   "premises": [
+    [
+     "compact",
+     "K"
+    ],
+    [
+     "open_cover",
+     "U",
+     "K"
+    ]
+   ]
+  },
+  "strengthen": {
+   "match": true,
+   "domain": "predicate P on naturals and a fixed parameter type A",
+   "target": [
+    "forall_nat",
+    "P",
+    "a"
+   ],
+   "premises": [
+    [
+     "parameter_of",
+     "a",
+     "A"
+    ],
+    [
+     "forall_parameter_base",
+     "A",
+     "P"
+    ],
+    [
+     "forall_parameter_step",
+     "A",
+     "P"
+    ]
+   ]
+  },
+  "factor_kernel": {
+   "match": true,
+   "domain": "sets and maps",
+   "target": [
+    "exists_unique_factor",
+    "f",
+    [
+     "kernel",
+     "g"
+    ]
+   ],
+   "premises": [
+    [
+     "constant_on_fibers",
+     "f",
+     "g"
+    ]
+   ]
+  },
+  "regular_separation": {
+   "match": true,
+   "domain": "regular topological space X",
+   "target": [
+    "disjoint_neighborhoods",
+    "x",
+    "F"
+   ],
+   "premises": [
+    [
+     "regular",
+     "X"
+    ],
+    [
+     "closed_in",
+     "F",
+     "X"
+    ],
+    [
+     "member",
+     "x",
+     "X"
+    ],
+    [
+     "outside",
+     "x",
+     "F"
+    ]
+   ]
+  },
+  "differential_chain": {
+   "match": true,
+   "domain": "real normed spaces",
+   "target": [
+    "differentiable_at",
+    [
+     "compose",
+     "g",
+     "f"
+    ],
+    "x"
+   ],
+   "premises": [
+    [
+     "differentiable_at",
+     "f",
+     "x"
+    ],
+    [
+     "differentiable_at",
+     "g",
+     [
+      "app",
+      "f",
+      "x"
+     ]
+    ]
+   ]
+  },
+  "duality_bound": {
+   "match": true,
+   "domain": "real finite dimensional inner product space",
+   "target": [
+    "le",
+    [
+     "norm",
+     "x"
+    ],
+    "r"
+   ],
+   "premises": [
+    [
+     "all_unit_ball_pairings_bounded",
+     "x",
+     "r"
+    ]
+   ]
+  },
+  "functional_extension": {
+   "match": true,
+   "domain": "common dependent function type",
+   "target": [
+    "eq",
+    "f",
+    "g"
+   ],
+   "premises": [
+    [
+     "pointwise_eq",
+     "f",
+     "g"
+    ]
+   ]
+  },
+  "orbit_invariance": {
+   "match": true,
+   "domain": "endomorphism of a set",
+   "target": [
+    "constant_on_forward_orbits",
+    "F",
+    "T"
+   ],
+   "premises": [
+    [
+     "eq",
+     [
+      "compose",
+      "F",
+      "T"
+     ],
+     "F"
+    ]
+   ]
+  },
+  "finite_max": {
+   "match": true,
+   "domain": "linearly ordered score range",
+   "target": [
+    "attains_max",
+    "f",
+    "K"
+   ],
+   "premises": [
+    [
+     "finite",
+     "K"
+    ],
+    [
+     "nonempty",
+     "K"
+    ]
+   ]
+  },
+  "symmetry_transport": {
+   "match": true,
+   "domain": "action on a space X",
+   "target": [
+    "invariant_on_generated_monoid",
+    "F",
+    "S"
+   ],
+   "premises": [
+    [
+     "invariant_under_each",
+     "F",
+     "S"
+    ]
+   ]
+  },
+  "compact_complete": {
+   "match": true,
+   "domain": "metric space",
+   "target": [
+    "complete",
+    "X"
+   ],
+   "premises": [
+    [
+     "compact",
+     "X"
+    ]
+   ]
+  },
+  "compact_criterion": {
+   "match": true,
+   "domain": "metric space",
+   "target": [
+    "compact",
+    "X"
+   ],
+   "premises": [
+    [
+     "complete",
+     "X"
+    ],
+    [
+     "totally_bounded",
+     "X"
+    ]
+   ]
+  },
+  "measurable_compose": {
+   "match": true,
+   "domain": "compatible measurable spaces",
+   "target": [
+    "measurable",
+    [
+     "compose",
+     "g",
+     "f"
+    ]
+   ],
+   "premises": [
+    [
+     "measurable",
+     "f"
+    ],
+    [
+     "measurable",
+     "g"
+    ]
+   ]
+  },
+  "existence_uniqueness": {
+   "match": true,
+   "domain": "predicate over a fixed carrier",
+   "target": [
+    "unique_exists",
+    "P"
+   ],
+   "premises": [
+    [
+     "exists",
+     "P"
+    ],
+    [
+     "at_most_one",
+     "P"
+    ]
+   ]
+  }
+ },
+ "derived": {
+  "089ee38baf413bad7394cda32eaae12359c57382ff7aa3501f695425518d7120": {
+   "match": true,
+   "domain": [
+    [
+     "?v0",
+     "(",
+     "ℕ"
+    ],
+    [
+     "?v1",
+     "(",
+     "ℕ"
+    ],
+    [
+     "?v2",
+     "(",
+     "ℕ"
+    ],
+    [
+     "?v3",
+     "(",
+     "DrawTree A"
+    ]
+   ],
+   "target": [
+    "Fits",
+    "v0",
+    "v2",
+    "v3"
+   ],
+   "premises": [
+    [
+     "le",
+     "v1",
+     "v2"
+    ],
+    [
+     "Fits",
+     "v0",
+     "v1",
+     "v3"
+    ]
+   ]
+  },
+  "41e61a2ef7b7617525cb8a127e0b0a30d614259389e741e1d38967dff8a893a8": {
+   "match": true,
+   "domain": [
+    [
+     "?v0",
+     "{",
+     "DrawTree A"
+    ],
+    [
+     "?v1",
+     "{",
+     "DrawTree A"
+    ],
+    [
+     "?v2",
+     "(",
+     "ℕ"
+    ],
+    [
+     "?v3",
+     "(",
+     "ℕ"
+    ]
+   ],
+   "target": [
+    "Fits",
+    "v2",
+    "v3",
+    "v1"
+   ],
+   "premises": [
+    [
+     "Reindexed",
+     "v0",
+     "v1"
+    ],
+    [
+     "Fits",
+     "v2",
+     "v3",
+     "v0"
+    ]
+   ]
+  },
+  "4a4f5937a39b111672bdee41558c8a2fe2978239b112aa99968b11174917233c": {
+   "match": true,
+   "domain": [
+    [
+     "?v0",
+     "(",
+     "OracleDraw n A"
+    ],
+    [
+     "?v1",
+     "{",
+     "ℕ"
+    ],
+    [
+     "?v2",
+     "{",
+     "ℕ"
+    ]
+   ],
+   "target": [
+    "Queries",
+    "v2",
+    "v0"
+   ],
+   "premises": [
+    [
+     "Queries",
+     "v1",
+     "v0"
+    ],
+    [
+     "le",
+     "v1",
+     "v2"
+    ]
+   ]
+  },
+  "6d30fa612699053573ed6e2902820f8b9d736449cd1155512e6476646ede0025": {
+   "match": true,
+   "domain": [
+    [
+     "?v0",
+     "{",
+     "DrawTree A"
+    ],
+    [
+     "?v1",
+     "{",
+     "DrawTree A"
+    ],
+    [
+     "?v2",
+     "(",
+     "A → Prop"
+    ]
+   ],
+   "target": [
+    "All",
+    "v2",
+    "v1"
+   ],
+   "premises": [
+    [
+     "Reindexed",
+     "v0",
+     "v1"
+    ],
+    [
+     "All",
+     "v2",
+     "v0"
+    ]
+   ]
+  },
+  "7b5213e0b46222cb7f3152596b6b48f45708980965137aea0f2901f0ff4da0b2": {
+   "match": true,
+   "domain": [
+    [
+     "?v0",
+     "{",
+     "DrawTree A"
+    ],
+    [
+     "?v1",
+     "{",
+     "DrawTree A"
+    ]
+   ],
+   "target": [
+    "Reindexed",
+    "v1",
+    "v0"
+   ],
+   "premises": [
+    [
+     "Reindexed",
+     "v0",
+     "v1"
+    ]
+   ]
+  },
+  "824594f9c70865a182902044dc73dba4f961b1a68b26cf0f95a23cd7c35efbcc": {
+   "match": true,
+   "domain": [
+    [
+     "?v0",
+     "{",
+     "ℕ"
+    ]
+   ],
+   "target": [
+    "ExplicitFailureAt",
+    "v0"
+   ],
+   "premises": [
+    [
+     "CounterexampleRank",
+     "v0"
+    ]
+   ]
+  },
+  "9e50d853a82c2699d4f8a705cd44c51ba3353fde6ce37b717e69a4349c03f562": {
+   "match": true,
+   "domain": [
+    [
+     "?v0",
+     "{",
+     "ℝ"
+    ],
+    [
+     "?v1",
+     "{",
+     "Set E"
+    ],
+    [
+     "?v2",
+     "{",
+     "Set E"
+    ],
+    [
+     "?v3",
+     "{",
+     "J→E→F"
+    ]
+   ],
+   "target": [
+    "Controlled",
+    "v0",
+    "v2",
+    "v3"
+   ],
+   "premises": [
+    [
+     "Controlled",
+     "v0",
+     "v1",
+     "v3"
+    ],
+    [
+     "subset",
+     "v2",
+     "v1"
+    ]
+   ]
+  },
+  "afa5fd9231a894df43af6bd868179ef78769491c1921fc3ff72ce76b39d2b94f": {
+   "match": true,
+   "domain": [
+    [
+     "?v0",
+     "{",
+     "ℕ"
+    ],
+    [
+     "?v1",
+     "{",
+     "ℕ"
+    ],
+    [
+     "?v2",
+     "{",
+     "E→F"
+    ]
+   ],
+   "target": [
+    "Regular",
+    "v1",
+    "v2"
+   ],
+   "premises": [
+    [
+     "Regular",
+     "v0",
+     "v2"
+    ],
+    [
+     "le",
+     "v1",
+     "v0"
+    ]
+   ]
+  }
+ },
+ "maps": [
+  5373,
+  1340
+ ],
+ "programs": {
+  "011d81883c2473edef5d": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "022d7a364fc298875f8e": {
+   "open": 3,
+   "ordered": true,
+   "matches": 3,
+   "total": 3
+  },
+  "028b5f488d2c3ef7043d": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "028d3c23ba851a1247e6": {
+   "open": 4,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "031f717c4023a929dabf": {
+   "open": 3,
+   "ordered": true,
+   "matches": 4,
+   "total": 4
+  },
+  "04409faf4907976d4ae9": {
+   "open": 3,
+   "ordered": true,
+   "matches": 4,
+   "total": 4
+  },
+  "044ad333f872c6f39cf2": {
+   "open": 3,
+   "ordered": true,
+   "matches": 4,
+   "total": 4
+  },
+  "0534afe3d8e973c8bc9d": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "05ecd325df59d8367c6c": {
+   "open": 3,
+   "ordered": true,
+   "matches": 6,
+   "total": 6
+  },
+  "0bf2d1868dc224b211d1": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "0d0150e36ef42dd14f53": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "0dc7dc3b94f395cf6f88": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "1072e4791818926f8b5b": {
+   "open": 3,
+   "ordered": true,
+   "matches": 3,
+   "total": 3
+  },
+  "107dd3d83b10c8526c8c": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "1229268fcc6d82e7fa28": {
+   "open": 3,
+   "ordered": true,
+   "matches": 5,
+   "total": 5
+  },
+  "12767c4863da27a6c51f": {
+   "open": 3,
+   "ordered": true,
+   "matches": 19,
+   "total": 19
+  },
+  "12bd982cf22e07d782a9": {
+   "open": 4,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "13e86345def7d77e77a1": {
+   "open": 3,
+   "ordered": true,
+   "matches": 9,
+   "total": 9
+  },
+  "156553a67156312e80ae": {
+   "open": 4,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "159d8e014ca1449b5997": {
+   "open": 3,
+   "ordered": true,
+   "matches": 6,
+   "total": 6
+  },
+  "1609c1316e91c7a4a142": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "160b2f6a7626c2b32940": {
+   "open": 3,
+   "ordered": true,
+   "matches": 7,
+   "total": 7
+  },
+  "1637f56a0083cb38e381": {
+   "open": 3,
+   "ordered": true,
+   "matches": 3,
+   "total": 3
+  },
+  "1730b72e3afde7deea1a": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "1788cbca5e607f530b0d": {
+   "open": 3,
+   "ordered": true,
+   "matches": 9,
+   "total": 9
+  },
+  "1791ba09e33ae35f199b": {
+   "open": 9,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "18160fff35878985b0ee": {
+   "open": 3,
+   "ordered": true,
+   "matches": 3,
+   "total": 3
+  },
+  "1852ea70bce63b1223e2": {
+   "open": 3,
+   "ordered": true,
+   "matches": 4,
+   "total": 4
+  },
+  "1a0b683e757be2961a3c": {
+   "open": 4,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "1a119a3efc0093f674b5": {
+   "open": 3,
+   "ordered": true,
+   "matches": 3,
+   "total": 3
+  },
+  "1a2febfae212d99cd3ce": {
+   "open": 3,
+   "ordered": true,
+   "matches": 4,
+   "total": 4
+  },
+  "1b8a6e0ebd4813270329": {
+   "open": 3,
+   "ordered": true,
+   "matches": 5,
+   "total": 5
+  },
+  "1d05026d7601570a3bb5": {
+   "open": 3,
+   "ordered": true,
+   "matches": 4,
+   "total": 4
+  },
+  "1e2d218d2240ac2a11a2": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "1fbfd416393d13c35dde": {
+   "open": 8,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "2157667f91b5a7af5418": {
+   "open": 3,
+   "ordered": true,
+   "matches": 3,
+   "total": 3
+  },
+  "216a4c9bdc50efb65c37": {
+   "open": 3,
+   "ordered": true,
+   "matches": 7,
+   "total": 7
+  },
+  "22d6ce3072b705295346": {
+   "open": 3,
+   "ordered": true,
+   "matches": 3,
+   "total": 3
+  },
+  "26b483baad910614ee59": {
+   "open": 4,
+   "ordered": true,
+   "matches": 11,
+   "total": 11
+  },
+  "26ea7403cd4a0fcd9991": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "2c66204fff8695aa5ff4": {
+   "open": 5,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "2e22c961ac55cf196d1b": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "3050e516f86fb620b754": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "3060057f01292917cfd6": {
+   "open": 3,
+   "ordered": true,
+   "matches": 3,
+   "total": 3
+  },
+  "30c86ddbb8b7d90df361": {
+   "open": 6,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "31a623a1bb42e4c0dbcb": {
+   "open": 3,
+   "ordered": true,
+   "matches": 6,
+   "total": 6
+  },
+  "31da1705b171f10cf909": {
+   "open": 3,
+   "ordered": true,
+   "matches": 3,
+   "total": 3
+  },
+  "33a3020c751da7493d33": {
+   "open": 3,
+   "ordered": true,
+   "matches": 3,
+   "total": 3
+  },
+  "33fdfdc1ec507ca18e77": {
+   "open": 3,
+   "ordered": true,
+   "matches": 3,
+   "total": 3
+  },
+  "35505eec6249c30fdfef": {
+   "open": 4,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "35f9a966dc95d4d2fb36": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "363ed4d1787f3eb8aec3": {
+   "open": 3,
+   "ordered": true,
+   "matches": 4,
+   "total": 4
+  },
+  "36d74025e3f1a775853b": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "3a2221b862d7409dedf4": {
+   "open": 4,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "3b597ccfcd1dc44f66d3": {
+   "open": 3,
+   "ordered": true,
+   "matches": 3,
+   "total": 3
+  },
+  "3bcce70aa72488cea29d": {
+   "open": 3,
+   "ordered": true,
+   "matches": 3,
+   "total": 3
+  },
+  "3cacbc7e5dfcf705f44c": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "3cb06dd95957910a6a15": {
+   "open": 3,
+   "ordered": true,
+   "matches": 3,
+   "total": 3
+  },
+  "3db9c7e8f82be6aa35a3": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "4132c055935b6f8d4c4d": {
+   "open": 5,
+   "ordered": true,
+   "matches": 4,
+   "total": 4
+  },
+  "41590046605ebb43360e": {
+   "open": 3,
+   "ordered": true,
+   "matches": 7,
+   "total": 7
+  },
+  "42536e554acf2fef7314": {
+   "open": 4,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "43a8fa12cd562914de56": {
+   "open": 3,
+   "ordered": true,
+   "matches": 4,
+   "total": 4
+  },
+  "44701b1fee672111b840": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "4592cb16e6a2b527c23b": {
+   "open": 4,
+   "ordered": true,
+   "matches": 13,
+   "total": 13
+  },
+  "47d25c684fb49f67265b": {
+   "open": 4,
+   "ordered": true,
+   "matches": 3,
+   "total": 3
+  },
+  "4bd7c9448623e0cabbd4": {
+   "open": 3,
+   "ordered": true,
+   "matches": 8,
+   "total": 8
+  },
+  "4cb7db25d42b2deed9be": {
+   "open": 4,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "4ed954e8657b4f8cf401": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "4f0e668c55d15e6a2ad2": {
+   "open": 3,
+   "ordered": true,
+   "matches": 3,
+   "total": 3
+  },
+  "4f45689c8b2c33efe94c": {
+   "open": 3,
+   "ordered": true,
+   "matches": 7,
+   "total": 7
+  },
+  "4f58191edff32013b258": {
+   "open": 3,
+   "ordered": true,
+   "matches": 3,
+   "total": 3
+  },
+  "4fd02e187869d0cda1dd": {
+   "open": 3,
+   "ordered": true,
+   "matches": 14,
+   "total": 14
+  },
+  "4fe19db8921a74507a4e": {
+   "open": 3,
+   "ordered": true,
+   "matches": 4,
+   "total": 4
+  },
+  "501769c6a14b1bfbf31c": {
+   "open": 3,
+   "ordered": true,
+   "matches": 4,
+   "total": 4
+  },
+  "5037cd27d875c27e5690": {
+   "open": 3,
+   "ordered": true,
+   "matches": 4,
+   "total": 4
+  },
+  "50c14efe11b1237378eb": {
+   "open": 3,
+   "ordered": true,
+   "matches": 3,
+   "total": 3
+  },
+  "50f3586c11334ac717c3": {
+   "open": 3,
+   "ordered": true,
+   "matches": 3,
+   "total": 3
+  },
+  "51950797b88c5f58b8d9": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "52055f2dd5aaf26e9cff": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "527ccd0eabdf0b72fc52": {
+   "open": 4,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "52c45d3497fad6028a1a": {
+   "open": 3,
+   "ordered": true,
+   "matches": 3,
+   "total": 3
+  },
+  "5484379feaf8a3e855bf": {
+   "open": 3,
+   "ordered": true,
+   "matches": 4,
+   "total": 4
+  },
+  "54b12fa7be6b499cd4ec": {
+   "open": 3,
+   "ordered": true,
+   "matches": 5,
+   "total": 5
+  },
+  "54cd8f62a4351336019d": {
+   "open": 5,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "54df97ad6de320fdf8bd": {
+   "open": 3,
+   "ordered": true,
+   "matches": 5,
+   "total": 5
+  },
+  "57e62c52e1d4bdeca106": {
+   "open": 3,
+   "ordered": true,
+   "matches": 51,
+   "total": 51
+  },
+  "58b90477bc482fe1fbda": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "58ba96e8d4532470ef9d": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "5a6698ba63c7bde144af": {
+   "open": 3,
+   "ordered": true,
+   "matches": 4,
+   "total": 4
+  },
+  "5a8599cb828d38b9f481": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "5b59662aa62d6699ed07": {
+   "open": 5,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "5d2178f1d7606b2daeb6": {
+   "open": 3,
+   "ordered": true,
+   "matches": 4,
+   "total": 4
+  },
+  "5f0ca4aee1b8bebb7754": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "5fba358aed2defcb2b6e": {
+   "open": 4,
+   "ordered": true,
+   "matches": 3,
+   "total": 3
+  },
+  "5fbe33bd24c5fc27fd93": {
+   "open": 5,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "602c36984bace5b1d4ca": {
+   "open": 6,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "61e0540467173c052f93": {
+   "open": 3,
+   "ordered": true,
+   "matches": 10,
+   "total": 10
+  },
+  "628aa51da53737fcd9e9": {
+   "open": 3,
+   "ordered": true,
+   "matches": 6,
+   "total": 6
+  },
+  "644903057dacd73eac16": {
+   "open": 3,
+   "ordered": true,
+   "matches": 3,
+   "total": 3
+  },
+  "682a48904cf8dfe14223": {
+   "open": 4,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "6857e12ec9a6c0d7b78b": {
+   "open": 5,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "68f2b9551df4293d641d": {
+   "open": 6,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "6918051ca77513b0036b": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "6a6c3aa6a8e5de04f8b3": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "6a93c20f2b0ec722ff7e": {
+   "open": 4,
+   "ordered": true,
+   "matches": 4,
+   "total": 4
+  },
+  "6de17e4e4174944b599e": {
+   "open": 3,
+   "ordered": true,
+   "matches": 4,
+   "total": 4
+  },
+  "6e87b13e9ecf86648475": {
+   "open": 3,
+   "ordered": true,
+   "matches": 36,
+   "total": 36
+  },
+  "6f8f67b58e61f89c3128": {
+   "open": 4,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "70da734f718797d25e67": {
+   "open": 5,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "70df0b9a3801e5bffb64": {
+   "open": 3,
+   "ordered": true,
+   "matches": 3,
+   "total": 3
+  },
+  "70f42b03b262c4612ab1": {
+   "open": 3,
+   "ordered": true,
+   "matches": 18,
+   "total": 18
+  },
+  "716f5921e0a818545707": {
+   "open": 3,
+   "ordered": true,
+   "matches": 3,
+   "total": 3
+  },
+  "722d33152ee9ed64147f": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "7316990544a9481c57ea": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "73b5bd14283e52158806": {
+   "open": 3,
+   "ordered": true,
+   "matches": 3,
+   "total": 3
+  },
+  "756b216e8e0b55395e69": {
+   "open": 3,
+   "ordered": true,
+   "matches": 11,
+   "total": 11
+  },
+  "7642874307bb8c7f5ae6": {
+   "open": 3,
+   "ordered": true,
+   "matches": 8,
+   "total": 8
+  },
+  "77157f4ea18fa50711de": {
+   "open": 3,
+   "ordered": true,
+   "matches": 3,
+   "total": 3
+  },
+  "7764fd6c19376ef650e9": {
+   "open": 3,
+   "ordered": true,
+   "matches": 3,
+   "total": 3
+  },
+  "787c61c52b6119bc1b60": {
+   "open": 3,
+   "ordered": true,
+   "matches": 6,
+   "total": 6
+  },
+  "7972166b0f44f096a278": {
+   "open": 3,
+   "ordered": true,
+   "matches": 9,
+   "total": 9
+  },
+  "79fc380607a9d7e9c8ea": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "7c59f6d3d72779a02e52": {
+   "open": 4,
+   "ordered": true,
+   "matches": 4,
+   "total": 4
+  },
+  "7e866d7a35b5f91e4a23": {
+   "open": 3,
+   "ordered": true,
+   "matches": 4,
+   "total": 4
+  },
+  "7f6fdad70337363c3c27": {
+   "open": 3,
+   "ordered": true,
+   "matches": 6,
+   "total": 6
+  },
+  "804f39e335d7e4496587": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "8059c834f7041e3aaf8f": {
+   "open": 3,
+   "ordered": true,
+   "matches": 4,
+   "total": 4
+  },
+  "80b2d83ee52ad553447e": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "824a66c5ed6e89653017": {
+   "open": 3,
+   "ordered": true,
+   "matches": 3,
+   "total": 3
+  },
+  "83522c559a96d7f6baf0": {
+   "open": 4,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "83f5cf012e31b6320337": {
+   "open": 3,
+   "ordered": true,
+   "matches": 4,
+   "total": 4
+  },
+  "840e845e3daaa5c333a2": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "860c92d70aa310fa8be2": {
+   "open": 4,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "86c2dd4145f7f7ac5fef": {
+   "open": 3,
+   "ordered": true,
+   "matches": 9,
+   "total": 9
+  },
+  "877b3d53c49b3aa1fe95": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "883ca3863b10c445ef77": {
+   "open": 3,
+   "ordered": true,
+   "matches": 5,
+   "total": 5
+  },
+  "8901ccbbbed541b19392": {
+   "open": 3,
+   "ordered": true,
+   "matches": 4,
+   "total": 4
+  },
+  "8da07c0221474fa5d0cb": {
+   "open": 3,
+   "ordered": true,
+   "matches": 4,
+   "total": 4
+  },
+  "8dbeb616e566687cea25": {
+   "open": 3,
+   "ordered": true,
+   "matches": 3,
+   "total": 3
+  },
+  "9051f1a9dac7944ee231": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "90c805ad88fb552044a2": {
+   "open": 6,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "91153fa572a6fb47c912": {
+   "open": 3,
+   "ordered": true,
+   "matches": 76,
+   "total": 76
+  },
+  "9155f56ae04c568e111d": {
+   "open": 3,
+   "ordered": true,
+   "matches": 4,
+   "total": 4
+  },
+  "9380ec23a137ba4b491f": {
+   "open": 3,
+   "ordered": true,
+   "matches": 12,
+   "total": 12
+  },
+  "93b384ed0bf457f8dab1": {
+   "open": 3,
+   "ordered": true,
+   "matches": 3,
+   "total": 3
+  },
+  "941e53d6d78b13b206c6": {
+   "open": 3,
+   "ordered": true,
+   "matches": 3,
+   "total": 3
+  },
+  "9478395b956177b4ccf0": {
+   "open": 3,
+   "ordered": true,
+   "matches": 3,
+   "total": 3
+  },
+  "978831f667adb4d1fd37": {
+   "open": 4,
+   "ordered": true,
+   "matches": 12,
+   "total": 12
+  },
+  "9918f4258e27c588340b": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "9a46294f3f68788763ef": {
+   "open": 4,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "9a52bbdcafcf5ae2bda4": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "9a9ac17aa051434d3c35": {
+   "open": 3,
+   "ordered": true,
+   "matches": 3,
+   "total": 3
+  },
+  "9b38e63718ab8acc68c0": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "9bb90d0c13810d68779c": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "a03202ba7e930d102b9b": {
+   "open": 3,
+   "ordered": true,
+   "matches": 3,
+   "total": 3
+  },
+  "a2054a48bb8f3eaaaab5": {
+   "open": 4,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "a512d2955b96894f8c2c": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "a6b0418cebf63603531a": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "a74c259dd229462fa6f3": {
+   "open": 3,
+   "ordered": true,
+   "matches": 4,
+   "total": 4
+  },
+  "a78c29fb810d37830979": {
+   "open": 4,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "a85908bd0e5ba24c5195": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "a89c1dc9eaf67e020209": {
+   "open": 3,
+   "ordered": true,
+   "matches": 10,
+   "total": 10
+  },
+  "ab5dcdf3d750d93eb465": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "ac0a56dedea587f3392d": {
+   "open": 3,
+   "ordered": true,
+   "matches": 3,
+   "total": 3
+  },
+  "ad4ec742a0f3ecaee8a5": {
+   "open": 3,
+   "ordered": true,
+   "matches": 6,
+   "total": 6
+  },
+  "ad6b6daea991747c6a80": {
+   "open": 4,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "aed58b85df28c8d64ed6": {
+   "open": 3,
+   "ordered": true,
+   "matches": 3,
+   "total": 3
+  },
+  "af00726549a2a3de71f4": {
+   "open": 3,
+   "ordered": true,
+   "matches": 8,
+   "total": 8
+  },
+  "af4432c182f0d273d41c": {
+   "open": 3,
+   "ordered": true,
+   "matches": 3,
+   "total": 3
+  },
+  "b03d92726630437831ca": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "b06e3d504622ab122d03": {
+   "open": 3,
+   "ordered": true,
+   "matches": 7,
+   "total": 7
+  },
+  "b0d8437af678f7318024": {
+   "open": 3,
+   "ordered": true,
+   "matches": 7,
+   "total": 7
+  },
+  "b0e63ddd04398d6320ff": {
+   "open": 3,
+   "ordered": true,
+   "matches": 7,
+   "total": 7
+  },
+  "b281db7e75d0729565f3": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "b2a41c2948ba8eab11bc": {
+   "open": 4,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "b33de602f1415bcd0a1f": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "b6dcfec7af87aaa244c9": {
+   "open": 3,
+   "ordered": true,
+   "matches": 6,
+   "total": 6
+  },
+  "b7aac36c11ab1c823110": {
+   "open": 3,
+   "ordered": true,
+   "matches": 14,
+   "total": 14
+  },
+  "b99eb557ba3dacc2842d": {
+   "open": 3,
+   "ordered": true,
+   "matches": 9,
+   "total": 9
+  },
+  "bfae030748ac78d0f19f": {
+   "open": 4,
+   "ordered": true,
+   "matches": 3,
+   "total": 3
+  },
+  "c0c5be41eee55ddf59e7": {
+   "open": 3,
+   "ordered": true,
+   "matches": 3,
+   "total": 3
+  },
+  "c1ca5d050b8edbf2deab": {
+   "open": 4,
+   "ordered": true,
+   "matches": 3,
+   "total": 3
+  },
+  "c21aeab4f4e81157c6aa": {
+   "open": 3,
+   "ordered": true,
+   "matches": 4,
+   "total": 4
+  },
+  "c3a9e56fb9127643f8f3": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "c53b6ccfe0e159ca5a84": {
+   "open": 3,
+   "ordered": true,
+   "matches": 7,
+   "total": 7
+  },
+  "c5f37cd46feacff3423b": {
+   "open": 3,
+   "ordered": true,
+   "matches": 3,
+   "total": 3
+  },
+  "c62d8deb758f15da5cb2": {
+   "open": 5,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "c85cd269b6135de6f1bc": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "c9715fac99acdbb1d0ab": {
+   "open": 3,
+   "ordered": true,
+   "matches": 3,
+   "total": 3
+  },
+  "cb7075ae4a923cb74e73": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "cb76d040510772c13edf": {
+   "open": 3,
+   "ordered": true,
+   "matches": 9,
+   "total": 9
+  },
+  "cccb818d48be4975ced9": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "ccfc0b415beaa08c2e2c": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "cd30b2808a362fe76c76": {
+   "open": 3,
+   "ordered": true,
+   "matches": 3,
+   "total": 3
+  },
+  "d16ba36dad2d433fb5b0": {
+   "open": 5,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "d24f48d30f81c90232b4": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "d28d0f9e702c82391903": {
+   "open": 3,
+   "ordered": true,
+   "matches": 6,
+   "total": 6
+  },
+  "d49a478ba7071b47097c": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "d4d8b4de90a3fc2de4f0": {
+   "open": 3,
+   "ordered": true,
+   "matches": 6,
+   "total": 6
+  },
+  "d6e876b7cca3a5820a01": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "d77d0033d0331ae48091": {
+   "open": 3,
+   "ordered": true,
+   "matches": 4,
+   "total": 4
+  },
+  "d7830310f00b05cf09de": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "d83558403bac65a9888a": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "d90ea4ff7076600cb1f2": {
+   "open": 3,
+   "ordered": true,
+   "matches": 9,
+   "total": 9
+  },
+  "dca925b0984f9481649c": {
+   "open": 4,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "dcc4227470f4c8366576": {
+   "open": 3,
+   "ordered": true,
+   "matches": 3,
+   "total": 3
+  },
+  "dddb9fd64b8ce5e3707a": {
+   "open": 4,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "dec3af8098b14156f4ce": {
+   "open": 4,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "e0e03b4fe1a261109014": {
+   "open": 3,
+   "ordered": true,
+   "matches": 4,
+   "total": 4
+  },
+  "e198018ef9729fc402d8": {
+   "open": 3,
+   "ordered": true,
+   "matches": 5,
+   "total": 5
+  },
+  "e269500e458557d7aab5": {
+   "open": 4,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "e319845f8c3f123a2ca2": {
+   "open": 3,
+   "ordered": true,
+   "matches": 10,
+   "total": 10
+  },
+  "e49a14ef40388f22ad5d": {
+   "open": 3,
+   "ordered": true,
+   "matches": 7,
+   "total": 7
+  },
+  "e705c55afa9ae9ab8ddb": {
+   "open": 3,
+   "ordered": true,
+   "matches": 9,
+   "total": 9
+  },
+  "e73060f7be2cba932a28": {
+   "open": 3,
+   "ordered": true,
+   "matches": 7,
+   "total": 7
+  },
+  "e733c476448399585db3": {
+   "open": 4,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "e83ce7a9c84ebac1bf8c": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "e9f7718b47c22b1444cb": {
+   "open": 3,
+   "ordered": true,
+   "matches": 3,
+   "total": 3
+  },
+  "e9ffaefad922e38d15a7": {
+   "open": 3,
+   "ordered": true,
+   "matches": 3,
+   "total": 3
+  },
+  "ea4452ddb93c530d334a": {
+   "open": 4,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "eb93c8b0bc12c2b205fe": {
+   "open": 5,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "ec77bc5ec04ec58a260b": {
+   "open": 5,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "edec30323646e4cba53b": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "f028313650cd84d7e76b": {
+   "open": 4,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "f193ba08ef7874037fcf": {
+   "open": 4,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "f197820b8da4710a4212": {
+   "open": 3,
+   "ordered": true,
+   "matches": 16,
+   "total": 16
+  },
+  "f1c9ad1b24b5a7cad727": {
+   "open": 3,
+   "ordered": true,
+   "matches": 5,
+   "total": 5
+  },
+  "f2ffde57e6dbbfd550a6": {
+   "open": 3,
+   "ordered": true,
+   "matches": 5,
+   "total": 5
+  },
+  "f35d542d795b97495112": {
+   "open": 3,
+   "ordered": true,
+   "matches": 3,
+   "total": 3
+  },
+  "f515a517c57271c5a50b": {
+   "open": 3,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "f60f1861577034397b6b": {
+   "open": 3,
+   "ordered": true,
+   "matches": 6,
+   "total": 6
+  },
+  "fb59128b393d2175a085": {
+   "open": 4,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "fc26c002936d62604420": {
+   "open": 5,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  },
+  "fc6223a0cc1558b40e4c": {
+   "open": 3,
+   "ordered": true,
+   "matches": 152,
+   "total": 152
+  },
+  "ff9eac7d8c895a77dea6": {
+   "open": 4,
+   "ordered": true,
+   "matches": 2,
+   "total": 2
+  }
+ }
+}

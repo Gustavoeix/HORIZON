@@ -1,0 +1,40 @@
+test_agents (test_core.Tests.test_agents) ... ok
+test_alternative_witness (test_core.Tests.test_alternative_witness) ... ok
+test_authorization (test_core.Tests.test_authorization) ... ok
+test_budget (test_core.Tests.test_budget) ... ok
+test_concept (test_core.Tests.test_concept) ... ok
+test_corrupt_operator (test_core.Tests.test_corrupt_operator) ... ok
+test_curriculum (test_core.Tests.test_curriculum) ... ok
+test_dag (test_core.Tests.test_dag) ... ok
+test_diversity (test_core.Tests.test_diversity) ... ok
+test_domain (test_core.Tests.test_domain) ... ok
+test_evolution (test_core.Tests.test_evolution) ... ok
+test_exact_counterexamples (test_core.Tests.test_exact_counterexamples) ... ok
+test_finite (test_core.Tests.test_finite) ... ok
+test_fixture (test_core.Tests.test_fixture) ... ok
+test_forgery (test_core.Tests.test_forgery) ... ok
+test_gap (test_core.Tests.test_gap) ... ok
+test_import (test_core.Tests.test_import) ... ok
+test_isolation (test_core.Tests.test_isolation) ... ok
+test_meta (test_core.Tests.test_meta) ... ok
+test_no_agent_escalation (test_core.Tests.test_no_agent_escalation) ... ok
+test_no_gain (test_core.Tests.test_no_gain) ... ok
+test_paired (test_core.Tests.test_paired) ... ok
+test_policy (test_core.Tests.test_policy) ... ok
+test_reservation (test_core.Tests.test_reservation) ... ok
+test_resume (test_core.Tests.test_resume) ... ok
+test_reuse_witness (test_core.Tests.test_reuse_witness) ... ok
+test_reverse (test_core.Tests.test_reverse) ... ok
+test_review (test_core.Tests.test_review) ... ok
+test_tokens (test_core.Tests.test_tokens) ... ok
+test_frozen (test_properties.Properties.test_frozen) ... ok
+test_generalization (test_properties.Properties.test_generalization) ... ok
+test_horn (test_properties.Properties.test_horn) ... ok
+test_permutations (test_properties.Properties.test_permutations) ... ok
+test_random_terms (test_properties.Properties.test_random_terms) ... ok
+test_rollback_invalid (test_properties.Properties.test_rollback_invalid) ... ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 2.048s
+
+OK

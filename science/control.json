@@ -1,0 +1,251 @@
+{
+ "image": {
+  "pairs": 2556,
+  "unconditional_converse_errors": 492,
+  "contract_errors": 0,
+  "guarded_errors": 0,
+  "forward_errors": 0,
+  "universal_errors": 0
+ },
+ "preimage": {
+  "pairs": 2817,
+  "unconditional_converse_errors": 468,
+  "contract_errors": 0,
+  "guarded_errors": 0,
+  "forward_errors": 0,
+  "universal_errors": 0,
+  "adjunction_errors": 0
+ },
+ "forms": {
+  "strengthen": [
+   [
+    [],
+    [
+     "at",
+     [
+      "forall_parameter",
+      "a",
+      "P"
+     ],
+     0
+    ]
+   ],
+   [
+    [],
+    [
+     "successor_step",
+     [
+      "forall_parameter",
+      "a",
+      "P"
+     ]
+    ]
+   ]
+  ],
+  "descent": [
+   [
+    [],
+    [
+     "forall_nat",
+     [
+      "implies",
+      [
+       "all_smaller",
+       "P"
+      ],
+      "P"
+     ]
+    ]
+   ]
+  ],
+  "compact_cover": [
+   [
+    [],
+    [
+     "compact",
+     "X"
+    ]
+   ],
+   [
+    [],
+    [
+     "open_family",
+     "U"
+    ]
+   ],
+   [
+    [],
+    [
+     "covers",
+     "U",
+     "X"
+    ]
+   ]
+  ],
+  "quotient": [
+   [
+    [],
+    [
+     "surjective",
+     "q"
+    ]
+   ],
+   [
+    [],
+    [
+     "forall_representatives",
+     "q",
+     "P"
+    ]
+   ]
+  ],
+  "set_ext": [
+   [
+    [],
+    [
+     "subset",
+     "A",
+     "B"
+    ]
+   ],
+   [
+    [],
+    [
+     "subset",
+     "B",
+     "A"
+    ]
+   ]
+  ],
+  "indicator": [
+   [
+    [],
+    [
+     "member",
+     "x",
+     "A"
+    ]
+   ]
+  ]
+ },
+ "derived": {
+  "089ee38baf413bad7394cda32eaae12359c57382ff7aa3501f695425518d7120": {
+   "full": [
+    "conditional",
+    1
+   ],
+   "minus": [
+    "open",
+    0
+   ],
+   "drop": [
+    "open",
+    0
+   ]
+  },
+  "41e61a2ef7b7617525cb8a127e0b0a30d614259389e741e1d38967dff8a893a8": {
+   "full": [
+    "conditional",
+    1
+   ],
+   "minus": [
+    "open",
+    0
+   ],
+   "drop": [
+    "open",
+    0
+   ]
+  },
+  "4a4f5937a39b111672bdee41558c8a2fe2978239b112aa99968b11174917233c": {
+   "full": [
+    "conditional",
+    1
+   ],
+   "minus": [
+    "open",
+    0
+   ],
+   "drop": [
+    "open",
+    0
+   ]
+  },
+  "6d30fa612699053573ed6e2902820f8b9d736449cd1155512e6476646ede0025": {
+   "full": [
+    "conditional",
+    1
+   ],
+   "minus": [
+    "open",
+    0
+   ],
+   "drop": [
+    "open",
+    0
+   ]
+  },
+  "7b5213e0b46222cb7f3152596b6b48f45708980965137aea0f2901f0ff4da0b2": {
+   "full": [
+    "conditional",
+    1
+   ],
+   "minus": [
+    "open",
+    0
+   ],
+   "drop": [
+    "open",
+    0
+   ]
+  },
+  "824594f9c70865a182902044dc73dba4f961b1a68b26cf0f95a23cd7c35efbcc": {
+   "full": [
+    "conditional",
+    1
+   ],
+   "minus": [
+    "open",
+    0
+   ],
+   "drop": [
+    "open",
+    0
+   ]
+  },
+  "9e50d853a82c2699d4f8a705cd44c51ba3353fde6ce37b717e69a4349c03f562": {
+   "full": [
+    "conditional",
+    1
+   ],
+   "minus": [
+    "open",
+    0
+   ],
+   "drop": [
+    "open",
+    0
+   ]
+  },
+  "afa5fd9231a894df43af6bd868179ef78769491c1921fc3ff72ce76b39d2b94f": {
+   "full": [
+    "conditional",
+    1
+   ],
+   "minus": [
+    "open",
+    0
+   ],
+   "drop": [
+    "open",
+    0
+   ]
+  }
+ },
+ "grid": {
+  "congruence": 54,
+  "descent": 108,
+  "conservation": 80,
+  "invalid": 0
+ }
+}

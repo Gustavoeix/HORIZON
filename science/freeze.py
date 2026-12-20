@@ -19,7 +19,7 @@ kolmogorov-three|Demonstrar o critério das três séries para convergência qua
 baireness|Provar pelo teorema de categoria que as funções contínuas em [0,1] sem derivada finita em nenhum ponto interior formam um conjunto residual na norma uniforme.
 four-squares|Demonstrar que todo inteiro positivo é soma de quatro quadrados inteiros.
 poincare-recurrence|Para T mensurável preservando probabilidade e A mensurável, provar que quase todo ponto de A retorna a A infinitas vezes."""
-cases=[dict(group=1+i//10,family=s.split('|')[0],statement=s.split('|')[1]) for i,s in enumerate(known.replace('gleason','trace-commutator').splitlines())]
+cases=[dict(group=1+i//10,family=s.split('|')[0],statement=s.split('|',1)[1]) for i,s in enumerate(known.replace('gleason','trace-commutator').splitlines())]
 for r in json.load(open('/tmp/options.json')):
  if int(r['id']) in (9,15,25,32,39,60,62,68,70,75):
   cases.append(dict(group=3,family='erdos-'+r['id'],**r))
