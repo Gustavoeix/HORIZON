@@ -1,5 +1,6 @@
 # NOUS 1.0 — Adaptive Mathematical Intelligence
 
+[Fundamentação matemática, hipóteses e síntese experimental](grounding/README.md)
 [Deep Semantic Learning — catálogo, políticas e fila experimental](deep/README.md)
 
 [Aprendizagem semântica experimental e checkpoints](semantic/README.md)
