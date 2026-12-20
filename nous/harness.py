@@ -9,6 +9,7 @@ from base.bootstrap import check
 from base.harness import engines, runtime
 
 from .core import Memory, cycle, digest
+from .release import integrity
 from .evaluation import audit, benchmark, evolve, rollback
 from .logic import DOMAINS, moves, nodes, term
 from .mathesis import advance, status
@@ -20,14 +21,19 @@ def dispatch(mem, command, data, mission):
     if command == "NOUS CHECK":
         check(engines.ROOT)
         return dict(
-            version="1.0",
-            base=engines.health(),
+            version="1.0.0",
+            release=integrity(),
+            base=dict(
+                version=(engines.ROOT / "VERSION").read_text().strip(),
+                files=engines.verify(),
+            ),
             sqlite=mem.db.execute("pragma integrity_check").fetchone()[0],
         )
     if command == "NOUS INIT":
         if d.get("agents", 0) and d.get("authorized_agents") != d["agents"]:
             raise PermissionError("explicit count")
         from .checkpoint import restore
+
         if d.get("checkpoint", True):
             restore(mem, d.get("papers", 756))
         return runtime.execute(mission, "main", "init", d)
@@ -36,18 +42,39 @@ def dispatch(mem, command, data, mission):
         if Path(mission).exists():
             out["mission"] = runtime.execute(mission, "main", "resume")
         return out
+    if command == "NOUS DISCOVER" or (
+        command == "NOUS RESEARCH" and ("goal" in d or "discover" in d)
+    ):
+        from .discovery import discover
+
+        request = d.get("discover", d)
+        result = discover(mem, request)
+        if "tokens" in d:
+            if type(d["tokens"]) != int or d["tokens"] < 0:
+                raise ValueError("tokens")
+            mem.record("tokens", d["tokens"])
+        mem.put("last", dict(problem=request, result=result))
+        mem.record(
+            "discovery",
+            dict(id=result["id"], status=result["status"], cached=result["cache_hit"]),
+        )
+        return result
     if command == "NOUS RESEARCH":
         if "grounding" in d:
             from .grounding import dispatch as ground
+
             return ground(d["grounding"])
         if "deep_semantic" in d:
             from .deep import plan
+
             return plan(d["deep_semantic"])
         if "experimental_semantic" in d:
             from .semantic import dispatch_experimental
+
             return dispatch_experimental(d["experimental_semantic"])
         if "structural" in d:
             from .structural import plan
+
             request = d["structural"]
             model = mem.get("phase2_model")
             if not model:
@@ -133,12 +160,23 @@ def dispatch(mem, command, data, mission):
     if match or command == "NOUS LEARNING RESUME":
         return advance(mem, command, d, int(match[1]) if match and match[1] else None)
     if command == "NOUS OPERATORS":
+        from .discovery import artifact
+        from .ground_rules import rules
+
         return dict(
-            domains=DOMAINS, active=mem.get("ops", {}), candidates=mem.get("pool", {})
+            contracts=sorted(rules),
+            induced=sorted(artifact("release/contracts.json.gz")["schemas"]),
+            relational=sorted(artifact("semantic/experimental.json.gz")["catalog"]),
+            mechanisms=sorted(artifact("deep/model.json.gz")["catalog"]),
+            domains=DOMAINS,
+            active=mem.get("ops", {}),
+            candidates=mem.get("pool", {}),
         )
     if command in ("NOUS KNOWLEDGE STATUS", "NOUS DIAGNOSTICS"):
         tokens = mem.history("tokens", -1)
         return dict(
+            version="1.0.0",
+            discovery_policy=digest(mem.get("discovery_policy", {})),
             events=mem.counts(),
             theta=len(mem.get("theta", {})),
             fingerprint=digest(mem.get("theta", {})),
@@ -148,6 +186,10 @@ def dispatch(mem, command, data, mission):
             learning=status(mem),
         )
     if command == "NOUS EVOLVE":
+        if d.get("policy") == "discovery":
+            from .exelixis import evolve_policy
+
+            return evolve_policy(mem, d.get("rollback", False))
         if d.get("rollback"):
             return dict(event=rollback(mem))
         return (audit if d.get("audit") else evolve)(

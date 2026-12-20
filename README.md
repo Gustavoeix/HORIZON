@@ -1,38 +1,40 @@
-# NOUS 1.0 — Adaptive Mathematical Intelligence
+# NOUS 1.0.0 — Scientific Validation Pending
 
-[Fundamentação matemática, hipóteses e síntese experimental](grounding/README.md)
-[Deep Semantic Learning — catálogo, políticas e fila experimental](deep/README.md)
+**Adaptive Mathematical Intelligence** · Harness nativo para Codex e ChatGPT
 
-[Aprendizagem semântica experimental e checkpoints](semantic/README.md)
-[Checkpoints de 100, 200 e 756 artigos e resultados](checkpoints/README.md). Em uma memória vazia, NOUS INIT carrega a versão de 756 artigos.
+[Relatório consolidado](RELEASE.md) · [Arquitetura e formatos](ARCHITECTURE.md) · [Manifesto](release/manifest.json) · [Skill](.agents/skills/nous/SKILL.md)
 
-*Learning how to reason, not merely what to know.*
+## Ativação definitiva
 
-Harness nativo para Codex e ChatGPT. O hospedeiro conduz a investigação, traduz problemas em dados, decide sobre ferramentas e revisa a conclusão. Python executa buscas, treina uma política e verifica certificados localmente. Não há servidor, cliente de inferência ou alteração de pesos do GPT.
+Abra a revisão v1.0.0 do repositório privado no Codex. No ChatGPT, disponibilize a árvore extraída com arquivos ocultos em ambiente com Python. A leitura de um link privado depende do acesso concedido ao hospedeiro. A execução requer Python 3.10+ com sqlite3 e zlib. A síntese algébrica usa SymPy. A reprodução dos vetores históricos usa NumPy. Não é necessário servidor de inferência.
 
-[Relatório técnico](RELATORIO.md) · [Protocolo de aprendizagem](APRENDIZAGEM.md) · [Entrada nativa](.agents/skills/nous/SKILL.md) · [Base congelada](base/README.md)
+> Ative o NOUS 1.0.0 seguindo AGENTS.md e .agents/skills/nous/SKILL.md. Execute NOUS CHECK. Para uma missão nova use NOUS INIT. Para recuperar a missão use NOUS PERSISTENCE RESUME. Use NOUS DISCOVER para a investigação.
 
-## Ativação
-
-Abra a raiz confiável no Codex. No ChatGPT, forneça a árvore ou o ZIP extraído em ambiente com execução de Python e indique AGENTS.md. Peça **NOUS CHECK** e depois **NOUS INIT** uma vez por missão. Não requer instalação global. Python 3.10+ com sqlite3 e zlib. O leitor opcional de PDF textual requer pypdf. Lean e Lake são opcionais para formalização externa. Sem executor, só é possível consultar os documentos.
-
-O adaptador interno aceita um comando entre aspas e JSON inline ou um hífen para stdin. Exemplo de investigação sem treino, a partir da raiz:
+O adaptador interno é chamado a partir da raiz. O campo de comando deve ser escrito exatamente como indicado.
 
 ```sh
 python -B -m nous.harness 'NOUS CHECK'
 python -B -m nous.harness 'NOUS INIT'
-python -B -m nous.harness 'NOUS RESEARCH' '{"problem":{"domain":"sum","lhs":[["e","x"],"e"],"rhs":"x","family":"two_units"}}'
-python -B -m nous.harness 'NOUS RESEARCH' - < examples/induction.json
+python -B -m nous.harness 'NOUS DISCOVER' - < missao.json
 python -B -m nous.harness 'NOUS PERSISTENCE RESUME'
 ```
 
-O coordenador também pode importar `nous.harness.invoke(command, data, root)` e escolher pastas privadas distintas por projeto. O padrão é .nous/. O SQLite de memória e o de missão têm transações próprias. Preserve ambos após encerrar os escritores. Não confie na permanência do disco de uma sessão na seguinte. O ZIP e o Git excluem essa pasta.
+O arquivo de missão admite expressões prefixas. Formato ilustrativo, sem execução nesta publicação:
+
+```json
+{"goal":["subset",["image","f","A"],["image","f","B"]],"context":[["subset","A","B"]],"budget":64}
+```
+
+NOUS RESEARCH também encaminha goal ou discover ao fluxo integrado. Para usar o adaptador em uma sessão Python com diretório privado próprio, chame nous.harness.invoke(command, data, root). O padrão é .nous/. Inicie uma vez por missão. INIT restaura o checkpoint estrutural de 756 artigos em memória vazia. Os modelos de descoberta ficam no pacote e são lidos sob demanda. Os checkpoints históricos 100 e 200 alteram a base estrutural, mantendo o planejador da publicação. Nenhum artigo é baixado na ativação.
+
+Os comandos de validação e ingestão abaixo são interfaces disponíveis para missões autorizadas. Esta publicação não agenda execução.
 
 ## Comandos
 
 | Comando | Dados e efeito |
 |---|---|
-| NOUS CHECK | Integridade da base e do SQLite de aprendizagem, versões, protocolos e ferramentas detectadas. |
+| NOUS DISCOVER | Busca integrada, planos condicionais, análises simbólicas e persistência. |
+| NOUS CHECK | Integridade da base e do SQLite de aprendizagem, versão e manifesto do pacote. |
 | NOUS INIT | Inicializa a missão. Zero agentes por padrão. Para uma autorização de n, registrar agents e authorized_agents iguais a n, host_slots, native_tool, depth_one e tools observados. Somente de 0 a 6. |
 | NOUS RESEARCH | statement para fixar alvo, mission e payload para operações nativas, problem para equações, finite para indução ou horn para implicações. budget controla a busca. synthetic=true ativa treino apenas em dados artificiais. tokens recebe contagem real informada pelo hospedeiro. |
 | NOUS PERSISTENCE RESUME | Recupera último resultado, alvo, pendências, reconciliação e estado do estudo. Não retoma ingestão. |
@@ -43,7 +45,7 @@ O coordenador também pode importar `nous.harness.invoke(command, data, root)` e
 | NOUS LEARNING RESUME | Avança um checkpoint autorizado. |
 | NOUS LEARNING PAUSE | Suspende entre checkpoints. |
 | NOUS BENCHMARK | cases, budget e external opcionais conforme examples/benchmark.json, ou tasks e results conforme examples/study.json. O campo before permite comparação pareada. |
-| NOUS EVOLVE | suite de regressão obrigatória para promoção. audit=true compara com a versão anterior e reverte se houver regressão. rollback=true desfaz a última promoção. |
+| NOUS EVOLVE | policy=discovery para consolidar custos locais. A promoção de macros exige validação autorizada com suite de regressão. audit=true compara com a versão anterior e reverte se houver regressão. rollback=true desfaz a última promoção. |
 | NOUS OPERATORS | Axiomas, candidatos e operadores promovidos. |
 | NOUS KNOWLEDGE STATUS | Contagens, impressão digital da política e versões. |
 | NOUS DIAGNOSTICS | Inclui estatísticas de cache do processo, tokens registrados e situação da aprendizagem. |
@@ -64,12 +66,7 @@ Após INIT, envie {"statement":"enunciado literal"} e depois {"mission":"deep","
 
 Os demais protocolos e comandos avançados continuam acessíveis no diretório base pelo módulo harness com --db ../.nous/mission.sqlite. Não reinicialize a missão por essa interface. Use os operadores de [indução, reserva e colagem](base/MATH-OPERATORS.md), [descoberta](base/DISCOVERY.md), [composição](base/OUTLINE.md) e [triagem](base/TRACTABILITY.md) quando aplicáveis.
 
-## Reprodução sem artigos
 
-```sh
-python -B -m unittest discover -s tests -v
-(cd base && python -B -m unittest discover -s tests -v)
-python -B -m tests.reproduce
-```
+## Documentos de origem
 
-O último comando usa banco temporário, avalia antes e depois do currículo sintético e descarta os pesos. Para persistir deliberadamente esse currículo em uma missão de teste use NOUS RESEARCH com examples/curriculum.json. Para a comparação, use examples/benchmark.json em NOUS BENCHMARK. Nenhum desses procedimentos busca artigos.
+[Base ARITHMOS](base/README.md) · [Primeiro núcleo](RELATORIO.md) · [Aprendizagem estrutural](checkpoints/README.md) · [Semântica](semantic/README.md) · [Grafos](deep/README.md) · [Fundamentação](grounding/README.md) · [Protocolo de corpus](APRENDIZAGEM.md). Os números e instruções nos relatórios históricos referem-se às respectivas revisões.

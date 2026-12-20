@@ -1,2 +1,3 @@
+# Capability ceiling. The coordinator starts at zero and requires explicit consent.
 [agents]
 max_concurrent_threads_per_session = 6
