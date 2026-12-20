@@ -1,0 +1,24 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "arithmos-research",
+  "version": "5.2.0",
+  "description": "Adaptive mathematical discovery, structural learning, exact pilots and guarded autonomous maintenance.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "ARITHMOS Research",
+        "shortDescription": "Mathematical research",
+        "longDescription": "Adaptive mathematical discovery, structural learning, exact pilots and guarded autonomous maintenance.",
+        "category": "Productivity",
+        "capabilities": [
+          "Interactive"
+        ],
+        "developerName": "Gustavo"
+      }
+    }
+  },
+  "author": {
+    "email": "gustavo99355@gmail.com",
+    "name": "Gustavo"
+  }
+}

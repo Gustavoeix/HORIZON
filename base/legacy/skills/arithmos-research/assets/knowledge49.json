@@ -1,0 +1,423 @@
+[
+  {
+    "id": "cauchy-davenport",
+    "title": "Cauchy–Davenport theorem",
+    "domain": "additive combinatorics",
+    "tags": [
+      "prime",
+      "sumset",
+      "finite field",
+      "erdos"
+    ],
+    "hypotheses": "p prime; A,B nonempty subsets of Z/pZ.",
+    "conclusion": "|A+B| >= min(p, |A|+|B|-1).",
+    "route": "Turn a sumset size bound into an obstruction or an extremal equality problem.",
+    "caution": "Not the same lower bound for arbitrary composite cyclic groups; equality classification is a separate theorem.",
+    "source": "https://www.math.tau.ac.il/~samotij/add-comb-20S.html",
+    "dependencies": []
+  },
+  {
+    "id": "plunnecke-ruzsa",
+    "title": "Plünnecke–Ruzsa inequality",
+    "domain": "additive combinatorics",
+    "tags": [
+      "small doubling",
+      "sumset",
+      "difference",
+      "growth",
+      "erdos"
+    ],
+    "hypotheses": "A finite nonempty subset of an abelian group with |A+A| <= K|A|; nonnegative integers h,k.",
+    "conclusion": "|hA-kA| <= K^(h+k)|A|, with the usual zero-fold sumset {0}.",
+    "route": "Use the doubling hypothesis to bound growth of iterated sumsets; compare the target lower bound.",
+    "caution": "A bound for a subset or average growth does not automatically give the required pointwise conclusion.",
+    "source": "https://ocw.mit.edu/courses/18-225-graph-theory-and-additive-combinatorics-fall-2023/resources/lecture-21-structure-of-set-addition-i-introduction-to-freiman2019s-theorem/",
+    "dependencies": [
+      "ruzsa-triangle"
+    ]
+  },
+  {
+    "id": "ruzsa-triangle",
+    "title": "Ruzsa triangle inequality",
+    "domain": "additive combinatorics",
+    "tags": [
+      "sumset",
+      "difference",
+      "finite set",
+      "small doubling"
+    ],
+    "hypotheses": "A,B,C finite nonempty subsets of an abelian group.",
+    "conclusion": "|A-C| |B| <= |A-B| |B-C|.",
+    "route": "Choose an intermediate set B to connect available difference-set bounds.",
+    "caution": "Signs, cardinalities, and the common ambient group matter.",
+    "source": "https://ocw.mit.edu/courses/18-225-graph-theory-and-additive-combinatorics-fall-2023/resources/lecture-21-structure-of-set-addition-i-introduction-to-freiman2019s-theorem/",
+    "dependencies": []
+  },
+  {
+    "id": "freiman-z",
+    "title": "Freiman structural theorem over the integers",
+    "domain": "additive combinatorics",
+    "tags": [
+      "small doubling",
+      "generalized arithmetic progression",
+      "structure",
+      "erdos"
+    ],
+    "hypotheses": "A finite nonempty subset of Z with |A+A| <= K|A|.",
+    "conclusion": "A is contained in a generalized arithmetic progression of rank bounded in terms of K and cardinality O_K(|A|).",
+    "route": "Reduce the problem to bounded-rank additive structure, with all parameter dependence tracked.",
+    "caution": "The theorem as stated is qualitative in K; quantitative constants, properness and ambient torsion require separate versions.",
+    "source": "https://ocw.mit.edu/courses/18-225-graph-theory-and-additive-combinatorics-fall-2023/resources/lecture-21-structure-of-set-addition-i-introduction-to-freiman2019s-theorem/",
+    "dependencies": [
+      "plunnecke-ruzsa"
+    ]
+  },
+  {
+    "id": "abel-summation",
+    "title": "Abel partial summation",
+    "domain": "analytic number theory",
+    "tags": [
+      "partial sums",
+      "summation by parts",
+      "dirichlet series",
+      "prime"
+    ],
+    "hypotheses": "A(t)=sum_{n<=t} a_n, integer indices, 1<=x, continuously differentiable f on [1,x].",
+    "conclusion": "sum_{n<=x} a_n f(n)=A(x) f(x)-integral_1^x A(t)f'(t)dt.",
+    "route": "Transfer a bound on partial sums to a weighted sum; track endpoints and error terms.",
+    "caution": "Passing x to infinity requires separately justified convergence.",
+    "source": "https://www.math.tugraz.at/~lapkova/ANT.html",
+    "dependencies": []
+  },
+  {
+    "id": "euler-product",
+    "title": "Euler product in absolute convergence",
+    "domain": "analytic number theory",
+    "tags": [
+      "dirichlet series",
+      "multiplicative function",
+      "zeta",
+      "prime",
+      "riemann"
+    ],
+    "hypotheses": "f multiplicative, f(1)=1, sum_n |f(n)n^(-s)| converges.",
+    "conclusion": "sum_n f(n)n^(-s)=product_p sum_{j>=0} f(p^j)p^(-js).",
+    "route": "Exploit multiplicativity inside the half-plane of absolute convergence.",
+    "caution": "No automatic continuation or nonvanishing in the critical strip; local factors and convergence need checking.",
+    "source": "https://homepage.univie.ac.at/Dietrich.Burde/analy6.html",
+    "dependencies": []
+  },
+  {
+    "id": "dirichlet-convolution",
+    "title": "Möbius inversion",
+    "domain": "analytic number theory",
+    "tags": [
+      "arithmetic function",
+      "divisor",
+      "convolution",
+      "inversion"
+    ],
+    "hypotheses": "F(n)=sum_{d|n} f(d) for arithmetic functions.",
+    "conclusion": "f(n)=sum_{d|n} mu(d)F(n/d).",
+    "route": "Invert divisor-sum identities before estimating or seeking exact cancellation.",
+    "caution": "Distinguish divisor sums from additive convolution; multiplicativity is not required for inversion.",
+    "source": "https://wiki.math.ntnu.no/ma3150/2021v/start",
+    "dependencies": []
+  },
+  {
+    "id": "cook-levin",
+    "title": "Cook–Levin theorem",
+    "domain": "computational complexity",
+    "tags": [
+      "np",
+      "sat",
+      "reduction",
+      "decision problem",
+      "p versus np"
+    ],
+    "hypotheses": "Language L in NP under the standard deterministic polynomial-time verifier definition.",
+    "conclusion": "L is polynomial-time many-one reducible to SAT; SAT is NP-complete.",
+    "route": "Encode witnesses and verification as a Boolean satisfiability problem; prove the reduction's complexity and both directions.",
+    "caution": "Does not prove P != NP or a circuit lower bound.",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/lecture-16-cook-levin-theorem/",
+    "dependencies": []
+  },
+  {
+    "id": "rellich",
+    "title": "Rellich–Kondrachov compact embedding (one standard case)",
+    "domain": "functional analysis PDE",
+    "tags": [
+      "compactness",
+      "sobolev",
+      "bounded domain",
+      "weak convergence",
+      "regularity"
+    ],
+    "hypotheses": "Omega bounded Lipschitz domain in R^d; 1<=p<d; 1<=q<dp/(d-p).",
+    "conclusion": "The embedding W^{1,p}(Omega) into L^q(Omega) is compact.",
+    "route": "Convert uniform Sobolev bounds into strong convergence of a subsequence below the critical exponent.",
+    "caution": "Endpoint compactness, unbounded domains and uniform bounds are separate obligations.",
+    "source": "https://math.mit.edu/~sdlh/notes/math313_w18_notes.pdf",
+    "dependencies": []
+  },
+  {
+    "id": "combinatorial-nullstellensatz",
+    "title": "Combinatorial Nullstellensatz (Alon)",
+    "domain": "combinatorics",
+    "tags": [
+      "polynomial method",
+      "finite field",
+      "grid",
+      "erdos"
+    ],
+    "hypotheses": "Polynomial over a field; coefficient of monomial with exponents t_i nonzero and total degree equal to sum t_i; sets of size >t_i.",
+    "conclusion": "There exists a grid point at which the polynomial is nonzero.",
+    "route": "Encode forbidden configurations by polynomial factors; prove the top-degree coefficient is nonzero.",
+    "caution": "Field, degree and distinctness conditions cannot be omitted.",
+    "source": "https://www.cambridge.org/core/journals/combinatorics-probability-and-computing/article/abs/combinatorial-nullstellensatz/E32C7ED059D6B92C6C67E18CC716872A",
+    "dependencies": []
+  },
+  {
+    "id": "bsg",
+    "title": "Balog–Szemerédi–Gowers theorem",
+    "domain": "additive combinatorics",
+    "tags": [
+      "additive energy",
+      "small doubling",
+      "erdos",
+      "sumset"
+    ],
+    "hypotheses": "Finite set in an abelian group with additive energy at least |A|^3/K.",
+    "conclusion": "A subset of size at least |A|/poly(K) has doubling at most poly(K).",
+    "route": "Use large energy to extract a structured subset before applying Freiman-type results.",
+    "caution": "Constants depend on the version; a subset conclusion does not apply to all A.",
+    "source": "https://isa-afp.org/entries/Balog_Szemeredi_Gowers.html",
+    "dependencies": [
+      "ruzsa-triangle",
+      "freiman-z"
+    ]
+  },
+  {
+    "id": "roth",
+    "title": "Roth theorem on three-term progressions",
+    "domain": "additive combinatorics",
+    "tags": [
+      "arithmetic progression",
+      "density",
+      "fourier",
+      "erdos"
+    ],
+    "hypotheses": "Subset of integers of positive upper density (equivalently appropriate finite density formulation).",
+    "conclusion": "Contains a nonconstant three-term arithmetic progression.",
+    "route": "Use the finite density-increment theorem or Fourier formulation.",
+    "caution": "Quantitative threshold and domain must match; does not establish a prescribed progression.",
+    "source": "https://courses.maths.ox.ac.uk/course/section.php?id=10935",
+    "dependencies": []
+  },
+  {
+    "id": "bogolyubov",
+    "title": "Bogolyubov lemma (finite abelian setting)",
+    "domain": "additive combinatorics",
+    "tags": [
+      "fourier",
+      "sumset",
+      "Bohr set",
+      "small doubling"
+    ],
+    "hypotheses": "Positive-density subset of a finite abelian group.",
+    "conclusion": "The iterated difference set 2A-2A contains a Bohr neighborhood with controlled parameters.",
+    "route": "Use Fourier large spectrum to find structured subsets of iterated sumsets.",
+    "caution": "Check precise rank, radius and group hypotheses; do not replace a Bohr set by a subspace in arbitrary groups.",
+    "source": "https://courses.maths.ox.ac.uk/course/section.php?id=10935",
+    "dependencies": [
+      "plunnecke-ruzsa"
+    ]
+  },
+  {
+    "id": "croot-sisask",
+    "title": "Croot–Sisask almost-periodicity",
+    "domain": "additive combinatorics",
+    "tags": [
+      "almost periodicity",
+      "convolution",
+      "lp",
+      "sumset"
+    ],
+    "hypotheses": "Finite subsets and convolution norms in the specified version of the theorem.",
+    "conclusion": "Many shifts preserve the convolution approximately in a controlled L^p norm.",
+    "route": "Search for almost-periods as a route to additive structure.",
+    "caution": "Retrieve exact parameter dependence and ambient group before applying.",
+    "source": "https://courses.maths.ox.ac.uk/course/section.php?id=10935",
+    "dependencies": [
+      "bsg"
+    ]
+  },
+  {
+    "id": "szemeredi-trotter",
+    "title": "Szemerédi–Trotter incidence theorem",
+    "domain": "combinatorics",
+    "tags": [
+      "incidence",
+      "points",
+      "lines",
+      "sum product",
+      "erdos"
+    ],
+    "hypotheses": "Finite point set P and finite distinct line set L in the real plane.",
+    "conclusion": "I(P,L)=O((|P||L|)^(2/3)+|P|+|L|).",
+    "route": "Translate additive or multiplicative structure into point-line incidences.",
+    "caution": "The real-plane theorem is not automatically a finite-field bound.",
+    "source": "https://impa.br/disciplina/additive-combinatorics/?lang=en",
+    "dependencies": []
+  },
+  {
+    "id": "dirichlet-ring",
+    "title": "Dirichlet convolution ring",
+    "domain": "analytic number theory",
+    "tags": [
+      "arithmetic function",
+      "multiplicative",
+      "convolution",
+      "formal series"
+    ],
+    "hypotheses": "Arithmetic functions over C; Dirichlet convolution.",
+    "conclusion": "Convolution is associative and commutative; identity delta; invertibility iff f(1) is nonzero.",
+    "route": "Derive a prime-power convolution identity using rational local formal series.",
+    "caution": "Analytic convergence is a separate obligation if interpreted as numerical Dirichlet series.",
+    "source": "https://kskedlaya.org/ant/chapter-3.html",
+    "dependencies": [
+      "dirichlet-convolution",
+      "euler-product"
+    ]
+  },
+  {
+    "id": "dirichlet-hyperbola",
+    "title": "Dirichlet hyperbola method",
+    "domain": "analytic number theory",
+    "tags": [
+      "divisor sum",
+      "asymptotic",
+      "convolution",
+      "error term"
+    ],
+    "hypotheses": "Summatory convolution over positive integer indices.",
+    "conclusion": "Split the sum over ab<=x into regions a<=u or b<=v and subtract overlap, with uv chosen appropriately.",
+    "route": "Obtain summatory estimates from bounds on partial sums of the factors.",
+    "caution": "Track integer endpoints, overlap and exact error terms.",
+    "source": "https://wiki.math.ntnu.no/ma3150/2025v/start",
+    "dependencies": [
+      "dirichlet-ring",
+      "abel-summation"
+    ]
+  },
+  {
+    "id": "zeta-functional-equation",
+    "title": "Functional equation of the Riemann zeta function",
+    "domain": "analytic number theory",
+    "tags": [
+      "zeta",
+      "riemann",
+      "gamma",
+      "analytic continuation",
+      "zeros"
+    ],
+    "hypotheses": "Meromorphic continuation of zeta; completed function with its gamma and pi factors.",
+    "conclusion": "The completed zeta function satisfies reflection s -> 1-s (with the chosen normalization).",
+    "route": "Relate zero locations and symmetry; investigate equivalent formulations.",
+    "caution": "Symmetry does not force every zero onto the critical line; poles and trivial zeros need separate treatment.",
+    "source": "https://wiki.math.ntnu.no/ma3150/2025v/start",
+    "dependencies": [
+      "euler-product"
+    ]
+  },
+  {
+    "id": "explicit-formula",
+    "title": "Riemann explicit formula (prime counting)",
+    "domain": "analytic number theory",
+    "tags": [
+      "riemann",
+      "zeros",
+      "prime",
+      "explicit formula",
+      "Mellin"
+    ],
+    "hypotheses": "Suitable test function or prime-counting normalization; contour and convergence hypotheses of chosen version.",
+    "conclusion": "Relates weighted prime sums to sums over zeros and archimedean terms.",
+    "route": "Turn a zero-free region into an error estimate, or analyze a proposed converse.",
+    "caution": "Truncation, endpoint terms and convergence are essential; no uncontrolled sum over zeros.",
+    "source": "https://sites.math.rutgers.edu/~alexk/2022S572/index.html",
+    "dependencies": [
+      "zeta-functional-equation"
+    ]
+  },
+  {
+    "id": "hilbert-nullstellensatz",
+    "title": "Hilbert Nullstellensatz",
+    "domain": "algebraic geometry",
+    "tags": [
+      "polynomial ideal",
+      "radical",
+      "variety",
+      "algebraically closed"
+    ],
+    "hypotheses": "Ideal in a polynomial ring over an algebraically closed field.",
+    "conclusion": "Ideal of the common zero set equals the radical of the ideal.",
+    "route": "Turn vanishing into ideal membership after radical/localization steps.",
+    "caution": "Over R or Q the same zero-set implication requires additional arguments.",
+    "source": "https://people.math.harvard.edu/~bullery/math221/",
+    "dependencies": []
+  },
+  {
+    "id": "noether-normalization",
+    "title": "Noether normalization",
+    "domain": "algebraic geometry",
+    "tags": [
+      "finite algebra",
+      "integrality",
+      "dimension",
+      "variety"
+    ],
+    "hypotheses": "Finitely generated nonzero algebra over a field.",
+    "conclusion": "Integral and finite over a polynomial subalgebra on algebraically independent elements.",
+    "route": "Use a finite projection to reduce dimension or analyze algebraic dependence.",
+    "caution": "Do not assume smoothness or a particular projection without proof.",
+    "source": "https://people.math.harvard.edu/~bullery/math221/",
+    "dependencies": [
+      "hilbert-nullstellensatz"
+    ]
+  },
+  {
+    "id": "nakayama",
+    "title": "Nakayama lemma (local version)",
+    "domain": "commutative algebra",
+    "tags": [
+      "local ring",
+      "module",
+      "maximal ideal",
+      "generators"
+    ],
+    "hypotheses": "Finitely generated module M over local ring (R,m); M=mM.",
+    "conclusion": "M=0.",
+    "route": "Lift spanning sets modulo the maximal ideal and detect vanishing.",
+    "caution": "Finite generation and Jacobson radical/local hypothesis are essential.",
+    "source": "https://people.math.harvard.edu/~bullery/math221/",
+    "dependencies": []
+  },
+  {
+    "id": "lyapunov-discrete",
+    "title": "Discrete Lyapunov equation",
+    "domain": "functional analysis PDE",
+    "tags": [
+      "stability",
+      "energy",
+      "matrix",
+      "discrete dynamics"
+    ],
+    "hypotheses": "Finite-dimensional real matrix T with spectral radius less than one.",
+    "conclusion": "For positive definite Q there is a unique positive definite P solving P-T^tPT=Q.",
+    "route": "Synthesize P algebraically, then certify positivity and a contraction estimate.",
+    "caution": "A finite-dimensional or Galerkin energy estimate needs a separate continuum and uniformity argument.",
+    "source": "https://hankyang.seas.harvard.edu/OptimalControlEstimation/app-lti-system-theory.html",
+    "dependencies": []
+  }
+]

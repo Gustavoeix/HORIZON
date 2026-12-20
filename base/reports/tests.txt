@@ -1,0 +1,22 @@
+test_budget (test_harness.Regression.test_budget) ... ok
+test_commands (test_harness.Regression.test_commands) ... ok
+test_concurrency (test_harness.Regression.test_concurrency) ... ok
+test_crash (test_harness.Regression.test_crash) ... ok
+test_duplicates (test_harness.Regression.test_duplicates) ... ok
+test_evolution (test_harness.Regression.test_evolution) ... ok
+test_host_contract (test_harness.Regression.test_host_contract) ... ok
+test_invalidate (test_harness.Regression.test_invalidate) ... ok
+test_lifecycle_contract (test_harness.Regression.test_lifecycle_contract) ... ok
+test_limits (test_harness.Regression.test_limits) ... ok
+test_migration (test_harness.Regression.test_migration) ... ok
+test_pilots (test_harness.Regression.test_pilots) ... ok
+test_policy_roundtrip (test_harness.Regression.test_policy_roundtrip) ... ok
+test_replay (test_harness.Regression.test_replay) ... ok
+test_snapshot (test_harness.Regression.test_snapshot) ... ok
+test_tamper (test_harness.Regression.test_tamper) ... ok
+test_zero (test_harness.Regression.test_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 10.259s
+
+OK

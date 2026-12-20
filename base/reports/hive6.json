@@ -1,0 +1,1312 @@
+[
+  {
+    "authorized": 6,
+    "budget": 12,
+    "host": {
+      "agents": 6,
+      "budget": 12,
+      "depth_one": true,
+      "host_slots": 6,
+      "native_tool": "collaboration.spawn_agent",
+      "target": "For real x in [0,1] decide 64x\u00b2-16kx+k\u00b2+(-1)^k >=0 for k=1,...,12"
+    },
+    "limit": 6,
+    "policy": {
+      "prompt": "Return evidence with scope.",
+      "weights": 1
+    },
+    "spent": 12,
+    "status": "finished",
+    "target": "For real x in [0,1] decide 64x\u00b2-16kx+k\u00b2+(-1)^k >=0 for k=1,...,12",
+    "tools": [],
+    "version": 6,
+    "j:0adaab42a62770819d1d683ae44152ba1672b1cbc6412eaf7bc32dd692135d66": {
+      "allocation": 2,
+      "brief": {
+        "allocation": 2,
+        "instructions": "Return evidence with scope. Never delegate.",
+        "memory": [],
+        "spec": {
+          "cost": 2,
+          "domain": "quadratics",
+          "goal": "k=[1, 7]",
+          "role": "THEORIA",
+          "stop": "all assigned cases",
+          "strategy": "complete square",
+          "success": "exact witness or universal proof",
+          "tools": []
+        },
+        "specialty": "prove lemma",
+        "target": "For real x in [0,1] decide 64x\u00b2-16kx+k\u00b2+(-1)^k >=0 for k=1,...,12"
+      },
+      "history": [
+        "CREATED",
+        {
+          "receipt": null,
+          "state": "READY"
+        },
+        {
+          "receipt": "followup_task",
+          "state": "RUNNING"
+        },
+        {
+          "receipt": "/root/a FINAL_ANSWER",
+          "state": "COMPLETED"
+        }
+      ],
+      "native": "/root/a",
+      "order": 1,
+      "parent": "coordinator",
+      "result": "0adaab42a62770819d1d683ae44152ba1672b1cbc6412eaf7bc32dd692135d66",
+      "spec": {
+        "cost": 2,
+        "domain": "quadratics",
+        "goal": "k=[1, 7]",
+        "role": "THEORIA",
+        "stop": "all assigned cases",
+        "strategy": "complete square",
+        "success": "exact witness or universal proof",
+        "tools": []
+      },
+      "spent": 2,
+      "state": "COMPLETED",
+      "tokens": null
+    },
+    "j:99dbb36506f2f8c870786600fa098cf701c3a8ce2abe707823e90c7ae8e4cbe0": {
+      "allocation": 2,
+      "brief": {
+        "allocation": 2,
+        "instructions": "Return evidence with scope. Never delegate.",
+        "memory": [],
+        "spec": {
+          "cost": 2,
+          "domain": "quadratics",
+          "goal": "k=[2, 8]",
+          "role": "THEORIA",
+          "stop": "all assigned cases",
+          "strategy": "complete square",
+          "success": "exact witness or universal proof",
+          "tools": []
+        },
+        "specialty": "prove lemma",
+        "target": "For real x in [0,1] decide 64x\u00b2-16kx+k\u00b2+(-1)^k >=0 for k=1,...,12"
+      },
+      "history": [
+        "CREATED",
+        {
+          "receipt": null,
+          "state": "READY"
+        },
+        {
+          "receipt": "followup_task",
+          "state": "RUNNING"
+        },
+        {
+          "receipt": "/root/b FINAL_ANSWER",
+          "state": "COMPLETED"
+        }
+      ],
+      "native": "/root/b",
+      "order": 2,
+      "parent": "coordinator",
+      "result": "99dbb36506f2f8c870786600fa098cf701c3a8ce2abe707823e90c7ae8e4cbe0",
+      "spec": {
+        "cost": 2,
+        "domain": "quadratics",
+        "goal": "k=[2, 8]",
+        "role": "THEORIA",
+        "stop": "all assigned cases",
+        "strategy": "complete square",
+        "success": "exact witness or universal proof",
+        "tools": []
+      },
+      "spent": 2,
+      "state": "COMPLETED",
+      "tokens": null
+    },
+    "j:051cd9fbbe0b5c7ae5f3435f737a475251c6434f99657cf5a1bcd5837e84dd94": {
+      "allocation": 2,
+      "brief": {
+        "allocation": 2,
+        "instructions": "Return evidence with scope. Never delegate.",
+        "memory": [],
+        "spec": {
+          "cost": 2,
+          "domain": "quadratics",
+          "goal": "k=[3, 9]",
+          "role": "THEORIA",
+          "stop": "all assigned cases",
+          "strategy": "complete square",
+          "success": "exact witness or universal proof",
+          "tools": []
+        },
+        "specialty": "prove lemma",
+        "target": "For real x in [0,1] decide 64x\u00b2-16kx+k\u00b2+(-1)^k >=0 for k=1,...,12"
+      },
+      "history": [
+        "CREATED",
+        {
+          "receipt": null,
+          "state": "READY"
+        },
+        {
+          "receipt": "followup_task",
+          "state": "RUNNING"
+        },
+        {
+          "receipt": "/root/c FINAL_ANSWER",
+          "state": "COMPLETED"
+        }
+      ],
+      "native": "/root/c",
+      "order": 3,
+      "parent": "coordinator",
+      "result": "051cd9fbbe0b5c7ae5f3435f737a475251c6434f99657cf5a1bcd5837e84dd94",
+      "spec": {
+        "cost": 2,
+        "domain": "quadratics",
+        "goal": "k=[3, 9]",
+        "role": "THEORIA",
+        "stop": "all assigned cases",
+        "strategy": "complete square",
+        "success": "exact witness or universal proof",
+        "tools": []
+      },
+      "spent": 2,
+      "state": "COMPLETED",
+      "tokens": null
+    },
+    "j:c7ddcf10ec4c5133b658a35613e0af33a8b88a763003d80a5112a7a5cc4562b3": {
+      "allocation": 2,
+      "brief": {
+        "allocation": 2,
+        "instructions": "Return evidence with scope. Never delegate.",
+        "memory": [],
+        "spec": {
+          "cost": 2,
+          "domain": "quadratics",
+          "goal": "k=[4, 10]",
+          "role": "THEORIA",
+          "stop": "all assigned cases",
+          "strategy": "complete square",
+          "success": "exact witness or universal proof",
+          "tools": []
+        },
+        "specialty": "prove lemma",
+        "target": "For real x in [0,1] decide 64x\u00b2-16kx+k\u00b2+(-1)^k >=0 for k=1,...,12"
+      },
+      "history": [
+        "CREATED",
+        {
+          "receipt": null,
+          "state": "READY"
+        },
+        {
+          "receipt": "followup_task",
+          "state": "RUNNING"
+        },
+        {
+          "receipt": "/root/d FINAL_ANSWER",
+          "state": "COMPLETED"
+        }
+      ],
+      "native": "/root/d",
+      "order": 4,
+      "parent": "coordinator",
+      "result": "c7ddcf10ec4c5133b658a35613e0af33a8b88a763003d80a5112a7a5cc4562b3",
+      "spec": {
+        "cost": 2,
+        "domain": "quadratics",
+        "goal": "k=[4, 10]",
+        "role": "THEORIA",
+        "stop": "all assigned cases",
+        "strategy": "complete square",
+        "success": "exact witness or universal proof",
+        "tools": []
+      },
+      "spent": 2,
+      "state": "COMPLETED",
+      "tokens": null
+    },
+    "j:1fe330f2a73ec9a8cb6b8c0b3feae309847f1506171a55dfdcd73f95647caf1d": {
+      "allocation": 2,
+      "brief": {
+        "allocation": 2,
+        "instructions": "Return evidence with scope. Never delegate.",
+        "memory": [],
+        "spec": {
+          "cost": 2,
+          "domain": "quadratics",
+          "goal": "k=[5, 11]",
+          "role": "THEORIA",
+          "stop": "all assigned cases",
+          "strategy": "complete square",
+          "success": "exact witness or universal proof",
+          "tools": []
+        },
+        "specialty": "prove lemma",
+        "target": "For real x in [0,1] decide 64x\u00b2-16kx+k\u00b2+(-1)^k >=0 for k=1,...,12"
+      },
+      "history": [
+        "CREATED",
+        {
+          "receipt": null,
+          "state": "READY"
+        },
+        {
+          "receipt": "spawn_agent",
+          "state": "RUNNING"
+        },
+        {
+          "receipt": "/root/e FINAL_ANSWER",
+          "state": "COMPLETED"
+        }
+      ],
+      "native": "/root/e",
+      "order": 5,
+      "parent": "coordinator",
+      "result": "1fe330f2a73ec9a8cb6b8c0b3feae309847f1506171a55dfdcd73f95647caf1d",
+      "spec": {
+        "cost": 2,
+        "domain": "quadratics",
+        "goal": "k=[5, 11]",
+        "role": "THEORIA",
+        "stop": "all assigned cases",
+        "strategy": "complete square",
+        "success": "exact witness or universal proof",
+        "tools": []
+      },
+      "spent": 2,
+      "state": "COMPLETED",
+      "tokens": null
+    },
+    "j:26375ec8468acfe67244073e096c7dbdecca558e60bb0a24d43f4ee7e6afacde": {
+      "allocation": 2,
+      "brief": {
+        "allocation": 2,
+        "instructions": "Return evidence with scope. Never delegate.",
+        "memory": [],
+        "spec": {
+          "cost": 2,
+          "domain": "quadratics",
+          "goal": "k=[6, 12]",
+          "role": "THEORIA",
+          "stop": "all assigned cases",
+          "strategy": "complete square",
+          "success": "exact witness or universal proof",
+          "tools": []
+        },
+        "specialty": "prove lemma",
+        "target": "For real x in [0,1] decide 64x\u00b2-16kx+k\u00b2+(-1)^k >=0 for k=1,...,12"
+      },
+      "history": [
+        "CREATED",
+        {
+          "receipt": null,
+          "state": "READY"
+        },
+        {
+          "receipt": "spawn_agent",
+          "state": "RUNNING"
+        },
+        {
+          "receipt": "/root/f FINAL_ANSWER",
+          "state": "COMPLETED"
+        }
+      ],
+      "native": "/root/f",
+      "order": 6,
+      "parent": "coordinator",
+      "result": "26375ec8468acfe67244073e096c7dbdecca558e60bb0a24d43f4ee7e6afacde",
+      "spec": {
+        "cost": 2,
+        "domain": "quadratics",
+        "goal": "k=[6, 12]",
+        "role": "THEORIA",
+        "stop": "all assigned cases",
+        "strategy": "complete square",
+        "success": "exact witness or universal proof",
+        "tools": []
+      },
+      "spent": 2,
+      "state": "COMPLETED",
+      "tokens": null
+    },
+    "m:3365a12edbd7e8a75f2ba5e65a8ab49c7df9e6a9ffc078b19e7486cb246b4c16": {
+      "blob": "e67d54cf29dfe0a01c01a41a45fa87ba66861c311c0cd772e960d1d3abb9b659",
+      "claim": {
+        "kind": "box",
+        "task": {
+          "box": [
+            [
+              0,
+              1
+            ]
+          ],
+          "poly": [
+            [
+              64,
+              [
+                2
+              ]
+            ],
+            [
+              -16,
+              [
+                1
+              ]
+            ],
+            [
+              0,
+              [
+                0
+              ]
+            ]
+          ],
+          "variables": [
+            "x"
+          ]
+        }
+      },
+      "kind": "computation",
+      "ns": 335077,
+      "status": "verified"
+    },
+    "m:daa4153252d945e0801ec330f65d6f288b07491261b0968841c302b5ab37b090": {
+      "blob": "7fc6715a6015357a0aa4d6b22a80db2f12a084b0636a73cb65ca1a49ece33248",
+      "claim": {
+        "kind": "box",
+        "task": {
+          "box": [
+            [
+              0,
+              1
+            ]
+          ],
+          "poly": [
+            [
+              64,
+              [
+                2
+              ]
+            ],
+            [
+              -112,
+              [
+                1
+              ]
+            ],
+            [
+              48,
+              [
+                0
+              ]
+            ]
+          ],
+          "variables": [
+            "x"
+          ]
+        }
+      },
+      "kind": "computation",
+      "ns": 605578,
+      "status": "verified"
+    },
+    "m:0adaab42a62770819d1d683ae44152ba1672b1cbc6412eaf7bc32dd692135d66": {
+      "claim": {
+        "1": "refuted",
+        "7": "refuted"
+      },
+      "deps": [],
+      "id": "0adaab42a62770819d1d683ae44152ba1672b1cbc6412eaf7bc32dd692135d66",
+      "kind": "case analysis",
+      "proof": "(8x-k)^2+(-1)^k; odd k<=7: x=k/8; k>=9: k-8x>=1",
+      "review": "box_verify + algebra by coordinator",
+      "source": "0adaab42a62770819d1d683ae44152ba1672b1cbc6412eaf7bc32dd692135d66",
+      "status": "audited"
+    },
+    "stats:quadraticsTHEORIAcomplete square": [
+      6,
+      6
+    ],
+    "m:6d42dddab5486e3619c45fffa3be831a9aee0635d8a0cf28d730a1bf93e312a0": {
+      "blob": "49d101a07d34c30ca9d76e0516a3259e9571efa895b001638e9777f3013b7e64",
+      "claim": {
+        "kind": "box",
+        "task": {
+          "box": [
+            [
+              0,
+              1
+            ]
+          ],
+          "poly": [
+            [
+              64,
+              [
+                2
+              ]
+            ],
+            [
+              -32,
+              [
+                1
+              ]
+            ],
+            [
+              5,
+              [
+                0
+              ]
+            ]
+          ],
+          "variables": [
+            "x"
+          ]
+        }
+      },
+      "kind": "computation",
+      "ns": 790772,
+      "status": "verified"
+    },
+    "m:6f00f9b65f945e8eb53dfd591d8a51235ec4654c617edc754b8d6cf59aba43be": {
+      "blob": "68ebfb5763fe599bafe326bb0ae4973704dfe2b4f8f1d20002fc384709db4dad",
+      "claim": {
+        "kind": "box",
+        "task": {
+          "box": [
+            [
+              0,
+              1
+            ]
+          ],
+          "poly": [
+            [
+              64,
+              [
+                2
+              ]
+            ],
+            [
+              -128,
+              [
+                1
+              ]
+            ],
+            [
+              65,
+              [
+                0
+              ]
+            ]
+          ],
+          "variables": [
+            "x"
+          ]
+        }
+      },
+      "kind": "computation",
+      "ns": 322188,
+      "status": "verified"
+    },
+    "m:99dbb36506f2f8c870786600fa098cf701c3a8ce2abe707823e90c7ae8e4cbe0": {
+      "claim": {
+        "2": "proved",
+        "8": "proved"
+      },
+      "deps": [],
+      "id": "99dbb36506f2f8c870786600fa098cf701c3a8ce2abe707823e90c7ae8e4cbe0",
+      "kind": "case analysis",
+      "proof": "(8x-k)^2+(-1)^k; odd k<=7: x=k/8; k>=9: k-8x>=1",
+      "review": "box_verify + algebra by coordinator",
+      "source": "99dbb36506f2f8c870786600fa098cf701c3a8ce2abe707823e90c7ae8e4cbe0",
+      "status": "audited"
+    },
+    "m:4c2e55aabb3fe83d0796003dc05f85ec1ff628c7ac5f67c53e3a91a40b569875": {
+      "blob": "acc0d78c331944724626bcd75d876d6ae92822f67bb29b7a683bbbf694e11ed6",
+      "claim": {
+        "kind": "box",
+        "task": {
+          "box": [
+            [
+              0,
+              1
+            ]
+          ],
+          "poly": [
+            [
+              64,
+              [
+                2
+              ]
+            ],
+            [
+              -48,
+              [
+                1
+              ]
+            ],
+            [
+              8,
+              [
+                0
+              ]
+            ]
+          ],
+          "variables": [
+            "x"
+          ]
+        }
+      },
+      "kind": "computation",
+      "ns": 323810,
+      "status": "verified"
+    },
+    "m:cd195bdd1b8cd702542f4512ced827e6e931026a0cbdc8a2aca474f4f9224eb4": {
+      "blob": "7553a53868e0894d212665bf81538db5837aa048c5632b2b725e5fb7f0860d1f",
+      "claim": {
+        "kind": "box",
+        "task": {
+          "box": [
+            [
+              0,
+              1
+            ]
+          ],
+          "poly": [
+            [
+              64,
+              [
+                2
+              ]
+            ],
+            [
+              -144,
+              [
+                1
+              ]
+            ],
+            [
+              80,
+              [
+                0
+              ]
+            ]
+          ],
+          "variables": [
+            "x"
+          ]
+        }
+      },
+      "kind": "computation",
+      "ns": 252765,
+      "status": "verified"
+    },
+    "m:051cd9fbbe0b5c7ae5f3435f737a475251c6434f99657cf5a1bcd5837e84dd94": {
+      "claim": {
+        "3": "refuted",
+        "9": "proved"
+      },
+      "deps": [],
+      "id": "051cd9fbbe0b5c7ae5f3435f737a475251c6434f99657cf5a1bcd5837e84dd94",
+      "kind": "case analysis",
+      "proof": "(8x-k)^2+(-1)^k; odd k<=7: x=k/8; k>=9: k-8x>=1",
+      "review": "box_verify + algebra by coordinator",
+      "source": "051cd9fbbe0b5c7ae5f3435f737a475251c6434f99657cf5a1bcd5837e84dd94",
+      "status": "audited"
+    },
+    "m:7358037d660c80ea5f771448c65b23bad028f2f5e1cf80661c4fbe9fda5ece67": {
+      "blob": "6510469f434d27536a00a664dc0dd37e7bafa5f97443cefaadb5e42a911332f0",
+      "claim": {
+        "kind": "box",
+        "task": {
+          "box": [
+            [
+              0,
+              1
+            ]
+          ],
+          "poly": [
+            [
+              64,
+              [
+                2
+              ]
+            ],
+            [
+              -64,
+              [
+                1
+              ]
+            ],
+            [
+              17,
+              [
+                0
+              ]
+            ]
+          ],
+          "variables": [
+            "x"
+          ]
+        }
+      },
+      "kind": "computation",
+      "ns": 800667,
+      "status": "verified"
+    },
+    "m:ec7406da782cb9230272e774771462b4d377b6eefb6abd7f5da69ab02e2fc601": {
+      "blob": "58223e78ffd1c65887d31a7902a3b4680aeadaa5082800a9615a5992798f3a5a",
+      "claim": {
+        "kind": "box",
+        "task": {
+          "box": [
+            [
+              0,
+              1
+            ]
+          ],
+          "poly": [
+            [
+              64,
+              [
+                2
+              ]
+            ],
+            [
+              -160,
+              [
+                1
+              ]
+            ],
+            [
+              101,
+              [
+                0
+              ]
+            ]
+          ],
+          "variables": [
+            "x"
+          ]
+        }
+      },
+      "kind": "computation",
+      "ns": 272414,
+      "status": "verified"
+    },
+    "m:c7ddcf10ec4c5133b658a35613e0af33a8b88a763003d80a5112a7a5cc4562b3": {
+      "claim": {
+        "4": "proved",
+        "10": "proved"
+      },
+      "deps": [],
+      "id": "c7ddcf10ec4c5133b658a35613e0af33a8b88a763003d80a5112a7a5cc4562b3",
+      "kind": "case analysis",
+      "proof": "(8x-k)^2+(-1)^k; odd k<=7: x=k/8; k>=9: k-8x>=1",
+      "review": "box_verify + algebra by coordinator",
+      "source": "c7ddcf10ec4c5133b658a35613e0af33a8b88a763003d80a5112a7a5cc4562b3",
+      "status": "audited"
+    },
+    "m:f60da7465d9702852c66cc94142a4c4c3f38e80667f936c678454c73d15a32a2": {
+      "blob": "ae31911f1812c31eedaeae0fa0f2d8a0069baecc5ec5478e874f92fbc2111e40",
+      "claim": {
+        "kind": "box",
+        "task": {
+          "box": [
+            [
+              0,
+              1
+            ]
+          ],
+          "poly": [
+            [
+              64,
+              [
+                2
+              ]
+            ],
+            [
+              -80,
+              [
+                1
+              ]
+            ],
+            [
+              24,
+              [
+                0
+              ]
+            ]
+          ],
+          "variables": [
+            "x"
+          ]
+        }
+      },
+      "kind": "computation",
+      "ns": 443067,
+      "status": "verified"
+    },
+    "m:f5c9fef20e9bf2de0b768c7816d876e09e45f988433c315b232bfb6db8d4fc27": {
+      "blob": "09f21d4ca7ca43755b26146b7c8486611d49a7bc88b6539ef9f36f1e29d996d3",
+      "claim": {
+        "kind": "box",
+        "task": {
+          "box": [
+            [
+              0,
+              1
+            ]
+          ],
+          "poly": [
+            [
+              64,
+              [
+                2
+              ]
+            ],
+            [
+              -176,
+              [
+                1
+              ]
+            ],
+            [
+              120,
+              [
+                0
+              ]
+            ]
+          ],
+          "variables": [
+            "x"
+          ]
+        }
+      },
+      "kind": "computation",
+      "ns": 249180,
+      "status": "verified"
+    },
+    "m:1fe330f2a73ec9a8cb6b8c0b3feae309847f1506171a55dfdcd73f95647caf1d": {
+      "claim": {
+        "5": "refuted",
+        "11": "proved"
+      },
+      "deps": [],
+      "id": "1fe330f2a73ec9a8cb6b8c0b3feae309847f1506171a55dfdcd73f95647caf1d",
+      "kind": "case analysis",
+      "proof": "(8x-k)^2+(-1)^k; odd k<=7: x=k/8; k>=9: k-8x>=1",
+      "review": "box_verify + algebra by coordinator",
+      "source": "1fe330f2a73ec9a8cb6b8c0b3feae309847f1506171a55dfdcd73f95647caf1d",
+      "status": "audited"
+    },
+    "m:d452e8932734481358e27231349bbbef811a2eaec1e21b1e718d9a22a132098f": {
+      "blob": "4717b09e0bce92df72830df4eea5d34d83e635f8f4bec38fd2dc6782d947ca40",
+      "claim": {
+        "kind": "box",
+        "task": {
+          "box": [
+            [
+              0,
+              1
+            ]
+          ],
+          "poly": [
+            [
+              64,
+              [
+                2
+              ]
+            ],
+            [
+              -96,
+              [
+                1
+              ]
+            ],
+            [
+              37,
+              [
+                0
+              ]
+            ]
+          ],
+          "variables": [
+            "x"
+          ]
+        }
+      },
+      "kind": "computation",
+      "ns": 867917,
+      "status": "verified"
+    },
+    "m:1a65362e6e1629b94f60865f5254557c6779d822db0c49fd1d022ec7ef0473ce": {
+      "blob": "00428fb1f44aff99ba65f4cead13f69cd80943f9f8439381550d174e85106107",
+      "claim": {
+        "kind": "box",
+        "task": {
+          "box": [
+            [
+              0,
+              1
+            ]
+          ],
+          "poly": [
+            [
+              64,
+              [
+                2
+              ]
+            ],
+            [
+              -192,
+              [
+                1
+              ]
+            ],
+            [
+              145,
+              [
+                0
+              ]
+            ]
+          ],
+          "variables": [
+            "x"
+          ]
+        }
+      },
+      "kind": "computation",
+      "ns": 367104,
+      "status": "verified"
+    },
+    "m:26375ec8468acfe67244073e096c7dbdecca558e60bb0a24d43f4ee7e6afacde": {
+      "claim": {
+        "6": "proved",
+        "12": "proved"
+      },
+      "deps": [],
+      "id": "26375ec8468acfe67244073e096c7dbdecca558e60bb0a24d43f4ee7e6afacde",
+      "kind": "case analysis",
+      "proof": "(8x-k)^2+(-1)^k; odd k<=7: x=k/8; k>=9: k-8x>=1",
+      "review": "box_verify + algebra by coordinator",
+      "source": "26375ec8468acfe67244073e096c7dbdecca558e60bb0a24d43f4ee7e6afacde",
+      "status": "audited"
+    },
+    "candidate:bec810af8c99f4951cacfe21f46e5719080f7db84a52d1fb1f6464e74b79a9aa": {
+      "code": "def priority(base,rate,cost):\n    return (base + 2 * rate) / cost\n",
+      "decision": "rejected",
+      "failures": {},
+      "new": {
+        "prompt": "Include hypotheses, replay and first obstruction.",
+        "weights": 2
+      },
+      "old": {
+        "prompt": "Return evidence with scope.",
+        "weights": 1
+      },
+      "regression": [
+        [
+          [
+            2,
+            0.5,
+            2
+          ],
+          0.5,
+          "quadratics"
+        ],
+        [
+          [
+            2,
+            0.6666666666666666,
+            2
+          ],
+          0.5,
+          "quadratics"
+        ],
+        [
+          [
+            2,
+            0.75,
+            2
+          ],
+          0.5,
+          "quadratics"
+        ],
+        [
+          [
+            2,
+            0.8,
+            2
+          ],
+          0.5,
+          "quadratics"
+        ],
+        [
+          [
+            2,
+            0.8333333333333334,
+            2
+          ],
+          0.5,
+          "quadratics"
+        ],
+        [
+          [
+            2,
+            0.8571428571428571,
+            2
+          ],
+          0.5,
+          "quadratics"
+        ]
+      ],
+      "scores": [
+        0,
+        0
+      ]
+    }
+  },
+  [
+    {
+      "n": 1,
+      "id": "1f3ad8e8ba51a95ae639a8de822481bf7a95079b63bc0b48e87b1ead5966ff49",
+      "op": "init",
+      "changed": [
+        "authorized",
+        "budget",
+        "host",
+        "limit",
+        "policy",
+        "spent",
+        "status",
+        "target",
+        "tools",
+        "version"
+      ]
+    },
+    {
+      "n": 2,
+      "id": "136d3498c42be523d9a03516bb757b181f8cbeac189f38c2e865f9088a93490b",
+      "op": "task",
+      "changed": [
+        "j:0adaab42a62770819d1d683ae44152ba1672b1cbc6412eaf7bc32dd692135d66"
+      ]
+    },
+    {
+      "n": 3,
+      "id": "60fccd4f22462589eeb6fe5c61acc936b1b493885cc84fc0fbc918d6c69f972f",
+      "op": "task",
+      "changed": [
+        "j:99dbb36506f2f8c870786600fa098cf701c3a8ce2abe707823e90c7ae8e4cbe0"
+      ]
+    },
+    {
+      "n": 4,
+      "id": "a262d33f6b96c873d2fef873a4239576c8cc4a9b20217bab6955fc24a567986c",
+      "op": "task",
+      "changed": [
+        "j:051cd9fbbe0b5c7ae5f3435f737a475251c6434f99657cf5a1bcd5837e84dd94"
+      ]
+    },
+    {
+      "n": 5,
+      "id": "7400f25b3541c03efc04e29bd35e7dd90f80265ddb58b6cfe2f314099cd792cc",
+      "op": "task",
+      "changed": [
+        "j:c7ddcf10ec4c5133b658a35613e0af33a8b88a763003d80a5112a7a5cc4562b3"
+      ]
+    },
+    {
+      "n": 6,
+      "id": "508594fc40e91a3583b110ba91768aa06e685a3ad1e25f1b833afe31244b6afd",
+      "op": "task",
+      "changed": [
+        "j:1fe330f2a73ec9a8cb6b8c0b3feae309847f1506171a55dfdcd73f95647caf1d"
+      ]
+    },
+    {
+      "n": 7,
+      "id": "b32594058f494d10498079df256c4b14328f0501ead72569ee1616f63b8d6301",
+      "op": "task",
+      "changed": [
+        "j:26375ec8468acfe67244073e096c7dbdecca558e60bb0a24d43f4ee7e6afacde"
+      ]
+    },
+    {
+      "n": 8,
+      "id": "689dc34e34bda90ee9e22971c139b4e382fa70c05f43db3271e0c4d65a842811",
+      "op": "schedule",
+      "changed": [
+        "j:051cd9fbbe0b5c7ae5f3435f737a475251c6434f99657cf5a1bcd5837e84dd94",
+        "j:0adaab42a62770819d1d683ae44152ba1672b1cbc6412eaf7bc32dd692135d66",
+        "j:1fe330f2a73ec9a8cb6b8c0b3feae309847f1506171a55dfdcd73f95647caf1d",
+        "j:26375ec8468acfe67244073e096c7dbdecca558e60bb0a24d43f4ee7e6afacde",
+        "j:99dbb36506f2f8c870786600fa098cf701c3a8ce2abe707823e90c7ae8e4cbe0",
+        "j:c7ddcf10ec4c5133b658a35613e0af33a8b88a763003d80a5112a7a5cc4562b3"
+      ]
+    },
+    {
+      "n": 9,
+      "id": "d4032d187cae696a04c0017232ad44f9f9b1ea14b2aa5445bcebf147e8eda01c",
+      "op": "move",
+      "changed": [
+        "j:0adaab42a62770819d1d683ae44152ba1672b1cbc6412eaf7bc32dd692135d66"
+      ]
+    },
+    {
+      "n": 10,
+      "id": "ccab26068b01932420240e6676700f591f904081101274764f3567b7938538e8",
+      "op": "exact",
+      "changed": [
+        "m:3365a12edbd7e8a75f2ba5e65a8ab49c7df9e6a9ffc078b19e7486cb246b4c16"
+      ]
+    },
+    {
+      "n": 11,
+      "id": "3150ce44c7956dff059070834de08fe5da0d8bbce1f318cd782278c1e196b24b",
+      "op": "exact",
+      "changed": [
+        "m:daa4153252d945e0801ec330f65d6f288b07491261b0968841c302b5ab37b090"
+      ]
+    },
+    {
+      "n": 12,
+      "id": "3595f8af598c6d7281a981f2e10d467ab261f2a825aae664769e1f5b05ab61f4",
+      "op": "record",
+      "changed": [
+        "m:0adaab42a62770819d1d683ae44152ba1672b1cbc6412eaf7bc32dd692135d66"
+      ]
+    },
+    {
+      "n": 13,
+      "id": "d7c487e054603e4ea425d1d624573fa74428627f75628cf5a6149a4ce039083a",
+      "op": "move",
+      "changed": [
+        "j:0adaab42a62770819d1d683ae44152ba1672b1cbc6412eaf7bc32dd692135d66",
+        "spent",
+        "stats:quadraticsTHEORIAcomplete square"
+      ]
+    },
+    {
+      "n": 14,
+      "id": "69de6d2e6b903118eae2b206e045c254c27efa18076659f97a554244c1b9dd5b",
+      "op": "move",
+      "changed": [
+        "j:99dbb36506f2f8c870786600fa098cf701c3a8ce2abe707823e90c7ae8e4cbe0"
+      ]
+    },
+    {
+      "n": 15,
+      "id": "17c6485849f63581b54046542596a1d7d5a66bbe907b76840fe83c27c0514f3a",
+      "op": "exact",
+      "changed": [
+        "m:6d42dddab5486e3619c45fffa3be831a9aee0635d8a0cf28d730a1bf93e312a0"
+      ]
+    },
+    {
+      "n": 16,
+      "id": "a043119cbf8617d26538904ae609b3328097d8291bc45d108b2d02733cebe069",
+      "op": "exact",
+      "changed": [
+        "m:6f00f9b65f945e8eb53dfd591d8a51235ec4654c617edc754b8d6cf59aba43be"
+      ]
+    },
+    {
+      "n": 17,
+      "id": "b1bba764338271328476daf076c6756210b775b5087ab6088cb98203c0304521",
+      "op": "record",
+      "changed": [
+        "m:99dbb36506f2f8c870786600fa098cf701c3a8ce2abe707823e90c7ae8e4cbe0"
+      ]
+    },
+    {
+      "n": 18,
+      "id": "960fc13c0b613f47787aceb16a130927687623846815ae1ba87846a1dbd6fa30",
+      "op": "move",
+      "changed": [
+        "j:99dbb36506f2f8c870786600fa098cf701c3a8ce2abe707823e90c7ae8e4cbe0",
+        "spent",
+        "stats:quadraticsTHEORIAcomplete square"
+      ]
+    },
+    {
+      "n": 19,
+      "id": "943aa392f4c6d77abac6ce0b70133dc33d1998c9a48e01a077d5840adb3aca3f",
+      "op": "move",
+      "changed": [
+        "j:051cd9fbbe0b5c7ae5f3435f737a475251c6434f99657cf5a1bcd5837e84dd94"
+      ]
+    },
+    {
+      "n": 20,
+      "id": "0085e9b1192960abcacc8712221368a1d2666c8450ecaef729f70ee9aded301d",
+      "op": "exact",
+      "changed": [
+        "m:4c2e55aabb3fe83d0796003dc05f85ec1ff628c7ac5f67c53e3a91a40b569875"
+      ]
+    },
+    {
+      "n": 21,
+      "id": "3be28ead2b8faeedf1b6ba7bdcf325ce846a841038661f156fc30962df949c10",
+      "op": "exact",
+      "changed": [
+        "m:cd195bdd1b8cd702542f4512ced827e6e931026a0cbdc8a2aca474f4f9224eb4"
+      ]
+    },
+    {
+      "n": 22,
+      "id": "7e8a3d40940ba084cce317511dd39e441a5f08bb75df90af8db6d366f6967ee4",
+      "op": "record",
+      "changed": [
+        "m:051cd9fbbe0b5c7ae5f3435f737a475251c6434f99657cf5a1bcd5837e84dd94"
+      ]
+    },
+    {
+      "n": 23,
+      "id": "3ca01795d6c3d79015c08e8e8e2ba110836285b2576941267921ed8743367c19",
+      "op": "move",
+      "changed": [
+        "j:051cd9fbbe0b5c7ae5f3435f737a475251c6434f99657cf5a1bcd5837e84dd94",
+        "spent",
+        "stats:quadraticsTHEORIAcomplete square"
+      ]
+    },
+    {
+      "n": 24,
+      "id": "d95925f4b5d8de33e0f80b98d3a46a50917ba25d2d8166500303f29238f1ba1f",
+      "op": "move",
+      "changed": [
+        "j:c7ddcf10ec4c5133b658a35613e0af33a8b88a763003d80a5112a7a5cc4562b3"
+      ]
+    },
+    {
+      "n": 25,
+      "id": "45f75339fee76edca4ca754b28a846752d1a2385c9a27d271ed940e04434ac49",
+      "op": "exact",
+      "changed": [
+        "m:7358037d660c80ea5f771448c65b23bad028f2f5e1cf80661c4fbe9fda5ece67"
+      ]
+    },
+    {
+      "n": 26,
+      "id": "d42220ce46238c406eae8e77b4f56459dbcdf8dd75326d194f890ee87a87b772",
+      "op": "exact",
+      "changed": [
+        "m:ec7406da782cb9230272e774771462b4d377b6eefb6abd7f5da69ab02e2fc601"
+      ]
+    },
+    {
+      "n": 27,
+      "id": "234f3673a5fc785c9802378a948998d889da11f5b8590a00cc06040ba184a1da",
+      "op": "record",
+      "changed": [
+        "m:c7ddcf10ec4c5133b658a35613e0af33a8b88a763003d80a5112a7a5cc4562b3"
+      ]
+    },
+    {
+      "n": 28,
+      "id": "c985974fb5ca9641c2d7b934f6b02d7d9fb75e06f97d23744481ef8037639bcc",
+      "op": "move",
+      "changed": [
+        "j:c7ddcf10ec4c5133b658a35613e0af33a8b88a763003d80a5112a7a5cc4562b3",
+        "spent",
+        "stats:quadraticsTHEORIAcomplete square"
+      ]
+    },
+    {
+      "n": 29,
+      "id": "9aec9441a18947a69aee15a4e7b64e923c170f02572a6871eb3272cc22e80ae3",
+      "op": "move",
+      "changed": [
+        "j:1fe330f2a73ec9a8cb6b8c0b3feae309847f1506171a55dfdcd73f95647caf1d"
+      ]
+    },
+    {
+      "n": 30,
+      "id": "8dbfecd818ae71358a56bc45762d0e95712bd875975a07cb7215eb39334537e5",
+      "op": "exact",
+      "changed": [
+        "m:f60da7465d9702852c66cc94142a4c4c3f38e80667f936c678454c73d15a32a2"
+      ]
+    },
+    {
+      "n": 31,
+      "id": "c5f0807df33c512b50a8cf7b9ff1848d033f4cfb6c44fe159b837b2a506fe2b4",
+      "op": "exact",
+      "changed": [
+        "m:f5c9fef20e9bf2de0b768c7816d876e09e45f988433c315b232bfb6db8d4fc27"
+      ]
+    },
+    {
+      "n": 32,
+      "id": "02d121c6c65f40e132fc4264cfed6c2829c5421b4af8154cc78fed7d16f864be",
+      "op": "record",
+      "changed": [
+        "m:1fe330f2a73ec9a8cb6b8c0b3feae309847f1506171a55dfdcd73f95647caf1d"
+      ]
+    },
+    {
+      "n": 33,
+      "id": "f341931547984c9d87596689892995e5131301765c3322442a0489b26e380618",
+      "op": "move",
+      "changed": [
+        "j:1fe330f2a73ec9a8cb6b8c0b3feae309847f1506171a55dfdcd73f95647caf1d",
+        "spent",
+        "stats:quadraticsTHEORIAcomplete square"
+      ]
+    },
+    {
+      "n": 34,
+      "id": "555b52bad5c7fe631499329c5971e82ad50dae89aaeda021f82cab592e7bbbb8",
+      "op": "move",
+      "changed": [
+        "j:26375ec8468acfe67244073e096c7dbdecca558e60bb0a24d43f4ee7e6afacde"
+      ]
+    },
+    {
+      "n": 35,
+      "id": "ec85f3d0b475a836f4a34bdfe098e8cd09704b1edc2efa5cc30abaaf31ab4436",
+      "op": "exact",
+      "changed": [
+        "m:d452e8932734481358e27231349bbbef811a2eaec1e21b1e718d9a22a132098f"
+      ]
+    },
+    {
+      "n": 36,
+      "id": "47e783700c916a829df1a0dfcb42acefcced31ff3580d86ae24272d3949a7ce5",
+      "op": "exact",
+      "changed": [
+        "m:1a65362e6e1629b94f60865f5254557c6779d822db0c49fd1d022ec7ef0473ce"
+      ]
+    },
+    {
+      "n": 37,
+      "id": "648a128057f3d9f4d54bc49644db7081d2f354532e231fef41020598232f9c08",
+      "op": "record",
+      "changed": [
+        "m:26375ec8468acfe67244073e096c7dbdecca558e60bb0a24d43f4ee7e6afacde"
+      ]
+    },
+    {
+      "n": 38,
+      "id": "e1edb955d5e9af611e00889386a34dddd0551130aba6c1bb607f3c3746455de1",
+      "op": "move",
+      "changed": [
+        "j:26375ec8468acfe67244073e096c7dbdecca558e60bb0a24d43f4ee7e6afacde",
+        "spent",
+        "stats:quadraticsTHEORIAcomplete square"
+      ]
+    },
+    {
+      "n": 39,
+      "id": "ab4fc44db34bf366fa77269a9fadd802ea3588514efe3bf2ff01bdcf1252c389",
+      "op": "finish",
+      "changed": [
+        "candidate:bec810af8c99f4951cacfe21f46e5719080f7db84a52d1fb1f6464e74b79a9aa",
+        "status"
+      ]
+    }
+  ]
+]

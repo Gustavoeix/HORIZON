@@ -1,0 +1,28 @@
+{
+  "operator": "glue",
+  "mapping": "Use the displayed path fragments as the entire finite edge set.",
+  "inputs": {
+    "pieces": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "c",
+        "d"
+      ]
+    ],
+    "max_paths": 1
+  },
+  "binding": {
+    "plan_hash": "f68a61bf1ce6ea9da6ea3eaa1eb7c36d137a1d2dba462b0526f37cd57e426e92",
+    "original_action": "switch_or_hold",
+    "portfolio": "p",
+    "lemma_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "focus_key": "91ae1ca98d8296df92b915306deb95af2baadd64dd58871412664d86be1dd939"
+  }
+}

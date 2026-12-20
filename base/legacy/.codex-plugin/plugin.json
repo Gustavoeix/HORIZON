@@ -1,0 +1,22 @@
+{
+  "name": "arithmos-research",
+  "version": "5.2.0",
+  "description": "Adaptive mathematical discovery, structural learning, exact pilots and guarded autonomous maintenance.",
+  "author": {
+    "email": "gustavo99355@gmail.com",
+    "name": "Gustavo"
+  },
+  "interface": {
+    "displayName": "ARITHMOS Research",
+    "shortDescription": "Mathematical research",
+    "longDescription": "Adaptive mathematical discovery, structural learning, exact pilots and guarded autonomous maintenance.",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive"
+    ],
+    "developerName": "Gustavo",
+    "defaultPrompt": null
+  },
+  "keywords": [],
+  "skills": "./skills"
+}

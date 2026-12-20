@@ -1,0 +1,6 @@
+interface:
+  display_name: ARITHMOS Math Research
+  short_description: Mathematical discovery and proof audit
+  default_prompt: ARITHMOS CHECK
+policy:
+  allow_implicit_invocation: true

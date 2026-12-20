@@ -1,0 +1,444 @@
+{
+  "version": "5.0",
+  "scope": "Status of implemented bounded capabilities; partial/external entries are not claims of completed general solvers. No demonstrated Millennium/Erdos solve rate.",
+  "capabilities": [
+    {
+      "name": "Mathematical Reasoning Engine 3.0",
+      "status": "bounded",
+      "implementation": "search500, invention500, LOGOS, research49",
+      "limitation": "First-order and typed exact reasoning; no general deduction across all mathematics"
+    },
+    {
+      "name": "Mathematical Intuition Engine",
+      "status": "partial",
+      "implementation": "invention500 candidates, invariant_hierarchy; strategy491",
+      "limitation": "Structural heuristic and candidate selection, not general mathematical intuition"
+    },
+    {
+      "name": "Concept Discovery Engine",
+      "status": "bounded",
+      "implementation": "invention500 generalize and invariant_hierarchy",
+      "limitation": "Ground-term anti-unification and polynomial invariants"
+    },
+    {
+      "name": "Mathematical Creativity Engine",
+      "status": "partial",
+      "implementation": "invention500 theory, abduction, CEGIS, synthesis",
+      "limitation": "Constrained candidate invention, not arbitrary novel concepts"
+    },
+    {
+      "name": "Meta-Reasoning Engine",
+      "status": "bounded",
+      "implementation": "search500 rewards, supervisor500 diagnose, experiment500",
+      "limitation": "Changes bounded strategy choice; no independent meta-reasoner"
+    },
+    {
+      "name": "Abstraction Hierarchy Engine",
+      "status": "bounded",
+      "implementation": "invention500 invariant_hierarchy",
+      "limitation": "Polynomial degree hierarchy and term abstraction"
+    },
+    {
+      "name": "Mathematical Analogy Engine",
+      "status": "partial",
+      "implementation": "invention500 generalize, theorem491",
+      "limitation": "Structural matches require mathematical transfer proof"
+    },
+    {
+      "name": "Hypothesis Generation Engine",
+      "status": "bounded",
+      "implementation": "invention500 candidates, abduction, supervisor500 seed_logic",
+      "limitation": "Scoped logical and algebraic candidates"
+    },
+    {
+      "name": "Mathematical Theory Builder",
+      "status": "partial",
+      "implementation": "invention500 theory, theorem491",
+      "limitation": "Verified finite auxiliary sequents, not unrestricted theory invention"
+    },
+    {
+      "name": "Monte Carlo Tree Search",
+      "status": "bounded",
+      "implementation": "search500 rollout/UCT",
+      "limitation": "Bounded AND/OR graph rollouts, not full MCTS in arbitrary representations"
+    },
+    {
+      "name": "Proof Beam Search",
+      "status": "bounded",
+      "implementation": "search500 next_node",
+      "limitation": "Beam priority with fair fallback, not completeness"
+    },
+    {
+      "name": "Bidirectional Proof Search",
+      "status": "bounded",
+      "implementation": "proofsearch candidates, search500 bidirectional",
+      "limitation": "First-order forward/backward matching"
+    },
+    {
+      "name": "Evolutionary Proof Search",
+      "status": "partial",
+      "implementation": "search500 genome, experiment500 evolve",
+      "limitation": "Mutation/crossover of strategy parameters, not arbitrary proof-genome evolution"
+    },
+    {
+      "name": "Recursive Lemma Discovery",
+      "status": "partial",
+      "implementation": "invention500 theory and candidates, theorem491",
+      "limitation": "Bounded auxiliary lemma generation and multi-hop reuse"
+    },
+    {
+      "name": "Proof Repair Engine",
+      "status": "bounded",
+      "implementation": "search500 repair",
+      "limitation": "Re-search locked goal; not arbitrary local proof repair"
+    },
+    {
+      "name": "Proof Compression Engine",
+      "status": "bounded",
+      "implementation": "search500 compress",
+      "limitation": "Direct-rule substitution and DAG sharing"
+    },
+    {
+      "name": "Proof Mutation Engine",
+      "status": "partial",
+      "implementation": "search500 compress and strategy mutation",
+      "limitation": "Verified local rewrites, no arbitrary proof mutation"
+    },
+    {
+      "name": "Dependency Propagation",
+      "status": "bounded",
+      "implementation": "proofsearch Search.prove, HIVE deps",
+      "limitation": "Logical fixed-point closure; scheduling deps not proof"
+    },
+    {
+      "name": "Counterexample-Guided Reasoning",
+      "status": "bounded",
+      "implementation": "invention500 CEGIS, research49 logic_model, LOGOS",
+      "limitation": "Finite Boolean synthesis and exact encoded witnesses"
+    },
+    {
+      "name": "Automated Strategy Synthesis",
+      "status": "partial",
+      "implementation": "invention500, experiment500, supervisor500 seed_logic",
+      "limitation": "Finite declarative synthesis and configuration exploration"
+    },
+    {
+      "name": "Hierarchical Proof Search",
+      "status": "bounded",
+      "implementation": "proofsearch DAG, strategy491, invention500 hierarchy",
+      "limitation": "Typed sublemmas and graph route analysis"
+    },
+    {
+      "name": "Mathematical Reinforcement Learning",
+      "status": "bounded",
+      "implementation": "learn500 reinforce",
+      "limitation": "Actual small local policy-gradient training, synthetic only by default"
+    },
+    {
+      "name": "Proof Value Network",
+      "status": "bounded",
+      "implementation": "learn500",
+      "limitation": "Small graph-network value head, no calibrated research solve probability"
+    },
+    {
+      "name": "Proof Policy Network",
+      "status": "bounded",
+      "implementation": "learn500",
+      "limitation": "Local strategy-arm policy head, not general tactic generation"
+    },
+    {
+      "name": "Graph Neural Networks",
+      "status": "bounded",
+      "implementation": "learn500",
+      "limitation": "Trainable one-layer message passing and pooling"
+    },
+    {
+      "name": "Mathematical Embeddings",
+      "status": "partial",
+      "implementation": "learn500 token_features, knowledge500",
+      "limitation": "Hashed features, not a pretrained mathematical semantic model"
+    },
+    {
+      "name": "Curriculum Learning",
+      "status": "bounded",
+      "implementation": "learn500 curriculum",
+      "limitation": "Synthetic chain fixtures, not frontier curriculum"
+    },
+    {
+      "name": "Self-Play Mathematics",
+      "status": "partial",
+      "implementation": "learn500 synthetic_rows and reinforce, invention500 CEGIS",
+      "limitation": "Generated and verified finite episodes, not independent model self-play"
+    },
+    {
+      "name": "Experience Replay",
+      "status": "bounded",
+      "implementation": "learn500 replay_buffer, prior memory",
+      "limitation": "CAS and source separation"
+    },
+    {
+      "name": "Continual Learning",
+      "status": "bounded",
+      "implementation": "learn500 warm start and replay; original feedback",
+      "limitation": "No automatic neural deployment or proof of avoiding forgetting"
+    },
+    {
+      "name": "Meta-Learning",
+      "status": "partial",
+      "implementation": "strategy491, learn500 active_learning",
+      "limitation": "Cross-mission statistics and selection; no learned general meta-optimizer"
+    },
+    {
+      "name": "Active Learning",
+      "status": "bounded",
+      "implementation": "learn500 active_learning",
+      "limitation": "Uncertainty ranking, not verified difficulty"
+    },
+    {
+      "name": "Neural-Symbolic Reasoning",
+      "status": "bounded",
+      "implementation": "learn500 reinforce with search500 certificate replay",
+      "limitation": "Experimental local policy integrated with actual symbolic solver"
+    },
+    {
+      "name": "Mathematical Knowledge Graph 2.0",
+      "status": "bounded",
+      "implementation": "knowledge500",
+      "limitation": "2000 records/10000 navigational edges; no general library"
+    },
+    {
+      "name": "Automated Literature Intelligence",
+      "status": "partial",
+      "implementation": "knowledge500 literature_plan, EPISTEME",
+      "limitation": "Host retrieves sources; no autonomous crawler"
+    },
+    {
+      "name": "Semantic Theorem Retrieval",
+      "status": "partial",
+      "implementation": "knowledge500 BM25/hash, theorem49 structural",
+      "limitation": "No trained semantic theorem embedding"
+    },
+    {
+      "name": "Premise Selection Engine",
+      "status": "bounded",
+      "implementation": "theorem491, knowledge500",
+      "limitation": "Portable checked logical sequents"
+    },
+    {
+      "name": "Theorem Generalization Engine",
+      "status": "bounded",
+      "implementation": "knowledge500 generalization",
+      "limitation": "Fresh-variable quantified conditional; proof search required"
+    },
+    {
+      "name": "Mathematical Equivalence Engine",
+      "status": "bounded",
+      "implementation": "invention500 equivalence",
+      "limitation": "Both encoded implications checked"
+    },
+    {
+      "name": "Cross-Domain Theorem Transfer",
+      "status": "partial",
+      "implementation": "theorem49/491, generalize",
+      "limitation": "Logical renaming only; host proves domain transfer"
+    },
+    {
+      "name": "Historical Proof Intelligence",
+      "status": "partial",
+      "implementation": "knowledge500 historical_proof records",
+      "limitation": "Provenance store, not complete historical corpus"
+    },
+    {
+      "name": "Research Frontier Mapping",
+      "status": "partial",
+      "implementation": "knowledge500 frontier and graph",
+      "limitation": "Finite imported source records only"
+    },
+    {
+      "name": "Novelty Detection",
+      "status": "partial",
+      "implementation": "knowledge500 novelty",
+      "limitation": "Matches flagged; absence cannot certify novelty"
+    },
+    {
+      "name": "Failed Approach Repository",
+      "status": "bounded",
+      "implementation": "knowledge500 failed_approach, HIVE history",
+      "limitation": "Explicit obstruction, outcome, provenance"
+    },
+    {
+      "name": "Number theory",
+      "status": "partial",
+      "implementation": "domains500, algebra500, 4.9.3 zeta",
+      "limitation": "p-adic lifts, finite fields, finite elliptic data, real L values, modular identities; no general Galois/Iwasawa/Diophantine solver"
+    },
+    {
+      "name": "Mathematical analysis",
+      "status": "partial",
+      "implementation": "infinite492, spectral493, continuation493, domains500",
+      "limitation": "Fourier and Sobolev estimates, local/small-data PDE, spectral and variational classes; no general microlocal/Besov/Strichartz solver"
+    },
+    {
+      "name": "Abstract algebra",
+      "status": "partial",
+      "implementation": "algebra500, domains500, LOGOS",
+      "limitation": "Finite groups/representations/categories, number fields, ideals and complexes; no unrestricted modules/Lie/categorical inference"
+    },
+    {
+      "name": "Algebraic geometry",
+      "status": "partial",
+      "implementation": "geometry492, cohomology493, algebra500",
+      "limitation": "Projective ideals, hypersurfaces, Chow products and split Chern; no general schemes/sheaves/abelian varieties/motives"
+    },
+    {
+      "name": "Advanced combinatorics",
+      "status": "partial",
+      "implementation": "domains491, domains500",
+      "limitation": "Finite energy, Nullstellensatz, covering, conditional expectation; no general hypergraph/Ramsey/regularity solver"
+    },
+    {
+      "name": "Topology",
+      "status": "partial",
+      "implementation": "cohomology493, domains500",
+      "limitation": "Finite cohomology/cup products/persistence; no general homotopy or generalized cohomology"
+    },
+    {
+      "name": "Probability",
+      "status": "partial",
+      "implementation": "domains491, domains500",
+      "limitation": "Finite Markov and martingale checks, conditional expectation; no general infinite probability/concentration engine"
+    },
+    {
+      "name": "Mathematical physics",
+      "status": "partial",
+      "implementation": "domains500 lattice_gauge, spectral493",
+      "limitation": "Finite gauge covariance, specified spectral operators; no constructive continuum QFT/renormalization/mass-gap engine"
+    },
+    {
+      "name": "Computational complexity",
+      "status": "partial",
+      "implementation": "domains491 decision_tree, domains500 resolution, invention500",
+      "limitation": "Finite query/Boolean algorithms and resolution; no general asymptotic circuit lower bounds/barrier proof"
+    },
+    {
+      "name": "Persistent Research Daemon",
+      "status": "external_or_limited",
+      "implementation": "hive500 daemon",
+      "limitation": "Bounded foreground CLI; no deployed persistent process"
+    },
+    {
+      "name": "Distributed Computing Engine",
+      "status": "external_or_limited",
+      "implementation": "hive500 run",
+      "limitation": "8 local subprocesses; no remote cluster"
+    },
+    {
+      "name": "Dynamic Compute Allocation",
+      "status": "bounded",
+      "implementation": "hive500 reserve, strategy491",
+      "limitation": "Fair groups and explicit priorities under cumulative caps"
+    },
+    {
+      "name": "Research Checkpointing",
+      "status": "bounded",
+      "implementation": "HIVE SQLite, AION",
+      "limitation": "Actual persistent journal and parent rebind"
+    },
+    {
+      "name": "Context Virtualization",
+      "status": "bounded",
+      "implementation": "supervisor500 context, AION",
+      "limitation": "Selective summaries; not unlimited model context"
+    },
+    {
+      "name": "Hierarchical Mathematical Memory",
+      "status": "bounded",
+      "implementation": "HIVE, knowledge500, old adaptive memory",
+      "limitation": "External state and reviewed provenance"
+    },
+    {
+      "name": "Research Branch Management",
+      "status": "bounded",
+      "implementation": "supervisor500 branch, HIVE rebind",
+      "limitation": "Branch lineage, checked theorem harvest; no arbitrary merge of proofs"
+    },
+    {
+      "name": "Mathematical Blackboard",
+      "status": "bounded",
+      "implementation": "HIVE states/certificates, knowledge500",
+      "limitation": "Local transactional shared store"
+    },
+    {
+      "name": "Global Convergence Controller",
+      "status": "bounded",
+      "implementation": "strategy491 AND/OR, original HERMES, supervisor500",
+      "limitation": "Heuristic scheduling; actual closure only reviewed proof"
+    },
+    {
+      "name": "Dead-End Detection",
+      "status": "bounded",
+      "implementation": "supervisor500 diagnose, strategy491",
+      "limitation": "Blocked deps and recorded failed routes, not proof of impossibility"
+    },
+    {
+      "name": "Capability Gap Detection",
+      "status": "bounded",
+      "implementation": "supervisor500 diagnose",
+      "limitation": "Unknown typed engines and observed failures; host diagnoses semantic gaps"
+    },
+    {
+      "name": "Algorithm Synthesis",
+      "status": "bounded",
+      "implementation": "invention500, experiment500 tool_synthesis",
+      "limitation": "Finite Boolean specification only"
+    },
+    {
+      "name": "Evolutionary Architecture Search",
+      "status": "partial",
+      "implementation": "experiment500 evolve",
+      "limitation": "Evolution of strategy configurations, not arbitrary system architecture"
+    },
+    {
+      "name": "Automatic Tool Construction",
+      "status": "partial",
+      "implementation": "experiment500 tool_synthesis",
+      "limitation": "Declarative finite tool, no arbitrary code execution"
+    },
+    {
+      "name": "Mathematical Strategy Evolution",
+      "status": "bounded",
+      "implementation": "search500, experiment500, original AUTOGENESIS",
+      "limitation": "Actual competition and regression, no unvalidated deployment"
+    },
+    {
+      "name": "Self-Diagnosis",
+      "status": "bounded",
+      "implementation": "supervisor500, maintenance491",
+      "limitation": "Observed evidence and reproduction"
+    },
+    {
+      "name": "Research Bottleneck Analysis",
+      "status": "bounded",
+      "implementation": "strategy491, supervisor500",
+      "limitation": "Critical dependencies and failed routes"
+    },
+    {
+      "name": "Performance Regression Detection",
+      "status": "bounded",
+      "implementation": "experiment500 evolve, health.py",
+      "limitation": "Equal-budget synthetic comparison; no empirical open-problem metric"
+    },
+    {
+      "name": "Guarded Self-Modification",
+      "status": "bounded",
+      "implementation": "autogenesis45, maintenance491",
+      "limitation": "Existing scoped repair/release gate only"
+    },
+    {
+      "name": "ARITHMOS HIVE",
+      "status": "bounded",
+      "implementation": "hive500, supervisor500",
+      "limitation": "10000 persistent states, up to 8 local workers, 120 cumulative attempts; no 10000 AI instances"
+    }
+  ]
+}

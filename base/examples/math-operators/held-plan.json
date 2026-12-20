@@ -1,0 +1,29 @@
+{
+  "action": "switch_or_hold",
+  "lemma_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "portfolio": "p",
+  "next_action_only": true,
+  "launches": false,
+  "closes_mission": false,
+  "candidates": [
+    {
+      "focus_key": "91ae1ca98d8296df92b915306deb95af2baadd64dd58871412664d86be1dd939",
+      "can_stage_same_scope": false,
+      "bridge_obligations": [
+        "Check scope and prove lift."
+      ],
+      "proposition": {
+        "claim": "Cover every edge by a path",
+        "quantifiers": "For the given graph",
+        "scope": {
+          "universe": "finite undirected graph",
+          "coverage": "finite",
+          "bounds": "four vertices"
+        },
+        "hypotheses": [
+          "The graph is a path"
+        ]
+      }
+    }
+  ]
+}

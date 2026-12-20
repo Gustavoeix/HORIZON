@@ -1,0 +1,372 @@
+.codex-plugin/plugin.json 68724959bf14f2d94be47d53be247a60276c889fe109a598d57030efc0fd1148
+['name', 'version', 'description', 'author', 'interface', 'keywords', 'skills']
+plugin.json 7226f2beee04f297ded6c3a9c5c6ba6a5447fe24e5a113ddd358bb2ce5fbea62
+['$schema', 'name', 'version', 'description', 'extensions', 'author']
+skills/arithmos-research/SKILL.md 25ca431a4ab6b29c570a6d432115c1792a510bcba39a5ec3e063e216a17525a4
+# ARITHMOS 5.2.0 Research — Adaptive Mathematical Discovery
+## OIKONOMIA 3.0 — capability preservation
+skills/arithmos-research/agents/openai.yaml 070e7fa77473f393030c06bc7e767e21907963f7c85f5e340d7ecfa91c20bf18
+
+skills/arithmos-research/assets/adaptive-policy.json 46b879bac561badf9028dd33eb77085947d0ee3be4e3811637df07961847a899
+['family_weight', 'domain_weight', 'prior']
+skills/arithmos-research/assets/capabilities500.json be98a6a9f3a9b7f7c2f3f08c30fd0c97cf1f3c91d842a0d532b321fcf5129117
+['version', 'scope', 'capabilities']
+skills/arithmos-research/assets/experience-seed.json a8e6c95f1ffe89022dec4e4d1c80f102ec1e61a98b018608ceac67543d974a28
+[{'domain': 'arithmetic', 'mechanism': 'fixed base scaling', 'hypotheses': 'n=284 and base prime triple (7,13,17), coprime positive multiplier, tau(m^
+skills/arithmos-research/assets/historical-experience.json eb98a74411dbb955475cfa8894ff20c7d2f609351449964f148b5ac0ff02f1fe
+['experience', 'feedback', 'report', 'retrospective_audit', 'scope']
+skills/arithmos-research/assets/integrity.json 0a78af395478e0b31fe3a600c9fcba54dafb1adb9b4388dee75878ceedefcb0b
+['SKILL.md', 'agents/openai.yaml', 'assets/adaptive-policy.json', 'assets/capabilities500.json', 'assets/experience-seed.json', 'assets/historical-exp
+skills/arithmos-research/assets/knowledge49.json 9ace437dce452737b6cf2507720b6ae28026d6a66604db5beeaf8d3d0a6c7e03
+[{'id': 'cauchy-davenport', 'title': 'Cauchy–Davenport theorem', 'domain': 'additive combinatorics', 'tags': ['prime', 'sumset', 'finite field', 'erdo
+skills/arithmos-research/assets/repair-regressions.json 37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570
+[]
+skills/arithmos-research/assets/repair491.json 37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570
+[]
+skills/arithmos-research/references/agon.md 8dea2925945a04291c5fe0ba2125a2b7614a71d9d02d26ffaee37c496fcb512b
+# AGON — Competitive reasoning
+skills/arithmos-research/references/analysis.md 330753d08fde424cf7ef3c5aed599d5e66e1d481f5b6e81a5ac42469131c9f94
+# ANALYSIS • Reduce with a return map
+skills/arithmos-research/references/aporia.md 0ced790d77ca3f1306d347d1645e9793a63ec9f458277577de39cb96605a7990
+# APORIA • Compare frontiers
+skills/arithmos-research/references/autogenesis.md cca9c11490eb9d262ccfac89d5da358d20342e48854e5a1f7020caf078a18c96
+# AUTOGENESIS — bounded autonomous self-improvement
+skills/arithmos-research/references/autogenesis45.md 55a95eea84eb77cc2dc4804ba565982a1d11481bf0342c97813738bedb49e499
+# AUTOGENESIS 2.0 — owner-authorized proactive engineering
+skills/arithmos-research/references/axioma.md f1bd51444e143af64cbdf7cf43b544b6af600433a5749f79aa3fae85da33fc25
+# AXIOMA
+## Activation
+## Input
+## Method
+## Output
+## Completion
+skills/arithmos-research/references/computatio.md 29049714613bfb16e047260d90c0c20b4536a5fc9c967e557f0487a4429701ba
+# COMPUTATIO
+## Activation
+## Input
+## Method
+## Output
+## Completion
+skills/arithmos-research/references/discovery4.md 3193517323cb1fea5a380bd09d856297ea09f191f9d7ee589358f3651b916920
+# 4.0 runtime bridge
+skills/arithmos-research/references/discovery45.md e2f1fd6e2bbdd2e9f7e6cf0adf357f448db2280013da81ef488856a5002ec0c0
+# ARITHMOS 4.5 • Integrated discovery
+## 4.5.2 • Convergence-first planning
+skills/arithmos-research/references/elegchos.md b1f0e5d3f70195c74e6434026c62dc09255f8fbd3d0107127ead68889f77babf
+# ELEGCHOS
+## Activation
+## Input
+## Method
+## Output
+## Completion
+skills/arithmos-research/references/episteme.md f9f35db5edbf1ca59595ce01994c6421cf9c660f6fbdf8f719f416c7bc85c8f0
+# EPISTEME
+## Activation
+## Input
+## Method
+## Output
+## Completion
+skills/arithmos-research/references/eureka.md d2a043e2fe432941f016b6094d465b133c7edd2ee6ba9cd5f56ebf22782c323c
+# EUREKA — cross-domain insight
+skills/arithmos-research/references/evolution41.md 3a1ba15319ebfd19aee1a896fc093addec7d12396f16fb12730cb1e1ad697673
+# ARITHMOS 4.1 executable workflow
+skills/arithmos-research/references/genesis.md cc92fe2edd0e62c36bed5661150e62b612e5c300e7f2b7689c4ca010c8100702
+# GENESIS
+## Activation
+## Input
+## Method
+## Output
+## Completion
+## When a construction fails by coefficient comparison
+## Invent from the failure mode
+skills/arithmos-research/references/hermes.md 381355244ce2946a89f7cd5ad8e1717b1332898f6f42511e4730b24f4202ffef
+# HERMES
+## Activation
+## Input
+## Method
+## Output
+## Completion
+## Returning a candidate
+## Frontier changes
+## Conventional review outside deterministic backends
+## 3.0 • Proof graph when alternative routes matter
+skills/arithmos-research/references/heuresis.md 1ea1f2f304201b8d7dab0ee7f6e7123f50682cc687fb12a59da3f8d7c389d5ad
+# HEURESIS • Obtain an opening before recommending work
+## KAIROS • autonomous selection only
+skills/arithmos-research/references/hybrid.md 5ce6529f9408cf29381417a09cb6ce650ed75bcb0b65a85758bb4f0ed4db86b6
+# Hybrid Mathematical Reasoning — Exact computation
+skills/arithmos-research/references/logos.md 8adc7e562d06692721d3a014bf624d7c159606a54f963074c80122ecd4636ed7
+# LOGOS — Exact symbolic deduction (4.7)
+## When to use
+## Task types and mathematics
+### Algebra
+### Affine linear implication
+### Quadratic positivity
+## Binding to the active proof route
+skills/arithmos-research/references/maieutica.md 3ac5662547cc1326825d08e618c550d9a6dfc831bb156df8c3d8cd283a5a04a7
+# MAIEUTICA — Autonomous mathematical prompting (4.6)
+## Mandatory active-session cycle
+## CLI and output
+skills/arithmos-research/references/metamorphosis.md 766c060f33d12c09402fbe0ca74d0e8d4eb3c8180ffe9e4f53b58afb6205578f
+# METAMORPHOSIS — Representation changes
+skills/arithmos-research/references/metanoia.md 8a0defe33cf65892686d68d803836fea7a960143faa6a103ed58e41eabda9ea2
+# METANOIA — mathematical metacognition
+skills/arithmos-research/references/mnemosyne.md 2d703166063f70f845ba013932311465af4519ab46a038a1c83856d08f7c8bf4
+# MNEMOSYNE
+## Activation
+## Input
+## Method
+## Output
+## Completion
+skills/arithmos-research/references/mnemosyne2.md f9633d46f31142b0062865716c4b877fbbbafb776b3e84966e496bb7f1d715b9
+# MNEMOSYNE 2.0 — Attributed experience
+skills/arithmos-research/references/mnemosyne3.md 0ffdee65ef9da71aa0f7269777d59662a3c2c6ee5f1e6eb870d4f076300cc361
+# MNEMOSYNE 3.0 — adaptive case-based statistical learning
+skills/arithmos-research/references/noesis.md 53ca5c8ed16163af723f090e1808cc469c409bd62447f0630dec5608b9b71538
+# NOESIS — Mechanism discovery
+skills/arithmos-research/references/oikonomia.md 00adfa518839080c22952eb8447acc90225840ae00300f16311798d67f960d18
+# OIKONOMIA
+## Activation
+## Input
+## Method
+## Output
+## Completion
+## 2.0 — operational efficiency
+## 3.0 — compact local operations
+skills/arithmos-research/references/polymath.md e69a5b2ae6ab7ce817b163cda4c4a6f9250c56b6698d5e51080ecdb8edafe38a
+# POLYMATH • Coordinate by disagreement
+skills/arithmos-research/references/proofsearch.md 1c0f99d5abf3db00d74fbe9defa2918b5d00a0d3d93349dedaa2aece0e9ec847
+# Deep Proof Search Engine — executable logical search (4.8)
+## Active investigation
+## Exact syntax and semantics
+## Search implementation
+## CLI and limits
+skills/arithmos-research/references/research49.md 14b7da1dc98d989f1c20702c308f9e77d23cae0201a77cf202e4afa04b2e1138
+# ARITHMOS 4.9 — integrated mathematical research
+## Scope and workflow
+## Seven typed engines
+## Polynomial induction and abstraction
+## Theorem intelligence and lemma discovery
+## Portfolio, persistence and budget
+## Integration with MAIEUTICA, HERMES and AUTOGENESIS
+## Engineering acceptance and research limitations
+skills/arithmos-research/references/research491.md ebbb6e5300256047cb4c95e08b5c203b051d8ed3936a3486a903866c8f08cdf3
+# ARITHMOS 4.9.1 — Deep integrated research
+## Scope and activation
+## Advanced domain reasoning and abstraction
+## Deeper logical and theorem search
+## Long-horizon route analysis and MAIEUTICA 2.0
+## Adaptive Research Learning 2.0
+## AUTOGENESIS 3.0
+## Limits and engineering acceptance
+skills/arithmos-research/references/research492.md 078e65b12fb233fd358f299b03c80881e075cab7a3794ea29745b382eafbfe1c
+# ARITHMOS 4.9.2 — Infinite analysis, validated continuation and projective geometry
+## Contract
+## Infinite-dimensional and PDE engines
+### Polynomial symbol estimates
+### General infinite sequence estimates
+### Weak solutions with variable coefficients
+### Nonlinear equations and all-order spatial regularity
+## Validated analytic continuation
+## Computational algebraic geometry
+## Literature and integration discipline
+skills/arithmos-research/references/research493.md 70578ee94ea097815ed0cae1ee346fc151354491a9d7c97f2ee3bd5b168f630c
+# ARITHMOS 4.9.3 — Certified spectral theory, nonlinear PDE, continuation and cohomology
+## Scope and activation
+## 1. Unbounded spectral theory
+## 2. Navier–Stokes with derivative nonlinearity
+## 3. Meromorphic continuation and certified complex values
+## 4. Cohomology, harmonic representatives and Hodge numbers
+## Limitations, validation and use in open research
+skills/arithmos-research/references/research500.md 17ed849e3b065a2a460ff103f0b90cede3f27705fa8ebb041e4b276e28bf6f16
+# ARITHMOS 5.0 — HIVE and advanced discovery
+## Scope, controls and order of operation
+## HIVE persistent virtual states
+## Deep proof search and theory invention
+## Trainable local learning and experimental evolution
+## Knowledge graph and context virtualization
+## 21 new exact domain operations
+## Engineering acceptance and remaining research requirements
+skills/arithmos-research/references/strategos.md de5c502314c072defc46fbec14795897899b15dcc82a71b69bb5c8b79b6e19c2
+# STRATEGOS
+## Activation
+## Input
+## Method
+## Output
+## Completion
+## AION • Arithmos Persistence
+### ChatGPT first
+### Codex Goals
+### 5.1.1 • Deterministic exact closure (portable, opt-in)
+skills/arithmos-research/references/synthesis.md 6dbebe48a2b7e33cdcb36b30ae729efd41aca2c41843eb99f4f778af56b27946
+# SYNTHESIS • Produce a conventional solution
+skills/arithmos-research/references/telos.md b9398e6f10a4e239a13a4a04f6e5b464409b9cc1e53fec9638039cb22adaac35
+# TELOS — Proof closure
+skills/arithmos-research/references/theoria.md cda9f55e5d553307a1122b5c475ad8434f9afff193ab7ed706e77621150f6b24
+# THEORIA • Derive the missing implication
+## POLEMOS • decisive attacks
+skills/arithmos-research/research-workflow.md f6c9184c01e6d359f1b7215e8b0d3564097194da89417d1dd140b5f8f4d41ca4
+## Deep research and POLEMOS
+## 4.0 • Discovery intelligence (mandatory for new nontrivial attacks)
+## 4.1 • Adaptive self-improvement (mandatory during active investigations)
+## 4.5 • Adaptive mathematical discovery and autonomous maintenance
+## 4.5.1 • Reliability patch
+## 4.5.2 • Convergence-first research
+## 4.6 • MAIEUTICA autonomous mathematical prompting
+## 4.7 • LOGOS exact mathematical deduction
+## 4.8 • Deep Proof Search Engine (mandatory on a supported nontrivial frontier)
+## 4.9 • Integrated research engines
+## 4.9.1 • Deep integrated mathematical research (mandatory on new nontrivial supported frontiers)
+## 4.9.2 • Infinite analysis, PDE and geometry engines (mandatory where supported)
+## 4.9.3 • Spectral theory, nonlinear PDE, analytic continuation and cohomology (mandatory where supported)
+## 5.0 • HIVE, theorem invention, adaptive deep search and local neural-symbolic research
+skills/arithmos-research/scripts/abstraction49.py 803bdc9d68758e943a1086b6d0bf44cd213911f93f105ec0f02590b466004834
+imports ['collections', 'fractions', 'itertools', 'logos', 'math', 'proofsearch']
+symbols need monomials parse power pullback rref nullspace lincomb aspoly asvec residual space goal_task verify search verify_witness witness exact
+skills/arithmos-research/scripts/aion.py 63e964f56df9dc6d0d949814bc945f4363710b9946b72341f51e651a72e5d08a
+imports ['', 'argparse', 'discovery', 'importlib.util', 'json', 'logos', 'os', 'pathlib', 'tempfile', 'time']
+symbols pack load audit save reason check control apply_event replay context_limit_valid bounded_context run bind_goal persistent_response main
+skills/arithmos-research/scripts/algebra500.py 9c959e09b310077a18c2e2e3d50a93870de0e0e1d1dff1dac384ceb45f6383e6
+imports ['abstraction49', 'domains500', 'fractions', 'itertools', 'logos', 'math', 'proofsearch']
+symbols need trim poly sub mul divmodp gcdp power irreducibility_data finite_field determinant number_field conv series_basis modular_rows modular_relations modular_identity ring_dims chow_poly chow_mul chow_encode chow chern category functor eisenstein pw
+skills/arithmos-research/scripts/analysis49.py 32db467b60bf2d54d21f78edd5e20d4f46fa17e7b45ddc9366690960e95e0ff0
+imports ['abstraction49', 'fractions', 'itertools', 'logos', 'math', 'proofsearch']
+symbols need sum_parse shift sum_verify summation box_parse bernstein split box_verify box_search visit
+skills/arithmos-research/scripts/analytic492.py be3578444906cdd00c2dbb65609077d3136e159e65da27af2214c41bdfe40ea6
+imports ['fractions', 'logos', 'math', 'proofsearch']
+symbols need integer g enc gc add scale mul div upper lower norm gp power shift parse disk_data series evaluate transfer continuation_data continuation_search continuation_verify rational_identity meromorphic_search meromorphic_verify automatic_data auto_search auto_verify cover
+skills/arithmos-research/scripts/autogenesis45.py 315b11a3b41bf83666076793dfc58a58228476c9b83bb268e640622cfc999597
+imports ['argparse', 'evolution', 'hashlib', 'intelligence45', 'json', 'maieutica', 'maintenance491', 'pathlib', 're', 'shutil', 'subprocess', 'supervisor500', 'sys', 'tempfile', 'zipfile']
+symbols need post_trial rollback sha version_next _release stage_policy check_repair_case stage_repair main mutate
+skills/arithmos-research/scripts/cohomology493.py bfc6a5f925d3fe5778fe6216d616ddd3ee9263e2d78c0b797024d37449b43381
+imports ['abstraction49', 'fractions', 'geometry492', 'infinite492', 'itertools', 'logos', 'math', 'proofsearch']
+symbols need dot enc simplex_data solve_square simplicial_value homogeneous hodge_counts hodge_search hodge_verify line_h0 sheaf_value scheme_data scheme_search scheme_verify search verify
+skills/arithmos-research/scripts/continuation493.py 6664300ecefdab76a91805ed4e8869ff320a812103a7fbb5f3c234266fcf4014
+imports ['analytic492', 'fractions', 'infinite492', 'logos', 'math', 'proofsearch']
+symbols need bernoulli zeta_value poly_terms shifted disk branch_value round_q round_complex ceil_error log_series log_integer exp_ball power_ball zeta_eval_value dispatch search verify
+skills/arithmos-research/scripts/discovery.py 9abec97bf9c909268606d4895b6ebd00cce12661ebf64747fec0c9c93d3a629a
+imports ['', 'copy', 'hermes', 'logos']
+symbols statement bound verified label note submit solve audit
+skills/arithmos-research/scripts/discovery4.py 29351dbf58d46e128731f291745b96726d397d4d395c4b304e20d03c2bdcadaf
+imports ['aion', 'argparse', 'evolution', 'fractions', 'hashlib', 'hermes', 'intelligence45', 'itertools', 'json', 'logos', 'maieutica', 'math', 'os', 'pathlib', 'positivity', 'proofsearch', 're', 'research49', 'strategy491', 'subprocess', 'supervisor500', 'sympy', 'sys', 'tempfile', 'theorem49', 'z3']
+symbols require words canonical nonempty noesis metamorphosis telos agon remember recall hybrid worker plan_case commit main visit options value rational
+skills/arithmos-research/scripts/discovery4_test.py a168f12caf0c694685522affbaaa0a573ae2f1374b613b2d9876d3270583400e
+imports ['aion', 'discovery4', 'hermes', 'json', 'pathlib', 'tempfile']
+symbols check rejects proposal run
+skills/arithmos-research/scripts/discovery_test.py df6ba74e721961128abccb1ad038a3d643bf6fa5735f989b0195dbc9c2eb94e5
+imports ['aion', 'copy', 'discovery', 'hermes', 'json', 'logos', 'pathlib', 'subprocess', 'sys', 'tempfile']
+symbols problem closed reject cli
+skills/arithmos-research/scripts/domains491.py 9d60df0a4336a2ef2937ed59c89d9e29c69a77628da5fdbb0d852ca1cf744b19
+imports ['abstraction49', 'algebra500', 'analysis49', 'analytic492', 'argparse', 'cohomology493', 'continuation493', 'domains500', 'fractions', 'geometry492', 'infinite492', 'itertools', 'json', 'logos', 'math', 'pathlib', 'proofsearch', 'spectral493']
+symbols need integer q enc vec matrix dot mv mm trans addv result rec_parse rec_search rec_verify prime cn_data cn_search cn_verify bool_parse expect bool_search bool_verify euler_data euler_search euler_verify cnorm_bounds rouche_data rouche_search rouche_verify tele_data tele_search tele_verify energy_data ldl psd_replay energy_search energy_verify guard_data guard_obligation guard_tasks guard_search guard_verify trim padd divrem divexact monic gcd deriv evalp sign side_sign odd_factors sturm variations sturm_data sturm_count sturm_search sturm_verify tail_data tail_search tail_verify chain_data chain_search chain_verify decision_data decision_search decision_verify clique_data clique_replay clique_search clique_verify lyap_data lyap_obligations lyap_search lyap_verify discovered_task discovery_search discovery_verify verify search f parse rec
+skills/arithmos-research/scripts/domains500.py 2ec9d220aad784d576186901434dc6a83cc7e3b899e93c6debcbea96ada261ce
+imports ['abstraction49', 'collections', 'fractions', 'infinite492', 'itertools', 'logos', 'math', 'proofsearch']
+symbols need integer prime dense evalp hensel sieve elliptic dirichlet additive group_table groups mat mul multiply rank encode representation exact_sequence persistence markov martingale gauge resolution variational pair clause search verify
+skills/arithmos-research/scripts/evolution.py df92d2514c1e5209bfa28173c4a0c5747e8f5c1c958c3eaf765e525d654448e5
+imports ['argparse', 'collections', 'discovery4', 'fractions', 'hermes', 'json', 'math', 'os', 'pathlib', 'tempfile']
+symbols need read write text verify_records seed import_memory feedback policy_valid estimate recall eureka has_reviewed_progress diagnose rank brier evaluate state evolve rollback budget publication_gate main mean held
+skills/arithmos-research/scripts/evolution_test.py 93fbdaf09be4c15c57ad0dd8ffad14d8a62b25398d6762b678e2f891c5497551
+imports ['aion', 'discovery4', 'evolution', 'hermes', 'json', 'pathlib', 'tempfile']
+symbols check rejects event proposal run
+skills/arithmos-research/scripts/experiment500.py 032f9194c729bc31e3498632ec3651e24f70a8506da81678a5df263b47dd7be6
+imports ['argparse', 'invention500', 'json', 'pathlib', 'proofsearch', 'random', 'search500', 'supervisor500']
+symbols check evaluate baseline evolve tool_synthesis main score
+skills/arithmos-research/scripts/geometry492.py 16c1dbb366f7d672062aea1a3679ff15092d3a85370c6ab45fd7ba9c06e0211b
+imports ['fractions', 'heapq', 'itertools', 'logos', 'math', 'proofsearch']
+symbols need parse_ideal lcm spoly complete normal_form combination replay_basis minimal_monomials trim hilbert_data hilbert_search hilbert_verify derivative det chart_data chart_search chart_verify smooth_search smooth_verify containment_data containment_search containment_verify
+skills/arithmos-research/scripts/health.py 59f5a7f6fbb7821524e18b1ea01ce8a69cdab43d9df57d4e33044392c8c88186
+imports ['autogenesis45', 'hashlib', 'intelligence45', 'json', 'maintenance491', 'pathlib', 'posixpath', 're', 'runpy', 'subprocess', 'sys', 'tempfile']
+symbols require validate check visit module
+skills/arithmos-research/scripts/hermes.py c37449efd286c8fcfb4bc12bba9a13bc547d5bd6d25cb909ed492bb08f4bb17f
+imports ['copy', 'hashlib', 'json', 'math', 're', 'sys']
+symbols encode digest require text strings seal unpack start charge norm signature plan report revise graph_brief assess advance accept context assisted handoff visit score closure read cost
+skills/arithmos-research/scripts/heuresis.py 2991914c2f00540f6d6b4ebb5b0c077f1f1c0582e78390ee6725a0d8ce6080a8
+imports ['', 'collections', 'datetime', 'discovery', 'fractions', 'hermes', 'html.parser', 'identities', 'invention', 'json', 'math', 'pathlib', 'positivity', 'providers', 're', 'runpy', 'sqlite3', 'sys', 'time', 'types', 'urllib.parse', 'urllib.request', 'xml.etree.ElementTree']
+symbols Extract search_urls retrieve scan extract follow recurrence_text modular_probe infer_recurrence pilot rank select consult __init__ handle_starttag handle_endtag handle_data report term order queue FixedHost redirect_request
+skills/arithmos-research/scripts/hive500.py 770e5d8be98f533c365750af9cced108dc5e7ccbd5add9bca9a9caa1ebfbc7d0
+imports ['aion', 'argparse', 'concurrent.futures', 'contextlib', 'json', 'pathlib', 'proofsearch', 'research49', 'search500', 'sqlite3', 'subprocess', 'sys', 'time']
+symbols need dbpath connect transaction jsonget jsonput live init event locked spec add allocation reserve worker isolated complete run interrupt status inspect evidence audit rebind daemon main
+skills/arithmos-research/scripts/infinite492.py e5dd9d564e5750870fbbd87600a6976b3b80d8dcac3250a06219d353d461685d
+imports ['analysis49', 'domains491', 'fractions', 'logos', 'math', 'proofsearch']
+symbols need integer dense trim add mul shift encode halfline check_halfline parse_symbol elliptic_obligation elliptic_search elliptic_verify heat_obligation heat_search heat_verify sobolev_data sobolev_search sobolev_verify compact_obligation compact_search compact_verify convolution_data conv_search conv_verify neumann_data neumann_search neumann_verify divergence_tasks divergence_search divergence_verify fourier_bound semilinear_data semilinear_search semilinear_verify reaction_data reaction_search reaction_verify
+skills/arithmos-research/scripts/intelligence45.py 984844e27e95e7bbb1c4c2fa49b6838453f129aec7a7177344e0baee865c163a
+imports ['argparse', 'discovery4', 'evolution', 'fractions', 'hashlib', 'itertools', 'json', 'math', 'pathlib', 're']
+symbols need digest tags policy history estimate anamnesis oracle convergence_rank dialectica hephaestus identity hypernoesis loss evaluate main norm mean_by_mission score
+skills/arithmos-research/scripts/intelligence45_test.py 1c65e411c498e4528a443e65414740b8dc78fc4b3a900cef765a653ade65bf82
+imports ['autogenesis45', 'copy', 'evolution', 'hashlib', 'hermes', 'intelligence45', 'json', 'pathlib', 'sys', 'tempfile', 'unittest']
+symbols Test ConvergenceTest test_history test_family test_transfer test_prior test_memory test_newton test_interpolation_not_proof test_identity test_no_eval test_oracle test_cycles proposal test_budget test_block test_diversity test_no_reuse test_no_fresh test_post_trial test_qualitative_post_trial test_same_frontier_stagnation_after_earlier_success test_no_stage_without_evidence test_version test_integrated sample context test_closure_preferred_to_evidence test_two_local_trials_require_pivot test_pivot_selects_exact_witness test_finite_problem_keeps_finite_search test_real_reduction_resets_pivot test_finite_proof_not_universal test_finite_proof_allowed_for_finite_target test_graph_conditional_gain test_no_unknown_goals test_proof_gates_and_audit_budget_unchanged test_missing_annotation_rejected_when_enabled test_legacy_unchanged test_integrated_graph
+skills/arithmos-research/scripts/invention500.py e1b8657261fce4eae700a3377618fa7f262769b1c3e8556299d41770bcd2b5e3
+imports ['abstraction49', 'argparse', 'collections', 'itertools', 'json', 'logos', 'pathlib', 'proofsearch', 'research49', 'search500', 'theorem49']
+symbols generalize equivalence candidates theory abduction synthesize_boolean verify_boolean invariant_hierarchy cegis_boolean main rec instantiate offer rec ev
+skills/arithmos-research/scripts/knowledge500.py 2bebfea1ea08311b2626e6969018e17b300e097dc41863893f7bf10095b62418
+imports ['argparse', 'collections', 'invention500', 'json', 'learn500', 'math', 'pathlib', 'proofsearch', 're', 'search500', 'theorem49', 'theorem491', 'urllib.parse']
+symbols need txt record validate pathcheck load save tokens text retrieve neighborhood novelty literature_plan frontier generalization main replace
+skills/arithmos-research/scripts/learn500.py 1f6527b936d0f3301c1d60c791cf2257e66d8d35db6462dd2952deb984da58de
+imports ['argparse', 'collections', 'hashlib', 'json', 'math', 'pathlib', 'proofsearch', 'random', 're', 'search500', 'strategy491']
+symbols need token_features graph_features read_graph matrix init validate dot sigmoid forward predict train_step synthetic_rows curriculum reviewed_rows train train_reviewed active_learning reinforce replay_buffer main v loss
+skills/arithmos-research/scripts/logos.py 850b806c7a4134614a48f1086cd40d18e8b400767cf1ef94c2b21f78da4140a6
+imports ['__future__', 'argparse', 'dataclasses', 'fractions', 'hashlib', 'heapq', 'itertools', 'json', 'math', 'pathlib', 're', 'sys', 'typing']
+symbols Exhausted require json_bytes digest q qstr Budget Ring divides quotient vec_add vec_monomial BasisRow IdealSearch variable_names check_keys read_algebra algebra_system encode_combination verify_ideal algebra_witness integer_polynomials modular_residue_count verify_modular LinearRow read_linear linear_branches contradiction normalize_row combine_rows compact_rows affine_point eliminate verify_linear linear_witness quadratic_matrix quadratic_search verify_squares quadratic_witness verify grid_witness search review_evidence main charge coefficient report __init__ clean parse order leading const var add monomial mul expand lift eval __init__ divide insert solve metrics parse holds attempt witness_route cost modular algebra linear quadratic
+skills/arithmos-research/scripts/logos_test.py c3361ced6ac558d109852ec863a525f35c6e8daa5e63279d79a0dbcd7f2d1d60
+imports ['aion', 'copy', 'discovery4', 'fractions', 'hermes', 'json', 'logos', 'pathlib', 'random', 'sys', 'tempfile', 'unittest']
+symbols algebra row linear quadratic DeductionTests test_rational_roundtrip result test_critical_pair test_radical_membership test_nonzero_saturation test_nonzero_goal test_empty_equalities_zero_goal test_inconsistent_nonzero_zero test_zero_generator test_rational_coefficients test_exact_algebraic_witness test_nonzero_hypothesis_respected test_irrational_real_case_is_unknown test_no_integer_root_modular test_multivariate_modular test_modular_clears_denominators test_modular_ignores_nonzero_hypothesis test_modular_not_allowed_on_reals test_refuted_integer_goal test_ideal_certificate_tamper test_wrong_ideal_route test_modular_coverage_tamper test_statement_binding test_budget_reports_unknown test_reject_executable_text test_reject_float test_reject_unknown_relation test_linear_positive test_linear_equalities_two_branches test_linear_strict_zero_contradiction test_linear_nonstrict_boundary_is_feasible test_linear_counterexample_not_in_grid test_linear_reverse_substitution test_linear_empty_constraints test_linear_constant_tautology test_linear_tampered_negative_weight test_linear_missing_branch test_linear_strict_weight_zero test_quadratic_singular test_quadratic_shifted_square test_quadratic_negative_direction_at_infinity test_quadratic_zero_diagonal_offdiagonal test_quadratic_unbounded_affine test_quadratic_zero test_quadratic_indefinite_after_elimination test_quadratic_tiny_negative test_quadratic_bad_degree test_quadratic_tamper_squares test_generated_polynomial_ideal_identities test_generated_quadratic_squares test_generated_affine_feasible_systems test_isolated_discovery_worker test_live_plan_evidence_and_receipt
+skills/arithmos-research/scripts/maieutica.py 316096cc29ace499f71c696d88d5fa56dcc5732eb2e6ada0831ea0ff6d0ea221
+imports ['aion', 'argparse', 'discovery4', 'evolution', 'hermes', 'json', 'pathlib']
+symbols need seal state_path memory choose_style prepare validate_feedback record audit_prompt main
+skills/arithmos-research/scripts/maieutica_test.py 3425abd3fa5cae3e2d24fc50d29b131e147ee72cc38e38508780ff24197cdd66
+imports ['aion', 'autogenesis45', 'discovery4', 'hermes', 'json', 'maieutica', 'pathlib', 'tempfile']
+symbols check rejects run prop
+skills/arithmos-research/scripts/maintenance491.py e75c79d50df27dc00f7915e65f5d7b8d5d798566ff36e81806e33ee6e6ffa83e
+imports ['argparse', 'autogenesis45', 'domains491', 'evolution', 'hashlib', 'hermes', 'json', 'pathlib', 'proofsearch', 'strategy491', 'subprocess', 'sys', 'tempfile', 'theorem491']
+symbols need subset regression_spec evaluate run_regression queue_path queue reproduce trial_report stage_strategy main mutate
+skills/arithmos-research/scripts/oikonomia.py df729e17f025df4383cf522625a7bb9766625f39568de5087a84bc6b884193a9
+imports ['argparse', 'hashlib', 'json', 'os', 'pathlib', 're', 'subprocess', 'sys', 'tempfile']
+symbols Session telemetry archive recover select grouped find operate __init__ offer acknowledge recover reset_context
+skills/arithmos-research/scripts/oikonomia_test.py b71f51d9257aba5c85e52d86f8dbc4b517679b4a70a48330c5c4b6eb14b0efeb
+imports ['json', 'oikonomia', 'pathlib', 'tempfile']
+symbols
+skills/arithmos-research/scripts/positivity.py eee58e02d2e7242ac8fa4ceb3efabca5ea61f1d5e324f8e482a40f1f5bbe4f65
+imports ['fractions', 'math']
+symbols statement attack check witness
+skills/arithmos-research/scripts/proofsearch.py f09929250de84ae91c63ea095dd62fbb7d8f1d985ddfdec22732a2a19cb73fb6
+imports ['__future__', 'aion', 'argparse', 'collections', 'dataclasses', 'domains491', 'functools', 'hashlib', 'heapq', 'itertools', 'json', 'logos', 'os', 'pathlib', 're', 'tempfile']
+symbols need canonical digest bounded keys integer name term formula size height walk_terms terms subformulas ground tdepth substitute rewrite alpha_key context Sequent read_sequent symbols check_exact_task check_exact_certificate parse_problem fresh eligible_term term_pool infer horn_instances Edge Search restore verify run atomic_save advance_file review_evidence review_frontiers ModelLimit ModelBudget table_index read_model evaluate_formula is_countermodel verify_model search_model review_models active_search main st sf st sf tk key data add replace_goal assumption_keys has valid_size match __init__ add_node prove add_edge exact candidates next_node advance certificate route_analysis open_route frontier report snapshot __init__ tick evterm ev value models check live offer
+skills/arithmos-research/scripts/proofsearch_test.py 543872b44af5a79e55349b6bf9208a2be2911d5ce3232c48f522f721f9e4ccb4
+imports ['aion', 'copy', 'discovery4', 'hermes', 'itertools', 'json', 'pathlib', 'proofsearch', 'random', 'sys', 'tempfile', 'unittest']
+symbols a v c f AND OR IMP NOT ALL EX EQ problem fixture_exact jsoncopy Logic Integration prove unknown test_identity test_truth test_ex_falso test_implication_intro test_and_intro test_and_elim test_or_intro test_or_elim test_long_chain test_branching_horn test_goal_directed_quantified_horn test_multi_quantified_horn test_horn_repeated_variable test_universal_instantiation test_universal_intro test_alpha_equivalence test_shadowing test_ex_intro test_ex_elim test_nonempty_domain test_no_eigen_leak test_no_generalization_of_constant test_equality_reflexivity test_equality_symmetry test_equality_transitivity test_equality_congruence test_equality_predicate_substitution test_classical test_intuitionistic_no_lem test_peirce test_no_self_support test_shared_subproof test_alternative_route test_invalid_syntax test_no_float_budget test_node_cap test_attempt_cap test_exact_leaf test_exact_leaf_reuse test_exact_leaf_disabled test_refuted_exact_leaf_not_proof test_certificate_tamper test_certificate_cycle test_certificate_statement_lock test_forged_logos_leaf test_forged_weaken test_forged_quantifier_instantiation test_classical_certificate_in_intuitionistic_mode test_snapshot_resume_exact test_snapshot_exact_budget test_snapshot_tamper test_snapshot_changed_limits test_atomic_cas test_frontier_distinguishes_open test_model_quantifier test_model_function test_model_tamper test_model_not_proof test_model_cap test_model_exact_atoms_fixed test_generated_propositional_crosscheck setup_case test_pilot_isolated test_model_pilot test_live_proof_receipt test_frontier_binding test_model_binding test_active_resume_no_charge test_active_stale_and_audit_reserve gen value
+skills/arithmos-research/scripts/research49.py 527dee212bdf518b8b35cef354f98ea37acd42e2d71470f06c3aa0c3a83bcc11
+imports ['abstraction49', 'aion', 'analysis49', 'argparse', 'domains491', 'json', 'logos', 'pathlib', 'proofsearch', 'theorem49', 'theorem491']
+symbols need desc envelope execute verify config start replay select advance active review_evidence review_frontiers main visit check
+skills/arithmos-research/scripts/research491_test.py 0caaf3423e65d2307d8e433b98b65ba9bd8fb55ad71b49db1e51331d0115baf8
+imports ['aion', 'autogenesis45', 'copy', 'discovery4', 'domains491', 'evolution', 'fractions', 'hermes', 'json', 'maintenance491', 'pathlib', 'proofsearch', 'random', 'research49', 'strategy491', 'sys', 'tempfile', 'theorem49', 'theorem491', 'unittest']
+symbols clone atom poly engine route graph rec cn boolean euler rouche tele energy guard sturm tail chain decision clique lyap guarded_discovery Domains make_success make_tamper Strategy test_linear_reachable_refutation test_linear_reachable_late test_linear_zero_basis test_cn_prime test_cn_not_field test_cn_duplicates_mod_prime test_cn_degree test_cn_coeff_zero_mod test_conditional_expectation_cut test_expectation_unknown test_euler_wrong_factor test_euler_denominator test_rouche_boundary test_rouche_complex test_tele_no_multiplier test_energy_indefinite test_energy_not_contraction test_guard_necessary test_guard_discovery_auxiliary test_guard_initial_failure test_sturm_odd_roots test_sturm_endpoint_odd test_sturm_negative_even test_sturm_zero test_sturm_singleton test_sturm_generated_square test_sturm_generated_sign_changes test_tail_uniform test_tail_bad_ratio test_homology_rank test_homology_noncomplex test_decision_parity test_decision_constant test_decision_and test_clique_false_cover test_clique_fractional test_lyap_unstable test_lyap_singular_equation test_budget test test test_graph_shared test_graph_cycle test_graph_established test_graph_large test_portfolio_critical test_portfolio_resume test_portfolio_resealed_tamper test_theorem_chain test_theorem_chain_no_assumption test_knowledge_graph test_diagnostic_local test_calibration_empty test_maintenance_replay test_maintenance_no_defect test_maintenance_queue test_maintenance_invalid_op test_advanced_logical_leaf test_advanced_leaf_rejects_computed_result test_advanced_logical_tamper test_active_full_bridge
+skills/arithmos-research/scripts/research492_test.py fda1f9cf75943cb746a7542db6fe3d2b0c58d510bdb241611af1f7103a756d91
+imports ['aion', 'analytic492', 'copy', 'discovery4', 'domains491', 'fractions', 'geometry492', 'hermes', 'infinite492', 'itertools', 'json', 'logos', 'math', 'pathlib', 'proofsearch', 'research49', 'sys', 'tempfile', 'unittest']
+symbols ellipse heat sob compact conv neumann divergence nonlinear reaction ode rational_ode mero conic ci empty contain Base Infinite Analytic Geometry Integration proved unknown bad test_elliptic_poisson test_zero_mode test_wrong_coercivity test_high_order test_halfline_sturm test_halfline_negative_between_integers test_elliptic_tamper test_heat test_heat_zero_mode_growth test_heat_bad_symbol test_heat_tamper test_sobolev test_critical_embedding test_sobolev_false_bound test_compact test_no_decay test_compact_false_tail test_conv test_conv_nonconvergent test_conv_false_bound test_neumann test_neumann_no_contraction test_neumann_false_tail test_divergence test_divergence_nonsymmetric test_divergence_no_coercivity test_divergence_missing_chart test_semilinear test_semilinear_not_contractive test_semilinear_duplicate_freq test_semilinear_tamper test_global_reaction test_global_reaction_large_initial test_reaction_boundary test_global_reaction_tamper test_generated_halfline test_exp test_complex_rational_path test_vector_system test_singularity_in_disk test_step_outside_disk test_insufficient_accuracy test_forged_endpoint test_forged_error test_auto_cover test_auto_singular_segment test_auto_path_tamper test_meromorphic test_meromorphic_false test_meromorphic_zero_denominator test_conic_hilbert test_nontrivial_buchberger test_polynomial_ring test_unit_ideal test_nonhomogeneous_rejected test_basis_membership_tamper test_missing_S_pair test_hilbert_tamper test_generated_monomial_hilbert test_projective_empty test_nonempty test_smooth_conic test_smooth_complete_intersection test_singular test_incomplete_chart test_containment_radical test_containment_false test_containment_chart_tamper test_all_new_task_types test_logical_composition test_computed_not_axiom test_low_budget test_task_binding test_maieutica_live_certificate test_active_resume
+skills/arithmos-research/scripts/research493_test.py b83129ca57db1475fe7fe0b7c0405faa6290a9b6f91a8871d5fae76d5d8d59bd
+imports ['aion', 'cohomology493', 'continuation493', 'copy', 'discovery4', 'domains491', 'fractions', 'hermes', 'json', 'logos', 'math', 'pathlib', 'proofsearch', 'research49', 'spectral493', 'sys', 'tempfile', 'unittest']
+symbols spec ns ball zeta zeval branch circle sphere torus fermat scheme Base Spectral PDE Analytic Geometry Integration cert result unknown tamper test_resolvent test_gap_near_diagonal test_gap_perturbation_too_large test_insufficient_tail test_growth_failed test_nonmonotonic test_minmax test_simple_count test_ambiguous_simple_count test_schur_count test_schur_gap test_interval_contains_eigenvalue test_schur_tail_insufficient test_inertia_zero_diagonal test_inertia_singular test_resolvent_tamper test_schur_tamper test_exact_diagonal_cases test_small test_small_real test_small_divergence test_small_zero_mode test_small_not_contractive test_ball_global test_ball_large_unknown test_arbitrary_large_local test_local_bad_time_bound test_local_tamper test_bernoulli test_continuation test_outside_halfplane test_error_too_small test_continuation_tamper test_known_exact_values test_zeta2 test_zeta_complex_nonzero test_zeta_trivial_zero_not_nonzero test_zeta_pole test_zeta_eval_tamper test_zeta_low_budget test_branch test_branch_singular test_branch_end_outside test_branch_glue test_branch_wrong_sheet test_branch_tamper test_circle test_disk test_sphere test_disconnected test_coho_no_products test_torus test_torus_cup test_coho_tamper test_invalid_facet test_k3 test_quintic test_plane_cubic test_hyperplane test_singular_hypersurface test_hodge_tamper test_sheaf_curve test_sheaf_k3 test_sheaf_singular test_scheme test_scheme_radical_not_enough test_scheme_tamper test_all_new_engine_types test_logical_assertions test_computed_not_axioms test_stale_task_certificate test_active_resume test_maieutica
+skills/arithmos-research/scripts/research49_test.py 2035466e21d45c1401e5fbc4c6c25a40c768ed3b1c175da9eab788b4c26a9b86
+imports ['abstraction49', 'aion', 'analysis49', 'copy', 'discovery4', 'fractions', 'hermes', 'json', 'pathlib', 'proofsearch', 'random', 'research49', 'sys', 'tempfile', 'theorem49', 'unittest']
+symbols clone atom imp prob route sq box lemma chain Abstraction Analysis Theorem Portfolio test_discover_square test_no_goal test_non_inductive_false_goal test_tampered_base test_tampered_transition test_tampered_lift test_task_binding test_two_branches test_second_branch_invalidates test_nonlinear_map test_many_invariants test_witness_replay test_bound_unknown test_bad_dimensions test_sum_cubes test_sum_start test_sum_zero test_sum_tamper test_sum_generated test_box_subdivide test_box_negative test_box_wrong_witness test_box_fake_leaf test_box_unknown_at_depth_zero test_box_multivariate test_box_singleton test_box_reversed test_retrieve_multi_premise test_quantified_match test_record_tamper test_library_duplicate test_library_save_reload_cas test_application_replay test_cannot_remove_premise test_classical_not_intuitionistic test_extract test_exact_leaves_not_portable test_unknown_symbol_map test_search test_knowledge_leads_not_proof test_resume_logic test_dependency test_unknown_dependency_blocked test_cycle test_cap test_seal test_resealed_fake_status test_unknown_invariant_no_cert test_isolated_pilot test_library_import_binding test_active_and_maieutica test_frontier
+skills/arithmos-research/scripts/research500_test.py 15fa6af165c69d9ae4fa8bbfe32b5028382d84cb92a76eea94bd8d0a5f9bee6f
+imports ['aion', 'copy', 'discovery4', 'domains491', 'experiment500', 'fractions', 'hermes', 'hive500', 'invention500', 'json', 'knowledge500', 'learn500', 'pathlib', 'proofsearch', 'proofsearch_test', 'research49', 'search500', 'sqlite3', 'supervisor500', 'sys', 'tempfile', 'time', 'unittest']
+symbols chain row logic premise Hive Deep Invention Learning Knowledge Domains AlgebraAndEvolution setUp tearDown init add test_empty test_no_reset test_dedup test_dependency_forward test_dependency test_budget test_paused test_stale_parent test_aion_unchanged test_evidence_tamper test_interrupt test_parallel test_rebind test_harvest test_branch test_bridge_receipt test_logic_countermodel test_seed_actual_candidates test_global_worker_reservation_cap test_capacity_10000 test_chain test_policy_variants test_replay test_trace_tamper test_false_not_proved test_quantified test_compress test_repair test_antiunification test_equivalence test_nonequivalence test_theory test_abduction test_boolean test_cegis test_generalized_theorem test_invariant test_update test_policy_gradient test_predict test_active test_replay_cas test_no_synthetic_research_mix rec test_cas test_retrieval test_failed_scope test_literature_handoff result test_hensel test_singular_hensel test_primes test_elliptic test_singular_curve test_dirichlet test_additive test_group test_representation test_exact_sequence test_noncomplex test_persistence test_markov test_martingale test_gauge test_resolution test_resolution_leaf test_variational test_tamper test_not_exact_leaf test_finite_field test_reducible test_norm test_modular_discovery test_modular_identity test_modular_bad test_chow test_chern test_chern_nonintegral test_functor test_evolution test_tool_synthesis
+skills/arithmos-research/scripts/search500.py eeadb2637679f707722ec69a4afe8b8712f60bb3709ad2814844fd0d7f4d93b5
+imports ['aion', 'argparse', 'collections', 'hive500', 'json', 'math', 'pathlib', 'proofsearch', 'random', 'theorem49']
+symbols alpha_sub Search run active compress repair main __init__ live available novelty score bidirectional rollout next_node choose step explore ucb
+skills/arithmos-research/scripts/spectral493.py 6792964f7d695342aba705837a9e61ca29a081ba5c42cc84c9a21cbd21ae8930
+imports ['fractions', 'infinite492', 'logos', 'math', 'proofsearch']
+symbols need evalp spectral_data spectral_value ns_value inertia schur_count schur_value ns_ball_value dispatch search verify shift
+skills/arithmos-research/scripts/strategy491.py 8f0de37825fef7f09f5ee23b96f4e282a3d533102e2610c99f80cba3fdced489
+imports ['argparse', 'collections', 'evolution', 'fractions', 'intelligence45', 'json', 'pathlib', 'proofsearch', 'research49']
+symbols need text graph_parse deep_graph state_dir reviewed group_score calibration diagnose refine_ranking intervention portfolio main visit cost key prune tier
+skills/arithmos-research/scripts/supervisor500.py 0b78aed3cfd9073c24a0b671d50896c692496c04e5086b61da0b469ecebc8edf
+imports ['aion', 'argparse', 'collections', 'domains491', 'hive500', 'invention500', 'json', 'knowledge500', 'learn500', 'pathlib', 'proofsearch', 'research49', 'search500', 'strategy491', 'theorem49']
+symbols need capabilities branch seed_logic harvest context diagnose plan trial_report main make
+skills/arithmos-research/scripts/theorem49.py c0a6cbf1420b0e3a5466fcc9b215b9e881898e36b49cd1f6824b34ba4d5cc4b7
+imports ['collections', 'json', 'pathlib', 'proofsearch', 're']
+symbols need text pack validate library load save rule head label signature tokens bind match rename check_mapping candidates augmented verify_application search extract knowledge dedup merit
+skills/arithmos-research/scripts/theorem491.py 19b1d323445c8e9913e4477990d913c79ccb9f496ee04ee313f9236a4cb16d86
+imports ['collections', 'json', 'pathlib', 'proofsearch', 'theorem49']
+symbols need as_json prem_goals group_key chains search knowledge_graph push missing score
