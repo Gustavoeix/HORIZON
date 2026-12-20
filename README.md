@@ -1,5 +1,7 @@
 # NOUS 1.0 — Adaptive Mathematical Intelligence
 
+[Checkpoints de 100 e 200 artigos e resultados do terceiro ciclo](checkpoints/README.md). Em uma memória vazia, NOUS INIT carrega a versão de 200 artigos.
+
 *Learning how to reason, not merely what to know.*
 
 Harness nativo para Codex e ChatGPT. O hospedeiro conduz a investigação, traduz problemas em dados, decide sobre ferramentas e revisa a conclusão. Python executa buscas, treina uma política e verifica certificados localmente. Não há servidor, cliente de inferência ou alteração de pesos do GPT.

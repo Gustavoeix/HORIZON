@@ -1,0 +1,58 @@
+{
+  "after": {
+    "lean": {
+      "baseline": 73,
+      "correct": 77,
+      "total": 198
+    },
+    "tex": {
+      "baseline": 1479,
+      "correct": 1808,
+      "total": 6585
+    }
+  },
+  "before": {
+    "lean": {
+      "baseline": 73,
+      "correct": 79,
+      "total": 198
+    },
+    "tex": {
+      "baseline": 1479,
+      "correct": 1868,
+      "total": 6585
+    }
+  },
+  "blocks": 20972,
+  "edges": 38712,
+  "heldout": [
+    "007",
+    "018",
+    "056",
+    "083",
+    "094",
+    "095",
+    "134",
+    "175",
+    "176",
+    "187",
+    "223",
+    "263",
+    "267",
+    "318",
+    "328",
+    "334",
+    "347",
+    "348",
+    "360",
+    "365"
+  ],
+  "new": 6527,
+  "status": {
+    "motifs": 2372,
+    "papers": 200,
+    "revision": "25d68c071b4859f800ddbe07a3d51f37830104d2",
+    "traces": 9924,
+    "weights": 33948
+  }
+}

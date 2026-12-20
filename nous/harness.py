@@ -27,6 +27,9 @@ def dispatch(mem, command, data, mission):
     if command == "NOUS INIT":
         if d.get("agents", 0) and d.get("authorized_agents") != d["agents"]:
             raise PermissionError("explicit count")
+        from .checkpoint import restore
+        if d.get("checkpoint", True):
+            restore(mem, d.get("papers", 200))
         return runtime.execute(mission, "main", "init", d)
     if command == "NOUS PERSISTENCE RESUME":
         out = dict(last=mem.get("last"), learning=status(mem))
@@ -34,6 +37,15 @@ def dispatch(mem, command, data, mission):
             out["mission"] = runtime.execute(mission, "main", "resume")
         return out
     if command == "NOUS RESEARCH":
+        if "structural" in d:
+            from .structural import plan
+            request = d["structural"]
+            model = mem.get("phase2_model")
+            if not model:
+                raise ValueError("structural checkpoint required")
+            if len(request["context"]) < 2 or request["language"] not in model[1]:
+                raise ValueError("provide two actions and a known language")
+            return {"suggestions": plan(model, request["language"], request["context"])}
         if "mission" in d:
             from .synergia import coordinate
 
@@ -92,6 +104,8 @@ def dispatch(mem, command, data, mission):
         return r
     if command == "NOUS LEARNING STATUS":
         out = status(mem)
+        if mem.get("structural_status"):
+            out["structural"] = mem.get("structural_status")
         if "chunk" in d:
             if d.get("authorization") != command or d["chunk"] not in {
                 h for hs in out["chunks"].values() for h in hs
