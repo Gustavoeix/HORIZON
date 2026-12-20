@@ -1,0 +1,710 @@
+{
+  "before": {
+    "solve_rate": {
+      "no_policy": 1.0,
+      "D": 1.0,
+      "no_macros": 1.0,
+      "no_normalization": 0.3333333333333333,
+      "forward_only": 0.3333333333333333,
+      "C": 1.0
+    },
+    "rows": [
+      {
+        "case": "b1e752c7dd2859671748afeda17f6f2c7d42fc2c430628a43480d603a3dae864",
+        "arm": "A",
+        "status": "missing"
+      },
+      {
+        "case": "b1e752c7dd2859671748afeda17f6f2c7d42fc2c430628a43480d603a3dae864",
+        "arm": "B",
+        "status": "missing"
+      },
+      {
+        "case": "b1e752c7dd2859671748afeda17f6f2c7d42fc2c430628a43480d603a3dae864",
+        "arm": "C",
+        "status": "proved",
+        "valid": true,
+        "solved": true,
+        "expanded": 51,
+        "tokens": null,
+        "intermediate_steps": 41,
+        "transferred": false,
+        "composition": 1,
+        "invariant": null,
+        "unseen_pairs": 4
+      },
+      {
+        "case": "b1e752c7dd2859671748afeda17f6f2c7d42fc2c430628a43480d603a3dae864",
+        "arm": "D",
+        "status": "proved",
+        "valid": true,
+        "solved": true,
+        "expanded": 51,
+        "tokens": null,
+        "intermediate_steps": 41,
+        "transferred": false,
+        "composition": 1,
+        "invariant": null,
+        "unseen_pairs": 4
+      },
+      {
+        "case": "b1e752c7dd2859671748afeda17f6f2c7d42fc2c430628a43480d603a3dae864",
+        "arm": "no_policy",
+        "status": "proved",
+        "valid": true,
+        "solved": true,
+        "expanded": 51,
+        "tokens": null,
+        "intermediate_steps": 41,
+        "transferred": false,
+        "composition": 1,
+        "invariant": null,
+        "unseen_pairs": 4
+      },
+      {
+        "case": "b1e752c7dd2859671748afeda17f6f2c7d42fc2c430628a43480d603a3dae864",
+        "arm": "no_macros",
+        "status": "proved",
+        "valid": true,
+        "solved": true,
+        "expanded": 51,
+        "tokens": null,
+        "intermediate_steps": 41,
+        "transferred": false,
+        "composition": 1,
+        "invariant": null,
+        "unseen_pairs": 4
+      },
+      {
+        "case": "b1e752c7dd2859671748afeda17f6f2c7d42fc2c430628a43480d603a3dae864",
+        "arm": "forward_only",
+        "status": "open",
+        "valid": false,
+        "solved": false,
+        "expanded": 120,
+        "tokens": null,
+        "intermediate_steps": null,
+        "transferred": false,
+        "composition": null,
+        "invariant": null,
+        "unseen_pairs": null
+      },
+      {
+        "case": "b1e752c7dd2859671748afeda17f6f2c7d42fc2c430628a43480d603a3dae864",
+        "arm": "no_normalization",
+        "status": "open",
+        "valid": false,
+        "solved": false,
+        "expanded": 120,
+        "tokens": null,
+        "intermediate_steps": null,
+        "transferred": false,
+        "composition": null,
+        "invariant": null,
+        "unseen_pairs": null
+      },
+      {
+        "case": "6688d183f0e94947195af0fba01d96816f001a9d14b600a1fa599fd3f74c5859",
+        "arm": "A",
+        "status": "missing"
+      },
+      {
+        "case": "6688d183f0e94947195af0fba01d96816f001a9d14b600a1fa599fd3f74c5859",
+        "arm": "B",
+        "status": "missing"
+      },
+      {
+        "case": "6688d183f0e94947195af0fba01d96816f001a9d14b600a1fa599fd3f74c5859",
+        "arm": "C",
+        "status": "proved",
+        "valid": true,
+        "solved": true,
+        "expanded": 60,
+        "tokens": null,
+        "intermediate_steps": 50,
+        "transferred": false,
+        "composition": 1,
+        "invariant": null,
+        "unseen_pairs": 7
+      },
+      {
+        "case": "6688d183f0e94947195af0fba01d96816f001a9d14b600a1fa599fd3f74c5859",
+        "arm": "D",
+        "status": "proved",
+        "valid": true,
+        "solved": true,
+        "expanded": 60,
+        "tokens": null,
+        "intermediate_steps": 50,
+        "transferred": false,
+        "composition": 1,
+        "invariant": null,
+        "unseen_pairs": 7
+      },
+      {
+        "case": "6688d183f0e94947195af0fba01d96816f001a9d14b600a1fa599fd3f74c5859",
+        "arm": "no_policy",
+        "status": "proved",
+        "valid": true,
+        "solved": true,
+        "expanded": 60,
+        "tokens": null,
+        "intermediate_steps": 50,
+        "transferred": false,
+        "composition": 1,
+        "invariant": null,
+        "unseen_pairs": 7
+      },
+      {
+        "case": "6688d183f0e94947195af0fba01d96816f001a9d14b600a1fa599fd3f74c5859",
+        "arm": "no_macros",
+        "status": "proved",
+        "valid": true,
+        "solved": true,
+        "expanded": 60,
+        "tokens": null,
+        "intermediate_steps": 50,
+        "transferred": false,
+        "composition": 1,
+        "invariant": null,
+        "unseen_pairs": 7
+      },
+      {
+        "case": "6688d183f0e94947195af0fba01d96816f001a9d14b600a1fa599fd3f74c5859",
+        "arm": "forward_only",
+        "status": "open",
+        "valid": false,
+        "solved": false,
+        "expanded": 120,
+        "tokens": null,
+        "intermediate_steps": null,
+        "transferred": false,
+        "composition": null,
+        "invariant": null,
+        "unseen_pairs": null
+      },
+      {
+        "case": "6688d183f0e94947195af0fba01d96816f001a9d14b600a1fa599fd3f74c5859",
+        "arm": "no_normalization",
+        "status": "open",
+        "valid": false,
+        "solved": false,
+        "expanded": 120,
+        "tokens": null,
+        "intermediate_steps": null,
+        "transferred": false,
+        "composition": null,
+        "invariant": null,
+        "unseen_pairs": null
+      },
+      {
+        "case": "441a5c22c4a40f34082084419ff02dcd14f6c34b0b5a7ace2d6e0ad3df17d326",
+        "arm": "A",
+        "status": "missing"
+      },
+      {
+        "case": "441a5c22c4a40f34082084419ff02dcd14f6c34b0b5a7ace2d6e0ad3df17d326",
+        "arm": "B",
+        "status": "missing"
+      },
+      {
+        "case": "441a5c22c4a40f34082084419ff02dcd14f6c34b0b5a7ace2d6e0ad3df17d326",
+        "arm": "C",
+        "status": "refuted",
+        "valid": false,
+        "solved": true,
+        "expanded": 0,
+        "tokens": null,
+        "intermediate_steps": null,
+        "transferred": false,
+        "composition": null,
+        "invariant": "order",
+        "unseen_pairs": null
+      },
+      {
+        "case": "441a5c22c4a40f34082084419ff02dcd14f6c34b0b5a7ace2d6e0ad3df17d326",
+        "arm": "D",
+        "status": "refuted",
+        "valid": false,
+        "solved": true,
+        "expanded": 0,
+        "tokens": null,
+        "intermediate_steps": null,
+        "transferred": false,
+        "composition": null,
+        "invariant": "order",
+        "unseen_pairs": null
+      },
+      {
+        "case": "441a5c22c4a40f34082084419ff02dcd14f6c34b0b5a7ace2d6e0ad3df17d326",
+        "arm": "no_policy",
+        "status": "refuted",
+        "valid": false,
+        "solved": true,
+        "expanded": 0,
+        "tokens": null,
+        "intermediate_steps": null,
+        "transferred": false,
+        "composition": null,
+        "invariant": "order",
+        "unseen_pairs": null
+      },
+      {
+        "case": "441a5c22c4a40f34082084419ff02dcd14f6c34b0b5a7ace2d6e0ad3df17d326",
+        "arm": "no_macros",
+        "status": "refuted",
+        "valid": false,
+        "solved": true,
+        "expanded": 0,
+        "tokens": null,
+        "intermediate_steps": null,
+        "transferred": false,
+        "composition": null,
+        "invariant": "order",
+        "unseen_pairs": null
+      },
+      {
+        "case": "441a5c22c4a40f34082084419ff02dcd14f6c34b0b5a7ace2d6e0ad3df17d326",
+        "arm": "forward_only",
+        "status": "refuted",
+        "valid": false,
+        "solved": true,
+        "expanded": 0,
+        "tokens": null,
+        "intermediate_steps": null,
+        "transferred": false,
+        "composition": null,
+        "invariant": "order",
+        "unseen_pairs": null
+      },
+      {
+        "case": "441a5c22c4a40f34082084419ff02dcd14f6c34b0b5a7ace2d6e0ad3df17d326",
+        "arm": "no_normalization",
+        "status": "refuted",
+        "valid": false,
+        "solved": true,
+        "expanded": 0,
+        "tokens": null,
+        "intermediate_steps": null,
+        "transferred": false,
+        "composition": null,
+        "invariant": "order",
+        "unseen_pairs": null
+      }
+    ],
+    "proof_rate": {
+      "no_policy": 0.6666666666666666,
+      "D": 0.6666666666666666,
+      "no_macros": 0.6666666666666666,
+      "no_normalization": 0.0,
+      "forward_only": 0.0,
+      "C": 0.6666666666666666
+    },
+    "model": "dee36ace772e1ed71145ee73f01e32ff75f471341ab8aa67fb7efebb93796fe5",
+    "budget": 120
+  },
+  "after": {
+    "solve_rate": {
+      "no_policy": 1.0,
+      "D": 1.0,
+      "no_macros": 1.0,
+      "no_normalization": 0.3333333333333333,
+      "forward_only": 0.3333333333333333,
+      "C": 1.0
+    },
+    "rows": [
+      {
+        "case": "b1e752c7dd2859671748afeda17f6f2c7d42fc2c430628a43480d603a3dae864",
+        "arm": "A",
+        "status": "missing"
+      },
+      {
+        "case": "b1e752c7dd2859671748afeda17f6f2c7d42fc2c430628a43480d603a3dae864",
+        "arm": "B",
+        "status": "missing"
+      },
+      {
+        "case": "b1e752c7dd2859671748afeda17f6f2c7d42fc2c430628a43480d603a3dae864",
+        "arm": "C",
+        "status": "proved",
+        "valid": true,
+        "solved": true,
+        "expanded": 51,
+        "tokens": null,
+        "intermediate_steps": 41,
+        "transferred": false,
+        "composition": 1,
+        "invariant": null,
+        "unseen_pairs": 4
+      },
+      {
+        "case": "b1e752c7dd2859671748afeda17f6f2c7d42fc2c430628a43480d603a3dae864",
+        "arm": "D",
+        "status": "proved",
+        "valid": true,
+        "solved": true,
+        "expanded": 51,
+        "tokens": null,
+        "intermediate_steps": 41,
+        "transferred": false,
+        "composition": 1,
+        "invariant": null,
+        "unseen_pairs": 4
+      },
+      {
+        "case": "b1e752c7dd2859671748afeda17f6f2c7d42fc2c430628a43480d603a3dae864",
+        "arm": "no_policy",
+        "status": "proved",
+        "valid": true,
+        "solved": true,
+        "expanded": 51,
+        "tokens": null,
+        "intermediate_steps": 41,
+        "transferred": false,
+        "composition": 1,
+        "invariant": null,
+        "unseen_pairs": 4
+      },
+      {
+        "case": "b1e752c7dd2859671748afeda17f6f2c7d42fc2c430628a43480d603a3dae864",
+        "arm": "no_macros",
+        "status": "proved",
+        "valid": true,
+        "solved": true,
+        "expanded": 51,
+        "tokens": null,
+        "intermediate_steps": 41,
+        "transferred": false,
+        "composition": 1,
+        "invariant": null,
+        "unseen_pairs": 4
+      },
+      {
+        "case": "b1e752c7dd2859671748afeda17f6f2c7d42fc2c430628a43480d603a3dae864",
+        "arm": "forward_only",
+        "status": "open",
+        "valid": false,
+        "solved": false,
+        "expanded": 120,
+        "tokens": null,
+        "intermediate_steps": null,
+        "transferred": false,
+        "composition": null,
+        "invariant": null,
+        "unseen_pairs": null
+      },
+      {
+        "case": "b1e752c7dd2859671748afeda17f6f2c7d42fc2c430628a43480d603a3dae864",
+        "arm": "no_normalization",
+        "status": "open",
+        "valid": false,
+        "solved": false,
+        "expanded": 120,
+        "tokens": null,
+        "intermediate_steps": null,
+        "transferred": false,
+        "composition": null,
+        "invariant": null,
+        "unseen_pairs": null
+      },
+      {
+        "case": "6688d183f0e94947195af0fba01d96816f001a9d14b600a1fa599fd3f74c5859",
+        "arm": "A",
+        "status": "missing"
+      },
+      {
+        "case": "6688d183f0e94947195af0fba01d96816f001a9d14b600a1fa599fd3f74c5859",
+        "arm": "B",
+        "status": "missing"
+      },
+      {
+        "case": "6688d183f0e94947195af0fba01d96816f001a9d14b600a1fa599fd3f74c5859",
+        "arm": "C",
+        "status": "proved",
+        "valid": true,
+        "solved": true,
+        "expanded": 60,
+        "tokens": null,
+        "intermediate_steps": 50,
+        "transferred": false,
+        "composition": 1,
+        "invariant": null,
+        "unseen_pairs": 7
+      },
+      {
+        "case": "6688d183f0e94947195af0fba01d96816f001a9d14b600a1fa599fd3f74c5859",
+        "arm": "D",
+        "status": "proved",
+        "valid": true,
+        "solved": true,
+        "expanded": 60,
+        "tokens": null,
+        "intermediate_steps": 50,
+        "transferred": false,
+        "composition": 1,
+        "invariant": null,
+        "unseen_pairs": 7
+      },
+      {
+        "case": "6688d183f0e94947195af0fba01d96816f001a9d14b600a1fa599fd3f74c5859",
+        "arm": "no_policy",
+        "status": "proved",
+        "valid": true,
+        "solved": true,
+        "expanded": 60,
+        "tokens": null,
+        "intermediate_steps": 50,
+        "transferred": false,
+        "composition": 1,
+        "invariant": null,
+        "unseen_pairs": 7
+      },
+      {
+        "case": "6688d183f0e94947195af0fba01d96816f001a9d14b600a1fa599fd3f74c5859",
+        "arm": "no_macros",
+        "status": "proved",
+        "valid": true,
+        "solved": true,
+        "expanded": 60,
+        "tokens": null,
+        "intermediate_steps": 50,
+        "transferred": false,
+        "composition": 1,
+        "invariant": null,
+        "unseen_pairs": 7
+      },
+      {
+        "case": "6688d183f0e94947195af0fba01d96816f001a9d14b600a1fa599fd3f74c5859",
+        "arm": "forward_only",
+        "status": "open",
+        "valid": false,
+        "solved": false,
+        "expanded": 120,
+        "tokens": null,
+        "intermediate_steps": null,
+        "transferred": false,
+        "composition": null,
+        "invariant": null,
+        "unseen_pairs": null
+      },
+      {
+        "case": "6688d183f0e94947195af0fba01d96816f001a9d14b600a1fa599fd3f74c5859",
+        "arm": "no_normalization",
+        "status": "open",
+        "valid": false,
+        "solved": false,
+        "expanded": 120,
+        "tokens": null,
+        "intermediate_steps": null,
+        "transferred": false,
+        "composition": null,
+        "invariant": null,
+        "unseen_pairs": null
+      },
+      {
+        "case": "441a5c22c4a40f34082084419ff02dcd14f6c34b0b5a7ace2d6e0ad3df17d326",
+        "arm": "A",
+        "status": "missing"
+      },
+      {
+        "case": "441a5c22c4a40f34082084419ff02dcd14f6c34b0b5a7ace2d6e0ad3df17d326",
+        "arm": "B",
+        "status": "missing"
+      },
+      {
+        "case": "441a5c22c4a40f34082084419ff02dcd14f6c34b0b5a7ace2d6e0ad3df17d326",
+        "arm": "C",
+        "status": "refuted",
+        "valid": false,
+        "solved": true,
+        "expanded": 0,
+        "tokens": null,
+        "intermediate_steps": null,
+        "transferred": false,
+        "composition": null,
+        "invariant": "order",
+        "unseen_pairs": null
+      },
+      {
+        "case": "441a5c22c4a40f34082084419ff02dcd14f6c34b0b5a7ace2d6e0ad3df17d326",
+        "arm": "D",
+        "status": "refuted",
+        "valid": false,
+        "solved": true,
+        "expanded": 0,
+        "tokens": null,
+        "intermediate_steps": null,
+        "transferred": false,
+        "composition": null,
+        "invariant": "order",
+        "unseen_pairs": null
+      },
+      {
+        "case": "441a5c22c4a40f34082084419ff02dcd14f6c34b0b5a7ace2d6e0ad3df17d326",
+        "arm": "no_policy",
+        "status": "refuted",
+        "valid": false,
+        "solved": true,
+        "expanded": 0,
+        "tokens": null,
+        "intermediate_steps": null,
+        "transferred": false,
+        "composition": null,
+        "invariant": "order",
+        "unseen_pairs": null
+      },
+      {
+        "case": "441a5c22c4a40f34082084419ff02dcd14f6c34b0b5a7ace2d6e0ad3df17d326",
+        "arm": "no_macros",
+        "status": "refuted",
+        "valid": false,
+        "solved": true,
+        "expanded": 0,
+        "tokens": null,
+        "intermediate_steps": null,
+        "transferred": false,
+        "composition": null,
+        "invariant": "order",
+        "unseen_pairs": null
+      },
+      {
+        "case": "441a5c22c4a40f34082084419ff02dcd14f6c34b0b5a7ace2d6e0ad3df17d326",
+        "arm": "forward_only",
+        "status": "refuted",
+        "valid": false,
+        "solved": true,
+        "expanded": 0,
+        "tokens": null,
+        "intermediate_steps": null,
+        "transferred": false,
+        "composition": null,
+        "invariant": "order",
+        "unseen_pairs": null
+      },
+      {
+        "case": "441a5c22c4a40f34082084419ff02dcd14f6c34b0b5a7ace2d6e0ad3df17d326",
+        "arm": "no_normalization",
+        "status": "refuted",
+        "valid": false,
+        "solved": true,
+        "expanded": 0,
+        "tokens": null,
+        "intermediate_steps": null,
+        "transferred": false,
+        "composition": null,
+        "invariant": "order",
+        "unseen_pairs": null
+      }
+    ],
+    "proof_rate": {
+      "no_policy": 0.6666666666666666,
+      "D": 0.6666666666666666,
+      "no_macros": 0.6666666666666666,
+      "no_normalization": 0.0,
+      "forward_only": 0.0,
+      "C": 0.6666666666666666
+    },
+    "model": "31cfc7170bb81de218a7e33616e32e57398b6c81496809db529e1cdef7f72d56",
+    "budget": 120,
+    "change": {
+      "gained": [],
+      "lost": [],
+      "expansion_delta": {
+        "b1e752c7dd2859671748afeda17f6f2c7d42fc2c430628a43480d603a3dae864": 0,
+        "6688d183f0e94947195af0fba01d96816f001a9d14b600a1fa599fd3f74c5859": 0,
+        "441a5c22c4a40f34082084419ff02dcd14f6c34b0b5a7ace2d6e0ad3df17d326": 0
+      }
+    }
+  },
+  "operators": {
+    "domains": {
+      "words": "assoc left right",
+      "sum": "assoc left right swap",
+      "product": "assoc left right swap",
+      "union": "assoc left right swap idem",
+      "max": "assoc left right swap idem"
+    },
+    "active": {
+      "macro-248f21c20985ac5a34b3": {
+        "pattern": [
+          [
+            "e",
+            "?0"
+          ],
+          "e"
+        ],
+        "requires": [
+          "left",
+          "right"
+        ],
+        "result": "?0",
+        "source": "sum",
+        "trace": [
+          [
+            "right",
+            []
+          ],
+          [
+            "left",
+            []
+          ]
+        ]
+      },
+      "macro-31a91674b0906c050aa9": {
+        "pattern": [
+          [
+            "?0",
+            "?0"
+          ],
+          "?0"
+        ],
+        "requires": [
+          "idem"
+        ],
+        "result": "?0",
+        "source": "union",
+        "trace": [
+          [
+            "idem",
+            [
+              0
+            ]
+          ],
+          [
+            "idem",
+            []
+          ]
+        ]
+      }
+    },
+    "candidates": {}
+  },
+  "diagnostics": {
+    "events": {
+      "benchmark": 2,
+      "evolution": 2,
+      "experience": 15,
+      "meta": 2,
+      "policy_guard": 2,
+      "research": 1,
+      "rollout": 2,
+      "training": 2
+    },
+    "theta": 46,
+    "fingerprint": "3e9401f969553fe755b236c2194ac56e7a054a7c866d6374f01391845ad1fe5c",
+    "versions": 2,
+    "tokens": null,
+    "cache": {
+      "hits": 1110,
+      "misses": 660,
+      "maxsize": 4096,
+      "currsize": 660
+    },
+    "learning": {
+      "status": "idle",
+      "cursor": 0,
+      "total": 0,
+      "chunks": {}
+    }
+  }
+}

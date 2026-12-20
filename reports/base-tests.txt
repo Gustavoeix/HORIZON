@@ -1,0 +1,52 @@
+test_every_disjoint_path_family_on_four_labeled_vertices (test_glue_oracle.Exhaustive.test_every_disjoint_path_family_on_four_labeled_vertices) ... ok
+test_illegal_cut_has_right_edges_but_is_not_a_gluing (test_glue_oracle.Exhaustive.test_illegal_cut_has_right_edges_but_is_not_a_gluing) ... ok
+test_touching_interior_cannot_be_a_single_path (test_glue_oracle.Exhaustive.test_touching_interior_cannot_be_a_single_path) ... ok
+test_budget (test_harness.Regression.test_budget) ... ok
+test_commands (test_harness.Regression.test_commands) ... ok
+test_concurrency (test_harness.Regression.test_concurrency) ... ok
+test_crash (test_harness.Regression.test_crash) ... ok
+test_duplicates (test_harness.Regression.test_duplicates) ... ok
+test_evolution (test_harness.Regression.test_evolution) ... ok
+test_host_contract (test_harness.Regression.test_host_contract) ... ok
+test_invalidate (test_harness.Regression.test_invalidate) ... ok
+test_lifecycle_contract (test_harness.Regression.test_lifecycle_contract) ... ok
+test_limits (test_harness.Regression.test_limits) ... ok
+test_migration (test_harness.Regression.test_migration) ... ok
+test_pilots (test_harness.Regression.test_pilots) ... ok
+test_policy_roundtrip (test_harness.Regression.test_policy_roundtrip) ... ok
+test_replay (test_harness.Regression.test_replay) ... ok
+test_snapshot (test_harness.Regression.test_snapshot) ... ok
+test_tamper (test_harness.Regression.test_tamper) ... ok
+test_zero (test_harness.Regression.test_zero) ... ok
+test_closure_vs_intersection_all_small_rank_relations (test_induction.InductionTests.test_closure_vs_intersection_all_small_rank_relations) ... ok
+test_conflicting_descent (test_induction.InductionTests.test_conflicting_descent) ... ok
+test_fixed_sample (test_induction.InductionTests.test_fixed_sample) ... ok
+test_no_escape_and_invalid (test_induction.InductionTests.test_no_escape_and_invalid) ... ok
+test_and_join_and_independent_certificate_replay (test_outline.OutlineTests.test_and_join_and_independent_certificate_replay) ... ok
+test_case_exhaustiveness_and_no_cross_branch_leakage (test_outline.OutlineTests.test_case_exhaustiveness_and_no_cross_branch_leakage) ... ok
+test_erdos_local_certificate_never_generalizes (test_outline.OutlineTests.test_erdos_local_certificate_never_generalizes) ... ok
+test_retracted_path_leaves_alternate (test_outline.OutlineTests.test_retracted_path_leaves_alternate) ... ok
+test_scope_changes_and_invalidation (test_outline.OutlineTests.test_scope_changes_and_invalidation) ... ok
+test_wrong_variable_cycle_and_unreviewed_lead_leave_gap (test_outline.OutlineTests.test_wrong_variable_cycle_and_unreviewed_lead_leave_gap) ... ok
+test_preserves_gate (test_plan_operator.PlanOperatorTest.test_preserves_gate) ... ok
+test_quarantine_and_ambiguous (test_plan_operator.PlanOperatorTest.test_quarantine_and_ambiguous) ... ok
+test_replaced_statement_even_rebound (test_plan_operator.PlanOperatorTest.test_replaced_statement_even_rebound) ... ok
+test_stale_export (test_plan_operator.PlanOperatorTest.test_stale_export) ... ok
+test_invalid_edge_partition_and_strict_descent (test_reserve_oracle.ReserveOracleTests.test_invalid_edge_partition_and_strict_descent) ... ok
+test_joint_family_exact_rational_oracle (test_reserve_oracle.ReserveOracleTests.test_joint_family_exact_rational_oracle) ... ok
+test_scope_and_exact_witness (test_reserve_oracle.ReserveOracleTests.test_scope_and_exact_witness) ... ok
+test_zero_coefficient_conflict_and_isolates (test_reserve_oracle.ReserveOracleTests.test_zero_coefficient_conflict_and_isolates) ... ok
+test_bounded_with_no_alternative_and_no_duplicate_credit (test_strategy.StrategyTests.test_bounded_with_no_alternative_and_no_duplicate_credit) ... ok
+test_budget_pending_stale_and_branch_order (test_strategy.StrategyTests.test_budget_pending_stale_and_branch_order) ... ok
+test_exact_cp218_cases_switch_but_never_close (test_strategy.StrategyTests.test_exact_cp218_cases_switch_but_never_close) ... ok
+test_gap_advance_requires_audited_exact_scope_and_reopens_after_review (test_strategy.StrategyTests.test_gap_advance_requires_audited_exact_scope_and_reopens_after_review) ... ok
+test_original_router_unchanged (test_strategy.StrategyTests.test_original_router_unchanged) ... ok
+test_scoped_refutation_does_not_terminate_other_route (test_strategy.StrategyTests.test_scoped_refutation_does_not_terminate_other_route) ... ok
+test_no_relief_no_budget_no_draft_pass (test_tractability.GateTests.test_no_relief_no_budget_no_draft_pass) ... ok
+test_requires_approved_review_no_bypass (test_tractability.GateTests.test_requires_approved_review_no_bypass) ... ok
+test_stale_or_bigger_budget_rejected (test_tractability.GateTests.test_stale_or_bigger_budget_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 47 tests in 10.324s
+
+OK

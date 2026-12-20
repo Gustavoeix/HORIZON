@@ -1,0 +1,11 @@
+{
+ "synthetic":true,
+ "curriculum":[
+  {"domain":"sum","lhs":[["e","x"],"e"],"rhs":"x","family":"two_units"},
+  {"domain":"union","lhs":[["z","z"],"z"],"rhs":"z","family":"triple"}
+ ],
+ "validation":[
+  {"domain":"words","lhs":[["e",["a","b"]],"e"],"rhs":["a","b"],"family":"unit_block"},
+  {"domain":"max","lhs":[["t","t"],"t"],"rhs":"t","family":"max_triple"}
+ ]
+}

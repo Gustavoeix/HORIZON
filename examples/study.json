@@ -1,0 +1,9 @@
+{
+ "tasks":[
+  {"id":"dilworth","level":"intermediate","family":"poset_decomposition","statement":"Prove that the minimum number of chains partitioning a finite poset equals its maximum antichain size. Do not assume Dilworth's theorem."},
+  {"id":"schur","level":"advanced","family":"matrix_majorization","statement":"Prove that a decreasing real vector occurs as the diagonal of a real symmetric matrix with prescribed decreasing spectrum exactly when its partial sums are dominated by those of the spectrum with equality for the full sum. Do not assume Schur-Horn."},
+  {"id":"perfect","level":"advanced","family":"graph_matching","statement":"Prove the perfect matching criterion for finite simple graphs: deletion of every vertex subset S leaves at most |S| odd components. Prove both directions without assuming Tutte's theorem."}
+ ],
+ "results":{},
+ "training_families":[]
+}

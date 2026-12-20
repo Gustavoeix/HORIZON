@@ -1,0 +1,8 @@
+{
+  "budget": 120,
+  "cases": [
+    {"family":"shuffled_blocks","domain":"sum","lhs":[[["g","c"],["d","a"]],[["f","b"],["h","e1"]]],"rhs":[["a",["b","c"]],["d",["e1",["f",["g","h"]]]]]},
+    {"family":"overlapping_joins","domain":"union","lhs":[[["c","a"],["d","b"]],[["a","b"],["c","d"]]],"rhs":[["b","a"],["d","c"]]},
+    {"family":"order_obstruction","domain":"words","lhs":[["u",["v","w"]],["v","u"]],"rhs":["u",["v",["v",["w","u"]]]]}
+  ]
+}
