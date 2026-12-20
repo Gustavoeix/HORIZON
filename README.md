@@ -1,5 +1,7 @@
 # NOUS 1.0 — Adaptive Mathematical Intelligence
 
+[Deep Semantic Learning — catálogo, políticas e fila experimental](deep/README.md)
+
 [Aprendizagem semântica experimental e checkpoints](semantic/README.md)
 [Checkpoints de 100, 200 e 756 artigos e resultados](checkpoints/README.md). Em uma memória vazia, NOUS INIT carrega a versão de 756 artigos.
 

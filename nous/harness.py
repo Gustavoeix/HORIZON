@@ -37,6 +37,9 @@ def dispatch(mem, command, data, mission):
             out["mission"] = runtime.execute(mission, "main", "resume")
         return out
     if command == "NOUS RESEARCH":
+        if "deep_semantic" in d:
+            from .deep import plan
+            return plan(d["deep_semantic"])
         if "experimental_semantic" in d:
             from .semantic import dispatch_experimental
             return dispatch_experimental(d["experimental_semantic"])
