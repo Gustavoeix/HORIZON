@@ -29,7 +29,7 @@ def dispatch(mem, command, data, mission):
             raise PermissionError("explicit count")
         from .checkpoint import restore
         if d.get("checkpoint", True):
-            restore(mem, d.get("papers", 200))
+            restore(mem, d.get("papers", 756))
         return runtime.execute(mission, "main", "init", d)
     if command == "NOUS PERSISTENCE RESUME":
         out = dict(last=mem.get("last"), learning=status(mem))

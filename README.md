@@ -1,6 +1,6 @@
 # NOUS 1.0 — Adaptive Mathematical Intelligence
 
-[Checkpoints de 100 e 200 artigos e resultados do terceiro ciclo](checkpoints/README.md). Em uma memória vazia, NOUS INIT carrega a versão de 200 artigos.
+[Checkpoints de 100, 200 e 756 artigos e resultados](checkpoints/README.md). Em uma memória vazia, NOUS INIT carrega a versão de 756 artigos.
 
 *Learning how to reason, not merely what to know.*
 

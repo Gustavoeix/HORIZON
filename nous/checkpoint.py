@@ -5,10 +5,10 @@ import json
 from pathlib import Path
 
 
-def restore(mem, count=200):
+def restore(mem, count=756):
     if mem.db.execute("SELECT 1 FROM state LIMIT 1").fetchone() or mem.counts():
         return False
-    if count not in (100, 200):
+    if count not in (100, 200, 756):
         raise ValueError("Unknown checkpoint")
     path = Path(__file__).resolve().parents[1] / "checkpoints" / f"{count}.json.gz"
     raw = path.read_bytes()
