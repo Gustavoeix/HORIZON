@@ -246,7 +246,9 @@ def plan(mem, d):
         if key not in ids:
             i = len(nodes)
             ids[key] = i
-            status = "given" if x in c else "open"
+            # Given nodes bypass expansion, so check the context before closing.
+            given = x in c and not types(c)["conflicts"]
+            status = "given" if given else "open"
             nodes.append(dict(goal=x, context=c, status=status, routes=[]))
             if status == "open":
                 pending.append((i, previous))
@@ -406,6 +408,8 @@ def discover(mem, request):
             mem.get("ops", {}),
             mem.get("theta", {}),
             mem.get("structural_status"),
+            # Bind the plan to the weights used before any online update.
+            mem.get("discovery_policy", {}) if "goal" in d else None,
         ]
     )
     key = "1.0.0:discovery:" + fingerprint
