@@ -1,0 +1,20 @@
+{
+  "revision": "25d68c071b4859f800ddbe07a3d51f37830104d2",
+  "inventory_sha256": "70c7da5635aec946ef771ab96caa401dcfc3e84cdf1e263cb42eff611382e237",
+  "structural": 24749,
+  "matched": 24749,
+  "source_files": 5123,
+  "papers": 756,
+  "missing_files": 0,
+  "kinds": {
+    "theorem": 755,
+    "proof": 20713,
+    "lemma": 2710,
+    "def": 78,
+    "instance": 8,
+    "abbrev": 2,
+    "paragraph": 483
+  },
+  "with_references": 19242,
+  "unmatched_papers": []
+}

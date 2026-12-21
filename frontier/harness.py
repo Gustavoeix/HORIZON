@@ -43,6 +43,9 @@ def compact(result, full):
 def invoke(command, data=None, root=".frontier"):
     d = dict(data or {})
     cmd = command.upper().removeprefix("FRONTIER ").removeprefix("NOUS ")
+    if cmd in {"DRC","GRID","SPECIALIZE THEORY","THEORY", "CHECK THEORY", "ADMIT THEORY", "RESTORE THEORY", "LIBRARY"}:
+        from .theory import dispatch
+        return dispatch(cmd, d, root)
     if cmd == "MIGRATE":
         from .migration import migrate
 
@@ -453,8 +456,8 @@ def invoke(command, data=None, root=".frontier"):
         if integrity() != expected:
             raise ValueError("source digest mismatch")
         return dict(
-            frontier="3.7.0-rc.1",
-            logos="1.8",
+            frontier="4.0.0-rc.1",
+            logos="2.0", episteme="1.0",
             backends=capabilities(),
             sources=len(expected),
         )
