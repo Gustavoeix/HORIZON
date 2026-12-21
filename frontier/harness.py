@@ -43,7 +43,7 @@ def compact(result, full):
 def invoke(command, data=None, root=".frontier"):
     d = dict(data or {})
     cmd = command.upper().removeprefix("FRONTIER ").removeprefix("NOUS ")
-    if cmd in {"DRC","GRID","SPECIALIZE THEORY","THEORY", "CHECK THEORY", "ADMIT THEORY", "RESTORE THEORY", "LIBRARY"}:
+    if cmd in {"ACTION","U2","DRC","GRID","SPECIALIZE THEORY","THEORY", "CHECK THEORY", "ADMIT THEORY", "RESTORE THEORY", "LIBRARY"}:
         from .theory import dispatch
         return dispatch(cmd, d, root)
     if cmd == "MIGRATE":

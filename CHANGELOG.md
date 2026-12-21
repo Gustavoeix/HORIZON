@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.0-rc.1 / LOGOS 2.0 / EPISTEME 1.0
+
+- Add resumable translation-graph proof synthesis, independently replayed collision certificates, guarded word learning, and rollback.
+- Add commuting action transfer, dependent random choice, grid interpolation, and cyclic uniformity.
+- Recover source anchors for all historical records. Keep proof admission separate. See [scope and limitations](docs/REPORT40.md).
+
 ## 3.7.0-rc.1 / LOGOS 1.8
 
 - Extend the exact method library with bounded results and independent certificate replay.

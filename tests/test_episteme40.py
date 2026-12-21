@@ -57,3 +57,33 @@ class Tests(unittest.TestCase):
             )["coefficient"],
             2,
         )
+
+    def test_specialization(self):
+        import json
+        from frontier.praxis import ROOT
+
+        cert = json.loads((ROOT / "knowledge/translation40.json").read_text())[
+            "certificate"
+        ]
+        self.assertTrue(invoke("CHECK THEORY", cert)["valid"])
+        self.assertIn(
+            len(
+                invoke("ACTION", dict(cert, permutations=[[1, 0, 3, 2], [2, 3, 0, 1]]))[
+                    "cycle"
+                ]
+            ),
+            [4, 8, 16],
+        )
+        with self.assertRaises(ValueError):
+            invoke("ACTION", dict(cert, permutations=[[1, 0, 3, 2], [0, 1, 2, 3]]))
+        self.assertEqual(invoke("U2", {"values": [1, 0, 1, 0]})["energy"], 8)
+        cert["proof"][next(iter(cert["proof"]))] = [0, 0, 0, 0]
+        self.assertFalse(invoke("CHECK THEORY", cert)["valid"])
+
+    def test_frozen(self):
+        with tempfile.TemporaryDirectory() as root:
+            c = invoke("THEORY", dict(lengths=[6], evaluation=True), root)
+            with self.assertRaises(PermissionError):
+                invoke("ADMIT THEORY", dict(checkpoint=c["checkpoint"]), root)
+            x = invoke("THEORY", dict(lengths=[4]), root)
+            self.assertEqual(x, invoke("THEORY", dict(lengths=[4]), root))

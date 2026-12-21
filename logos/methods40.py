@@ -136,3 +136,73 @@ def transfer(d):
             if check(graph, cert) != "proved":
                 raise ArithmeticError
             return dict(certificate=cert, graph=graph, relations=rows)
+
+
+def action(d):
+    """Transfer from an additive quotient to an orbit of two commuting permutations."""
+    from .collision_check import verify
+    from .morphe import key
+
+    p, q = d["permutations"]
+    n = len(p)
+    if not 3 <= n <= 100000 or any(
+        len(r) != n or any(type(x) != int for x in r) or sorted(r) != list(range(n))
+        for r in (p, q)
+    ):
+        raise ValueError("permutations")
+    if any(p[q[i]] != q[p[i]] or len({i, p[i], q[i]}) != 3 for i in range(n)):
+        raise ValueError("commuting and disjoint matchings required")
+    if not verify(d["lengths"], d["proof"]):
+        raise ValueError("theory")
+    forward = [range(n), p, q]
+    backward = [range(n), [0] * n, [0] * n]
+    for i in range(n):
+        backward[1][p[i]] = i
+        backward[2][q[i]] = i
+    rows = []
+    while True:
+        v = x = y = 0
+        seen = {}
+        word = d["proof"][key(rows)]
+        for i, s in enumerate(word):
+            node = v + (i % 2) * n
+            if node in seen:
+                h, k = seen[node]
+                rows = sorted(rows + [list(max((x - h, y - k), (h - x, k - y)))])
+                break
+            seen[node] = (x, y)
+            v = (backward if i % 2 else forward)[s][v]
+            x += (-1) ** i * (s == 1)
+            y += (-1) ** i * (s == 2)
+        else:
+            cycle = list(seen)
+            if len(cycle) not in d["lengths"] or any(
+                cycle[j] - n not in {r[cycle[k]] for r in forward}
+                for j in range(1, len(cycle), 2)
+                for k in (j - 1, (j + 1) % len(cycle))
+            ):
+                raise ArithmeticError
+            return dict(cycle=cycle, relations=rows)
+
+
+def uniformity(d):
+    """U² and a constructive large-difference level set on cyclic groups."""
+    f = d["values"]
+    n = len(f)
+    if not 1 <= n <= 256 or any(type(x) != int or abs(x) > 1000000 for x in f):
+        raise ValueError("integer function")
+    corr = [sum(x * f[(i + h) % n] for i, x in enumerate(f)) for h in range(n)]
+    conv = [sum(x * f[(h - i) % n] for i, x in enumerate(f)) for h in range(n)]
+    e = sum(x * x for x in corr)
+    if e != sum(x * x for x in conv):
+        raise ArithmeticError
+    out = dict(
+        energy=e, u2_fourth=str(Fraction(e, n**3)), convolution=conv, correlation=corr
+    )
+    if set(f) <= {0, 1} and sum(f):
+        m = sum(f)
+        popular = [i for i, x in enumerate(corr) if 2 * m * m * x >= e]
+        if 2 * m * m * len(popular) < e:
+            raise ArithmeticError
+        out.update(popular=popular, lower=str(Fraction(e, 2 * m * m)))
+    return out

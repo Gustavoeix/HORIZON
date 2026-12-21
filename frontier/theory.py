@@ -15,9 +15,19 @@ def empty():
 
 
 def dispatch(cmd, d, root):
-    from logos.methods40 import choice, grid, transfer
+    from logos.methods40 import choice, grid, transfer, action, uniformity
 
-    algorithms = {"DRC": choice, "GRID": grid, "SPECIALIZE THEORY": transfer}
+    if d.get("agents"):
+        raise PermissionError("use trusted host bridge")
+    if d.get("evaluation") and cmd in {"ADMIT THEORY", "RESTORE THEORY"}:
+        raise PermissionError("held-out session")
+    algorithms = {
+        "ACTION": action,
+        "U2": uniformity,
+        "DRC": choice,
+        "GRID": grid,
+        "SPECIALIZE THEORY": transfer,
+    }
     if cmd in algorithms:
         return algorithms[cmd](d)
     with connect(root) as db:
@@ -37,6 +47,11 @@ def dispatch(cmd, d, root):
             return dict(valid=verify(d["lengths"], d["proof"]))
         if cmd == "ADMIT THEORY":
             run = db.load(d["checkpoint"])
+            if (
+                run.get("evaluation")
+                or db.get("admissible/" + d["checkpoint"]) is not True
+            ):
+                raise PermissionError("missing private development receipt")
             proof = run["proof"]
             if not verify(run["lengths"], proof):
                 raise ValueError("open proof")
@@ -82,6 +97,8 @@ def dispatch(cmd, d, root):
                 d.get("guidance", False),
             ]
         )
+        if d.get("evaluation"):
+            mission = "heldout/" + mission
         previous = db.get(mission)
         if previous:
             run = db.load(previous)
@@ -99,12 +116,22 @@ def dispatch(cmd, d, root):
                 samples=[],
                 status="open",
             )
+            if d.get("evaluation"):
+                run["evaluation"] = True
             lib = db.load(run["library"])
         words = list(dict.fromkeys(tuple(w) for w in run["proof"].values() if w))
         steps = int(d.get("steps", 64))
         cap = int(d.get("cap", 30000))
         if not 1 <= steps <= 500 or not 1 <= cap <= 200000:
             raise ValueError("budget")
+        if (
+            previous
+            and len(run["pending"]) == 1
+            and run["events"]
+            and run["events"][-1]["context"] == run["pending"][0]
+            and run["events"][-1]["cap"] >= cap
+        ):
+            return summary(db, run, d)
         run["parent"] = previous
         for _ in range(steps):
             if not run["pending"]:
@@ -139,6 +166,8 @@ def dispatch(cmd, d, root):
             if not verify(lengths, run["proof"]):
                 raise ArithmeticError("certificate rejected")
             run["status"] = "verified"
+        if not d.get("evaluation"):
+            db.set("admissible/" + db.put(run), True)
         db.set(mission, db.put(run))
         return summary(db, run, d)
 

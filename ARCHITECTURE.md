@@ -61,3 +61,24 @@ their own hypotheses, work accounting and certificate replay. A proof of a
 finite contract cannot change the label of an open global investigation. The
 corpus interface separates provenance and admitted evidence from inventory;
 see [method scopes and validation](docs/METHODS-AND-GROUNDING-3.7.md).
+
+## FRONTIER 4 • native theory route
+
+```mermaid
+flowchart LR
+ H[Codex or ChatGPT] --> R[HERMENEIA typed request]
+ R --> K[KOSMOS scope screen]
+ K --> T[LOGOS translation theory]
+ T --> E[EPISTEME word synthesis]
+ E --> O[Collision obligations]
+ O -->|refine subgroup| E
+ O --> V[Independent HNF replay]
+ V -->|explicit admission| L[Versioned ANAMNESIS library]
+ L --> E
+ L --> P[PAIDEIA optional ranking]
+ P --> E
+ T --> C[CHRONOS frontier and handoff]
+ V --> A[Action or finite graph witness]
+```
+
+The research script invokes screening before search. Direct THEORY accepts mathematical data without requiring the literature route. The new synchronous commands execute in the trusted Python process with algorithm budgets. They do not inherit worker OS limits. The legacy portfolio and its verification boundaries remain available.

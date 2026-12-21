@@ -1,0 +1,313 @@
+{
+  "(False, False)": {
+    "checkpoint": "8cecfc176cc0c622c0d81957b773d70ac5c69e895be96ee1c91a24cfd557c02c",
+    "status": "verified",
+    "nodes": 45,
+    "pending": 0,
+    "expanded": 4685,
+    "scope": "three distinct translations of an abelian group",
+    "lengths": [
+      4,
+      8,
+      16
+    ],
+    "reused_nodes": 3
+  },
+  "(True, False)": {
+    "checkpoint": "9ff03ee4b02a33d8b3420f8a02005cf41fb25f15d9be7374cde5a3b879646075",
+    "status": "verified",
+    "nodes": 49,
+    "pending": 0,
+    "expanded": 942,
+    "scope": "three distinct translations of an abelian group",
+    "lengths": [
+      4,
+      8,
+      16
+    ],
+    "reused_nodes": 13
+  },
+  "(True, True)": {
+    "checkpoint": "e4c31ef9a78d23e9c12da44dc3a738ca84296b89ba4a45a879c4389ca219a617",
+    "status": "verified",
+    "nodes": 43,
+    "pending": 0,
+    "expanded": 942,
+    "scope": "three distinct translations of an abelian group",
+    "lengths": [
+      4,
+      8,
+      16
+    ],
+    "reused_nodes": 14
+  },
+  "obstruction": {
+    "certificate": {
+      "schema": "power-two-cycle-witness-v1",
+      "scope": "0c1b27b4d9e654c5fe888d7f34beb51fda4df0dcc6fd705982c1a0aad9facc48",
+      "cycle": [
+        0,
+        19,
+        18,
+        37,
+        17,
+        36,
+        16,
+        24,
+        5,
+        25,
+        6,
+        33,
+        14,
+        34,
+        7,
+        27
+      ]
+    },
+    "graph": {
+      "vertices": 38,
+      "min_degree": 3,
+      "edges": [
+        [
+          0,
+          19
+        ],
+        [
+          0,
+          20
+        ],
+        [
+          0,
+          27
+        ],
+        [
+          1,
+          20
+        ],
+        [
+          1,
+          21
+        ],
+        [
+          1,
+          28
+        ],
+        [
+          2,
+          21
+        ],
+        [
+          2,
+          22
+        ],
+        [
+          2,
+          29
+        ],
+        [
+          3,
+          22
+        ],
+        [
+          3,
+          23
+        ],
+        [
+          3,
+          30
+        ],
+        [
+          4,
+          23
+        ],
+        [
+          4,
+          24
+        ],
+        [
+          4,
+          31
+        ],
+        [
+          5,
+          24
+        ],
+        [
+          5,
+          25
+        ],
+        [
+          5,
+          32
+        ],
+        [
+          6,
+          25
+        ],
+        [
+          6,
+          26
+        ],
+        [
+          6,
+          33
+        ],
+        [
+          7,
+          26
+        ],
+        [
+          7,
+          27
+        ],
+        [
+          7,
+          34
+        ],
+        [
+          8,
+          27
+        ],
+        [
+          8,
+          28
+        ],
+        [
+          8,
+          35
+        ],
+        [
+          9,
+          28
+        ],
+        [
+          9,
+          29
+        ],
+        [
+          9,
+          36
+        ],
+        [
+          10,
+          29
+        ],
+        [
+          10,
+          30
+        ],
+        [
+          10,
+          37
+        ],
+        [
+          11,
+          30
+        ],
+        [
+          11,
+          31
+        ],
+        [
+          11,
+          19
+        ],
+        [
+          12,
+          31
+        ],
+        [
+          12,
+          32
+        ],
+        [
+          12,
+          20
+        ],
+        [
+          13,
+          32
+        ],
+        [
+          13,
+          33
+        ],
+        [
+          13,
+          21
+        ],
+        [
+          14,
+          33
+        ],
+        [
+          14,
+          34
+        ],
+        [
+          14,
+          22
+        ],
+        [
+          15,
+          34
+        ],
+        [
+          15,
+          35
+        ],
+        [
+          15,
+          23
+        ],
+        [
+          16,
+          35
+        ],
+        [
+          16,
+          36
+        ],
+        [
+          16,
+          24
+        ],
+        [
+          17,
+          36
+        ],
+        [
+          17,
+          37
+        ],
+        [
+          17,
+          25
+        ],
+        [
+          18,
+          37
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          18,
+          26
+        ]
+      ]
+    },
+    "relations": []
+  },
+  "shifts": [
+    0,
+    1,
+    8
+  ],
+  "nonbacktracking_traces": {
+    "4": 0,
+    "8": 0,
+    "16": 125856
+  }
+}

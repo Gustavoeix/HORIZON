@@ -6,7 +6,12 @@
 
 FRONTIER is a native mathematical research harness for Codex and ChatGPT with a compatible Linux workspace. The host interprets a problem and checks that the formalization matches the question. LOGOS can then search a proof graph, challenge a claim with a model, synthesize a procedure or replay a certificate. No model API or inference server is required.
 
-**Release candidate 3.7.0-rc.1** · LOGOS 1.8.
+**Release candidate 4.0.0-rc.1** · LOGOS 2.0 · EPISTEME 1.0.
+
+[Activation, migration and evidence](docs/REPORT40.md) · [Translation graph theorem](docs/RESEARCH40.md) · [Replayable proof](knowledge/translation40.json).
+
+Use `python -B -m frontier.harness "FRONTIER THEORY"` to start the bounded collision search. No learning is installed automatically.
+
 [Research evidence and scope](docs/METHODS-AND-GROUNDING-3.7.md) · [Architecture](ARCHITECTURE.md) · [Changelog](CHANGELOG.md).
 The benchmark suite measures scoped behavior; it does not establish general research-level improvement.
 

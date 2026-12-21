@@ -3,10 +3,51 @@
     "calls": [],
     "symbols": []
   },
+  "frontier.adaptive_session": {
+    "calls": [
+      "frontier.host_protocol",
+      "frontier.knowledge_graph",
+      "frontier.memory",
+      "frontier.praxis",
+      "frontier.research",
+      "logos.morphe"
+    ],
+    "symbols": [
+      "_receipt_root",
+      "run"
+    ]
+  },
+  "frontier.backend_portfolio": {
+    "calls": [
+      "frontier.optional_math"
+    ],
+    "symbols": [
+      "_digest",
+      "_instance",
+      "_candidate",
+      "_recheck",
+      "_semantic_key",
+      "_order",
+      "_bounded_int",
+      "_allowed",
+      "_primitive",
+      "_fold_request",
+      "_step",
+      "replay_portfolio",
+      "invoke_portfolio"
+    ]
+  },
+  "frontier.backend_worker": {
+    "calls": [],
+    "symbols": [
+      "execute"
+    ]
+  },
   "frontier.backends": {
     "calls": [
-      "frontier.praxis",
-      "logos.morphe"
+      "frontier.formal",
+      "frontier.optional_math",
+      "frontier.praxis"
     ],
     "symbols": [
       "probe",
@@ -26,20 +67,115 @@
       "evolve"
     ]
   },
+  "frontier.formal": {
+    "calls": [
+      "frontier.limited",
+      "logos.morphe"
+    ],
+    "symbols": [
+      "Fragment",
+      "prepare",
+      "axiom_report",
+      "verify"
+    ]
+  },
   "frontier.harness": {
     "calls": [
+      "frontier.adaptive_session",
+      "frontier.backend_portfolio",
       "frontier.backends",
       "frontier.exelixis",
+      "frontier.host_protocol",
+      "frontier.intermission_store",
+      "frontier.knowledge_graph",
       "frontier.kosmos",
+      "frontier.learn_methods",
+      "frontier.lemma_lab",
       "frontier.memory",
       "frontier.migration",
+      "frontier.optional_math",
       "frontier.praxis",
+      "frontier.proof_plan",
+      "frontier.research",
+      "frontier.research35",
+      "frontier.research36",
+      "frontier.research37",
+      "frontier.research_mission",
+      "frontier.strategy_lab",
+      "frontier.theory",
+      "logos.attentive_policy",
+      "logos.automata_invention",
+      "logos.continual",
+      "logos.difference_synthesis",
+      "logos.dirichlet_transfer",
+      "logos.formalization",
+      "logos.guarded_recursion",
+      "logos.incidence_transfer",
+      "logos.investigation",
+      "logos.literature",
+      "logos.markov_gluing",
       "logos.morphe",
-      "logos.paideia"
+      "logos.paideia",
+      "logos.power_cycle_witness",
+      "logos.projector_transfer",
+      "logos.proof_reinforcement",
+      "logos.reachability_transfer",
+      "logos.rewrite_discovery",
+      "logos.semantic_paideia",
+      "logos.structures",
+      "logos.tiling_invention",
+      "logos.transfer"
     ],
     "symbols": [
       "compact",
       "invoke"
+    ]
+  },
+  "frontier.host_protocol": {
+    "calls": [
+      "frontier.research",
+      "frontier.synergia",
+      "logos.morphe"
+    ],
+    "symbols": [
+      "prepare",
+      "review_proposal",
+      "native_review"
+    ]
+  },
+  "frontier.intermission_store": {
+    "calls": [
+      "frontier.memory",
+      "logos.attentive_policy",
+      "logos.continual",
+      "logos.morphe"
+    ],
+    "symbols": [
+      "dispatch"
+    ]
+  },
+  "frontier.knowledge_graph": {
+    "calls": [
+      "frontier.memory",
+      "logos.morphe"
+    ],
+    "symbols": [
+      "_schema",
+      "_text",
+      "_opts",
+      "_provenance",
+      "_typed",
+      "_replay",
+      "_graphroot",
+      "_samedomain",
+      "_premises",
+      "_query",
+      "_node",
+      "_budget",
+      "store",
+      "query",
+      "weaken",
+      "dispatch"
     ]
   },
   "frontier.kosmos": {
@@ -59,11 +195,43 @@
       "logos.morphe"
     ],
     "symbols": [
+      "_identity",
       "freeze",
       "local",
       "compare",
       "paired",
       "aggregate"
+    ]
+  },
+  "frontier.learn_methods": {
+    "calls": [
+      "frontier.research",
+      "logos.core",
+      "logos.graph_policy",
+      "logos.morphe"
+    ],
+    "symbols": [
+      "_valid_case",
+      "_valid_rows",
+      "_approved_model",
+      "learning",
+      "route"
+    ]
+  },
+  "frontier.lemma_lab": {
+    "calls": [
+      "frontier.knowledge_graph",
+      "frontier.research",
+      "logos.morphe"
+    ],
+    "symbols": [
+      "discover"
+    ]
+  },
+  "frontier.limited": {
+    "calls": [],
+    "symbols": [
+      "run"
     ]
   },
   "frontier.memory": {
@@ -83,6 +251,23 @@
       "migrate"
     ]
   },
+  "frontier.optional_math": {
+    "calls": [
+      "frontier.limited"
+    ],
+    "symbols": [
+      "integer",
+      "vec",
+      "request_for",
+      "trim",
+      "gcd_exact",
+      "qparse",
+      "certify",
+      "_program",
+      "_parse",
+      "invoke_backend"
+    ]
+  },
   "frontier.praxis": {
     "calls": [
       "logos.morphe",
@@ -94,6 +279,124 @@
       "worker"
     ]
   },
+  "frontier.proof_plan": {
+    "calls": [
+      "frontier.knowledge_graph",
+      "frontier.research",
+      "logos.morphe"
+    ],
+    "symbols": [
+      "build",
+      "plan"
+    ]
+  },
+  "frontier.recover40": {
+    "calls": [
+      "frontier.praxis",
+      "logos.morphe"
+    ],
+    "symbols": [
+      "parse",
+      "audit"
+    ]
+  },
+  "frontier.research": {
+    "calls": [
+      "frontier.kriterion",
+      "frontier.memory",
+      "logos.core",
+      "logos.morphe",
+      "logos.procedure"
+    ],
+    "symbols": [
+      "_request",
+      "_budget",
+      "_cert",
+      "_verify",
+      "plan",
+      "_shape",
+      "compress",
+      "fragments",
+      "review",
+      "cycle",
+      "distill",
+      "conjectures",
+      "compare_strategies",
+      "knowledge"
+    ]
+  },
+  "frontier.research35": {
+    "calls": [
+      "logos.discovery35",
+      "logos.kosmos35",
+      "logos.morphe",
+      "logos.research_paideia"
+    ],
+    "symbols": [
+      "_verdict",
+      "dispatch"
+    ]
+  },
+  "frontier.research36": {
+    "calls": [
+      "logos.formal36",
+      "logos.morphe",
+      "logos.paideia36"
+    ],
+    "symbols": [
+      "handles",
+      "dispatch"
+    ]
+  },
+  "frontier.research37": {
+    "calls": [
+      "logos.grounding37",
+      "logos.morphe"
+    ],
+    "symbols": [
+      "handles",
+      "dispatch"
+    ]
+  },
+  "frontier.research_mission": {
+    "calls": [
+      "frontier.memory",
+      "frontier.praxis",
+      "logos.morphe"
+    ],
+    "symbols": [
+      "_labels",
+      "_bound",
+      "_path",
+      "_work_payload",
+      "_recheck",
+      "_scope",
+      "_head",
+      "_commit",
+      "start",
+      "step",
+      "extend",
+      "inspect",
+      "dispatch"
+    ]
+  },
+  "frontier.strategy_lab": {
+    "calls": [
+      "frontier.memory",
+      "frontier.research",
+      "logos.morphe",
+      "logos.procedure"
+    ],
+    "symbols": [
+      "_root",
+      "_ref",
+      "_unique",
+      "stage",
+      "switch",
+      "run",
+      "dispatch"
+    ]
+  },
   "frontier.synergia": {
     "calls": [
       "logos.morphe"
@@ -103,9 +406,62 @@
       "coordinate"
     ]
   },
+  "frontier.theory": {
+    "calls": [
+      "frontier.memory",
+      "logos.collision_check",
+      "logos.episteme",
+      "logos.methods40",
+      "logos.morphe"
+    ],
+    "symbols": [
+      "empty",
+      "dispatch",
+      "summary"
+    ]
+  },
   "logos.__init__": {
     "calls": [],
     "symbols": []
+  },
+  "logos.additive37": {
+    "calls": [
+      "logos.morphe"
+    ],
+    "symbols": [
+      "_Limit",
+      "_Work",
+      "_set",
+      "_read",
+      "_gaps",
+      "_progression",
+      "_path",
+      "_heap_counts",
+      "_positive_difference_counts",
+      "_path_replay",
+      "_inverse",
+      "verify_additive_certificate",
+      "solve",
+      "verify"
+    ]
+  },
+  "logos.analytic37": {
+    "calls": [
+      "logos.morphe"
+    ],
+    "symbols": [
+      "_int",
+      "_read",
+      "_pair",
+      "_rat",
+      "_bounds",
+      "_zeta_prefix_tail",
+      "_periodic_prefix_tail",
+      "_oracle_prefix",
+      "_oracle_tail",
+      "verify",
+      "solve"
+    ]
   },
   "logos.aphairesis": {
     "calls": [
@@ -128,6 +484,8 @@
     "symbols": [
       "replay",
       "audit",
+      "audit_graph",
+      "audit_invariant",
       "equality_trace"
     ]
   },
@@ -139,11 +497,88 @@
     "symbols": [
       "carrier",
       "evaluate",
+      "counterexample",
       "space",
       "search",
       "refute",
       "sat_witness",
       "repairs"
+    ]
+  },
+  "logos.attentive_policy": {
+    "calls": [
+      "logos.core",
+      "logos.graph_learning",
+      "logos.morphe"
+    ],
+    "symbols": [
+      "_bin",
+      "_Cap",
+      "encode",
+      "fingerprint",
+      "_check_snapshot",
+      "_initial",
+      "_Attention",
+      "collect",
+      "train",
+      "_distance",
+      "_quantile",
+      "calibrate",
+      "predict",
+      "evaluate_holdout",
+      "dispatch_attentive"
+    ]
+  },
+  "logos.automata_invention": {
+    "calls": [
+      "logos.morphe"
+    ],
+    "symbols": [
+      "_Limit",
+      "_Work",
+      "_index",
+      "_machine",
+      "_formula",
+      "_eval",
+      "_Teacher",
+      "_teacher",
+      "_word",
+      "_equivalence",
+      "invent_recognizer",
+      "verify_recognizer",
+      "compile_recognizer"
+    ]
+  },
+  "logos.collision_check": {
+    "calls": [
+      "logos.morphe"
+    ],
+    "symbols": [
+      "scope",
+      "verify"
+    ]
+  },
+  "logos.continual": {
+    "calls": [
+      "logos.attentive_policy",
+      "logos.graph_learning",
+      "logos.morphe",
+      "logos.zetesis"
+    ],
+    "symbols": [
+      "_fingerprints",
+      "_disjoint",
+      "_seal",
+      "_verify",
+      "_old",
+      "_reserved",
+      "_check_reserved",
+      "_balanced",
+      "_guard_record",
+      "_probe",
+      "stage",
+      "accept",
+      "dispatch_continual"
     ]
   },
   "logos.core": {
@@ -164,20 +599,126 @@
       "Operator"
     ]
   },
+  "logos.deep_search": {
+    "calls": [
+      "logos.goal_distance",
+      "logos.mixed_search",
+      "logos.morphe",
+      "logos.search_routes"
+    ],
+    "symbols": [
+      "_id",
+      "_unique",
+      "verify",
+      "_new",
+      "_revise",
+      "_pending",
+      "_extract",
+      "_cursor",
+      "run"
+    ]
+  },
   "logos.dialektike": {
     "calls": [
       "logos.aphairesis",
+      "logos.goal_distance",
       "logos.morphe"
     ],
     "symbols": [
       "derive",
       "congruence",
-      "specialize"
+      "specialize",
+      "propose_cuts"
+    ]
+  },
+  "logos.difference_synthesis": {
+    "calls": [],
+    "symbols": [
+      "_vec",
+      "_spec",
+      "_trim",
+      "_cost",
+      "_budget",
+      "_newton",
+      "_eliminate",
+      "synthesize",
+      "_coefficients",
+      "run_program",
+      "_power_coefficients",
+      "_verify_linear",
+      "verify"
+    ]
+  },
+  "logos.dirichlet_transfer": {
+    "calls": [
+      "logos.morphe"
+    ],
+    "symbols": [
+      "_int",
+      "_rational",
+      "_matrix",
+      "_boundary",
+      "_parse",
+      "_anchored",
+      "_obligations",
+      "_Depleted",
+      "_Work",
+      "_bridge",
+      "_extend",
+      "_dump",
+      "verify",
+      "solve"
+    ]
+  },
+  "logos.discovery35": {
+    "calls": [
+      "logos.morphe"
+    ],
+    "symbols": [
+      "_Limit",
+      "_Work",
+      "_integer",
+      "_read",
+      "_bits",
+      "_store",
+      "_discovery_profiles",
+      "_component_profile",
+      "_gray_profiles",
+      "_as_rows",
+      "_rows",
+      "_complement",
+      "_merge_search",
+      "_merge_replay",
+      "_valid_cycle",
+      "discover_separator_cycles",
+      "verify_separator_cycles",
+      "repair_separator_cycles",
+      "verify_separator_repair",
+      "solve",
+      "verify",
+      "_plain_graph",
+      "_split_components",
+      "infer_separator_cycles",
+      "verify_inferred_separator"
+    ]
+  },
+  "logos.duality36": {
+    "calls": [],
+    "symbols": [
+      "_r",
+      "_vec",
+      "_read",
+      "_dot",
+      "_solve_square",
+      "_wire",
+      "solve",
+      "verify"
     ]
   },
   "logos.egraph": {
     "calls": [
       "logos.apodeixis",
+      "logos.exact",
       "logos.morphe"
     ],
     "symbols": [
@@ -185,7 +726,32 @@
       "children",
       "Graph",
       "saturate",
-      "check"
+      "check",
+      "_check"
+    ]
+  },
+  "logos.episteme": {
+    "calls": [
+      "logos.morphe",
+      "logos.paideia"
+    ],
+    "symbols": [
+      "difference",
+      "det",
+      "subgroup",
+      "walk",
+      "contract",
+      "generalize",
+      "tree",
+      "search",
+      "evolve",
+      "features",
+      "predict",
+      "train",
+      "plan",
+      "instantiate",
+      "induce",
+      "prioritize"
     ]
   },
   "logos.exact": {
@@ -193,7 +759,205 @@
     "symbols": [
       "matrix",
       "mm",
-      "infer"
+      "infer",
+      "numeric_literal",
+      "encode_literal",
+      "exact_fold"
+    ]
+  },
+  "logos.formal36": {
+    "calls": [
+      "frontier.limited",
+      "logos.premise_minimization"
+    ],
+    "symbols": [
+      "_digest",
+      "_conjunction",
+      "_components",
+      "_unpack",
+      "_render",
+      "invoke"
+    ]
+  },
+  "logos.formalization": {
+    "calls": [
+      "logos.morphe"
+    ],
+    "symbols": [
+      "Clarify",
+      "lex",
+      "types",
+      "suffix",
+      "scalar",
+      "typed",
+      "kinds",
+      "Parser",
+      "flat_and",
+      "lift",
+      "emit",
+      "decode_mir",
+      "describe_difference",
+      "needs_mathlib",
+      "omega_profile",
+      "formalize"
+    ]
+  },
+  "logos.fourier37": {
+    "calls": [
+      "logos.morphe"
+    ],
+    "symbols": [
+      "_rat",
+      "_pair",
+      "_read",
+      "_identity",
+      "_step",
+      "_binomial_basis",
+      "_eigenvalues",
+      "_coefficients",
+      "_work",
+      "_stats",
+      "solve",
+      "_vector",
+      "_table",
+      "verify"
+    ]
+  },
+  "logos.goal_distance": {
+    "calls": [],
+    "symbols": [
+      "_estimate",
+      "scorer"
+    ]
+  },
+  "logos.graph_learning": {
+    "calls": [
+      "logos.aporia",
+      "logos.core",
+      "logos.graph_policy",
+      "logos.morphe",
+      "logos.zetesis"
+    ],
+    "symbols": [
+      "_case",
+      "_weights",
+      "_seed",
+      "_limits",
+      "_Net",
+      "_names",
+      "_truth",
+      "verify_twins",
+      "contrastive",
+      "feedback",
+      "adapt",
+      "meta_init",
+      "_signature",
+      "_student_features",
+      "teacher_weight",
+      "distill",
+      "student_scores"
+    ]
+  },
+  "logos.graph_policy": {
+    "calls": [
+      "logos.morphe"
+    ],
+    "symbols": [
+      "_token",
+      "_type",
+      "_TooLarge",
+      "encode",
+      "_validate",
+      "_embedding",
+      "_new",
+      "_forward",
+      "_output",
+      "scores",
+      "observe"
+    ]
+  },
+  "logos.graph_rehearsal": {
+    "calls": [
+      "logos.morphe",
+      "logos.paideia"
+    ],
+    "symbols": [
+      "balance",
+      "candidate",
+      "gate"
+    ]
+  },
+  "logos.graph_tensor": {
+    "calls": [
+      "logos.graph_policy"
+    ],
+    "symbols": [
+      "scores"
+    ]
+  },
+  "logos.grounding37": {
+    "calls": [
+      "logos.markov_gluing",
+      "logos.morphe",
+      "logos.semantic_paideia"
+    ],
+    "symbols": [
+      "_source_rows",
+      "source",
+      "_forest",
+      "_gluing",
+      "_claim",
+      "_forest_generate",
+      "_forest_replay",
+      "_f",
+      "_dump",
+      "_masses",
+      "_wire_table",
+      "_gluing_shape",
+      "_gluing_ledger",
+      "_inputs",
+      "trajectory",
+      "verify",
+      "status",
+      "train",
+      "dispatch"
+    ]
+  },
+  "logos.guard_synthesis": {
+    "calls": [
+      "logos.procedure"
+    ],
+    "symbols": [
+      "guarded_fit"
+    ]
+  },
+  "logos.guarded_recursion": {
+    "calls": [
+      "logos.morphe"
+    ],
+    "symbols": [
+      "_Limit",
+      "_Work",
+      "_index",
+      "_expect_ints",
+      "_normal",
+      "_read",
+      "_guard",
+      "_affine",
+      "_effect",
+      "_phases",
+      "_terms",
+      "_dictionary",
+      "_product_transform",
+      "_constraints",
+      "_coefficient_guess",
+      "_terminal_monomial",
+      "_invent_law",
+      "synthesize_recursive",
+      "_unisolvent_points",
+      "_eval_law",
+      "verify_recursive",
+      "compile_recursive"
     ]
   },
   "logos.heuresis": {
@@ -215,14 +979,216 @@
       "independent_hint"
     ]
   },
+  "logos.incidence_transfer": {
+    "calls": [
+      "logos.morphe"
+    ],
+    "symbols": [
+      "_int",
+      "_pairs",
+      "_parse",
+      "_Depleted",
+      "_Work",
+      "_point_pairs",
+      "_paths_from_pairs",
+      "_old",
+      "_exact",
+      "_family",
+      "_replay_paths",
+      "verify",
+      "solve"
+    ]
+  },
+  "logos.investigation": {
+    "calls": [
+      "logos.morphe"
+    ],
+    "symbols": [
+      "_Budget",
+      "Meter",
+      "Graph",
+      "_name",
+      "_side",
+      "_read",
+      "_sub",
+      "_neighbors",
+      "_components",
+      "_tight",
+      "_hall",
+      "_ids",
+      "_check_matching",
+      "_check_hall",
+      "_replay",
+      "replay",
+      "verify",
+      "_hall_arm",
+      "_alternating",
+      "_flow",
+      "_structure",
+      "investigate"
+    ]
+  },
+  "logos.kosmos35": {
+    "calls": [
+      "logos.literature",
+      "logos.morphe"
+    ],
+    "symbols": [
+      "_fields",
+      "_sources",
+      "_semantic_ids",
+      "_check_mir",
+      "_tree",
+      "_normalize",
+      "_closed_from_outer",
+      "_match",
+      "_premises",
+      "_current_snapshot",
+      "_citation_sources",
+      "_query",
+      "retrieve",
+      "_sorts",
+      "recheck_scope",
+      "novelty_audit",
+      "citation_graph",
+      "MonitorGrant",
+      "_utc",
+      "_monitor_scope",
+      "grant_monitor",
+      "monitor",
+      "invoke"
+    ]
+  },
   "logos.kubernesis": {
     "calls": [
       "logos.aporia",
+      "logos.graph_policy",
       "logos.morphe",
-      "logos.paideia"
+      "logos.paideia",
+      "logos.structural_policy"
     ],
     "symbols": [
       "rank"
+    ]
+  },
+  "logos.library36": {
+    "calls": [
+      "logos.morphe"
+    ],
+    "symbols": [
+      "_Limit",
+      "_Work",
+      "_int",
+      "_parse",
+      "_ratio",
+      "_incidence",
+      "_hypothesize",
+      "_violated",
+      "_construct",
+      "constructive_local_lemma",
+      "verify_local_lemma",
+      "solve",
+      "verify"
+    ]
+  },
+  "logos.literature": {
+    "calls": [
+      "logos.morphe"
+    ],
+    "symbols": [
+      "_field",
+      "_in",
+      "_claim",
+      "_intersects",
+      "_overlaps_one",
+      "_graph",
+      "_power_cycles",
+      "_rooted",
+      "_topology",
+      "_logic",
+      "screen",
+      "root_balance"
+    ]
+  },
+  "logos.markov_gluing": {
+    "calls": [
+      "logos.morphe"
+    ],
+    "symbols": [
+      "_int",
+      "_r",
+      "_dump",
+      "_parse",
+      "_index",
+      "_marginal",
+      "_scope",
+      "verify",
+      "solve"
+    ]
+  },
+  "logos.methods35": {
+    "calls": [
+      "logos.morphe"
+    ],
+    "symbols": [
+      "_int",
+      "_graph",
+      "_cover",
+      "_Depleted",
+      "_Work",
+      "_obstruction",
+      "_closure",
+      "_conflict",
+      "_fixed_quotient",
+      "_check_group",
+      "_verify_orbits",
+      "_coverage_data",
+      "_verify_cover",
+      "verify",
+      "solve"
+    ]
+  },
+  "logos.methods40": {
+    "calls": [
+      "logos.collision_check",
+      "logos.morphe",
+      "logos.power_cycle_witness"
+    ],
+    "symbols": [
+      "choice",
+      "grid",
+      "transfer",
+      "action",
+      "uniformity"
+    ]
+  },
+  "logos.mixed_search": {
+    "calls": [
+      "logos.dialektike",
+      "logos.goal_distance",
+      "logos.morphe",
+      "logos.proof_guidance",
+      "logos.search",
+      "logos.search_policy",
+      "logos.search_routes"
+    ],
+    "symbols": [
+      "_frame",
+      "_state",
+      "_read_frame",
+      "_decls",
+      "_formula",
+      "_scope",
+      "_ordinary",
+      "_bridge",
+      "_macro",
+      "_one_step",
+      "_replace",
+      "replay",
+      "check",
+      "_proposals",
+      "_children",
+      "explore"
     ]
   },
   "logos.morphe": {
@@ -233,6 +1199,8 @@
       "wire",
       "key",
       "intern",
+      "nominal",
+      "declared_sort",
       "term",
       "free",
       "subst",
@@ -242,9 +1210,25 @@
       "read"
     ]
   },
+  "logos.neural_search": {
+    "calls": [
+      "logos.dialektike",
+      "logos.goal_distance",
+      "logos.morphe",
+      "logos.proof_guidance",
+      "logos.search"
+    ],
+    "symbols": [
+      "run"
+    ]
+  },
   "logos.paideia": {
     "calls": [
-      "logos.morphe"
+      "logos.graph_policy",
+      "logos.morphe",
+      "logos.proof_guidance",
+      "logos.search_policy",
+      "logos.structural_policy"
     ],
     "symbols": [
       "features",
@@ -254,6 +1238,57 @@
       "network",
       "group",
       "trajectory"
+    ]
+  },
+  "logos.paideia36": {
+    "calls": [
+      "logos.morphe"
+    ],
+    "symbols": [
+      "_data",
+      "_budget",
+      "_indexes",
+      "_terminal_cert",
+      "trace",
+      "replay",
+      "fingerprint",
+      "_features",
+      "heuristic",
+      "_rows",
+      "_model",
+      "fit",
+      "decide",
+      "guarded_adapt",
+      "evaluate",
+      "dispatch"
+    ]
+  },
+  "logos.power_cycle_witness": {
+    "calls": [
+      "logos.morphe"
+    ],
+    "symbols": [
+      "_read",
+      "verify",
+      "solve"
+    ]
+  },
+  "logos.premise_minimization": {
+    "calls": [],
+    "symbols": [
+      "parse",
+      "_budget",
+      "_closure",
+      "solve",
+      "verify"
+    ]
+  },
+  "logos.probabilistic_cut35": {
+    "calls": [],
+    "symbols": [
+      "parse",
+      "solve",
+      "verify"
     ]
   },
   "logos.procedure": {
@@ -267,20 +1302,320 @@
       "candidates"
     ]
   },
-  "logos.search": {
+  "logos.projector_transfer": {
     "calls": [
       "logos.morphe"
     ],
     "symbols": [
+      "G",
+      "_int",
+      "_real",
+      "_complex",
+      "_matrix",
+      "_parse",
+      "_Depleted",
+      "_Work",
+      "_transpose",
+      "_star",
+      "_zeros",
+      "_identity",
+      "_mult",
+      "_sub",
+      "_rho",
+      "_rref",
+      "_row_witness",
+      "_project",
+      "_dump",
+      "_wire_mat",
+      "verify",
+      "solve"
+    ]
+  },
+  "logos.proof_guidance": {
+    "calls": [
+      "logos.mixed_search",
+      "logos.search",
+      "logos.search_routes"
+    ],
+    "symbols": [
+      "_features",
+      "state_features",
+      "edge_features",
+      "_sigmoid",
+      "_new",
+      "_dot",
+      "_hidden",
+      "logits",
+      "policy",
+      "value",
+      "_row",
+      "_plain",
+      "collect",
+      "_valid_vector",
+      "observe"
+    ]
+  },
+  "logos.proof_reinforcement": {
+    "calls": [
+      "logos.morphe",
+      "logos.search"
+    ],
+    "symbols": [
+      "_n",
+      "_record",
+      "_features",
+      "_episode",
+      "train",
+      "evaluate"
+    ]
+  },
+  "logos.reachability_transfer": {
+    "calls": [
+      "logos.morphe"
+    ],
+    "symbols": [
+      "_int",
+      "_parse",
+      "_canon",
+      "verify",
+      "_Depleted",
+      "_Work",
+      "_unwind",
+      "_abstract_bfs",
+      "_simple",
+      "_lift",
+      "solve"
+    ]
+  },
+  "logos.research_paideia": {
+    "calls": [
+      "logos.morphe"
+    ],
+    "symbols": [
+      "_problem",
+      "_grant",
+      "fingerprint",
+      "_pending",
+      "_side",
+      "_view",
+      "_certificate",
+      "_candidate",
+      "_sigmoid",
+      "_predict",
+      "run",
+      "replay",
+      "_dataset",
+      "train",
+      "compare",
+      "dispatch"
+    ]
+  },
+  "logos.rewrite_discovery": {
+    "calls": [
+      "logos.morphe"
+    ],
+    "symbols": [
+      "_Limit",
+      "_Work",
+      "_vector",
+      "_parse",
+      "_dot",
+      "_enabled",
+      "_step",
+      "_rref",
+      "_basis",
+      "_ranking",
+      "_normalize",
+      "_least_fork",
+      "_replay",
+      "_bind",
+      "analyze_rewrite",
+      "verify_rewrite",
+      "execute_normalizer",
+      "find_conservation_obstruction",
+      "verify_conservation_obstruction"
+    ]
+  },
+  "logos.sdp37": {
+    "calls": [],
+    "symbols": [
+      "_number",
+      "_wire",
+      "_vector",
+      "_matrix",
+      "contract_digest",
+      "_read",
+      "_inner",
+      "_slack",
+      "_factor",
+      "_matches",
+      "verify",
+      "_ldl",
+      "_matrix_wire",
+      "_factor_wire",
+      "_maxcut_start",
+      "solve"
+    ]
+  },
+  "logos.search": {
+    "calls": [
+      "logos.dialektike",
+      "logos.goal_distance",
+      "logos.mixed_search",
+      "logos.morphe",
+      "logos.neural_search",
+      "logos.search_policy",
+      "logos.search_routes"
+    ],
+    "symbols": [
+      "_domain",
+      "_witnesses",
+      "_lemma",
       "moves",
       "decode",
       "check",
       "explore"
     ]
   },
+  "logos.search_policy": {
+    "calls": [
+      "logos.mixed_search",
+      "logos.search",
+      "logos.search_routes"
+    ],
+    "symbols": [
+      "_action",
+      "_features",
+      "_new",
+      "_predict",
+      "prior",
+      "examples",
+      "observe"
+    ]
+  },
+  "logos.search_routes": {
+    "calls": [
+      "logos.morphe",
+      "logos.search"
+    ],
+    "symbols": [
+      "bidirectional",
+      "induction_goals",
+      "hierarchical",
+      "check_induction"
+    ]
+  },
+  "logos.semantic_graph_tactics": {
+    "calls": [
+      "logos.semantic_paideia"
+    ],
+    "symbols": [
+      "attempt"
+    ]
+  },
+  "logos.semantic_paideia": {
+    "calls": [
+      "logos.morphe",
+      "logos.semantic_graph_tactics"
+    ],
+    "symbols": [
+      "_short",
+      "_family",
+      "_labels",
+      "_instance",
+      "_features_input",
+      "_vseq",
+      "replay_cert",
+      "audit",
+      "_shape",
+      "_tokens",
+      "_fit",
+      "_scores",
+      "train",
+      "route",
+      "_disjoint",
+      "compare",
+      "dispatch_semantic"
+    ]
+  },
+  "logos.stability37": {
+    "calls": [
+      "logos.morphe"
+    ],
+    "symbols": [
+      "_int",
+      "_edges",
+      "_parse",
+      "_pairs",
+      "_wire_edges",
+      "_bit_neighborhoods",
+      "_bits",
+      "_enumerate_triangles",
+      "_mantel_stats",
+      "_remove_stats",
+      "_verify_mantel",
+      "_verify_removal",
+      "verify",
+      "_removal",
+      "solve"
+    ]
+  },
+  "logos.structural_policy": {
+    "calls": [],
+    "symbols": [
+      "_slot",
+      "describe",
+      "_new",
+      "_forward",
+      "prior",
+      "observe"
+    ]
+  },
+  "logos.structures": {
+    "calls": [
+      "logos.exact",
+      "logos.morphe",
+      "logos.symbolic_structures"
+    ],
+    "symbols": [
+      "WorkLimit",
+      "Work",
+      "_fields",
+      "_mapping",
+      "_subset",
+      "_known",
+      "_yes",
+      "_no",
+      "_invalid_premise",
+      "Model",
+      "analyze"
+    ]
+  },
+  "logos.symbolic_structures": {
+    "calls": [
+      "logos.morphe",
+      "logos.structures"
+    ],
+    "symbols": [
+      "fields",
+      "show_obj",
+      "Arrow",
+      "identity",
+      "path",
+      "compound_path",
+      "compose",
+      "show_claim",
+      "Diagram",
+      "_node_id",
+      "discover",
+      "replay",
+      "analyze_symbolic"
+    ]
+  },
   "logos.synthesis": {
     "calls": [
       "logos.aporia",
+      "logos.guard_synthesis",
       "logos.morphe",
       "logos.procedure"
     ],
@@ -290,15 +1625,110 @@
       "compose"
     ]
   },
+  "logos.tiling_invention": {
+    "calls": [
+      "logos.morphe"
+    ],
+    "symbols": [
+      "_Limit",
+      "_Work",
+      "_cells",
+      "_connected",
+      "_read",
+      "_geometric_search",
+      "_geometric_replay",
+      "_indices",
+      "_local",
+      "_least",
+      "_hall",
+      "_modular_obstruction",
+      "_weight",
+      "invent_tiling",
+      "_weights",
+      "verify_tiling",
+      "reuse_tiling_obstruction"
+    ]
+  },
+  "logos.tournament36": {
+    "calls": [
+      "logos.deep_search",
+      "logos.dialektike",
+      "logos.mixed_search",
+      "logos.morphe"
+    ],
+    "symbols": [
+      "_root",
+      "_request",
+      "replay",
+      "verify",
+      "_certificate",
+      "_lane",
+      "_lanes",
+      "_engine",
+      "_shape",
+      "_restore",
+      "_select",
+      "_checked_local_lemma",
+      "_novel",
+      "_cap",
+      "run",
+      "_result"
+    ]
+  },
+  "logos.transfer": {
+    "calls": [
+      "logos.morphe"
+    ],
+    "symbols": [
+      "_int",
+      "_vec",
+      "_pairs",
+      "_dot",
+      "_parse",
+      "_bridge",
+      "_image",
+      "_hypotheses",
+      "_step",
+      "_breadth_path",
+      "verify_transfer",
+      "transfer"
+    ]
+  },
+  "logos.transfer36": {
+    "calls": [
+      "logos.morphe"
+    ],
+    "symbols": [
+      "_int",
+      "_mask_indices",
+      "_bits",
+      "_parse",
+      "_boundary",
+      "_sum",
+      "_project",
+      "_embed",
+      "_Forest",
+      "_Basis",
+      "_forest_cycles",
+      "verify",
+      "solve"
+    ]
+  },
   "logos.zetesis": {
     "calls": [
       "logos.core",
+      "logos.graph_policy",
       "logos.kubernesis",
       "logos.morphe",
       "logos.paideia",
-      "logos.procedure"
+      "logos.procedure",
+      "logos.proof_guidance",
+      "logos.search_policy",
+      "logos.structural_policy"
     ],
     "symbols": [
+      "_affordable",
+      "_bounded_miss",
       "run"
     ]
   }

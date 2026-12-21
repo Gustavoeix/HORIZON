@@ -1,0 +1,1793 @@
+{
+  "admission": {
+    "programs": 12,
+    "version": "1a2503487647fc6ef71b2d4ac4dedca6cc6b8491f4b085a80414125a3943b0f1"
+  },
+  "catalog": {
+    "catalog_digest": "31b01a6dae547d0aba09e67f1430191eb2e8efd1a90f4e32036c1c7430aeaafa",
+    "claim_digest": "1a13fac671cbb37758a0c395f046e12c794f86f78d09b507d0707a536a4050dc",
+    "version": "frontier_literature_cards_v1"
+  },
+  "certificate": {
+    "lengths": [
+      4,
+      8,
+      16
+    ],
+    "proof": {
+      "02e57f7cd34585c33d408347ec5d93cb9335eb26f74e1c9b4ee4a58483831389": [],
+      "033e97404cddec229b3fd0eff2bd1e9229a53ca77e71c93318d2947ca3dba09e": [],
+      "082e398dfa750b1f0868d699acae06c7a3e3d3fe12823080deabd5c0ff7bb700": [
+        0,
+        1,
+        0,
+        1,
+        2,
+        1,
+        0,
+        2
+      ],
+      "09440a3f46dd9a8dc3331f8d2a20b67de89daaf2772cba0d9392d403b4bf0446": [],
+      "12849a365ef01811c2acec26370164969d77976ec5f6ece5096f4d70ff167427": [
+        2,
+        0,
+        1,
+        0,
+        1,
+        0,
+        2,
+        1
+      ],
+      "1e2e19aced3fef5ec31303d9c8635cf1aa39e4ccae5e4d1cf906fd74c864c813": [],
+      "224b4d4cef8c7a7b8d5ee5aafdb9cfd58f5ce5ce98d5749ee82f1ae98e52a183": [],
+      "26a46f2147eed572c5882fa67ebd36af493bd6bb1b57a1af4c5dc3f4c9f6f88c": [],
+      "325fcb86d13bad99ec2f407da3bb4e0c02eba08a37f0335279fa62a8529d8991": [],
+      "328bc989b58fc287d46e23bbf0156bc14b108411436dd5be59531117ae1777d6": [],
+      "343b9360771ff01419247fa5a87d0a9a2f5c99ed21ab07bfd7cece3c9aa8716e": [
+        0,
+        1,
+        2,
+        1,
+        2,
+        1,
+        0,
+        2
+      ],
+      "3cc0459c925cc5491407eaac5208e49223cd63cd030d0b533e92f50a33f1d910": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "416f7107b01c78c203fce024723a84b506e29500c3566100939145116a29d6ef": [],
+      "443f6e8b0ec8884db7570f04a478a1b415d8c53a347e2e9bb65204e3aec3041b": [
+        0,
+        2,
+        0,
+        2
+      ],
+      "465d674ce6bae7911e62c34c8ec4790981ae2eb73f9db75b8f8fe54a2d2c25a1": [],
+      "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        2,
+        0,
+        1,
+        0,
+        2,
+        0,
+        1,
+        2,
+        1,
+        2
+      ],
+      "508d7c26793b8a847fa1be0a36a1917d6bdbf0356999186e2996b8c905734f1e": [],
+      "5a9c8e297a4cfb5d351b6422346114090ddb82e75c5f94f06736e1c67844f63f": [
+        0,
+        2,
+        1,
+        2
+      ],
+      "5cc6a8a697bb6f2fcb468ef02cf2a76e9ad3f5da223682f1ca29288836ee66b3": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "614aae4da17a71fbf64deb20ac1e2e9f7f314838ecbaac279d91fa52f7a30a3a": [],
+      "62465053f53e1f8b05c71583a4cf16ea66c5f8c4059563405ee5f43e466f048f": [],
+      "672968203dd5660ef6292ce7b65e2a81a8033ef6c674dffba6df5e8e984f7d54": [],
+      "69f0547936e7b14189346fcd08a360060c9c7f0be1f157a052cbf2691ce9845f": [],
+      "71bf7b502118fdc9431399239bbd0c22505c9c4a5db2ff656211145aa6b1d722": [],
+      "75273ac17054d9569884ac48ff9b17db6fa1c1d2d11d07fbe72cbe7bbf6df493": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "783116b1125e0802f1886b0ba1c9d28fbcef4c9a920bb48fb7c57ce664434bd2": [],
+      "7b9576dc5bd0d654512ae233783dab02c7908b29c18e1aca211880a6b20a7084": [],
+      "7fb2d3bfd3e120ae769d22fcf1abc7708f6405a8139e2440fc4a38ff4800016c": [
+        1,
+        0,
+        2,
+        0,
+        2,
+        0,
+        1,
+        2
+      ],
+      "8946ddd3d15b0358d6cc8ce2f2cff6e98e102844aca34fde1def5ad6f91a25cf": [],
+      "9005636930051391f9ad2beb4123a18da4d255ccf45ce5c6a9def099d75cd6cc": [],
+      "937c5cae85f3fa06f7f8eca835e12c1bd055274c3af269d7c386fa803a09bfe5": [],
+      "ac58130a2cf989cd8e7275fb859f1ac49bbdb9aac27fcaba4f3ebdcf548a8423": [],
+      "b7500f95c1ebae20350672993adbb0d462095ab5607c61916dc56491eec1ce70": [],
+      "bc7b755b56b3291f9b41b86f3b052b19c600df3e37ec4c79982a265c7e618da6": [],
+      "be1a8465df80868a8ace99a5c1a44f764f167343f8508426232881115592a6d6": [],
+      "c222f021954de5fa2f9c5189ddcc713ec771f99731c010d48c0ebf57468994e6": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "d0e20d3ea091137cdd29740ec2e74b8affd759f79a36a43514c5166387a2774f": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "d1187765667d6754b710b1ef1df5a21e3faa617a5854c4156725547436d20ac3": [],
+      "d59c613b24f9bf05e277da8d42fdfc2f8aff27ce28c6f83e0abae3af9950e9a1": [],
+      "d76679cc498b9f3f9502e8e6935e677395fb8be0c70a50bb1a4ff0173323ca9d": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "df0753e41f3c55db9bdadfaa75e958fa54b0195bae8efd2bf9e1c1a83e1979c7": [],
+      "e246b607839bbfde26c5c9fdfa0418f918348b8a212e3d028c3bcb6d8257a365": [],
+      "ef42e0eb15c0fdec7e290ad121684ebfa19d97834dda1f69b0e74b0455f291ba": [
+        1,
+        0,
+        1,
+        2
+      ],
+      "f515fa775d99acd6f31a0b7f0a698ebf3bb5052eb031c28e49b7b81b7ad53b6a": [],
+      "fd085e64b89291f55a88d925f10692f8f4a173147f7f540de90c31a70f08f9e6": [
+        0,
+        1,
+        2,
+        1
+      ]
+    }
+  },
+  "checkpoint": "8cecfc176cc0c622c0d81957b773d70ac5c69e895be96ee1c91a24cfd557c02c",
+  "expanded": 4685,
+  "lengths": [
+    4,
+    8,
+    16
+  ],
+  "library": {
+    "parent": "b3ca3f2dfa707108525281be85b0f7f3c56b5abdd4f168273f3489c2201eacf9",
+    "programs": {
+      "16ce224ee67fdff39ba0baaa43eaaddee8a167fb62762cda733973d0044b465d": {
+        "induced": {
+          "negative_patterns": 1,
+          "nonzero": [
+            [
+              0,
+              1
+            ]
+          ],
+          "positives": 5,
+          "status": "sample_only"
+        },
+        "requires_nonzero": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            -1
+          ]
+        ],
+        "requires_zero": [
+          1,
+          -2
+        ],
+        "source": "8cecfc176cc0c622c0d81957b773d70ac5c69e895be96ee1c91a24cfd557c02c",
+        "word": [
+          0,
+          2,
+          1,
+          2
+        ]
+      },
+      "430ca374414081a658de0370aee043bf55c5fec146e5195f3ffbc53ac0a35af9": {
+        "induced": {
+          "negative_patterns": 4,
+          "nonzero": [
+            [
+              2,
+              -2
+            ],
+            [
+              3,
+              -2
+            ]
+          ],
+          "positives": 1,
+          "status": "sample_only"
+        },
+        "requires_nonzero": [
+          [
+            1,
+            -1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            -2
+          ],
+          [
+            2,
+            -1
+          ],
+          [
+            3,
+            -2
+          ]
+        ],
+        "requires_zero": [
+          -3,
+          1
+        ],
+        "source": "8cecfc176cc0c622c0d81957b773d70ac5c69e895be96ee1c91a24cfd557c02c",
+        "word": [
+          0,
+          1,
+          2,
+          1,
+          2,
+          1,
+          0,
+          2
+        ]
+      },
+      "56b627b284099754fe54e20ce10bd6e1b2a8784a0b6828e4bc6fbe0887e7bd8b": {
+        "induced": {
+          "negative_patterns": 5,
+          "nonzero": [
+            [
+              1,
+              -1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              -1
+            ],
+            [
+              3,
+              -1
+            ]
+          ],
+          "positives": 1,
+          "status": "sample_only"
+        },
+        "requires_nonzero": [
+          [
+            1,
+            -1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            -1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            -1
+          ]
+        ],
+        "requires_zero": [
+          -3,
+          0
+        ],
+        "source": "8cecfc176cc0c622c0d81957b773d70ac5c69e895be96ee1c91a24cfd557c02c",
+        "word": [
+          0,
+          1,
+          0,
+          1,
+          2,
+          1,
+          0,
+          2
+        ]
+      },
+      "708a80f2c9ee405339a5d28030f3e16420bcb8ec5fe72ecfe74274681f90ae47": {
+        "induced": {
+          "negative_patterns": 1,
+          "nonzero": [
+            [
+              0,
+              1
+            ]
+          ],
+          "positives": 5,
+          "status": "sample_only"
+        },
+        "requires_nonzero": [
+          [
+            0,
+            1
+          ]
+        ],
+        "requires_zero": [
+          0,
+          -2
+        ],
+        "source": "8cecfc176cc0c622c0d81957b773d70ac5c69e895be96ee1c91a24cfd557c02c",
+        "word": [
+          0,
+          2,
+          0,
+          2
+        ]
+      },
+      "8805dded2e3a456c848a92d3f11a0e9e33a82af768e2bca34a18cf42aef4acee": {
+        "induced": {
+          "negative_patterns": 4,
+          "nonzero": [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "positives": 1,
+          "status": "sample_only"
+        },
+        "requires_nonzero": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "requires_zero": [
+          1,
+          2
+        ],
+        "source": "8cecfc176cc0c622c0d81957b773d70ac5c69e895be96ee1c91a24cfd557c02c",
+        "word": [
+          2,
+          0,
+          1,
+          0,
+          1,
+          0,
+          2,
+          1
+        ]
+      },
+      "8a7b321c21e13ef96cbebc417a5e5ab390e2a9fd41b9d54b2e857414635906a4": {
+        "induced": {
+          "negative_patterns": 1,
+          "nonzero": [
+            [
+              1,
+              0
+            ]
+          ],
+          "positives": 4,
+          "status": "sample_only"
+        },
+        "requires_nonzero": [
+          [
+            1,
+            0
+          ]
+        ],
+        "requires_zero": [
+          -1,
+          -1
+        ],
+        "source": "8cecfc176cc0c622c0d81957b773d70ac5c69e895be96ee1c91a24cfd557c02c",
+        "word": [
+          0,
+          1,
+          0,
+          2
+        ]
+      },
+      "8f5c9a17a1577bac6479dc955da7130ede868ab689a7c3dd87ba58be0e993d4a": {
+        "induced": {
+          "negative_patterns": 1,
+          "nonzero": [
+            [
+              1,
+              0
+            ]
+          ],
+          "positives": 4,
+          "status": "sample_only"
+        },
+        "requires_nonzero": [
+          [
+            1,
+            0
+          ]
+        ],
+        "requires_zero": [
+          2,
+          -1
+        ],
+        "source": "8cecfc176cc0c622c0d81957b773d70ac5c69e895be96ee1c91a24cfd557c02c",
+        "word": [
+          1,
+          0,
+          1,
+          2
+        ]
+      },
+      "a28151e1320cf9d725947e019ed1e0b514a66d6302829627fec01c2b8bbf5c77": {
+        "induced": {
+          "negative_patterns": 23,
+          "nonzero": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              -2
+            ],
+            [
+              1,
+              -2
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              -1
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              -1
+            ],
+            [
+              3,
+              0
+            ]
+          ],
+          "positives": 1,
+          "status": "sample_only"
+        },
+        "requires_nonzero": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            -2
+          ],
+          [
+            1,
+            -1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            -2
+          ],
+          [
+            2,
+            -1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            -1
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "requires_zero": [
+          0,
+          0
+        ],
+        "source": "8cecfc176cc0c622c0d81957b773d70ac5c69e895be96ee1c91a24cfd557c02c",
+        "word": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          2,
+          0,
+          1,
+          0,
+          2,
+          0,
+          1,
+          2,
+          1,
+          2
+        ]
+      },
+      "bc26cf028cfa1f1554292eb33342938befaef6790136fb5fad3301067e084083": {
+        "induced": {
+          "negative_patterns": 4,
+          "nonzero": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "positives": 1,
+          "status": "sample_only"
+        },
+        "requires_nonzero": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "requires_zero": [
+          2,
+          1
+        ],
+        "source": "8cecfc176cc0c622c0d81957b773d70ac5c69e895be96ee1c91a24cfd557c02c",
+        "word": [
+          1,
+          0,
+          2,
+          0,
+          2,
+          0,
+          1,
+          2
+        ]
+      },
+      "db89c82b917418df029f189946e6694e6fb2ac99843049b114af126a277925d2": {
+        "induced": {
+          "negative_patterns": 1,
+          "nonzero": [
+            [
+              1,
+              -1
+            ]
+          ],
+          "positives": 4,
+          "status": "sample_only"
+        },
+        "requires_nonzero": [
+          [
+            1,
+            -1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "requires_zero": [
+          -2,
+          1
+        ],
+        "source": "8cecfc176cc0c622c0d81957b773d70ac5c69e895be96ee1c91a24cfd557c02c",
+        "word": [
+          0,
+          1,
+          2,
+          1
+        ]
+      },
+      "fbd8e0ef478f81f5690f2d37d104106b431180c7e23b1cc85b0a6201760d5c8f": {
+        "induced": {
+          "negative_patterns": 1,
+          "nonzero": [
+            [
+              1,
+              -1
+            ]
+          ],
+          "positives": 5,
+          "status": "sample_only"
+        },
+        "requires_nonzero": [
+          [
+            1,
+            -1
+          ]
+        ],
+        "requires_zero": [
+          2,
+          -2
+        ],
+        "source": "8cecfc176cc0c622c0d81957b773d70ac5c69e895be96ee1c91a24cfd557c02c",
+        "word": [
+          1,
+          2,
+          1,
+          2
+        ]
+      },
+      "fe0536110a2e130e89c137c20b775d9e1fe3fdfbdb0a7f20e7cbe0a1e50b7fda": {
+        "induced": {
+          "negative_patterns": 1,
+          "nonzero": [
+            [
+              1,
+              0
+            ]
+          ],
+          "positives": 4,
+          "status": "sample_only"
+        },
+        "requires_nonzero": [
+          [
+            1,
+            0
+          ]
+        ],
+        "requires_zero": [
+          -2,
+          0
+        ],
+        "source": "8cecfc176cc0c622c0d81957b773d70ac5c69e895be96ee1c91a24cfd557c02c",
+        "word": [
+          0,
+          1,
+          0,
+          1
+        ]
+      }
+    },
+    "receipts": [
+      "8cecfc176cc0c622c0d81957b773d70ac5c69e895be96ee1c91a24cfd557c02c"
+    ],
+    "schemas": {
+      "031ec5dbbaec6615611d1dad1e3fa6b21605a32feaf843f6901a4bd0914e4943": {
+        "parents": [
+          "fbd8e0ef478f81f5690f2d37d104106b431180c7e23b1cc85b0a6201760d5c8f",
+          "db89c82b917418df029f189946e6694e6fb2ac99843049b114af126a277925d2"
+        ],
+        "pattern": [
+          "walk",
+          "compose",
+          [
+            "shift",
+            "$0"
+          ],
+          [
+            "shift",
+            "$1"
+          ],
+          [
+            "shift",
+            "$2"
+          ],
+          [
+            "shift",
+            "$1"
+          ]
+        ],
+        "status": "candidate"
+      },
+      "27578c2e2955d24b776aabd58be5778f482d30b9aa040ae999eec609af0d28b4": {
+        "parents": [
+          "fbd8e0ef478f81f5690f2d37d104106b431180c7e23b1cc85b0a6201760d5c8f",
+          "8a7b321c21e13ef96cbebc417a5e5ab390e2a9fd41b9d54b2e857414635906a4"
+        ],
+        "pattern": [
+          "walk",
+          "compose",
+          [
+            "shift",
+            "$0"
+          ],
+          [
+            "shift",
+            "$1"
+          ],
+          [
+            "shift",
+            "$0"
+          ],
+          [
+            "shift",
+            2
+          ]
+        ],
+        "status": "candidate"
+      },
+      "3f1f0cf9c861fe5aa654e9025eb075c2cc3ee3e3ccf4cfc3ccc504418122c1fc": {
+        "parents": [
+          "fbd8e0ef478f81f5690f2d37d104106b431180c7e23b1cc85b0a6201760d5c8f",
+          "16ce224ee67fdff39ba0baaa43eaaddee8a167fb62762cda733973d0044b465d"
+        ],
+        "pattern": [
+          "walk",
+          "compose",
+          [
+            "shift",
+            "$0"
+          ],
+          [
+            "shift",
+            2
+          ],
+          [
+            "shift",
+            1
+          ],
+          [
+            "shift",
+            2
+          ]
+        ],
+        "status": "candidate"
+      },
+      "520e573ac1a59b2f1055aa08c9ddcf1ea284dd0dada22efd9ce56e43cec1010b": {
+        "parents": [
+          "fbd8e0ef478f81f5690f2d37d104106b431180c7e23b1cc85b0a6201760d5c8f",
+          "fe0536110a2e130e89c137c20b775d9e1fe3fdfbdb0a7f20e7cbe0a1e50b7fda"
+        ],
+        "pattern": [
+          "walk",
+          "compose",
+          [
+            "shift",
+            "$0"
+          ],
+          [
+            "shift",
+            "$1"
+          ],
+          [
+            "shift",
+            "$0"
+          ],
+          [
+            "shift",
+            "$1"
+          ]
+        ],
+        "status": "candidate"
+      },
+      "521a3d4ceb81f8ebc57798a99e933f5d706c3031e8c604828e1dced3323898de": {
+        "parents": [
+          "fbd8e0ef478f81f5690f2d37d104106b431180c7e23b1cc85b0a6201760d5c8f",
+          "8f5c9a17a1577bac6479dc955da7130ede868ab689a7c3dd87ba58be0e993d4a"
+        ],
+        "pattern": [
+          "walk",
+          "compose",
+          [
+            "shift",
+            1
+          ],
+          [
+            "shift",
+            "$0"
+          ],
+          [
+            "shift",
+            1
+          ],
+          [
+            "shift",
+            2
+          ]
+        ],
+        "status": "candidate"
+      },
+      "70f274bbeb9f19b36e5f53d6029b528fc67c8eca96ecd79fba6280a9bffccaaa": {
+        "parents": [
+          "fbd8e0ef478f81f5690f2d37d104106b431180c7e23b1cc85b0a6201760d5c8f",
+          "708a80f2c9ee405339a5d28030f3e16420bcb8ec5fe72ecfe74274681f90ae47"
+        ],
+        "pattern": [
+          "walk",
+          "compose",
+          [
+            "shift",
+            "$0"
+          ],
+          [
+            "shift",
+            2
+          ],
+          [
+            "shift",
+            "$0"
+          ],
+          [
+            "shift",
+            2
+          ]
+        ],
+        "status": "candidate"
+      },
+      "8fe0ad2e653e40ac649f5111d3c6fd6013ac471a72dc121058ab1485e4e7ffdd": {
+        "parents": [
+          "56b627b284099754fe54e20ce10bd6e1b2a8784a0b6828e4bc6fbe0887e7bd8b",
+          "430ca374414081a658de0370aee043bf55c5fec146e5195f3ffbc53ac0a35af9"
+        ],
+        "pattern": [
+          "walk",
+          "compose",
+          [
+            "shift",
+            0
+          ],
+          [
+            "shift",
+            1
+          ],
+          [
+            "shift",
+            "$0"
+          ],
+          [
+            "shift",
+            1
+          ],
+          [
+            "shift",
+            2
+          ],
+          [
+            "shift",
+            1
+          ],
+          [
+            "shift",
+            0
+          ],
+          [
+            "shift",
+            2
+          ]
+        ],
+        "status": "candidate"
+      },
+      "dd6b8b836a3498d99f6d1ebf058951e64deb158b7d59d2bd3a6f88883336cc1f": {
+        "parents": [
+          "56b627b284099754fe54e20ce10bd6e1b2a8784a0b6828e4bc6fbe0887e7bd8b",
+          "bc26cf028cfa1f1554292eb33342938befaef6790136fb5fad3301067e084083"
+        ],
+        "pattern": [
+          "walk",
+          "compose",
+          [
+            "shift",
+            "$0"
+          ],
+          [
+            "shift",
+            "$1"
+          ],
+          [
+            "shift",
+            "$2"
+          ],
+          [
+            "shift",
+            "$1"
+          ],
+          [
+            "shift",
+            2
+          ],
+          [
+            "shift",
+            "$1"
+          ],
+          [
+            "shift",
+            "$0"
+          ],
+          [
+            "shift",
+            2
+          ]
+        ],
+        "status": "candidate"
+      },
+      "f038880cf1fbb2cb402255378353be446d6573955772ef9955f164a3664a8256": {
+        "parents": [
+          "56b627b284099754fe54e20ce10bd6e1b2a8784a0b6828e4bc6fbe0887e7bd8b",
+          "8805dded2e3a456c848a92d3f11a0e9e33a82af768e2bca34a18cf42aef4acee"
+        ],
+        "pattern": [
+          "walk",
+          "compose",
+          [
+            "shift",
+            "$0"
+          ],
+          [
+            "shift",
+            "$1"
+          ],
+          [
+            "shift",
+            "$2"
+          ],
+          [
+            "shift",
+            "$1"
+          ],
+          [
+            "shift",
+            "$3"
+          ],
+          [
+            "shift",
+            "$1"
+          ],
+          [
+            "shift",
+            "$0"
+          ],
+          [
+            "shift",
+            "$3"
+          ]
+        ],
+        "status": "candidate"
+      }
+    },
+    "theta": {
+      "neural": {
+        "translation": [
+          [
+            [
+              0.3236053088916045,
+              0.1748142818025958,
+              0.12406707035844364,
+              0.02737366567190854,
+              0.5463609483645658
+            ],
+            [
+              0.5863459428157244,
+              0.3532426955818411,
+              -0.026421119331716814,
+              0.07083439242843115,
+              0.5738696305045523
+            ],
+            [
+              0.10227666954640341,
+              0.20587861718046896,
+              -0.021560019739369295,
+              0.001591840771208307,
+              -0.11873038698705528
+            ],
+            [
+              -0.47240719347453775,
+              -0.0337682804552075,
+              0.05293900167094758,
+              -0.03204236250517937,
+              -0.30209825858107997
+            ],
+            [
+              -0.18424431611013314,
+              0.08103232825632055,
+              0.05975159422671788,
+              -0.12295294086838861,
+              -0.3293436690231257
+            ],
+            [
+              0.16615891189505438,
+              -0.16614507303391163,
+              0.0934946694752345,
+              0.16927622435891002,
+              0.00014318807151632068
+            ]
+          ],
+          [
+            -0.7136192980562207,
+            -1.0832655970250136,
+            -0.04290175621297651,
+            0.5847389985671174,
+            0.33835257353924875,
+            -0.09972638512387098
+          ]
+        ]
+      }
+    },
+    "version": "1a2503487647fc6ef71b2d4ac4dedca6cc6b8491f4b085a80414125a3943b0f1"
+  },
+  "nodes": 45,
+  "obstructions": [
+    {
+      "alternatives": 8,
+      "cap": 30000,
+      "context": [],
+      "expanded": 4149,
+      "guards": 13,
+      "rejected": 0,
+      "reused": false
+    },
+    {
+      "alternatives": 8,
+      "cap": 30000,
+      "context": [
+        [
+          3,
+          0
+        ]
+      ],
+      "expanded": 327,
+      "guards": 5,
+      "rejected": 0,
+      "reused": false
+    },
+    {
+      "cap": 30000,
+      "context": [
+        [
+          3,
+          -1
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "expanded": 0,
+      "rejected": 0
+    },
+    {
+      "cap": 30000,
+      "context": [
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "expanded": 0,
+      "rejected": 0
+    },
+    {
+      "alternatives": 8,
+      "cap": 30000,
+      "context": [
+        [
+          2,
+          -1
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "expanded": 29,
+      "guards": 1,
+      "rejected": 0,
+      "reused": false
+    },
+    {
+      "cap": 30000,
+      "context": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          -1
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "expanded": 0,
+      "rejected": 0
+    },
+    {
+      "cap": 30000,
+      "context": [
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "expanded": 0,
+      "rejected": 0
+    },
+    {
+      "cap": 30000,
+      "context": [
+        [
+          1,
+          -1
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "expanded": 0,
+      "rejected": 0
+    },
+    {
+      "alternatives": 1,
+      "cap": 30000,
+      "context": [
+        [
+          3,
+          -1
+        ]
+      ],
+      "expanded": 45,
+      "guards": 5,
+      "rejected": 19,
+      "reused": false
+    },
+    {
+      "cap": 30000,
+      "context": [
+        [
+          3,
+          -2
+        ],
+        [
+          3,
+          -1
+        ]
+      ],
+      "expanded": 0,
+      "rejected": 0
+    },
+    {
+      "cap": 30000,
+      "context": [
+        [
+          2,
+          -1
+        ],
+        [
+          3,
+          -1
+        ]
+      ],
+      "expanded": 0,
+      "rejected": 0
+    },
+    {
+      "alternatives": 2,
+      "cap": 30000,
+      "context": [
+        [
+          2,
+          -2
+        ],
+        [
+          3,
+          -1
+        ]
+      ],
+      "expanded": 0,
+      "guards": 1,
+      "rejected": 6,
+      "reused": true
+    },
+    {
+      "cap": 30000,
+      "context": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          -2
+        ],
+        [
+          3,
+          -1
+        ]
+      ],
+      "expanded": 0,
+      "rejected": 0
+    },
+    {
+      "cap": 30000,
+      "context": [
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          -1
+        ]
+      ],
+      "expanded": 0,
+      "rejected": 0
+    },
+    {
+      "cap": 30000,
+      "context": [
+        [
+          1,
+          -1
+        ],
+        [
+          3,
+          -1
+        ]
+      ],
+      "expanded": 0,
+      "rejected": 0
+    },
+    {
+      "alternatives": 1,
+      "cap": 30000,
+      "context": [
+        [
+          2,
+          1
+        ]
+      ],
+      "expanded": 45,
+      "guards": 5,
+      "rejected": 28,
+      "reused": false
+    },
+    {
+      "cap": 30000,
+      "context": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "expanded": 0,
+      "rejected": 0
+    },
+    {
+      "cap": 30000,
+      "context": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "expanded": 0,
+      "rejected": 0
+    },
+    {
+      "cap": 30000,
+      "context": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "expanded": 0,
+      "rejected": 0
+    },
+    {
+      "alternatives": 2,
+      "cap": 30000,
+      "context": [
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "expanded": 0,
+      "guards": 1,
+      "rejected": 6,
+      "reused": false
+    },
+    {
+      "cap": 30000,
+      "context": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "expanded": 0,
+      "rejected": 0
+    },
+    {
+      "cap": 30000,
+      "context": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "expanded": 0,
+      "rejected": 0
+    },
+    {
+      "alternatives": 2,
+      "cap": 30000,
+      "context": [
+        [
+          2,
+          0
+        ]
+      ],
+      "expanded": 45,
+      "guards": 1,
+      "rejected": 10,
+      "reused": false
+    },
+    {
+      "cap": 30000,
+      "context": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "expanded": 0,
+      "rejected": 0
+    },
+    {
+      "alternatives": 3,
+      "cap": 30000,
+      "context": [
+        [
+          2,
+          -1
+        ]
+      ],
+      "expanded": 0,
+      "guards": 2,
+      "rejected": 16,
+      "reused": false
+    },
+    {
+      "cap": 30000,
+      "context": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          -1
+        ]
+      ],
+      "expanded": 0,
+      "rejected": 0
+    },
+    {
+      "cap": 30000,
+      "context": [
+        [
+          1,
+          -1
+        ],
+        [
+          2,
+          -1
+        ]
+      ],
+      "expanded": 0,
+      "rejected": 0
+    },
+    {
+      "alternatives": 2,
+      "cap": 30000,
+      "context": [
+        [
+          2,
+          -2
+        ]
+      ],
+      "expanded": 0,
+      "guards": 1,
+      "rejected": 23,
+      "reused": false
+    },
+    {
+      "cap": 30000,
+      "context": [
+        [
+          1,
+          -1
+        ],
+        [
+          2,
+          -2
+        ]
+      ],
+      "expanded": 0,
+      "rejected": 0
+    },
+    {
+      "alternatives": 1,
+      "cap": 30000,
+      "context": [
+        [
+          1,
+          2
+        ]
+      ],
+      "expanded": 45,
+      "guards": 5,
+      "rejected": 59,
+      "reused": false
+    },
+    {
+      "alternatives": 6,
+      "cap": 30000,
+      "context": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "expanded": 0,
+      "guards": 1,
+      "rejected": 22,
+      "reused": true
+    },
+    {
+      "cap": 30000,
+      "context": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "expanded": 0,
+      "rejected": 0
+    },
+    {
+      "cap": 30000,
+      "context": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "expanded": 0,
+      "rejected": 0
+    },
+    {
+      "cap": 30000,
+      "context": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "expanded": 0,
+      "rejected": 0
+    },
+    {
+      "cap": 30000,
+      "context": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "expanded": 0,
+      "rejected": 0
+    },
+    {
+      "alternatives": 4,
+      "cap": 30000,
+      "context": [
+        [
+          1,
+          1
+        ]
+      ],
+      "expanded": 0,
+      "guards": 1,
+      "rejected": 24,
+      "reused": true
+    },
+    {
+      "cap": 30000,
+      "context": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "expanded": 0,
+      "rejected": 0
+    },
+    {
+      "cap": 30000,
+      "context": [
+        [
+          1,
+          0
+        ]
+      ],
+      "expanded": 0,
+      "rejected": 0
+    },
+    {
+      "cap": 30000,
+      "context": [
+        [
+          1,
+          -1
+        ]
+      ],
+      "expanded": 0,
+      "rejected": 0
+    },
+    {
+      "alternatives": 4,
+      "cap": 30000,
+      "context": [
+        [
+          1,
+          -2
+        ]
+      ],
+      "expanded": 0,
+      "guards": 2,
+      "rejected": 24,
+      "reused": false
+    },
+    {
+      "cap": 30000,
+      "context": [
+        [
+          1,
+          -2
+        ],
+        [
+          1,
+          -1
+        ]
+      ],
+      "expanded": 0,
+      "rejected": 0
+    },
+    {
+      "cap": 30000,
+      "context": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          -2
+        ]
+      ],
+      "expanded": 0,
+      "rejected": 0
+    },
+    {
+      "alternatives": 2,
+      "cap": 30000,
+      "context": [
+        [
+          0,
+          2
+        ]
+      ],
+      "expanded": 0,
+      "guards": 1,
+      "rejected": 28,
+      "reused": false
+    },
+    {
+      "cap": 30000,
+      "context": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "expanded": 0,
+      "rejected": 0
+    },
+    {
+      "cap": 30000,
+      "context": [
+        [
+          0,
+          1
+        ]
+      ],
+      "expanded": 0,
+      "rejected": 0
+    }
+  ],
+  "pending": 0,
+  "scope": "three distinct translations of an abelian group",
+  "seconds": 0.201274867000393,
+  "status": "verified",
+  "verified": {
+    "valid": true
+  },
+  "witnesses": {
+    "4": 872,
+    "8": 668,
+    "16": 2520
+  }
+}

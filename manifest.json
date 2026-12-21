@@ -39,7 +39,7 @@
   "logos/literature.py": "4679f65b0ff887bab19008d8b03afda2bce3325c72d1f3a35c36f63e512eb39a",
   "logos/markov_gluing.py": "bb611362c5313ef82d860a81066c17aa51dbb9a204005d3a405ccd655f9587e0",
   "logos/methods35.py": "3b1fa835467a0c2587b16f798d85bccc34539a25ed19e88ce7623920ad42bd0e",
-  "logos/methods40.py": "58fb7001c080a513d80815411076de5cb4dad4e16964b9e362ecb94a0d51edc5",
+  "logos/methods40.py": "ded75fa12481c33b582bb443b218a66bed8730f3fc786936891be4f5d0ea049b",
   "logos/mixed_search.py": "78670ddfb70a3ef9f2740e477e5b3055e028edd4a2b23abf3d2034a43b008bf9",
   "logos/morphe.py": "aaaac6594be1816c7719d5b31404fb647cf8d36068c5063c736e7b2863b23eb1",
   "logos/neural_search.py": "700bb1232642e6fa48e7a5e80ac1c30f19fbe23448744a43643c83d64360b3c5",
@@ -78,7 +78,7 @@
   "frontier/backends.py": "70b95f958b72e68aa8976d1d4f604939ab4e4157b71ca093a937971fd428ba4d",
   "frontier/exelixis.py": "79b943ef9b172ff91aada2fe49a2a3e66e8e0d0321327be6d2db71578ed7f243",
   "frontier/formal.py": "8026c6f6dbaad5808ea208b73596f0e1591f463548a92aaee23ecc546e0a5bf3",
-  "frontier/harness.py": "b96fb10c33e8400fbff45bfc72b607606086c718780d81db47e25b79a25305c1",
+  "frontier/harness.py": "cd0c2aa77f95b4626db78b60f767fda3e80f29c4e88973404626e7744918e6b6",
   "frontier/host_protocol.py": "ca17812f2e06a9fcc154c5487d197697140d2892ae0508d0945081dde05d6971",
   "frontier/intermission_store.py": "0092e745044329973c6a33bbdcd5c9640779a9702cfa764ff64bea8206fcc442",
   "frontier/knowledge_graph.py": "097231dfa527be4204615b2840a579e74c99a43dbe38e0a347ac0b2f99b119bc",
@@ -100,5 +100,5 @@
   "frontier/research_mission.py": "9abc8106693fc15d0002de1c25897899e11316b4ea13a64dae155545162a295a",
   "frontier/strategy_lab.py": "fd01f48783155050c96a2a8132b72c8db4db5f62951d587faa5e2de87baba993",
   "frontier/synergia.py": "7cc13294776847c270c6978a128dfe4ea9a8bb60de47116e5a46a0a42e987dc7",
-  "frontier/theory.py": "86041dc99e627d514183ad5de372f7d5fa11045315b25483b0ed54ff93175c80"
+  "frontier/theory.py": "2570589a634523e1e1f3d96bb7b18b9b775dc073af92af1c82ac22987a169246"
 }
