@@ -1,6 +1,6 @@
 [project]
-name="frontier-logos-harness"
-version="4.0.0-rc.1"
+name="frontier-logos-harness" # Distribution name retained for compatibility
+version="5.0.0-rc.1"
 requires-python=">=3.11"
 dependencies=["sympy>=1.12,<2"]
 [project.optional-dependencies]
@@ -10,4 +10,4 @@ flint=["python-flint>=0.7,<1"]
 neural=["torch>=2.6,<3"]
 
 [tool.setuptools]
-packages=["logos","frontier","nous"]
+packages=["logos","frontier","frontier.forge","nous"]

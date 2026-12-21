@@ -1,0 +1,227 @@
+"""Native host boundary for FORGE. No model calls or background processes."""
+from __future__ import annotations
+
+import json
+import re
+import sqlite3
+import subprocess
+import sys
+from pathlib import Path
+from time import perf_counter
+
+from .memory import Store, connect
+from .praxis import ROOT
+from logos.morphe import wire
+
+_RESOURCE_MAX = 100_000
+_PACKET_MAX = 256_000
+_ABLATIONS = frozenset(("synthesis", "library", "reformulation"))
+
+
+def handles(command, request):
+    return command in {"RESEARCH", "BENCHMARK", "FORGE CORPUS AUDIT", "FORGE LIBRARY STATUS", "FORGE LIBRARY ROLLBACK"} or (
+        command in {"VERIFY", "STATUS", "RESUME"} and
+        ("forge" in request or request.get("engine") == "forge")
+    )
+
+
+def _bounded(request):
+    if any(not isinstance(k, str) or k.startswith("_") for k in request):
+        raise ValueError("unsupported top-level field")
+    if len(wire(request).encode()) > _PACKET_MAX:
+        raise ValueError("FORGE packet exceeds size limit")
+    if "agents" in request and (type(request["agents"]) is not int or request["agents"] != 0):
+        raise PermissionError("FORGE runs locally with zero agents; use the trusted host bridge")
+
+
+def _fields(request, fields):
+    if request.keys() - set(fields.split()) - {"engine", "agents"}:
+        raise ValueError("unexpected FORGE request fields")
+
+
+def _number(n, maximum):
+    if type(n) is not int or not 1 <= n <= maximum:
+        raise ValueError(f"resource bound must be 1..{maximum}")
+    return n
+
+
+def _flag(value):
+    if type(value) is not bool:
+        raise ValueError("expected boolean")
+    return value
+
+
+def _call(operation, payload, seconds):
+    command = [sys.executable, "-I", "-B", "-c", _WORKER, str(ROOT), str(seconds), operation]
+    start = perf_counter()
+    try:
+        done = subprocess.run(command, input=wire(payload), text=True, capture_output=True,
+                              timeout=seconds + 1, cwd=ROOT)
+    except subprocess.TimeoutExpired:
+        return {"status": "resource_limit", "reason": "wall-time limit"}
+    if done.returncode:
+        return {"status": "resource_limit" if done.returncode < 0 else "unavailable",
+                "reason": "FORGE worker terminated"}
+    result = json.loads(done.stdout)
+    if "request_error" in result:
+        if operation == "verify":
+            return {"status": "rejected", "accepted": False, "reason": result["request_error"]}
+        raise ValueError(result["request_error"])
+    if operation == "research":
+        result["wall_seconds"] = round(perf_counter() - start, 6)
+        result["host_tokens"] = None
+        result["host_calls"] = 0
+    return result
+
+
+def _head(name):
+    if not isinstance(name, str) or re.fullmatch(r"[A-Za-z0-9_.-]{1,64}", name) is None:
+        raise ValueError("invalid mission name")
+    return "forge:head:" + name
+
+
+def dispatch(command, request, root):
+    _bounded(request)
+    if command == "VERIFY":
+        _fields(request, "forge certificate seconds")
+        if not isinstance(request.get("forge"), dict) or not isinstance(request.get("certificate"), dict):
+            return {"status": "rejected", "accepted": False, "reason": "one problem and an actual certificate required"}
+        return _call("verify", {"problem": request["forge"], "certificate": request["certificate"]},
+                     _number(request.get("seconds", 10), 120))
+    if command in {"BENCHMARK", "FORGE CORPUS AUDIT"}:
+        _fields(request, "seconds")
+        return _call("benchmark" if command == "BENCHMARK" else "corpus", {},
+                     _number(request.get("seconds", 30), 120))
+    if command in {"FORGE LIBRARY STATUS", "FORGE LIBRARY ROLLBACK"}:
+        _fields(request, "expected" if command.endswith("ROLLBACK") else "")
+        with connect(root) as db:
+            pointer = db.get("forge:library:head")
+            if command.endswith("ROLLBACK"):
+                if not pointer or request.get("expected") != pointer:
+                    raise ValueError("rollback requires the current library version from STATUS")
+                node = db.load(pointer)
+                db.set("forge:library:head", node["parent"])
+                db.set("forge:library", node["previous_library"])
+                pointer = node["parent"]
+            library = db.get("forge:library") or {}
+            return {"version": pointer, "rows": len(library.get("rows", [])),
+                    "schemas": len(library.get("schemas", []))}
+    if command in {"STATUS", "RESUME"}:
+        _fields(request, "mission budget seconds" if command == "RESUME" else "mission")
+        mission = request.get("mission", "default")
+        with connect(Path(root)) as db:
+            previous = db.get(_head(mission))
+            prior = db.load(previous) if previous else None
+        if prior is None:
+            return {"engine": "forge", "mission": mission, "status": "not_started"}
+        old = prior["result"]
+        if command == "STATUS":
+            return {"engine": "forge", "mission": mission, "checkpoint": previous,
+                    "status": old["status"], "work": old.get("work")}
+        if old["status"] == "verified" and old.get("certificate"):
+            return old | {"checkpoint": previous, "resumed": False}
+        config = prior["request"].copy()
+        for field in ("budget", "seconds"):
+            if field in request:
+                config[field] = request[field]
+        # An open symbolic search is deterministically restarted with the new
+        # limit unless the engine exposes an explicit resumable cursor.
+        return _research(config, root, parent=previous) | {"resumed": True, "restart": True}
+    _fields(request, "forge mission budget seconds ablate evaluation learn library_version")
+    return _research(request, root)
+
+
+def _research(request, root, parent=None):
+    problem = request.get("forge")
+    if not isinstance(problem, dict):
+        raise ValueError("RESEARCH expects a typed problem in the forge field")
+    budget = _number(request.get("budget", 10_000), _RESOURCE_MAX)
+    seconds = _number(request.get("seconds", 10), 120)
+    mission = request.get("mission", "default")
+    evaluation = _flag(request.get("evaluation", False))
+    learn = _flag(request.get("learn", False))
+    ablate = request.get("ablate", [])
+    if not isinstance(ablate, list) or any(not isinstance(a, str) or a not in _ABLATIONS for a in ablate):
+        raise ValueError("invalid FORGE ablation")
+    if evaluation and learn:
+        raise PermissionError("held-out research cannot update the library")
+    head = _head(mission)
+    # Held-out runs never touch mission state or install new library knowledge.
+    payload = {"problem": problem, "budget": budget, "ablate": sorted(set(ablate)), "evaluation": evaluation}
+    version = request.get("library_version")
+    if "library_version" in request and (not evaluation or not isinstance(version, str)
+                                         or re.fullmatch(r"[a-f0-9]{64}", version) is None):
+        raise ValueError("an immutable library_version is for held-out evaluation only")
+    if evaluation:
+        if version is not None and "library" not in ablate:
+            path = (Path(root).resolve() / "logos.sqlite").as_uri() + "?mode=ro"
+            connection = sqlite3.connect(path, uri=True)
+            try:
+                db = Store(connection)
+                entry = db.load(version)
+                if set(entry) != {"parent", "library", "previous_library"}:
+                    raise ValueError("not a FORGE library version")
+                payload["library"] = db.load(entry["library"])
+            finally:
+                connection.close()
+        return _call("research", payload, seconds) | {"evaluation": True, "library_version": version}
+    with connect(root) as db:
+        previous = db.get(head)
+        history = db.get("forge:library") if "library" not in ablate else None
+    if parent is not None and previous != parent:
+        raise ValueError("mission head changed; rerun STATUS")
+    payload["library"] = history
+    payload["learn"] = learn and "library" not in ablate
+    result = _call("research", payload, seconds)
+    updated_library = result.pop("library", None)
+    config = {"forge": problem, "mission": mission, "budget": budget, "seconds": seconds,
+              "learn": learn, "ablate": payload["ablate"]}
+    with connect(root) as db:
+        if db.get(head) != previous:
+            raise ValueError("mission head changed; rerun STATUS")
+        if updated_library is not None and payload["learn"]:
+            current = db.get("forge:library")
+            if current != history:
+                result["library_update"] = "conflict"
+            elif updated_library != history:
+                version = db.put({"parent": db.get("forge:library:head"),
+                                  "library": db.put(updated_library),
+                                  "previous_library": history})
+                db.set("forge:library", updated_library)
+                db.set("forge:library:head", version)
+                result["library_update"] = version
+        checkpoint = db.put({"parent": previous, "request": config, "result": result})
+        db.set(head, checkpoint)
+    return result | {"checkpoint": checkpoint, "mission": mission, "evaluation": False}
+
+
+_WORKER = """
+import json, sys
+sys.path.insert(0, sys.argv[1])
+if sys.platform == "linux":
+    import resource
+    seconds = int(sys.argv[2])
+    for flag, limit in ((resource.RLIMIT_AS, 768 << 20), (resource.RLIMIT_CPU, seconds),
+                        (resource.RLIMIT_CORE, 0)):
+        resource.setrlimit(flag, (limit, limit))
+data = json.load(sys.stdin)
+try:
+    if sys.argv[3] == "research":
+        from frontier.forge.engine import research
+        result = research(**data)
+    elif sys.argv[3] == "verify":
+        from frontier.forge.engine import verify
+        result = verify(**data)
+    elif sys.argv[3] == "corpus":
+        from frontier.forge.library import audit_corpus
+        result = audit_corpus()
+    else:
+        from frontier.forge.benchmark import benchmark
+        result = benchmark()
+    encoded = json.dumps(result, allow_nan=False)
+    if len(encoded.encode()) > 4000000:
+        raise ValueError("FORGE result exceeds size limit")
+    print(encoded)
+except (ValueError, TypeError, KeyError, OverflowError) as exc:
+    print(json.dumps({"request_error": str(exc)[:180]}))
+"""

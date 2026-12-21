@@ -1,0 +1,12 @@
+{
+  "mission": "lattice-demo",
+  "budget": 10000,
+  "forge": {
+    "kind": "lattice_slice_count",
+    "dimensions": ["x"],
+    "facets": [
+      {"axis":"x","coeff":[-1,0,0,0]},
+      {"axis":"x","coeff":[1,-1,0,0]}
+    ]
+  }
+}

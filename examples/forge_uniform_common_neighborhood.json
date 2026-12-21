@@ -1,0 +1,5 @@
+{
+  "kind": "bipartite_common_neighborhood",
+  "left": 32, "right": 32, "edges_at_least": 900,
+  "subset_arity": 2, "neighbors_at_least": 4, "target": 24
+}

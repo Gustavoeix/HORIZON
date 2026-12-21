@@ -1,0 +1,9 @@
+{
+  "mission":"two-below-and-two-above",
+  "forge":{
+    "kind":"poset_order_count",
+    "order":5,
+    "relations":[[0,2],[1,2],[2,3],[2,4],[0,3],[1,4]]
+  },
+  "budget":10000
+}

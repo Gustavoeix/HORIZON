@@ -43,6 +43,10 @@ def compact(result, full):
 def invoke(command, data=None, root=".frontier"):
     d = dict(data or {})
     cmd = command.upper().removeprefix("FRONTIER ").removeprefix("NOUS ")
+    if cmd in {"RESEARCH", "RESUME", "STATUS", "VERIFY", "BENCHMARK"} or cmd.startswith("FORGE "):
+        from .forge_runtime import handles, dispatch as forge_dispatch
+        if handles(cmd, d):
+            return forge_dispatch(cmd, d, root)
     if cmd in {"ACTION","U2","DRC","GRID","SPECIALIZE THEORY","THEORY", "CHECK THEORY", "ADMIT THEORY", "RESTORE THEORY", "LIBRARY"}:
         from .theory import dispatch
         return dispatch(cmd, d, root)
@@ -456,8 +460,9 @@ def invoke(command, data=None, root=".frontier"):
         if integrity() != expected:
             raise ValueError("source digest mismatch")
         return dict(
-            frontier="4.0.0-rc.1",
-            logos="2.0", episteme="1.0",
+            frontier="5.0.0-rc.1",
+            forge="1.0", logos="2.0", episteme="1.0",
+            default_agents=0,
             backends=capabilities(),
             sources=len(expected),
         )

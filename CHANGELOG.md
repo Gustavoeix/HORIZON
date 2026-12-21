@@ -1,3 +1,11 @@
+# FRONTIER 5.0.0-rc.1 · FORGE 1.0
+
+- Introduced the six-component FORGE architecture with a shared mathematical research path.
+- Added typed symbolic program search, explicit transformation contracts, verified symbolic reuse, and an independent replay boundary for supported fragments.
+- Added opt-in FORGE research, status, resume, verify and benchmark routes while keeping the 4.0 compatibility entry points.
+- Preserved historical source links and the distinction between metadata, mathematical grounding and proof.
+- This is a release candidate; see BENCHMARKS.md and LIMITATIONS.md for the scientific status.
+
 # Changelog
 
 ## 4.0.0-rc.1 / LOGOS 2.0 / EPISTEME 1.0
