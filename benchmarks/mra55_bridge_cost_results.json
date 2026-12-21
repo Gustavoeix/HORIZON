@@ -1,0 +1,108 @@
+{
+  "metric": "instrumented bridge work; not tokens, time or total CPU",
+  "baseline_module_sha256": "f1c3108cf57abae3dfeab612b7aedf44a2907849148b92041731c9d8ec6672f4",
+  "cases": [
+    {
+      "case": "single",
+      "input": "c08654ce08118944f6fb66fe4948b44528bbb76c3103079ee6b7bc834333b3c7",
+      "receipt": "060664209b67d62ffe956f7794e15bfe2395c5a8e9bf32987061bc07879bb7c2",
+      "status": "verified",
+      "replay": "proof",
+      "before": 7,
+      "after": 5
+    },
+    {
+      "case": "fan_first_8",
+      "input": "3c50c5638742e61fbf7a8dd6f63cb711323d358260f1357c51024194eda7407b",
+      "receipt": "299b4b5ef63018e2bb9789398d25de6dc62e83b9c094cdd24bd26d5b6bed5708",
+      "status": "verified",
+      "replay": "proof",
+      "before": 49,
+      "after": 19
+    },
+    {
+      "case": "fan_last_8",
+      "input": "7a75a93accb75b846cb41478a12c4d55c905139003f1419d5459ad06c9253005",
+      "receipt": "606ef7c6b2db42df75faa3f0dbf7ed109cfcbb757e51af398c6a69821e675ea5",
+      "status": "verified",
+      "replay": "proof",
+      "before": 49,
+      "after": 26
+    },
+    {
+      "case": "fan_first_32",
+      "input": "1eea120ec376fb43308e6a70b730acb9dde7d2e0cddc9bb5948002fbe75e5a7e",
+      "receipt": "b8b93838459edc4f8afe04a230ea35db3748ebe8b134ffd883b2f433e93d16fa",
+      "status": "verified",
+      "replay": "proof",
+      "before": 193,
+      "after": 67
+    },
+    {
+      "case": "fan_last_32",
+      "input": "3ac5d8c977b5857047b0bfc826d542fef45af5dcffecd2aa543362fdba3b166d",
+      "receipt": "eb72160090aaa9a20ec7381fe173297ec7fb56eea3c6ee805f7a180616c28830",
+      "status": "verified",
+      "replay": "proof",
+      "before": 193,
+      "after": 98
+    },
+    {
+      "case": "fan_first_64",
+      "input": "9e259282565d29f4369b4c57894d27bd1b744fbf0ebf9fb76f2fc75bed6db09d",
+      "receipt": "b1683b687b52379dbab6b23c461269969fdb0e1333d069c99f4e321aff4012bb",
+      "status": "verified",
+      "replay": "proof",
+      "before": 385,
+      "after": 131
+    },
+    {
+      "case": "fan_last_64",
+      "input": "2112d765f79d1a74479b624d4e453519bcec47700c541f5dacd78046affb50f3",
+      "receipt": "7543b513ac253bdfdfefad349c6fe5686a1cafe31138b5eee21a326d316720f7",
+      "status": "verified",
+      "replay": "proof",
+      "before": 385,
+      "after": 194
+    },
+    {
+      "case": "chain_end",
+      "input": "82c1144311295eb53b4c4ed78d33de775688290232803922ff5c88f840d6e90f",
+      "receipt": "2da0b831c63756a1a3ad94efc37256e02e604dfb98ba3e2fdbae1dfd45ef2075",
+      "status": "verified",
+      "replay": "proof",
+      "before": 448,
+      "after": 445
+    },
+    {
+      "case": "isolated_target",
+      "input": "7a4b335fc5eb5abe1dfcb184e156b6fce54c63bb411d46ac9e7d737f08d2928d",
+      "receipt": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "status": "open",
+      "replay": null,
+      "before": 256,
+      "after": 128
+    },
+    {
+      "case": "countertransport",
+      "input": "48af43c975b9305d98ef7673fca10851b327e9c82166908c75848f3aca37e8cb",
+      "receipt": "e41067905dd1f50177d0ac90eca7449a7d203a9bca796404a19c0e0896e7ca9b",
+      "status": "refuted",
+      "replay": "refutation",
+      "before": 280,
+      "after": 235
+    },
+    {
+      "case": "forged_shortcut_then_valid",
+      "input": "9eff69df0e2592e3e8fad205ee04897fdb0991cb23866f528cf871b062207f0e",
+      "receipt": "0c3e728d48a6e88091ba7460314ae94f2db91a0c10a3d6be3f5b2e1d68958a69",
+      "status": "verified",
+      "replay": "proof",
+      "before": 185,
+      "after": 61
+    }
+  ],
+  "total_before": 2430,
+  "total_after": 1409,
+  "identical_certificates": true
+}

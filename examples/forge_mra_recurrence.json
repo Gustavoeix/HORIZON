@@ -1,0 +1,9 @@
+{
+  "forge": {
+    "kind": "recurrence_shortcut",
+    "coefficients": [-2, 3], "initial": [1, 3],
+    "target": [{"base": 2, "polynomial": [2]}, {"base": 1, "polynomial": [-1]}]
+  },
+  "evaluation": true,
+  "budget": 1000
+}

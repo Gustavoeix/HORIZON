@@ -20,7 +20,8 @@ _PACKET_MAX = 256_000
 def handles(command, request):
     return command in {"RESEARCH", "BENCHMARK", "FORGE CORPUS AUDIT", "FORGE LIBRARY STATUS", "FORGE LIBRARY ROLLBACK", "FORGE CAPABILITIES", "FORGE ALLOCATE", "FORGE CHECK PROGRAM",
                        "FORGE EXPLORE", "FORGE EXPLORE VERIFY", "FORGE EXPLORE UNDO", "FORGE EXPLORE BATCH",
-                       "FORGE INQUIRY", "FORGE INQUIRY VERIFY", "FORGE INQUIRY BATCH", "FORGE INQUIRY PORTFOLIO"} or (
+                       "FORGE INQUIRY", "FORGE INQUIRY VERIFY", "FORGE INQUIRY BATCH", "FORGE INQUIRY PORTFOLIO",
+                       "FORGE ACCELERATE", "FORGE ACCELERATE REPLAY"} or (
         command in {"VERIFY", "STATUS", "RESUME"} and
         ("forge" in request or request.get("engine") == "forge")
     )
@@ -83,6 +84,56 @@ def _head(name):
 
 def dispatch(command, request, root):
     _bounded(request)
+    if command == "FORGE ACCELERATE":
+        _fields(request, "forge budget seconds detail")
+        problem = request.get("forge")
+        if type(problem) is not dict:
+            raise ValueError("MRA needs an explicitly scoped native problem")
+        detail = request.get("detail", "compact")
+        if detail not in ("compact", "full"):
+            raise ValueError("MRA detail must be compact or full")
+        out = _call("accelerate", {"problem":problem,
+                    "budget":_number(request.get("budget",10_000),_RESOURCE_MAX)},
+                    _number(request.get("seconds",20),120))
+        if detail == "compact" and out.get("certificate") is not None:
+            proof = out.pop("certificate")
+            with connect(root) as db:
+                receipt = db.put({"type":"forge_mra_receipt/1","problem":problem,"certificate":proof})
+            out["receipt"] = receipt
+            out["inline_certificate_bytes_omitted"] = len(wire(proof).encode())
+        return out
+    if command == "FORGE ACCELERATE REPLAY":
+        _fields(request, "receipt seconds include_certificate expected_problem expected_insight")
+        receipt = request.get("receipt")
+        if type(receipt) is not str or re.fullmatch(r"[0-9a-f]{64}",receipt) is None:
+            raise ValueError("MRA receipt needs an exact local content ID")
+        include = _flag(request.get("include_certificate",False))
+        path = Path(root).resolve() / "logos.sqlite"
+        if not path.is_file():
+            return {"accepted":False,"reason":"receipt not found in this local workspace"}
+        from contextlib import closing
+        with closing(sqlite3.connect(path.as_uri()+"?mode=ro",uri=True)) as conn:
+            try:
+                saved = Store(conn).load(receipt)
+            except (KeyError,ValueError,sqlite3.OperationalError):
+                return {"accepted":False,"reason":"receipt not found or integrity check failed"}
+        if (type(saved) is not dict or set(saved)!={"type","problem","certificate"}
+            or saved["type"]!="forge_mra_receipt/1"):
+            return {"accepted":False,"reason":"not an MRA receipt"}
+        result = _call("verify",{"problem":saved["problem"],"certificate":saved["certificate"]},
+                       _number(request.get("seconds",20),120)) | {"receipt":receipt}
+        if result.get("accepted") is True:
+            from .forge.accelerate55 import summarize
+            from .forge.ir import digest
+            problem_id = digest(saved["problem"])
+            summary = summarize(saved["problem"],saved["certificate"],result)
+            if (("expected_problem" in request and request["expected_problem"]!=problem_id)
+                or ("expected_insight" in request and wire(request["expected_insight"])!=wire(summary))):
+                return {"accepted":False,"reason":"displayed problem or insight does not match the checked receipt"}
+            result["problem_id"],result["insight"] = problem_id,summary
+            if include:
+                result["problem"],result["certificate"] = saved["problem"],saved["certificate"]
+        return result
     if command == "FORGE INQUIRY PORTFOLIO":
         _fields(request, "jobs budget policy seconds")
         payload = {k: v for k, v in request.items() if k not in {"engine", "agents", "seconds"}}
@@ -166,6 +217,9 @@ def dispatch(command, request, root):
                 "inquiry": {"command": "FORGE INQUIRY", "checkpoint_replay": "FORGE INQUIRY VERIFY",
                             "portfolio": "FORGE INQUIRY PORTFOLIO", "batch": "FORGE INQUIRY BATCH",
                             "prose_is_never_a_certificate": True, "host_inference_default": False},
+                "accelerator": {"command":"FORGE ACCELERATE", "native_replay":"FORGE ACCELERATE REPLAY",
+                                "compact_receipt":True, "host_inference_default":False,
+                                "cost_scope":"declared bounded mathematical model only"},
                 "archive_default": False, "training_default": False}
     if command in {"BENCHMARK", "FORGE CORPUS AUDIT"}:
         _fields(request, "seconds suite")
@@ -296,6 +350,9 @@ try:
     if sys.argv[3] == "research":
         from frontier.forge.engine import research
         result = research(**data)
+    elif sys.argv[3] == "accelerate":
+        from frontier.forge.accelerate55 import compute
+        result = compute(**data)
     elif sys.argv[3] == "inquiry_portfolio":
         from frontier.forge.schedule54 import run
         result = run(data)

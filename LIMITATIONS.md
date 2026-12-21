@@ -62,3 +62,9 @@ The open inquiry workbench does not infer the meaning of arbitrary prose by
 itself. Workbench replay validates typed claims only, and a checked return
 requires a valid mathematical bridge. The Erdős 60 inquiry remains open.
 No paired live-host inference result or broad creativity score is claimed.
+
+The MRA minimizes cost only in declared proof models when an exact
+lower-bound certificate meets a checked proof. Outside those fragments,
+bounds or open results are normal. Verified macros do not extend the
+trusted axioms, and compact proof delivery is not a measurement of model
+reasoning, provider tokens, or scientific creativity.

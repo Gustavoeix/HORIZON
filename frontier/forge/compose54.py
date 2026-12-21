@@ -133,6 +133,44 @@ def _check(p, frame, c, resolve):
     return "refutation"
 
 
+class _GoalTree:
+    """Lazy breadth-first discovery in one *fixed* hinted graph.
+
+    The generator is paused at the exact edge admitting a requested endpoint.
+    If later asked for another endpoint it continues that adjacency list, not a
+    fresh traversal. A found predecessor is already final in unweighted BFS.
+    No global state is reused after a hint correction or removal.
+    """
+    def __init__(self, start, adjacency, spend):
+        self.start = start
+        self.prev = {start: None}
+        self.stream = self._discover(adjacency, spend)
+
+    def _discover(self, adjacency, spend):
+        queue = deque([self.start])
+        while queue:
+            q = queue.popleft()
+            for n, i, d in adjacency.get(q, ()):
+                spend()
+                if n not in self.prev:
+                    self.prev[n] = q, i, d
+                    queue.append(n)
+                    yield n
+
+    def route(self, end, reverse=False):
+        if end not in self.prev:
+            for found in self.stream:
+                if found == end:
+                    break
+            else:
+                return None
+        steps = []
+        while end != self.start:
+            end, i, d = self.prev[end]
+            steps.append([i, d])
+        return steps if reverse else steps[::-1]
+
+
 def _quotient_problem(k, obj):
     if k == "finite_term_equivalence":
         return {"kind":"finite_term_synthesis","algebra":obj}
@@ -255,25 +293,16 @@ def discover(problem, *, budget=10000):
             trees = {}
             def path(u,v,reverse=False):
                 if u == v: return []
+                # A nontrivial directed path requires an outgoing edge from
+                # its source and an incoming edge at its destination. This
+                # prunes only this grounded evidence route, never the theorem.
+                if u not in pos or v not in incoming:
+                    return None
                 start,end = (v,u) if reverse else (u,v)
                 anchor = start, reverse
                 if anchor not in trees:
-                    prev = {start:None}; queue = deque([start])
-                    adjacency = incoming if reverse else pos
-                    while queue:
-                        q = queue.popleft()
-                        for n,i,d in adjacency.get(q,()):
-                            spend()
-                            if n not in prev:
-                                prev[n] = q,i,d
-                                queue.append(n)
-                    trees[anchor] = prev
-                prev = trees[anchor]
-                if end not in prev: return None
-                steps = []
-                while end != start:
-                    end,i,d = prev[end]; steps.append([i,d])
-                return steps if reverse else steps[::-1]
+                    trees[anchor] = _GoalTree(start, incoming if reverse else pos, spend)
+                return trees[anchor].route(end, reverse)
 
             rule = "path" if target == INC else "two_paths"
             routes = [path(a,b)] if target == INC else [path(a,b), path(b,a)]
@@ -283,8 +312,11 @@ def discover(problem, *, budget=10000):
                 for u,v,i,d in neg:
                     for s,t,gd in ((a,b,1),) if target == INC else ((a,b,1),(b,a,-1)):
                         spend()
-                        left,right = path(u,s,reverse=True),path(t,v)
-                        if left is not None and right is not None:
+                        left = path(u,s,reverse=True)
+                        if left is None:
+                            continue
+                        right = path(t,v)
+                        if right is not None:
                             rule,routes,witness = "countertransport",[left,right],[i,d,gd]
                             break
                     if routes is not None: break

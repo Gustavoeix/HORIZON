@@ -15,6 +15,11 @@ _EXTENSION_ROUTES = {
     "polynomial_projected_separation": ("projected53", "discover", "verify"),
     "relational_view_invention": ("ideas54", "discover", "verify"),
     "discovery_return_bridge": ("compose54", "discover", "verify"),
+    "recurrence_shortcut": ("recurrence55", "discover", "verify"),
+    "minimum_horn_proof": ("optproof55", "discover", "verify"),
+    "proof_macro_synthesis": ("macros55", "discover", "verify"),
+    "proof_macro_application": ("macros55", "discover", "verify"),
+    "network_boundary_shortcut": ("reduce55", "discover", "verify"),
 }
 
 

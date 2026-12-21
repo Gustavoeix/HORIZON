@@ -8,6 +8,13 @@ FRONTIER is a native mathematical research harness for Codex and compatible Chat
 
 This is a **release candidate**, not evidence that FRONTIER increases the general mathematical ability of its host. See [measured evidence](BENCHMARKS.md) and [limits](LIMITATIONS.md).
 
+## Mathematical Reasoning Accelerator
+
+[MRA](docs/FORGE-MRA.md) is a checked FORGE 1.1 route for decisive
+mathematical transformations and low-cost proof plans. Run
+`FRONTIER FORGE ACCELERATE` for a compact handoff and
+`FRONTIER FORGE ACCELERATE REPLAY` to recheck its local receipt.
+
 ## Open mathematical inquiry
 
 [The inquiry workflow](docs/FORGE51-OPEN-INQUIRY.md) starts from the original

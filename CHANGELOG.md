@@ -1,5 +1,10 @@
 # FRONTIER 5.1.0-rc.1 · FORGE 1.1
 
+MRA Next-Gen candidate: exact recurrence projections, certified minimum
+ground-proof DAGs, reusable checked macros, terminal-network reductions,
+and compact local handoffs. Proof scope, measured work and limitations are
+in the [MRA report](docs/FORGE-MRA.md).
+
 Open inquiry pass: arbitrary original questions, rival hypotheses with
 checked discriminators, newly synthesized relational views, checked returns
 to a typed claim, and evidence-gated native scheduling. Added one-worker

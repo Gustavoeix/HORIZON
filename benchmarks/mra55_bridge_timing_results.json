@@ -1,0 +1,35 @@
+{
+  "unit": "milliseconds per 11 native solves including their replay, after untimed warmup",
+  "separate_processes": true,
+  "order": "alternating AB/BA",
+  "batch_repeats": 3,
+  "host_inference": false,
+  "samples": [
+    {
+      "baseline": 92.41,
+      "candidate": 89.566
+    },
+    {
+      "candidate": 86.539,
+      "baseline": 83.236
+    },
+    {
+      "baseline": 87.696,
+      "candidate": 87.431
+    },
+    {
+      "candidate": 84.834,
+      "baseline": 93.951
+    },
+    {
+      "baseline": 90.382,
+      "candidate": 92.202
+    },
+    {
+      "candidate": 103.234,
+      "baseline": 99.339
+    }
+  ],
+  "median_baseline": 91.396,
+  "median_candidate": 88.4985
+}

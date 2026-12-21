@@ -1,0 +1,138 @@
+{
+  "lock_sha256": "e0165a4612f1aaac2f222ca653d56badafdf159946eef135be1792bca037e068",
+  "cases": [
+    {
+      "id": "distinct",
+      "oracle": {
+        "true": true,
+        "dimension_bound": 4
+      },
+      "status": "verified",
+      "work": 34,
+      "budget_1_status": "open",
+      "budget_1_work": 1,
+      "mutated_checks": "crossed goal, corrupt evidence and claim-only rejected",
+      "falsified_display_and_crossed_problem_id": "rejected",
+      "compact_replay": "content id resolves correct problem and proof; standalone summary not a certificate",
+      "insight_returned_on_replay": true
+    },
+    {
+      "id": "repeated",
+      "oracle": {
+        "true": true,
+        "dimension_bound": 4
+      },
+      "status": "verified",
+      "work": 35,
+      "budget_1_status": "open",
+      "budget_1_work": 1,
+      "mutated_checks": "crossed goal, corrupt evidence and claim-only rejected",
+      "falsified_display_and_crossed_problem_id": "rejected",
+      "compact_replay": "content id resolves correct problem and proof; standalone summary not a certificate",
+      "insight_returned_on_replay": true
+    },
+    {
+      "id": "delayed-error",
+      "oracle": {
+        "true": false,
+        "witness_index": 2,
+        "actual": "7",
+        "target": "5",
+        "dimension_bound": 4
+      },
+      "status": "refuted",
+      "work": 38,
+      "budget_1_status": "open",
+      "budget_1_work": 1,
+      "mutated_checks": "crossed goal, corrupt evidence and claim-only rejected",
+      "falsified_display_and_crossed_problem_id": "rejected",
+      "compact_replay": "content id resolves correct problem and proof; standalone summary not a certificate",
+      "insight_returned_on_replay": true
+    },
+    {
+      "id": "share-once",
+      "oracle": {
+        "min": 8,
+        "rules": [
+          "hs",
+          "sa",
+          "sb",
+          "abt"
+        ],
+        "subsets": 128
+      },
+      "status": "verified",
+      "work": 63,
+      "budget_1_status": "open",
+      "budget_1_work": 0,
+      "certified_cost": 8,
+      "claimed_cheaper_proof_and_unsupplied_axiom": "rejected",
+      "mutated_checks": "crossed goal, corrupt evidence and claim-only rejected",
+      "falsified_display_and_crossed_problem_id": "rejected",
+      "compact_replay": "content id resolves correct problem and proof; standalone summary not a certificate",
+      "insight_returned_on_replay": true
+    },
+    {
+      "id": "unsupported-cycle",
+      "oracle": {
+        "min": null,
+        "rules": null,
+        "subsets": 16
+      },
+      "status": "refuted",
+      "work": 3,
+      "budget_1_status": "open",
+      "budget_1_work": 0,
+      "incompatible_model": "rejected"
+    }
+  ],
+  "checks": {
+    "notes": "Only bounded typed contracts; no host model inference, token saving or universal insight claim."
+  },
+  "exploratory_horn": {
+    "seed": 71618,
+    "cases": 24,
+    "reachable": 14,
+    "unreachable": 10,
+    "open": 0
+  },
+  "matched_legacy_control": {
+    "base": [
+      {
+        "status": "verified",
+        "work": 290,
+        "wall_ns": 98013333,
+        "host_calls": 0,
+        "host_tokens": null
+      },
+      {
+        "status": "verified",
+        "work": 290,
+        "wall_ns": 95724568,
+        "host_calls": 0,
+        "host_tokens": null
+      }
+    ],
+    "new": [
+      {
+        "status": "verified",
+        "work": 290,
+        "wall_ns": 89816264,
+        "host_calls": 0,
+        "host_tokens": null
+      },
+      {
+        "status": "verified",
+        "work": 290,
+        "wall_ns": 91494499,
+        "host_calls": 0,
+        "host_tokens": null
+      }
+    ]
+  },
+  "unchanged_legacy_kernels_from_supplied_base": {
+    "logos/apodeixis.py": true,
+    "frontier/forge/proof.py": true,
+    "frontier/forge/engine.py": true
+  }
+}

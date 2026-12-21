@@ -1,0 +1,34 @@
+{
+  "scope": "70-rule conditional proof; byte count of JSON; no provider calls",
+  "proof_cost": 140,
+  "same_proof_and_insight": true,
+  "wall_ns": {
+    "full": [
+      57860889,
+      39176575,
+      43926645,
+      40228601,
+      34629629,
+      35473699,
+      45679960
+    ],
+    "compact": [
+      35570237,
+      34603160,
+      49137364,
+      36966075,
+      36760862,
+      60759343,
+      36020996
+    ]
+  },
+  "median_wall_ns": {
+    "full": 40228601,
+    "compact": 36760862
+  },
+  "median_bytes": {
+    "full": 2358,
+    "compact": 1106
+  },
+  "tokens": null
+}
