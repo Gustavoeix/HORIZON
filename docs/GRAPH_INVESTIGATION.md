@@ -1,0 +1,14 @@
+# Exact investigation: bipartite left saturation
+
+Run `FRONTIER GRAPH INVESTIGATE` with `graph_spec={"left":[...],"right":[...],"edges":[[u,v],...]}` and a positive `budget`. It asks whether the exact submitted graph has a matching incident to every left vertex. The engine implements a bounded finite-graph fragment, not general mathematical discovery. Each side has at most 96 short labels and the input has at most 4096 edges; optional bounds and a maximum size refer only to this graph.
+
+## Structural routes and proof replay
+
+* **Forward:** alternating-path search constructs a matching or finds the alternating region with no free exit. A separate blocking-flow routine solves the directed incidence-network formulation and extracts a matching or a cut. A third arm examines Hall subsets and can refute saturation without computing a matching.
+* **Backward:** disconnected components split the original obligation into independent parts. In a connected graph the structure arm tests subsets of size at most three for a *tight Hall block* (S): its neighborhood (N(S)) has exactly as many elements as (S). Such a block must consume its whole neighborhood in any saturation. Conversely, saturating the block and the residual graph produces a saturation of the original. This remains valid when edges enter (N(S)) from outside (S).
+* **Negative bridge:** if the residual problem has a Hall obstruction (T), the original (Scup T) has neighborhood exactly (N(S)cup N_{	ext{residual}}(T)). Its cardinality is too small. The checker rebuilds the two induced graphs and constructs that lifted witness; it does not accept a textual claim that the problems are equivalent.
+* **Exact maximum when available:** a valid matching of size (k) is a lower bound. A witnessed Hall set (U) gives upper bound (|L|-|U|+|N(U)|); the trivial upper bound is (|L|). A maximum is reported only when both verified bounds meet.
+
+The four arms each receive a fixed share. Units are bounded primitive vertex/subset/edge visits and residual-network steps; they are not CPU time and exclude independent witness replay. A resource miss remains open, even when another arm finishes. The least-work completed strategy and the strategy supplying the final certificate can differ: a constructive split is preferred for its inspectable explanation.
+
+`FRONTIER VERIFY` with the same `graph_spec` and a `certificate` can reconstruct the exact result. It validates the original graph identity, all supplied branch certificates, the relevant matching and exact Hall neighborhoods/cut bounds. It does not run the discovery algorithms. The controls include all 512 labelled graphs with three vertices per side, checked by independent exhaustive injections, plus connected tight-set examples and altered certificates. This is mathematical validation of a restricted solver, not evidence of novel theorems or superior performance on arbitrary investigations.

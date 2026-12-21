@@ -1,0 +1,29 @@
+{
+  "plan": {
+    "protocol": "erdos-gyarfas-64-bounded-v1",
+    "problem": "For every finite simple graph of minimum degree at least three, is there a simple cycle of length a power of two?",
+    "source": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/64.lean",
+    "status_scope": "cataloged open generally; benchmark only orders 4 through 9",
+    "orders": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "min_degree": 3,
+    "methods": [
+      "vertex-neighborhood branching, 3-edge-path pruning",
+      "degree-profile branching, distinct codegree pruning"
+    ],
+    "expected_checks": [
+      "match counts both methods, count n-vertex graphs with delta >=3 and no C4",
+      "match residual counts after excluding C8",
+      "an explicit C8 certificate in the Petersen calibration graph"
+    ],
+    "stop": "exhaust prescribed orders only, no larger/novel/host claim",
+    "inference": "none; interval completeness verified by two deterministic bounded enumerations"
+  },
+  "sha256": "9bfca507aa3a4da74edc48f0547ab355762e28463fcfed2a7726dceed04a2872"
+}

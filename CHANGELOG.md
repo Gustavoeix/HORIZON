@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.4.0-rc.1 / LOGOS 1.5
+
+- Add a version-bound research dossier with explicit scope, branching, extension and certificate replay.
+- Add proof-generating finite graph, tiling, incidence and tree-gluing investigations, and scoped literature comparison.
+- Recover and audit the NOUS structural checkpoint; fit two independently reviewed manuscript annotations separately from synthetic evaluation.
+- Record a bounded Erdős–Gyárfás reproduction, not a new bound or solution.
+
 ## 3.3.0-rc.1 / LOGOS 1.4
 
 - Add policy/value-guided PUCT and A*, complete trajectory replay and bounded verified intermediate credit.

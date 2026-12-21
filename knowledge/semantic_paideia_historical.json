@@ -1,0 +1,71 @@
+[
+  {
+    "id": "NOUS-M432-root-components",
+    "family": "source-NOUS-180",
+    "domain": "graph",
+    "statement": "For the paired state under consideration, if the oriented Q_s is a forest then every component contains exactly one root.",
+    "assumptions": [
+      "Q_s is a finite forest with the partner orientation.",
+      "Every nonroot has outdegree one and every root outdegree zero."
+    ],
+    "goal": "structural_reduction",
+    "structure": "digraph",
+    "tags": [
+      "finite",
+      "directed",
+      "edges",
+      "vertices",
+      "forest_given",
+      "component"
+    ],
+    "mechanism": "double_counting",
+    "role": "general_reduction",
+    "scope": "The root-component lemma only; not the global Hamiltonicity claim.",
+    "provenance": {
+      "origin": "source_reviewed",
+      "source": "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Paired-states-and-Hamiltonian-cycles-in-cubic-bipartite-planar-graphs-September-24-2026/build/paper.tex#L598-L614",
+      "revision": "25d68c071b4859f800ddbe07a3d51f37830104d2",
+      "locator": "NOUS manuscript M432, family 180; lem:root-components, proof lines 603–614",
+      "review": "Pinned source proof individually inspected; manuscript-level join only; no matching NOUS trace interval."
+    },
+    "evidence": {
+      "git_blob": "01dd9e0c56b84f77c2051379e1202821bc2164cd",
+      "observation": "Count each edge once as an outgoing edge. In a tree component, q minus the root count equals q minus one, so the root count is one."
+    },
+    "instance": null
+  },
+  {
+    "id": "NOUS-M336-markov-gluing",
+    "family": "source-NOUS-089",
+    "domain": "graph",
+    "statement": "A finite consistent family of bag laws on a running-intersection decomposition has a joint law retaining each prescribed bag marginal.",
+    "assumptions": [
+      "The bags form a tree decomposition with running intersection.",
+      "The laws have a common positive total mass and agree on adjacent separators."
+    ],
+    "goal": "existence",
+    "structure": "tree",
+    "tags": [
+      "finite",
+      "incidence",
+      "intersection",
+      "boundary",
+      "local_conditions"
+    ],
+    "mechanism": "local_to_global",
+    "role": "general_reduction",
+    "scope": "The existence and bag-marginal part of the Markov gluing lemma; not the paper's embedding distortion bound.",
+    "provenance": {
+      "origin": "source_reviewed",
+      "source": "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/L1-Embeddings-of-Graphs-of-Bounded-Treewidth-September-23-2026/build/02-cut-laws.tex#L103-L166",
+      "revision": "25d68c071b4859f800ddbe07a3d51f37830104d2",
+      "locator": "NOUS manuscript M336, family 089; lem:gluing, lines 103–166",
+      "review": "Pinned source proof individually inspected; manuscript-level join only; no matching NOUS trace interval."
+    },
+    "evidence": {
+      "git_blob": "37305e19574ff62ea248fe2b255cb94d726bffba",
+      "observation": "Glue each child conditional on its separator. Running intersection identifies the already assigned variables; consistency preserves the child marginal. Assignments with zero separator mass contribute zero."
+    },
+    "instance": null
+  }
+]

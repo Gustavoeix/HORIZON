@@ -61,10 +61,15 @@ def invoke(command, data=None, root=".frontier"):
         contracts = {
             "structure_spec": ("STRUCTURE", "STRUCTURE"),
             "rewrite_spec": ("HEURESIS", "VERIFY"),
+            "tiling_spec": ("TILE", "VERIFY"),
+            "graph_spec": ("GRAPH INVESTIGATE", "VERIFY"),
             "recursive_spec": ("SYNTHESIZE", "VERIFY"),
             "automata_spec": ("SYNTHESIZE", "VERIFY"),
             "dirichlet_spec": ("TRANSFER", "TRANSFER"),
             "projector_spec": ("TRANSFER", "TRANSFER"),
+            "incidence_spec": ("TRANSFER", "TRANSFER"),
+            "markov_gluing_spec": ("TRANSFER", "TRANSFER"),
+            "power_cycle_spec": ("GRAPH POWER CYCLE", "VERIFY"),
             "reachability_spec": ("TRANSFER", "TRANSFER"),
             "difference_spec": ("SYNTHESIZE", "VERIFY"),
         }
@@ -98,6 +103,76 @@ def invoke(command, data=None, root=".frontier"):
     if requested == "PLAN GRAPH":
         from .proof_plan import plan
         return plan(d, root, invoke)
+    if requested in {"SEMANTIC STATUS", "SEMANTIC TRAIN", "SEMANTIC ROUTE", "SEMANTIC EVALUATE"}:
+        from logos.semantic_paideia import dispatch_semantic
+        if len(wire(d))>220000 or any(k.startswith("_") for k in d):
+            raise ValueError("semantic learning request boundary")
+        return dispatch_semantic(requested,d)
+    if requested in {"GRAPH POWER CYCLE","VERIFY"} and "power_cycle_spec" in d:
+        from logos.power_cycle_witness import solve, verify
+        if set(d)-{"power_cycle_spec","budget","certificate","evaluation"} or len(wire(d))>220000:
+            raise ValueError("submit only one finite cycle witness contract")
+        if requested=="VERIFY":
+            if type(d.get("certificate")) is not dict:
+                raise ValueError("verification requires evidence")
+            return dict(status=verify(d["power_cycle_spec"],d["certificate"]))
+        if "certificate" in d:
+            raise ValueError("evidence belongs to VERIFY")
+        return solve(d["power_cycle_spec"],d.get("budget",12000))
+    if requested in {"GRAPH INVESTIGATE","VERIFY"} and "graph_spec" in d:
+        from logos.investigation import investigate, replay
+        if len(wire(d))>220000 or set(d)-{"graph_spec","budget","certificate","evaluation"}:
+            raise ValueError("submit only the bipartite investigation contract")
+        if requested=="VERIFY":
+            if not isinstance(d.get("certificate"),dict):
+                raise ValueError("verification requires a certificate")
+            return replay(d["graph_spec"],d["certificate"]) or dict(status="rejected")
+        if "certificate" in d:
+            raise ValueError("evidence belongs to VERIFY")
+        return investigate(d["graph_spec"],d.get("budget",4096))
+    if requested in {"TILE","SYNTHESIZE","VERIFY"} and "tiling_spec" in d:
+        from logos.tiling_invention import invent_tiling, verify_tiling
+        if len(wire(d))>220000 or set(d)-{"tiling_spec","budget","certificate","evaluation","ablate"}:
+            raise ValueError("submit only the tiling contract")
+        if "synthesis" in d.get("ablate",[]):
+            return dict(status="open",obligation="synthesis disabled")
+        if requested=="VERIFY":
+            if not isinstance(d.get("certificate"),dict):
+                raise ValueError("verification requires a certificate")
+            return verify_tiling(d["tiling_spec"],d["certificate"],d.get("budget",120000))
+        if "certificate" in d:
+            raise ValueError("evidence belongs to VERIFY")
+        return invent_tiling(d["tiling_spec"],d.get("budget",120000))
+    if requested in {"RESEARCH START", "RESEARCH STEP", "RESEARCH STATUS", "RESEARCH REPLAY", "RESEARCH BRANCH", "RESEARCH EXTEND"}:
+        from .research_mission import dispatch
+        return dispatch(requested, d, root, invoke)
+    if requested == "LITERATURE":
+        from logos.literature import screen
+        if set(d)!={"claim"} or len(wire(d))>30000:
+            raise ValueError("literature screening expects one typed scope claim")
+        return screen(d["claim"])
+    if requested == "TRANSFER" and "markov_gluing_spec" in d:
+        from logos.markov_gluing import solve, verify
+        if len(wire(d))>220000 or set(d)-{"markov_gluing_spec","budget","certificate","ablate"}:
+            raise ValueError("submit only the finite Markov gluing contract")
+        if "abstraction" in d.get("ablate",[]):
+            return dict(status="open",obligation="abstraction disabled")
+        if "certificate" in d:
+            if not isinstance(d["certificate"],dict):
+                raise ValueError("verification requires evidence")
+            return dict(status=verify(d["markov_gluing_spec"],d["certificate"]))
+        return solve(d["markov_gluing_spec"],d.get("budget",65536))
+    if requested == "TRANSFER" and "incidence_spec" in d:
+        from logos.incidence_transfer import solve, verify
+        if len(wire(d))>220000 or set(d)-{"incidence_spec","budget","certificate","ablate"}:
+            raise ValueError("submit only the incidence transfer contract")
+        if "abstraction" in d.get("ablate",[]):
+            return dict(status="open", obligation="abstraction disabled")
+        if "certificate" in d:
+            if not isinstance(d["certificate"],dict):
+                raise ValueError("verification requires evidence")
+            return dict(status=verify(d["incidence_spec"],d["certificate"]))
+        return solve(d["incidence_spec"],d.get("budget",100000))
     if requested == "LEMMA DISCOVER":
         from .lemma_lab import discover
         return discover(d, root, invoke)
@@ -351,7 +426,8 @@ def invoke(command, data=None, root=".frontier"):
         from .backends import lean_ground
 
         if set(d) & {"maps", "graph", "samples", "examples", "structure_spec", "rewrite_spec",
-                     "automata_spec", "dirichlet_spec", "projector_spec", "reachability_spec", "difference_spec", "recursive_spec"}:
+                     "automata_spec", "dirichlet_spec", "projector_spec", "reachability_spec", "difference_spec", "recursive_spec",
+                     "graph_spec", "tiling_spec", "incidence_spec", "markov_gluing_spec", "power_cycle_spec"}:
             raise ValueError("FORMAL accepts a single typed MIR goal")
         return lean_ground(d)
     if cmd == "BACKENDS":
@@ -363,8 +439,8 @@ def invoke(command, data=None, root=".frontier"):
         if integrity() != expected:
             raise ValueError("source digest mismatch")
         return dict(
-            frontier="3.3.0-rc.1",
-            logos="1.4",
+            frontier="3.4.0-rc.1",
+            logos="1.5",
             backends=capabilities(),
             sources=len(expected),
         )
