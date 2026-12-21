@@ -251,7 +251,7 @@ class Harness(unittest.TestCase):
     def test_arithmetic_translation(self):
         from unittest.mock import patch
 
-        with patch("frontier.backends.capabilities", return_value={"lean": None}):
+        with patch("frontier.formal.shutil.which", return_value=None):
             result = self.call("FORMAL", goal=["eq", ["add", 1, 2], 3])
             self.assertEqual(result["status"], "unavailable")
             self.assertIn("by decide", result["source"])

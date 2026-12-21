@@ -26,7 +26,14 @@ ops["if"] = lambda cond, a, b: a if cond else b
 
 
 def carrier(s, d):
-    return [False, True] if s == "Bool" else d["domains"][s]
+    if s == "Bool":
+        return [False, True]
+    if s in ("Z", "N", "Q", "R"):
+        raise ValueError("unbounded arithmetic carrier")
+    values = d["domains"][s]
+    if type(values) is not list or not values or any(type(v) is not str for v in values):
+        raise ValueError("finite carrier")
+    return values
 
 
 def evaluate(t, m, d):
@@ -41,6 +48,29 @@ def evaluate(t, m, d):
             evaluate(b, {**m, x: v}, d) for v in carrier(s, d)
         )
     return ops[op](*(evaluate(x, m, d) for x in a))
+
+
+def counterexample(s, d, witness, kind):
+    """Check this assignment's sort membership and semantics, not its search rank."""
+    objects = d.get("objects", {})
+    names = set().union(*(free(t) for t in s.G + s.gamma))
+    if type(witness) is not dict or set(witness) != names:
+        return False
+    try:
+        for name in names:
+            value, sort = witness[name], objects[name]
+            if kind == "integer":
+                valid = sort == "Z" and type(value) is int and value.bit_length() < 512
+            elif kind == "boolean" or sort == "Bool":
+                valid = sort == "Bool" and type(value) is bool
+            else:
+                valid = kind == "finite" and type(value) is str and value in carrier(sort, d)
+            if not valid:
+                return False
+        return (all(evaluate(h, witness, d) is True for h in s.gamma)
+                and evaluate(s.G[0], witness, d) is False)
+    except (KeyError, TypeError, ValueError, ArithmeticError):
+        return False
 
 
 def space(s, d, start=0):

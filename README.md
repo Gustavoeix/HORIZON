@@ -6,7 +6,7 @@
 
 FRONTIER is a native mathematical research harness for Codex and ChatGPT with a compatible Linux workspace. The host interprets a problem and checks that the formalization matches the question. LOGOS can then search a proof graph, challenge a claim with a model, synthesize a procedure or replay a certificate. No model API or inference server is required.
 
-**Release candidate 3.0.0-rc.1** · Operational checks passed. Scientific validation pending.
+**Release candidate 3.2.0-rc.1 (private research candidate)** · Powered by LOGOS 1.3. [Acceptance matrix](docs/LOGOS-ROTEIRO-INTEGRAL.md) · [Previous audit](docs/AUDITORIA-MATEMATICA.md).
 
 ## Design principles
 

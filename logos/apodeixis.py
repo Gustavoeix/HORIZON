@@ -1,7 +1,7 @@
 """Replay evidence against the original goal, never trust a supplied status."""
 
 from .morphe import key, term, alpha
-from .aporia import evaluate, space
+from .aporia import counterexample, evaluate, space
 
 
 def replay(s, r):
@@ -80,6 +80,21 @@ def audit(op, s, d, r, limit):
 
         n = r["modulus"]
         x = variables(d)
+
+        def integer_polynomial(t):
+            if type(t) is int:
+                return True
+            if type(t) is str:
+                return t in x
+            return (isinstance(t, tuple) and len(t) == 3
+                    and t[0] in ("add", "sub", "mul")
+                    and all(map(integer_polynomial, t[1:])))
+
+        if s.G[0] != ("false",) or not s.gamma or any(
+            not isinstance(h, tuple) or len(h) != 3 or h[0] != "eq"
+            or not all(map(integer_polynomial, h[1:])) for h in s.gamma
+        ):
+            return "open", "E0"
         names = sorted(set().union(*(free(t) for t in s.gamma)))
         if type(n) != int or n not in (2, 3, 4, 5, 7, 8, 9) or n ** len(names) > limit:
             return "open", "E0"
@@ -87,7 +102,7 @@ def audit(op, s, d, r, limit):
 
         polys = [sp.expand(difference(h, x)) for h in s.gamma]
         if all(
-            any(int(p.subs(dict(zip([x[k] for k in names], v)))) % n for p in polys)
+            any(p.subs(dict(zip([x[k] for k in names], v))) % n != 0 for p in polys)
             for v in product(range(n), repeat=len(names))
         ):
             return "proved", "E2"
@@ -108,46 +123,18 @@ def audit(op, s, d, r, limit):
         if equality_trace(s, r, d):
             return "proved", "E4"
     elif op in ("refute", "sat") and "witness" in r:
-        from .morphe import free
-
-        m = r["witness"]
-        if (
-            set(m) == set.union(*(free(t) for t in s.G + s.gamma))
-            and all(type(v) is (int if op == "refute" else bool) for v in m.values())
-            and all(evaluate(t, m, d) for t in s.gamma)
-            and not evaluate(s.G[0], m, d)
-        ):
+        if counterexample(s, d, r["witness"], "integer" if op == "refute" else "boolean"):
             return "refuted", "E2"
     elif op in ("graph", "scipy_graph") and "independent" in r:
-        from itertools import combinations, islice
-
-        v = r["independent"]
-        n = d["graph"]["vertices"]
-        edges = d["graph"]["edges"]
-
-        def independent(a):
-            return not any(x in a and y in a for x, y in edges)
-
-        if len(set(v)) == len(v) and set(v) <= set(range(n)) and independent(v):
-            for i, u in enumerate(combinations(range(n), len(v) + 1)):
-                if i >= limit or independent(u):
-                    return "open", "E1"
-            return "maximum", "E2"
+        return audit_graph(d, r, limit)
     elif op == "finite":
-        n, models = space(s, d)
         if "witness" in r:
-            m = r["witness"]
-            if (
-                any(
-                    key(z) == key(m)
-                    for z in __import__("itertools").islice(models, limit)
-                )
-                and all(evaluate(h, m, d) for h in s.gamma)
-                and not evaluate(s.G[0], m, d)
-            ):
+            if counterexample(s, d, r["witness"], "finite"):
                 return "refuted", "E2"
-        elif (
-            n == r.get("size")
+            return "open", "E0"
+        n, models = space(s, d)
+        if (
+            type(r.get("size")) is int and n == r["size"]
             and n <= limit
             and all(
                 not all(evaluate(h, m, d) for h in s.gamma) or evaluate(s.G[0], m, d)
@@ -176,48 +163,8 @@ def audit(op, s, d, r, limit):
         ):
             return "proved", "E2"
     elif op == "invariant":
-        from .heuresis import system
-        from math import prod
-        import sympy as sp
-
-        X, F = system(d)
-        if not (
-            r["vectors"] or r["extra"] or r["ratios"] or r["squared_norm_nonincreasing"]
-        ):
-            return "open", "E0"
-        for q in r["ratios"]:
-            x = X[q["numerator"]]
-            y = X[q["denominator"]]
-            if any(sp.expand(f[x] * y - x * f[y]) != 0 for f in F):
-                raise ValueError("ratio")
-        if r["squared_norm_nonincreasing"]:
-            for f in F:
-                p = sp.Poly(sum(x * x - f[x] ** 2 for x in X), *X)
-                if any(c < 0 or any(e % 2 for e in powers) for powers, c in p.terms()):
-                    raise ValueError("norm")
-        for v in r["vectors"]:
-            p = sp.expand(
-                sum(
-                    c * prod(X[j] for j in b)
-                    for c, b in zip(v, r["basis"], strict=True)
-                )
-            )
-            if not p.free_symbols or any(
-                sp.expand(p.subs(f, simultaneous=True) - p) != 0 for f in F
-            ):
-                raise ValueError("invariant")
-        for e in r["extra"]:
-            x = X[e["index"]]
-            for f in F:
-                delta = sp.Poly(f[x] - x, *X)
-                if "modulus" in e:
-                    if e["modulus"] <= 1 or any(
-                        c % e["modulus"] for c in delta.coeffs()
-                    ):
-                        raise ValueError("modulus")
-                elif delta.total_degree() or delta.as_expr() >= 0:
-                    raise ValueError("descent")
-        return "identity", "E2"
+        if audit_invariant(d, r, limit):
+            return "identity", "E2"
     elif op in ("synth", "reuse") and "program" in r:
         if all(
             evaluate(term(r["program"]), {"x": i}, {}) == v for i, v in d["examples"]
@@ -235,6 +182,108 @@ def audit(op, s, d, r, limit):
         ):
             return "sample_fit", "E1"
     return "open", "E3" if r.get("cuts") else "E0"
+
+
+def audit_graph(d, r, limit):
+    from itertools import combinations
+
+    try:
+        n, edges = d["graph"]["vertices"], d["graph"]["edges"]
+        if type(n) is not int or not 1 <= n <= 32 or not isinstance(edges, (tuple, list)):
+            return "open", "E0"
+
+        def vertex(i):
+            return type(i) is int and 0 <= i < n
+
+        E = set()
+        for p in edges:
+            if (not isinstance(p, (tuple, list)) or len(p) != 2
+                    or not all(map(vertex, p)) or p[0] == p[1]):
+                return "open", "E0"
+            E.add(tuple(sorted(p)))
+
+        def independent(v):
+            return not any(e in E for e in combinations(sorted(v), 2))
+
+        v = r["independent"]
+        if (not isinstance(v, (tuple, list)) or not all(map(vertex, v))
+                or len(set(v)) != len(v) or not independent(v)):
+            return "open", "E0"
+        for p in r.get("symmetries", ()):
+            if (not isinstance(p, (tuple, list)) or len(p) != n
+                    or not all(map(vertex, p)) or len(set(p)) != n
+                    or any(tuple(sorted((p[a], p[b]))) not in E for a,b in E)):
+                return "open", "E0"
+        for i, u in enumerate(combinations(range(n), len(v) + 1)):
+            if i >= limit or independent(u):
+                return "open", "E1"
+        return "maximum", "E2"
+    except (KeyError, TypeError, ValueError):
+        return "open", "E0"
+
+
+def audit_invariant(d, r, limit):
+    from .heuresis import system
+    from math import prod
+    import sympy as sp
+
+    try:
+        X, F = system(d)
+
+        def index(i):
+            return type(i) is int and 0 <= i < len(X)
+
+        seq = (tuple, list)
+        basis, vectors, extra, ratios = (r[k] for k in ("basis", "vectors", "extra", "ratios"))
+        norm = r["squared_norm_nonincreasing"]
+        if (r["variables"] != list(map(str, X)) or type(norm) is not bool
+                or not all(isinstance(v, seq) for v in (basis, vectors, extra, ratios))
+                or not (vectors or extra or ratios or norm) or len(basis) > limit):
+            return False
+        for row in basis:
+            if not isinstance(row, seq) or not 1 <= len(row) <= 6 or not all(map(index, row)):
+                return False
+        for q in ratios:
+            i, j = q["numerator"], q["denominator"]
+            if (set(q) != {"numerator", "denominator", "requires"}
+                    or q["requires"] != ["denominator nonzero before and after"]
+                    or not index(i) or not index(j) or i == j):
+                return False
+            x,y = X[i],X[j]
+            if any(sp.expand(f[y]) == 0 or sp.expand(f[x]*y-x*f[y]) != 0 for f in F):
+                return False
+        if norm:
+            for f in F:
+                p = sp.Poly(sum(x*x - f[x]**2 for x in X), *X)
+                if any(c < 0 or any(e % 2 for e in powers) for powers,c in p.terms()):
+                    return False
+        for v in vectors:
+            if (not isinstance(v, seq) or len(v) != len(basis)
+                    or any(type(c) is not int for c in v)):
+                return False
+            p = sp.expand(sum(c*prod(X[j] for j in b) for c,b in zip(v,basis,strict=True)))
+            if not p.free_symbols or any(sp.expand(p.subs(f, simultaneous=True)-p) != 0 for f in F):
+                return False
+        for e in extra:
+            i = e["index"]
+            if not index(i):
+                return False
+            if set(e) == {"index", "modulus"}:
+                k = e["modulus"]
+                if type(k) is not int or k <= 1:
+                    return False
+                if any(any(c % k for c in sp.Poly(f[X[i]]-X[i], *X).coeffs()) for f in F):
+                    return False
+            elif set(e) == {"index", "requires"} and e["requires"] == "lower bound":
+                for f in F:
+                    delta = sp.Poly(f[X[i]]-X[i], *X)
+                    if delta.total_degree() or delta.as_expr() >= 0:
+                        return False
+            else:
+                return False
+        return True
+    except (KeyError, TypeError, ValueError, IndexError):
+        return False
 
 
 def equality_trace(s, r, d):

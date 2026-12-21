@@ -1,7 +1,13 @@
 [project]
 name="frontier-logos-harness"
-version="3.0.0-rc.1"
+version="3.2.0-rc.1"
 requires-python=">=3.11"
 dependencies=["sympy>=1.12,<2"]
+[project.optional-dependencies]
+graphs=["networkx>=3.4,<4", "scipy>=1.10,<2"]
+solvers=["z3-solver>=4.13,<5", "cvc5>=1.2,<2"]
+flint=["python-flint>=0.7,<1"]
+neural=["torch>=2.6,<3"]
+
 [tool.setuptools]
 packages=["logos","frontier","nous"]

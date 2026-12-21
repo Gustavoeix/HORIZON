@@ -16,7 +16,14 @@ def parse(d):
         or any(len(p) != 2 or any(type(v) != int for v in p) for p in d["examples"])
     ):
         raise ValueError("integer samples")
-    return State(wire(d), (), (next(iter(keys)),))
+    target = next(iter(keys))
+    instance = {target: d[target]}
+    if target == "maps":
+        # Coordinate names and sorts are part of the invariant claim.
+        instance["objects"] = d.get("objects", {})
+    # Replay binds the mathematical instance, not CPU/work caps, options, or
+    # the certificate being checked. The new schema intentionally has a new ID.
+    return State(wire(["discovery-v2", instance]), (), (target,))
 
 
 def polynomial(t):

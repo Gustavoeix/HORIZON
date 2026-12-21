@@ -1,0 +1,211 @@
+{
+  "proof": {
+    "nodes": {
+      "013fa863c85bb79db9151cadd19560a2016f961401c6734d11b0e79e1abeaaa1": {
+        "claim": [
+          "continuous_injection",
+          "f"
+        ],
+        "premises": [],
+        "rule": "hypothesis"
+      },
+      "0b9292e70f5ab359d5d58ccda41c9e694084e5a816ff33752c2775644425e956": {
+        "claim": [
+          "continuous_injection",
+          "h"
+        ],
+        "premises": [
+          "f47bf5d90f86ef81b162ab364b22a3c0087733b1f79746b13e7d64971a885b78",
+          "f2fb0b257c3098e845e05b69d78377abff69d0b57f24062fbf4fb5f4ba6c22ce"
+        ],
+        "rule": "combine"
+      },
+      "11a6fc7fd055e32ba8589316143709f75c1fdf5d50d579e4f5a5d03b7132b2ba": {
+        "claim": [
+          "continuous",
+          [
+            "product_map",
+            "f",
+            "g"
+          ]
+        ],
+        "premises": [
+          "265b43450dbb4eb377b75b2e1e8f9b60a5f002ce4cc066d98a9e857d0b2ac09f",
+          "a8be8e67d288bea03e2cc0c13895902cb77ce8a9c9de8aaee8ee326533462f70"
+        ],
+        "rule": "product_map"
+      },
+      "265b43450dbb4eb377b75b2e1e8f9b60a5f002ce4cc066d98a9e857d0b2ac09f": {
+        "claim": [
+          "continuous",
+          "f"
+        ],
+        "premises": [
+          "013fa863c85bb79db9151cadd19560a2016f961401c6734d11b0e79e1abeaaa1"
+        ],
+        "rule": "forget:continuous_injection"
+      },
+      "3e691a99f326d58c343b8c9ed9525e2fa59fd2b0cdf6030f6bb8510d6274056a": {
+        "claim": [
+          "injective",
+          "k"
+        ],
+        "premises": [
+          "e4107d9eded96ef234b723c25c7cf45cec765c060b392a8267184f0dc796f8a5"
+        ],
+        "rule": "forget:continuous_injection"
+      },
+      "43cdf539f557b349500c019dbab59cbb8bc682d6892ddf85b566344a3f6a82f7": {
+        "claim": [
+          "injective",
+          [
+            "compose",
+            "k",
+            [
+              "product_map",
+              "f",
+              "g"
+            ]
+          ]
+        ],
+        "premises": [
+          "51419a0c3b84086ca5246dcf6a19b64c2a6d0459fd15ed25917c8001d8819052",
+          "3e691a99f326d58c343b8c9ed9525e2fa59fd2b0cdf6030f6bb8510d6274056a"
+        ],
+        "rule": "compose"
+      },
+      "51419a0c3b84086ca5246dcf6a19b64c2a6d0459fd15ed25917c8001d8819052": {
+        "claim": [
+          "injective",
+          [
+            "product_map",
+            "f",
+            "g"
+          ]
+        ],
+        "premises": [
+          "5b15109bc100ce1f90911f1bfd7ba1243e858c5c28da54d8d267653d585aef3d",
+          "be38652b40faea8aa8b75c5f77997e46e727c4d9fa6daffaca4cbd51c5cdc06d"
+        ],
+        "rule": "product_map"
+      },
+      "5b15109bc100ce1f90911f1bfd7ba1243e858c5c28da54d8d267653d585aef3d": {
+        "claim": [
+          "injective",
+          "f"
+        ],
+        "premises": [
+          "013fa863c85bb79db9151cadd19560a2016f961401c6734d11b0e79e1abeaaa1"
+        ],
+        "rule": "forget:continuous_injection"
+      },
+      "8d2013beca803ac9eb83a728287beca4561a1b498be9d0b9f67ad1fc09d5de44": {
+        "claim": [
+          "continuous_injection",
+          "g"
+        ],
+        "premises": [],
+        "rule": "hypothesis"
+      },
+      "a8be8e67d288bea03e2cc0c13895902cb77ce8a9c9de8aaee8ee326533462f70": {
+        "claim": [
+          "continuous",
+          "g"
+        ],
+        "premises": [
+          "8d2013beca803ac9eb83a728287beca4561a1b498be9d0b9f67ad1fc09d5de44"
+        ],
+        "rule": "forget:continuous_injection"
+      },
+      "be38652b40faea8aa8b75c5f77997e46e727c4d9fa6daffaca4cbd51c5cdc06d": {
+        "claim": [
+          "injective",
+          "g"
+        ],
+        "premises": [
+          "8d2013beca803ac9eb83a728287beca4561a1b498be9d0b9f67ad1fc09d5de44"
+        ],
+        "rule": "forget:continuous_injection"
+      },
+      "c8f6a3117a8869e83afee494a72415b54501be9192c618a8e1510855082c0155": {
+        "claim": [
+          "continuous",
+          [
+            "compose",
+            "k",
+            [
+              "product_map",
+              "f",
+              "g"
+            ]
+          ]
+        ],
+        "premises": [
+          "11a6fc7fd055e32ba8589316143709f75c1fdf5d50d579e4f5a5d03b7132b2ba",
+          "e99a29d34c5160551f3e61022ba7bf936f6fb4d3fdba9e53504344e64b9f0a18"
+        ],
+        "rule": "compose"
+      },
+      "ccaf8b9fb6f60eec2743c4e576f48448649ca6ff78b127b1ee9cae693867d62d": {
+        "claim": [
+          "equal",
+          "h",
+          [
+            "compose",
+            "k",
+            [
+              "product_map",
+              "f",
+              "g"
+            ]
+          ]
+        ],
+        "premises": [],
+        "rule": "hypothesis"
+      },
+      "e4107d9eded96ef234b723c25c7cf45cec765c060b392a8267184f0dc796f8a5": {
+        "claim": [
+          "continuous_injection",
+          "k"
+        ],
+        "premises": [],
+        "rule": "hypothesis"
+      },
+      "e99a29d34c5160551f3e61022ba7bf936f6fb4d3fdba9e53504344e64b9f0a18": {
+        "claim": [
+          "continuous",
+          "k"
+        ],
+        "premises": [
+          "e4107d9eded96ef234b723c25c7cf45cec765c060b392a8267184f0dc796f8a5"
+        ],
+        "rule": "forget:continuous_injection"
+      },
+      "f2fb0b257c3098e845e05b69d78377abff69d0b57f24062fbf4fb5f4ba6c22ce": {
+        "claim": [
+          "injective",
+          "h"
+        ],
+        "premises": [
+          "ccaf8b9fb6f60eec2743c4e576f48448649ca6ff78b127b1ee9cae693867d62d",
+          "43cdf539f557b349500c019dbab59cbb8bc682d6892ddf85b566344a3f6a82f7"
+        ],
+        "rule": "transport"
+      },
+      "f47bf5d90f86ef81b162ab364b22a3c0087733b1f79746b13e7d64971a885b78": {
+        "claim": [
+          "continuous",
+          "h"
+        ],
+        "premises": [
+          "ccaf8b9fb6f60eec2743c4e576f48448649ca6ff78b127b1ee9cae693867d62d",
+          "c8f6a3117a8869e83afee494a72415b54501be9192c618a8e1510855082c0155"
+        ],
+        "rule": "transport"
+      }
+    },
+    "root": "0b9292e70f5ab359d5d58ccda41c9e694084e5a816ff33752c2775644425e956"
+  },
+  "spec": "4f08a6f5b74ee77c196e552cdf358ca71f91907bab1d398485900a2cf8756626",
+  "version": "symbolic_diagram_v1"
+}

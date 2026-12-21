@@ -7,18 +7,45 @@ from .harness import invoke
 from logos.morphe import key
 
 
+# These are mathematical inputs, not run labels, budgets, or operator choices.
+_MATH = frozenset({
+    "goal", "context", "objects", "signature", "domains",
+    "maps", "graph", "samples", "examples", "source", "target", "difference_spec",
+})
+_LOCAL_OPTIONS = frozenset({
+    "ablate", "algorithm", "beam", "width", "budget", "seconds", "mode",
+    "operators", "search_heuristic", "unlearned", "weight", "weights",
+    "adaptive", "host_ready", "refresh",
+})
+
+
+def _identity(case):
+    body = {k: v for k, v in case.items() if k in _MATH}
+    if not body:
+        raise ValueError("missing mathematical benchmark input")
+    for k, empty in (("context", []), ("objects", {}), ("signature", {}), ("domains", {})):
+        if body.get(k) == empty:
+            body.pop(k)
+    if "context" in body:
+        body["context"] = sorted({key(p): p for p in body["context"]}.values(), key=key)
+    # Labels, scheduling, premise order and repeated premises cannot create a new case.
+    # This is not a general semantic contamination checker.
+    return key(body)
+
+
 def freeze(cases, training):
-    if (
-        not cases
-        or {x["family"] for x in cases} & set(training)
-        or len({key(c) for c in cases}) != len(cases)
-    ):
+    if not cases or any(not isinstance(c, dict) or not c.get("family") for c in cases):
+        raise ValueError("family labels required")
+    if {x["family"] for x in cases} & set(training) or len({_identity(c) for c in cases}) != len(cases):
         raise ValueError("overlap")
     return key(cases)
 
 
 def local(cases, training, variants):
     freeze(cases, training)
+    for options in variants.values():
+        if set(options) - _LOCAL_OPTIONS or options.get("mode") == "LEARNING":
+            raise ValueError("an evaluation variant cannot change the problem or train")
     for case in cases:
         for label, options in variants.items():
             with TemporaryDirectory() as path:

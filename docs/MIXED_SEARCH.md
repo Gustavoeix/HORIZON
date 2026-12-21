@@ -1,0 +1,12 @@
+# Mixed scoped proof search
+
+Run `FRONTIER SEARCH` with `algorithm="mixed"`. It composes ordinary deduction, scoped quantifier rules, bounded natural induction, and optional typed abduction or supplied analogy bridges. Any pending goal, not just the top-level formula, can be selected for a tactic. The queue is bounded to 1024 states and 24 live obligations per state. Each sequent carries its own declarations: a fresh variable introduced on one branch is not available on another.
+
+* For universal goals, open a fresh arbitrary variable. Open existential premises with a fresh local witness and consume the original occurrence. Natural induction contributes both base and step obligations under the exact scoped induction hypothesis.
+* `search_abduction=true` can suggest an antecedent to cut. `search_lemmas` supplies typed cut candidates. The candidate must be proved; neither option adds an assumption to the original theorem.
+* `search_bridges` carries up to six suggestions, each of shape `{"target": <formula>, "lemma": <formula>, "conditions": [<formula>, ...]}` (1–6 conditions). A transfer proposer can fill this shape but cannot certify it. Mixed search proves each condition in the original context, the lemma under the conditions, and the original goal under the lemma. Conditions cannot justify themselves, and weakening the declarations changes the checked result.
+* `mixed_horn=true` permits a bounded bidirectional subsearch as an ordinary checked certificate for a local goal. Graph expansions are charged to the caller's allowance. CPU is not equivalent to the expansion count.
+* Resume uses the same typed original problem, proposals, switches and policy. Replay reconstructs every branch from these inference rules and verifies nested certificates; the search queue, hints and heuristic scores confer no authority. `train_search_policy=true` can learn edge values in LEARNING mode only from independently replayed mixed traces. Use `mixed_induction`, `mixed_quantifiers`, `mixed_bridges` or `mixed_abduction` in the ablation list to isolate those paths.
+
+The tests demonstrate local first-order logic, an induction nested under an implication and conjunction, an analogy bridge whose lemma itself requires induction, a rechecked abductive cut, and a failed branch with no witness leakage. Search uses finite candidate pools and restricted tactics; this is not general first-order automation, automatic theorem transport, an independent proof assistant, or evidence of stronger performance on hard research mathematics.
+

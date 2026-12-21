@@ -1,23 +1,42 @@
 """Ground e-graph with bounded arithmetic rewriting and replayable merges."""
 
-from .morphe import sort, term, binders, wire
+from .morphe import sort, term, binders
+from .exact import exact_fold, encode_literal
 
 
-def rules(t):
-    if not isinstance(t, tuple) or t[0] not in ("add", "sub", "mul"):
+MAX_TERMS = 4096
+MAX_TRACE = 8192
+
+
+def rules(t, s="Z"):
+    """Only typed identities are permitted. Each merge is replayable."""
+    if not isinstance(t, tuple):
+        return
+    folded = exact_fold(t, s)
+    if folded is not None and folded != t:
+        yield folded
+    if t[0] == "if":
+        if t[1] == ("true",):
+            yield t[2]
+        if t[1] == ("false",):
+            yield t[3]
+        return
+    if s not in ("N", "Z", "Q", "R") or t[0] not in ("add", "sub", "mul"):
         return
     op, x, y = t
+    zero = encode_literal(0, s)
+    one = encode_literal(1, s)
     if op in ("add", "mul"):
         yield (op, y, x)
-    if y == 0 and op in ("add", "sub"):
+    if y == zero and op in ("add", "sub"):
         yield x
     if op == "sub" and x == y:
-        yield 0
+        yield zero
     if op == "mul":
-        if y == 1:
+        if y == one:
             yield x
-        if y == 0:
-            yield 0
+        if y == zero:
+            yield zero
         if isinstance(y, tuple) and y[0] == "add":
             yield ("add", ("mul", x, y[1]), ("mul", x, y[2]))
     if op in ("add", "mul") and isinstance(x, tuple) and x[0] == op:
@@ -77,6 +96,8 @@ def saturate(s, d, budget):
     _, a, b = s.G[0]
     g.add(a)
     g.add(b)
+    if len(g.parent) > MAX_TERMS:
+        return dict(trace=[], spent=0, reason="e-graph term cap")
     for h in s.gamma:
         if isinstance(h, tuple) and h[0] == "eq":
             g.merge(*h[1:], "given")
@@ -88,22 +109,53 @@ def saturate(s, d, budget):
             and h[2][0] == "eq"
         ):
             g.merge(*h[2][1:], "conditional")
+        if len(g.parent) > MAX_TERMS:
+            return dict(trace=[], spent=0, reason="e-graph term cap")
+    env, sig = d.get("objects", {}), d.get("signature", {})
     spent = 0
     changed = True
-    while changed and spent < budget and g.find(a) != g.find(b):
+    while changed and spent < budget and len(g.parent) < MAX_TERMS and g.find(a) != g.find(b):
         before = (len(g.trace), len(g.parent))
         table = {}
-        for x in list(g.parent):
-            if spent >= budget:
+        literal = {}
+        scanned = list(g.parent)
+        for x in scanned:
+            if (
+                type(x) == int or isinstance(x, tuple)
+                and x[0] in ("true", "false", "nat", "rat", "real")
+            ):
+                literal.setdefault(g.find(x), x)
+        for x in scanned:
+            if spent >= budget or len(g.parent) >= MAX_TERMS:
                 break
             spent += 1
             if not children(x):
                 continue
             k = (x[0], *(g.find(v) for v in children(x)))
             g.merge(x, table.setdefault(k, x), "congruence")
-            if sort(x, d.get("objects", {}), d.get("signature", {})) == "Z":
-                for v in rules(x):
-                    g.merge(x, v, "rewrite")
+            sx = sort(x, env, sig)
+            # Rebuild one congruent numeric operator with literal children.
+            # This lets a parent use an exact fold discovered in its child
+            # without introducing synthesis or an unverified evaluation rule.
+            if x[0] in ("add", "sub", "mul", "if"):
+                args = tuple(literal.get(g.find(v), v) for v in children(x))
+                if args != children(x):
+                    candidate = (x[0], *args)
+                    try:
+                        candidate = term(candidate)
+                    except ValueError:
+                        continue
+                    if sort(candidate, env, sig) == sx:
+                        g.merge(x, candidate, "congruence")
+            for v in rules(x, sx):
+                # Do not insert terms longer than the external MIR permits.
+                try:
+                    v = term(v)
+                except ValueError:
+                    continue
+                if sort(v, env, sig) != sx:
+                    raise AssertionError("e-graph rewrite changed sort")
+                g.merge(x, v, "rewrite")
         changed = before != (len(g.trace), len(g.parent))
     return dict(
         trace=g.trace,
@@ -114,15 +166,28 @@ def saturate(s, d, budget):
 
 
 def check(s, d, r):
+    """Validate two well-typed endpoints for every proposed merge."""
     from .apodeixis import equality_trace
 
+    try:
+        return _check(s, d, r, equality_trace)
+    except (TypeError, ValueError, KeyError, IndexError, RecursionError):
+        return False
+
+
+def _check(s, d, r, equality_trace):
+    rows = r["trace"]
+    if not isinstance(rows, (list, tuple)) or len(rows) > MAX_TRACE:
+        return False
+    env, sig = d.get("objects", {}), d.get("signature", {})
     extra = []
-    for a, b, why in r["trace"]:
+    for a, b, why in rows:
         x, y = term(a), term(b)
+        sx = sort(x, env, sig)
+        if sort(y, env, sig) != sx:
+            return False
         if why == "rewrite":
-            if sort(
-                x, d.get("objects", {}), d.get("signature", {})
-            ) != "Z" or y not in rules(x):
+            if y not in rules(x, sx):
                 return False
         elif why == "conditional":
             if not any(

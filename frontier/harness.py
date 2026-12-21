@@ -56,19 +56,217 @@ def invoke(command, data=None, root=".frontier"):
             ["deduce", "reverse", "congruence", "egraph", "search", "finite", "ideal"],
         )
         cmd = "DISCOVER"
+    requested = cmd
+    if requested in {"DISCOVER", "VERIFY"}:
+        contracts = {
+            "structure_spec": ("STRUCTURE", "STRUCTURE"),
+            "rewrite_spec": ("HEURESIS", "VERIFY"),
+            "automata_spec": ("SYNTHESIZE", "VERIFY"),
+            "dirichlet_spec": ("TRANSFER", "TRANSFER"),
+            "reachability_spec": ("TRANSFER", "TRANSFER"),
+            "difference_spec": ("SYNTHESIZE", "VERIFY"),
+        }
+        selected = set(d) & contracts.keys()
+        if selected:
+            if len(selected) != 1 or set(d) & {"goal", "maps", "graph", "examples", "samples"}:
+                raise ValueError("one mathematical contract per request")
+            k = next(iter(selected))
+            called = contracts[k][requested == "VERIFY"]
+            if requested == "VERIFY" and not isinstance(d.get("certificate"), dict):
+                raise ValueError("verification requires an actual certificate")
+            if requested == "DISCOVER" and "certificate" in d:
+                raise ValueError("submit proof evidence only to VERIFY")
+            if called != requested:
+                return invoke(called, d, root)
     cmd = {
         "LEARN": "LEARNING",
         "ABSTRACT": "ANALOGY",
         "SYNTHESIZE": "DISCOVERY",
         "VERIFY": "CERTIFICATION",
     }.get(cmd, cmd)
+    if requested in {"LEARN METHODS", "LEARN ROUTE"}:
+        from .learn_methods import learning, route
+        if len(wire(d)) > 256000 or any(k.startswith("_") for k in d):
+            raise ValueError("input boundary")
+        if d.get("agents"):
+            raise PermissionError("this learner is a local component, not an agent")
+        return learning(d) if requested == "LEARN METHODS" else route(d, root, invoke)
+    if requested in {"RL TRAIN", "RL EVAL"}:
+        from logos.proof_reinforcement import train, evaluate
+        if len(wire(d)) > 256000 or any(k.startswith("_") for k in d):
+            raise ValueError("input boundary")
+        if requested == "RL TRAIN":
+            if d.get("evaluation"):
+                raise PermissionError("held-out data")
+            return train(d["cases"], d.get("epochs", 16), d.get("horizon", 16), d.get("seed", 73919))
+        return evaluate(d["cases"], d["policy"], d.get("horizon", 16))
+    if requested in {"HOST HANDOFF", "HOST REVIEW"}:
+        from .host_protocol import prepare, review_proposal
+        if len(wire(d)) > 256000 or any(k.startswith("_") for k in d):
+            raise ValueError("input boundary")
+        return prepare(d) if requested == "HOST HANDOFF" else review_proposal(d, invoke)
+    if requested in {"PLAN", "CYCLE", "MEMORIZE", "RECALL", "COMPRESS", "META REVIEW", "DISTILL", "CONJECTURES", "STRATEGY TRIAL", "KNOWLEDGE"}:
+        from . import research
+
+        if len(wire(d)) > 256000 or any(k.startswith("_") for k in d):
+            raise ValueError("input boundary")
+        if d.get("agents"):
+            raise PermissionError("use a trusted host bridge")
+        if requested == "PLAN":
+            return research.plan(d)
+        if requested == "CYCLE":
+            return research.cycle(d, root, invoke)
+        if requested == "META REVIEW":
+            return research.review(d["result"])
+        if requested == "COMPRESS":
+            return research.compress(d, invoke)
+        if requested == "DISTILL":
+            return research.distill(d, invoke)
+        if requested == "CONJECTURES":
+            return research.conjectures(d, invoke)
+        if requested == "STRATEGY TRIAL":
+            return research.compare_strategies(d, invoke)
+        if requested == "KNOWLEDGE":
+            return research.knowledge(d, root)
+        return research.fragments(requested, d, root, invoke)
+    if requested == "TRANSFER" and "dirichlet_spec" in d:
+        if len(wire(d)) > 256000 or set(d) - {"dirichlet_spec", "budget", "certificate", "evaluation", "ablate"}:
+            raise ValueError("submit only the Dirichlet transfer specification and its options")
+        if "abstraction" in d.get("ablate", []):
+            return dict(status="open", obligation="abstraction disabled")
+        from logos.dirichlet_transfer import solve, verify
+        if "certificate" in d:
+            return dict(status=verify(d["dirichlet_spec"],d["certificate"]))
+        return solve(d["dirichlet_spec"],d.get("budget",10000))
+    if requested in {"STRUCTURE", "PRAXIS"} or (
+        requested == "TRANSFER" and "reachability_spec" in d
+    ):
+        if len(wire(d)) > 256000 or any(k.startswith("_") for k in d):
+            raise ValueError("input boundary")
+        if d.get("agents"):
+            raise PermissionError("use a trusted host bridge")
+        if requested == "PRAXIS":
+            from .optional_math import invoke_backend
+
+            fields = {
+                "polynomial_gcd": {"a", "b"},
+                "permutation_order": {"permutation"},
+                "graph_distance": {"vertices", "edges", "source", "target"},
+                "independent_set": {"vertices", "edges"},
+                "bounded_linear_witness": {"lower", "upper", "rows"},
+            }
+            op = d.get("operation")
+            if not isinstance(op, str) or set(d) - (
+                fields.get(op, set()) | {"operation", "backend", "seconds"}
+            ):
+                raise ValueError("submit only the selected backend task")
+            return invoke_backend(d)
+        spec_key = "structure_spec" if requested == "STRUCTURE" else "reachability_spec"
+        if set(d) - {spec_key, "budget", "certificate", "full", "evaluation", "ablate"}:
+            raise ValueError("submit only the typed specification and verification options")
+        if requested == "STRUCTURE":
+            from logos.structures import analyze
+
+            if "certificate" in d and not isinstance(d["certificate"], dict):
+                raise ValueError("verification requires an actual certificate")
+            return analyze(d[spec_key], budget=d.get("budget", 10000),
+                           certificate=d.get("certificate"))
+        if "abstraction" in d.get("ablate", []):
+            return dict(status="open", obligation="abstraction disabled")
+        from logos.reachability_transfer import solve, verify
+
+        if "certificate" in d:
+            verdict = verify(d[spec_key], d["certificate"])
+            return dict(status=verdict if verdict in {"proved", "refuted"} else "rejected")
+        return solve(d[spec_key], d.get("budget", 10000))
+    if requested in {"SYNTHESIZE", "VERIFY", "RECOGNIZE"} and "automata_spec" in d:
+        if len(wire(d)) > 256000 or set(d) - {"automata_spec", "budget", "certificate", "word", "evaluation", "ablate"}:
+            raise ValueError("submit only the regular-language specification and its options")
+        if requested != "RECOGNIZE" and "word" in d:
+            raise ValueError("a single word belongs to RECOGNIZE, not equivalence verification")
+        if "synthesis" in d.get("ablate", []):
+            return dict(status="open", obligation="synthesis disabled")
+        from logos.automata_invention import invent_recognizer, verify_recognizer, compile_recognizer
+        b = d.get("budget", 30000)
+        if requested == "SYNTHESIZE":
+            return invent_recognizer(d["automata_spec"], b)
+        if requested == "VERIFY":
+            return verify_recognizer(d["automata_spec"], d["certificate"], b)
+        run = compile_recognizer(d["automata_spec"], d["certificate"], b)
+        return dict(status="computed", accepted=run(d["word"]))
+    if requested == "REWRITE OBSTRUCTION":
+        from logos.rewrite_discovery import find_conservation_obstruction, verify_conservation_obstruction
+        if len(wire(d)) > 256000 or set(d) - {
+            "rewrite_spec", "start", "target", "budget", "certificate"
+        }:
+            raise ValueError("submit only the rewrite specification and the two markings")
+        args = (d["rewrite_spec"], d["start"], d["target"])
+        if "certificate" in d:
+            ok = verify_conservation_obstruction(*args, d["certificate"])
+            return dict(status="unreachable" if ok else "rejected")
+        return find_conservation_obstruction(*args, d.get("budget",20000))
+    if (
+        requested in {"HEURESIS", "SYNTHESIZE", "VERIFY", "NORMALIZE"}
+        and "rewrite_spec" in d
+    ):
+        if len(wire(d)) > 256000 or set(d) - {
+            "rewrite_spec", "budget", "certificate", "max_weight", "initial",
+            "max_steps", "evaluation", "full", "ablate"
+        }:
+            raise ValueError("submit only the rewrite specification and its options")
+        if "synthesis" in d.get("ablate", []):
+            return dict(status="open", obligation="synthesis disabled")
+        from logos.rewrite_discovery import analyze_rewrite, execute_normalizer, verify_rewrite
+
+        budget = d.get("budget", 20000)
+        if requested == "VERIFY":
+            return verify_rewrite(d["rewrite_spec"], d["certificate"], budget)
+        if requested == "NORMALIZE":
+            return execute_normalizer(d["rewrite_spec"], d["certificate"], d["initial"],
+                                      budget, d.get("max_steps", 512))
+        return analyze_rewrite(d["rewrite_spec"], budget, d.get("max_weight", 8))
+    if requested == "TRANSFER" or (
+        requested in ("SYNTHESIZE", "VERIFY") and "difference_spec" in d
+    ):
+        if len(wire(d)) > 256000 or any(k.startswith("_") for k in d):
+            raise ValueError("input boundary")
+        if d.get("agents"):
+            raise PermissionError("use trusted host bridge")
+        if requested == "TRANSFER":
+            from logos.transfer import transfer
+
+            if "abstraction" in d.get("ablate", []):
+                return dict(status="open", obligation="abstraction disabled")
+            return transfer(d)
+        from logos.difference_synthesis import synthesize, verify
+
+        if set(d) - {"mission", "full", "evaluation", "ablate", "budget",
+                     "difference_spec", "certificate"}:
+            raise ValueError("difference synthesis expects only its explicit specification")
+        if "synthesis" in d.get("ablate", []):
+            return dict(status="open", obligation="synthesis disabled")
+        budget = d.get("budget", 10000)
+        spec = d["difference_spec"]
+        scope = "unique sequence on N satisfying the submitted difference specification"
+        if requested == "VERIFY":
+            valid = verify(spec, d["certificate"], budget)
+            return dict(status="proved" if valid else "rejected", scope=scope)
+        cert = synthesize(spec, budget)
+        if "procedure" not in cert:
+            return dict(status="open", obligation=cert)
+        if not verify(spec, cert, budget):
+            raise AssertionError("difference certificate failed independent algebraic replay")
+        return dict(status="proved", scope=scope, certificate=cert)
     if d.get("mode") == "FORMAL":
         cmd = "FORMAL"
-    if d.get("evaluation") and cmd in ("EVOLVE", "PROMOTE"):
+    if d.get("evaluation") and cmd in ("LEARNING", "EVOLVE", "PROMOTE"):
         raise PermissionError("held-out data")
     if cmd == "FORMAL":
         from .backends import lean_ground
 
+        if set(d) & {"maps", "graph", "samples", "examples", "structure_spec", "rewrite_spec",
+                     "automata_spec", "dirichlet_spec", "reachability_spec", "difference_spec"}:
+            raise ValueError("FORMAL accepts a single typed MIR goal")
         return lean_ground(d)
     if cmd == "BACKENDS":
         from .backends import probe
@@ -79,17 +277,22 @@ def invoke(command, data=None, root=".frontier"):
         if integrity() != expected:
             raise ValueError("source digest mismatch")
         return dict(
-            frontier="3.0.0-rc.1",
-            logos="1.1",
+            frontier="3.2.0-rc.1",
+            logos="1.3",
             backends=capabilities(),
             sources=len(expected),
         )
     if cmd == "BATCH":
+        items = d["items"]
+        if d.get("evaluation"):
+            items = [dict(item, evaluation=True) for item in items]
+            if any(item.get("mode") == "LEARNING" for item in items):
+                raise PermissionError("held-out batch")
         with ThreadPoolExecutor(2) as pool:
             return list(
                 pool.map(
                     lambda x: invoke("DISCOVER", x, Path(root) / ("batch-" + key(x))),
-                    d["items"],
+                    items,
                 )
             )
     if d.get("agents"):
@@ -193,13 +396,17 @@ def invoke(command, data=None, root=".frontier"):
             return promote(db, name, snap, model, library, d)
         cursor = 0
         if cmd == "RESUME":
+            held_out = bool(d.get("evaluation"))
+            prior = db.load(snap["request"])
+            if held_out and prior.get("mode") == "LEARNING":
+                raise PermissionError("held-out continuation of learning snapshot")
             last = db.load(snap["result"])
             cursor = last.get("cursor")
             if not cursor:
                 return compact(dict(last, checkpoint=head), full)
-            d = db.load(snap["request"]) | {
-                k: d[k] for k in ("budget", "seconds") if k in d
-            }
+            d = prior | {k: d[k] for k in ("budget", "seconds") if k in d}
+            if held_out:
+                d["evaluation"] = True
         elif cmd != "DISCOVER":
             raise ValueError("command")
         mode = d.get("mode", "ADAPTIVE")

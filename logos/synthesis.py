@@ -6,6 +6,10 @@ from .morphe import term, wire
 
 def synth(d, budget):
     pairs = d["examples"]
+    if d.get("grammar") == "guarded_affine":
+        from .guard_synthesis import guarded_fit
+
+        return guarded_fit(pairs, budget, d.get("max_pieces", 3))
     if not pairs or any(len(p) != 2 or any(type(v) != int for v in p) for p in pairs):
         raise ValueError("integer pairs")
 

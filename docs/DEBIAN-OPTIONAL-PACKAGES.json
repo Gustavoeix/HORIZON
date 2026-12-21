@@ -1,0 +1,92 @@
+[
+  {
+    "name": "gap-core",
+    "version": "4.14.0-3",
+    "sha256": "a2a1ea30e20c2876e4a102389d60902e00fae4d3cb99dbb760d31b58e7c99bdb",
+    "url": "https://deb.debian.org/debian/pool/main/g/gap/gap-core_4.14.0-3_amd64.deb"
+  },
+  {
+    "name": "gap-gapdoc",
+    "version": "1.6.7-1",
+    "sha256": "8164f8754a13aa0ba1827308a402de9c5af3df93d10f03566ded2cddd37b5673",
+    "url": "https://deb.debian.org/debian/pool/main/g/gap-gapdoc/gap-gapdoc_1.6.7-1_all.deb"
+  },
+  {
+    "name": "gap-libs",
+    "version": "4.14.0-3",
+    "sha256": "3d293997454cf5c4fff66ad732746704ebd596c58ea5b88876af731f641647b6",
+    "url": "https://deb.debian.org/debian/pool/main/g/gap/gap-libs_4.14.0-3_all.deb"
+  },
+  {
+    "name": "libcdd0t64",
+    "version": "094m-1.1+b1",
+    "sha256": "04b559d6fa0a49ae33d1b1d74088b3178ce36fa3cb7df62e6a8e9d8b80f3772b",
+    "url": "https://deb.debian.org/debian/pool/main/c/cddlib/libcdd0t64_094m-1.1+b1_amd64.deb"
+  },
+  {
+    "name": "libflint19",
+    "version": "3.1.3-2",
+    "sha256": "81ac3b20d8a1f125100c84b10b3825a9344080575f88769b553dfe5b008b9e4a",
+    "url": "https://deb.debian.org/debian/pool/main/f/flint/libflint19_3.1.3-2_amd64.deb"
+  },
+  {
+    "name": "libgap9",
+    "version": "4.14.0-3",
+    "sha256": "e36200e91f14ed56803d8bc3d66f99e1a5e886d7052c3f2db9738185d84abf50",
+    "url": "https://deb.debian.org/debian/pool/main/g/gap/libgap9_4.14.0-3_amd64.deb"
+  },
+  {
+    "name": "libgf2x3",
+    "version": "1.3.0-3",
+    "sha256": "b1199705ce6aa20d37c96704adfdff5aeff618f66902bfc890623c6f9ed2e67d",
+    "url": "https://deb.debian.org/debian/pool/main/g/gf2x/libgf2x3_1.3.0-3_amd64.deb"
+  },
+  {
+    "name": "libglpk40",
+    "version": "5.0-1+b2",
+    "sha256": "26176f13cead19e81adc39332c6c23dc6bd68943f65cc618b3409b9ff331cbd4",
+    "url": "https://deb.debian.org/debian/pool/main/g/glpk/libglpk40_5.0-1+b2_amd64.deb"
+  },
+  {
+    "name": "libntl44",
+    "version": "11.5.1-1+b3",
+    "sha256": "e6de65109fdc0e95dbcad8bd7b78f60f781bed6dc610d71f450279680fd4d193",
+    "url": "https://deb.debian.org/debian/pool/main/n/ntl/libntl44_11.5.1-1+b3_amd64.deb"
+  },
+  {
+    "name": "libsingular4m4n1",
+    "version": "1:4.4.1+ds-2",
+    "sha256": "c1be1248ccc79461b2036053dfbe86d05759c152481781c4cf37a8461117fcbc",
+    "url": "https://deb.debian.org/debian/pool/main/s/singular/libsingular4m4n1_4.4.1+ds-2_amd64.deb"
+  },
+  {
+    "name": "pari-gp",
+    "version": "2.17.2-1",
+    "sha256": "136f0438decc835e42ba75d19033ed0c14ff77659db9f31f58163747839bc697",
+    "url": "https://deb.debian.org/debian/pool/main/p/pari/pari-gp_2.17.2-1_amd64.deb"
+  },
+  {
+    "name": "singular-data",
+    "version": "1:4.4.1+ds-2",
+    "sha256": "01b7480b34d2e19a4e68304e1f1ca53cd35ee9a6974baa68db00f99d7e9fdf24",
+    "url": "https://deb.debian.org/debian/pool/main/s/singular/singular-data_4.4.1+ds-2_all.deb"
+  },
+  {
+    "name": "singular-modules",
+    "version": "1:4.4.1+ds-2",
+    "sha256": "c156abdfc3370f84232c57b51ba6d78dff68347d8cf52fc25a3106a094b2426c",
+    "url": "https://deb.debian.org/debian/pool/main/s/singular/singular-modules_4.4.1+ds-2_amd64.deb"
+  },
+  {
+    "name": "singular-ui",
+    "version": "1:4.4.1+ds-2",
+    "sha256": "4e28bb5d607d2d4f2174dbb19ec8e82a33687139a63faccd2dcdcc3776808dff",
+    "url": "https://deb.debian.org/debian/pool/main/s/singular/singular-ui_4.4.1+ds-2_amd64.deb"
+  },
+  {
+    "name": "singular",
+    "version": "1:4.4.1+ds-2",
+    "sha256": "4668864448edb5cca648ec578d76985b0611fe9040c4d91e03907cfb57f51647",
+    "url": "https://deb.debian.org/debian/pool/main/s/singular/singular_4.4.1+ds-2_amd64.deb"
+  }
+]

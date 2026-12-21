@@ -6,8 +6,39 @@ from .paideia import features, learn, encode
 from .kubernesis import rank
 from .morphe import key
 
+# These kernels report logical work for each attempt, down to a single unit.
+# Other backends charge their nominal cost irrespective of the result.
+METERED = frozenset((
+    "deduce", "reverse", "search", "modular", "egraph", "congruence",
+    "graph", "refute", "repairs", "finite", "invariant", "synth",
+))
+
+
+def _affordable(op, budget):
+    return budget >= (1 if op.name in METERED else op.cost)
+
+
+def _bounded_miss(op, evidence, budget, spent, start):
+    if start or "cursor" in evidence:
+        return False
+    # Refutation inspects at most 64 integer assignments, even when more units
+    # are available. Finishing that action's exact horizon is not a proof.
+    if op.name == "refute":
+        return budget > 64 and spent == 64 and set(evidence) == {"spent"}
+    # Only these rules expose an unambiguous completed miss at present.
+    return (
+        op.name in ("deduce", "reverse")
+        and "spent" in evidence
+        and spent < budget
+        and evidence.get("root") is None
+        and not evidence.get("cuts")
+        and not evidence.get("nodes")
+    )
+
 
 def run(d, model, mode, budget, resume):
+    if mode == "LEARNING" and d.get("evaluation"):
+        raise PermissionError("held-out")
     s = parse(d)
     initial = s.id
     from .procedure import strategy
@@ -70,8 +101,11 @@ def run(d, model, mode, budget, resume):
     if mode == "CERTIFICATION":
         cert = d["certificate"]
         op = registry[cert["action"]]
+        # Rechecking a SciPy-proposed set doesn't require SciPy or the original
+        # routing preference. Its exact replay is the same as the graph arm's.
+        graph_replay = op.name == "scipy_graph" and "graph" in d and op.name in allowed
         if (
-            op not in remaining
+            op not in remaining and not graph_replay
             or cert["state"] != initial
             or cert.get("version") != op.version
         ):
@@ -89,8 +123,14 @@ def run(d, model, mode, budget, resume):
             "congruence",
             "refute",
             "sat",
+            "graph",
+            "scipy_graph",
+            "invariant",
         ):
             raise ValueError("not a proof operator")
+        if not _affordable(op, budget):
+            return dict(status="suspended", level="E0", open=list(s.G),
+                        reason="budget", events=[], attempts=[])
         status, level = op.verify(s, d, r, budget)
         return dict(
             status=status,
@@ -103,8 +143,14 @@ def run(d, model, mode, budget, resume):
     level = "E0"
     pending = None
     obligations = list(s.G)
+    budget_blocked = False
     while remaining and budget > 0:
-        ordered = remaining if "adaptive" in disabled else rank(s, d, remaining, model)
+        affordable = [o for o in remaining if _affordable(o, budget)]
+        if not affordable:
+            budget_blocked = True
+            break
+        routing = {}
+        ordered = affordable if "adaptive" in disabled else rank(s, d, affordable, model, budget, routing)
         op = min(
             ordered,
             key=lambda v: (
@@ -114,13 +160,22 @@ def run(d, model, mode, budget, resume):
         remaining.remove(op)
         start = resume if op.name in ("search", "finite") else 0
         tic = perf_counter()
-        r = op.execute(s, d, budget, start)
+        grant = budget
+        exec_request = d
+        if op.name == "search" and "search_policy" not in disabled:
+            edge_model = model.get("search_edge_policy_v1")
+            if edge_model:
+                exec_request = dict(d, _search_policy=edge_model)
+        r = op.execute(s, exec_request, grant, start)
+        reported = r.get("spent", op.cost)
+        if type(reported) is not int or not 0 <= reported <= grant:
+            raise ValueError(f"{op.name} declared invalid logical cost")
+        spent = max(1, reported)
         status, level = op.verify(
-            s, d, r, budget + (start if type(start) == int else 0)
+            s, d, r, grant + (start if type(start) == int else 0)
         )
         elapsed = perf_counter() - tic
         success = status in ("proved", "refuted", "maximum")
-        spent = max(1, r.get("spent", op.cost))
         budget -= spent
         cert = dict(
             action=op.name,
@@ -139,7 +194,9 @@ def run(d, model, mode, budget, resume):
         event = dict(
             prefix=[e["action"] for e in events] + [op.name],
             start=start_feature,
-            transferred=learned.get("version") if not d.get("strategy") else None,
+            transferred=(
+                learned.get("version") if not d.get("strategy") and op.name in priority else None
+            ),
             used=(
                 [
                     key(n["goal"])
@@ -164,13 +221,36 @@ def run(d, model, mode, budget, resume):
             ),
             proof_steps=len(r.get("path", r.get("trace", []))),
             after=new.id,
-            reward=int(success or status == "identity"),
+            reward=int(success and level in ("E2", "E4") and not obligations),
+            feedback_version=2,
+            bounded_miss=status == "open" and _bounded_miss(op, r, grant, spent, start),
             seconds=elapsed,
             cost=spent,
+            allowance=grant,
             validity=level,
             status=status,
             evidence=key(cert),
         )
+        if mode == 'LEARNING' and 'structural_policy' not in disabled:
+            from .structural_policy import describe
+            event.update(structural_version=1, structural_encoding=describe(s, d))
+        if op.name in routing:
+            event["graph_routing"] = routing[op.name]
+        if mode == "LEARNING":
+            if d.get("graph_policy") is True and "graph_policy" not in disabled and (
+                event["reward"] or event["bounded_miss"]
+            ):
+                from .graph_policy import encode as dag
+                x = dag(s, d, grant)
+                if x is not None:
+                    cfg = [d.get(k) for k in ("algorithm","search_heuristic","backend","degree")]
+                    event.update(graph_encoding=x, graph_version=1, graph_configuration=cfg)
+            if (
+                op.name == "search" and event["reward"] and level == "E4"
+                and d.get("train_search_policy") is True and "search_policy" not in disabled
+            ):
+                from .search_policy import examples
+                event["search_policy_examples"] = examples(s, r)
         events.append(event)
         attempts.append(cert)
         if mode == "LEARNING" and status != "sample_fit":
@@ -180,7 +260,7 @@ def run(d, model, mode, budget, resume):
             pending = r["cursor"]
         if success or status in ("identity", "sample_fit", "maximum"):
             break
-    if status == "open" and (pending or budget <= 0):
+    if status == "open" and (pending or budget <= 0 or budget_blocked):
         status = "suspended"
     return dict(
         status=status,
@@ -190,5 +270,6 @@ def run(d, model, mode, budget, resume):
         events=events,
         state=s.id,
         cursor=pending if status == "suspended" else None,
-        remaining=max(0, budget),
+        remaining=budget,
+        **({"reason": "budget"} if budget_blocked or budget <= 0 and status == "suspended" else {}),
     )

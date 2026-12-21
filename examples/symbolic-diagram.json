@@ -1,0 +1,21 @@
+{
+  "structure_spec": {
+    "kind": "symbolic_diagram",
+    "objects": {
+      "A": ["topology"], "B": ["topology"], "C": ["topology"],
+      "D": ["topology"], "E": ["topology"]
+    },
+    "maps": {
+      "f": {"source": "A", "target": "B"},
+      "g": {"source": "C", "target": "D"},
+      "k": {"source": ["product", "B", "D"], "target": "E"},
+      "h": {"source": ["product", "A", "C"], "target": "E"}
+    },
+    "hypotheses": [
+      ["equal", "h", ["compose", "k", ["product_map", "f", "g"]]],
+      ["continuous_injection", "f"], ["continuous_injection", "g"],
+      ["continuous_injection", "k"]
+    ],
+    "goal": ["continuous_injection", "h"]
+  }
+}

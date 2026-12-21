@@ -27,6 +27,38 @@ def features(s, d):
 
 
 def learn(policy, event):
+    from .structural_policy import observe
+
+    # Historical events must still reproduce their historical model. Fresh
+    # events have a closed schema; discard censored or merely partial attempts
+    # before updating *any* weights, contextual counts, or trajectory tables.
+    version = event.get("feedback_version")
+    if version is not None:
+        if version != 2:
+            raise ValueError("unknown feedback schema")
+        granted, cost = event["allowance"], event["cost"]
+        if type(granted) is not int or type(cost) is not int or not 1 <= cost <= granted:
+            raise ValueError("invalid feedback accounting")
+        positive = (
+            event["status"] in ("proved", "refuted", "maximum")
+            and event["validity"] in ("E2", "E4")
+            and not event["obligations"]
+            and event["reward"] == 1
+        )
+        negative = (
+            event["status"] == "open" and event.get("bounded_miss") is True
+            and event["reward"] == 0
+        )
+        if not (positive or negative):
+            return
+    got_graph = "graph_encoding" in event
+    if got_graph:
+        from .graph_policy import observe as observe_graph
+        observe_graph(policy, event)
+    if event.get("search_policy_examples"):
+        from .search_policy import observe as observe_search
+        observe_search(policy, event)
+    observe(policy, event)
     trajectory(policy, event)
     network(policy, event["action"], event["encoding"], event["reward"])
     row = policy.setdefault(event["feature"], {}).setdefault(
@@ -131,7 +163,9 @@ def trajectory(model, e):
     observe(["group", e["start"], group(e["action"])], e["reward"])
     observe(["state", e["feature"]], e["reward"])
     observe(["sequence", e["start"], actions], e["reward"])
-    if e["reward"]:
+    # Existing portfolios keep premises and goal unchanged between operators;
+    # merely occurring before a verified closure is not evidence of usefulness.
+    if e["reward"] and "feedback_version" not in e:
         for i in range(1, len(actions)):
             observe(["sequence", e["start"], actions[:i]], 0.8 ** (len(actions) - i))
     for lemma in e.get("used", []):

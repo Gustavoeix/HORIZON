@@ -19,6 +19,8 @@ def capabilities():
         "scipy",
         "cvxpy",
         "numpy",
+        "networkx",
+        "torch",
     ]:
         try:
             out[name] = metadata.version(name)
@@ -26,7 +28,9 @@ def capabilities():
             out[name] = None
     for name in ["sage", "gp", "gap", "Singular", "lean", "lake"]:
         out[name] = shutil.which(name)
-    out["Mathlib"] = bool((ROOT / "Mathlib").is_dir())
+    paths = os.environ.get("FRONTIER_MATHLIB_LEAN_PATH", "").split(os.pathsep)
+    out["Mathlib"] = bool(out["lean"] and all(Path(p).is_absolute() and Path(p).is_dir() for p in paths)
+        and any((Path(p) / "Mathlib/Basic/Real/Basic.olean").is_file() for p in paths))
     return out
 
 

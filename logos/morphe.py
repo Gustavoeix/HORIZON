@@ -19,17 +19,48 @@ def intern(t):
     return t
 
 
-def term(t):
+def nominal(x):
+    if type(x) is not str or not re.fullmatch("[A-Za-z_][A-Za-z_0-9]{0,63}", x):
+        raise ValueError("invalid MIR identifier")
+    return x
+
+
+def declared_sort(s, depth=0):
+    """Validate canonical first-order sort identifiers; no implicit coercions."""
+    if type(s) is not str or len(s) > 256 or depth > 8:
+        raise ValueError("invalid MIR sort")
+    if not s.startswith("@"):
+        return nominal(s)
+    if s.startswith(("@set:", "@seq:")):
+        declared_sort(s[5:], depth + 1)
+        return s
+    m = re.fullmatch(r"@vec:([1-9][0-9]{0,2}):Z", s)
+    if m and int(m[1]) <= 256:
+        return s
+    m = re.fullmatch(r"@matrix:([1-9][0-9]{0,2}):([1-9][0-9]{0,2})", s)
+    if m and int(m[1]) <= 256 and int(m[2]) <= 256:
+        return s
+    raise ValueError("invalid MIR compound sort")
+
+
+def term(t, _depth=0):
+    if _depth > 128:
+        raise ValueError("MIR nesting limit")
     if isinstance(t, (tuple, list)):
         if not t or type(t[0]) != str:
             raise ValueError("operator")
-        return intern(tuple(map(term, t)))
+        op = nominal(t[0])
+        if op in ("forall", "exists"):
+            if len(t) != 4:
+                raise ValueError("binder arity")
+            return intern((op, nominal(t[1]), declared_sort(t[2]), term(t[3], _depth + 1)))
+        return intern((op, *(term(a, _depth + 1) for a in t[1:])))
     if type(t) == bool:
         return ("true",) if t else ("false",)
     if type(t) == int and t.bit_length() < 512:
         return t
-    if type(t) == str and re.fullmatch("[A-Za-z_][A-Za-z_0-9]{0,63}", t):
-        return t
+    if type(t) == str:
+        return nominal(t)
     raise ValueError("invalid MIR atom")
 
 
@@ -79,13 +110,14 @@ def sort(t, env, sig):
     op, *args = t
     if op in binders:
         x, s, b = args
-        term(s)
-        if type(x) != str or type(s) != str or sort(b, {**env, x: s}, sig) != "Bool":
+        nominal(x)
+        declared_sort(s)
+        if sort(b, {**env, x: s}, sig) != "Bool":
             raise ValueError("binder")
         return "Bool"
     a = [sort(x, env, sig) for x in args]
-    if op == "if" and a == ["Bool", "Z", "Z"]:
-        return "Z"
+    if op == "if" and len(a) == 3 and a[0] == "Bool" and a[1] == a[2]:
+        return a[1]
     if op in OPS:
         return infer(op, args, a)
     if len(a) == 2 and a[0] == a[1] and a[0] in ("Q", "R", "N"):
@@ -146,8 +178,8 @@ def read(d):
     for name, s in env.items():
         if type(name) != str or type(s) != str:
             raise ValueError("object")
-        term(name)
-        term(s)
+        nominal(name)
+        declared_sort(s)
     for op, a in sig.items():
         if (
             op
@@ -159,10 +191,14 @@ def read(d):
             or any(type(t) != str for t in a)
         ):
             raise ValueError("signature")
-        term(op)
+        nominal(op)
         for name in a:
-            term(name)
-    for s, values in d.get("domains", {}).items():
+            declared_sort(name)
+    domains = d.get("domains", {})
+    if not isinstance(domains, dict):
+        raise ValueError("finite carriers")
+    for s, values in domains.items():
+        nominal(s)
         if (
             s in ("Z", "Bool", "N", "R", "Q")
             or not isinstance(values, list)
@@ -171,7 +207,10 @@ def read(d):
             or len(set(values)) != len(values)
         ):
             raise ValueError("finite carrier")
-    gamma = tuple(map(term, d.get("context", [])))
+    context = d.get("context", [])
+    if not isinstance(context, (list, tuple)):
+        raise ValueError("context must be a sequence of propositions")
+    gamma = tuple(map(term, context))
     goal = term(d["goal"])
     for x in gamma + (goal,):
         if sort(x, env, sig) != "Bool":

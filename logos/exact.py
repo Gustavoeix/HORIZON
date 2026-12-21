@@ -1,8 +1,7 @@
 """Exact constructors. Compound sorts use reserved structural identifiers."""
 
 from fractions import Fraction
-from operator import matmul
-from math import gcd
+from operator import add, mul, sub
 
 
 def matrix(*rows):
@@ -49,10 +48,10 @@ def infer(op, args, a):
     if op == "mod" and a == ["Z", "Z"] and type(args[1]) == int and args[1] > 1:
         return "@Mod" + str(args[1])
     if op in ("set", "seq", "vec") and a and len(set(a)) == 1:
-        if op == "vec" and a[0] != "Z":
+        if op == "vec" and (a[0] != "Z" or len(a) > 256):
             raise ValueError("integer coordinates")
         return "@" + op + (":" + str(len(a)) if op == "vec" else "") + ":" + a[0]
-    if op == "matrix" and a and len(set(a)) == 1 and a[0].startswith("@vec:"):
+    if op == "matrix" and a and len(a) <= 256 and len(set(a)) == 1 and a[0].startswith("@vec:"):
         return "@matrix:" + str(len(a)) + ":" + a[0].split(":")[1]
     if len(a) == 2:
         x, y = a
@@ -69,3 +68,40 @@ def infer(op, args, a):
         ):
             return "@matrix:" + x.split(":")[1] + ":" + y.split(":")[2]
     raise ValueError("invalid exact construction")
+
+
+def numeric_literal(t, s):
+    """Decode only original MIR numeric constructors; never evaluate functions."""
+    if s == "Z":
+        return t if type(t) is int else None
+    op = {"N": "nat", "Q": "rat", "R": "real"}.get(s)
+    if not op or not isinstance(t, tuple) or t[0] != op:
+        return None
+    return OPS[op](*t[1:])
+
+
+def encode_literal(value, s):
+    """Return a bounded canonical literal of the specified sort."""
+    if s in ("Z", "N"):
+        if type(value) is not int or value.bit_length() >= 512 or (s == "N" and value < 0):
+            return None
+        return value if s == "Z" else ("nat", value)
+    if s in ("R", "Q"):
+        v = Fraction(value)
+        if max(v.numerator.bit_length(), v.denominator.bit_length()) >= 512:
+            return None
+        return ("rat" if s == "Q" else "real", v.numerator, v.denominator)
+    return None
+
+
+def exact_fold(t, s):
+    """Canonicalize one typed leaf or a typed operation on literal children."""
+    value = numeric_literal(t, s)
+    if value is not None:
+        return encode_literal(value, s)
+    if isinstance(t, tuple) and t[0] in ("add", "sub", "mul"):
+        _, a, b = t
+        x, y = numeric_literal(a, s), numeric_literal(b, s)
+        if x is not None and y is not None:
+            return encode_literal({"add": add, "sub": sub, "mul": mul}[t[0]](x, y), s)
+    return None

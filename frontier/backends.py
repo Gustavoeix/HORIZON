@@ -1,113 +1,43 @@
-"""Optional deterministic capability probes. Never evaluate mission-supplied code."""
-
+"""Mathematical readiness probes use the same checked paths as actual requests."""
 from .praxis import capabilities
-import subprocess, tempfile, sys, os
 
-PROBES = {
-    "sage": (["-c", "print(ZZ(2)+3)"], "", "5"),
-    "gp": (["-fq"], "print(2+3)\nquit\n", "5"),
-    "gap": (["-q"], "Print(2+3); QUIT;", "5"),
-    "Singular": (["-q"], "2+3;quit;", "5"),
-    "lean": (["--stdin"], "example : (2:Nat)+3=5 := by decide", ""),
-    "Mathlib": (
-        ["env", "lean", "--stdin"],
-        "import Mathlib\nexample : (2:ℤ)+3=5 := by norm_num",
-        "",
-    ),
-}
-PYPROBES = {
-    "sympy": "from sympy import Integer; print(Integer(2)+3)",
-    "python-flint": "from flint import fmpz; print(fmpz(2)+3)",
-    "z3-solver": "import z3; print(z3.simplify(z3.IntVal(2)+3))",
-    "cvc5": "import cvc5; s=cvc5.Solver(); print(s.simplify(s.mkTerm(cvc5.Kind.ADD,s.mkInteger(2),s.mkInteger(3))))",
-    "scipy": "from scipy.optimize import milp,Bounds; print(int(milp([1],integrality=[1],bounds=Bounds([4.5],[6])).fun))",
-    "cvxpy": "import cvxpy as c; x=c.Variable((1,1),PSD=True); print(round(c.Problem(c.Minimize(c.trace(x)),[x[0,0]>=5]).solve()))",
-}
-
+_P = dict(operation="polynomial_gcd", a=[-1,0,1], b=[1,-2,1])
+_L = dict(operation="bounded_linear_witness",lower=[0,0],upper=[4,4],
+          rows=[["eq",[1,2],7],["le",[1,-1],0]])
+_CASES = {k:_P for k in ("sympy","python-flint","sage","gp","Singular","flint","singular")}
+_CASES.update({k:_L for k in ("z3-solver","cvc5","z3")})
+_CASES.update(
+    scipy=dict(operation="independent_set",vertices=3,edges=[[0,1],[1,2]]),
+    networkx=dict(operation="graph_distance",vertices=3,edges=[[0,1],[1,2]],source=0,target=2),
+    gap=dict(operation="permutation_order",permutation=[2,3,1,5,4]),
+)
+_CASES["PARI-GP"]=_P
+_CASES["NetworkX"]=_CASES["networkx"]
 
 def probe(name):
-    from .praxis import ROOT
-
-    available = capabilities()
-    if not available.get(name):
-        return "absent"
-    if name in PYPROBES:
-        argv = [sys.executable, "-I", "-c", PYPROBES[name]]
-        text = ""
-        expected = "5"
-    else:
-        args, text, expected = PROBES[name]
-        binary = available["lake" if name == "Mathlib" else name]
-        if not binary:
-            return "absent"
-        argv = [binary, *args]
-    with tempfile.TemporaryDirectory() as tmp:
-        try:
-            r = subprocess.run(
-                argv,
-                input=text,
-                capture_output=True,
-                timeout=8,
-                text=True,
-                cwd=ROOT if name == "Mathlib" else tmp,
-                env=dict(PATH=os.defpath, OPENBLAS_NUM_THREADS="1"),
-            )
-            return (
-                "ready"
-                if not r.returncode and r.stdout.strip() == expected
-                else "unverified"
-            )
-        except (OSError, subprocess.TimeoutExpired):
-            return "unavailable"
+    if name in ("lean","Mathlib","mathlib"):
+        mathlib=name.lower()=="mathlib"
+        d=(dict(formal_backend="mathlib", tactic="ring", objects={"x":"Q"},
+                goal=["eq",["mul","x",["add","x","x"]],
+                           ["add",["mul","x","x"],["mul","x","x"]]])
+           if mathlib else dict(formal_backend="lean", tactic="decide", goal=["eq",["add",2,3],5]))
+        r=lean_ground(d)
+        return {"certified":"ready","unavailable":"absent"}.get(r["status"],"unverified")
+    if name in _CASES:
+        from .optional_math import invoke_backend
+        backend="gp" if name=="PARI-GP" else name
+        r=invoke_backend(dict(_CASES[name],backend=backend))
+        return {"verified":"ready","unavailable":"absent"}.get(r["status"],"unverified")
+    if name in ("torch","cvxpy"):
+        # These packages are used by components with distinct trust contracts.
+        # An installation probe is not a mathematical capability proof.
+        return "installed" if capabilities().get(name) else "absent"
+    return "unsupported"
 
 
 def lean_ground(request):
-    """Emit a closed, literal-only proposition. No arbitrary Lean source accepted."""
-    from logos.morphe import read, sort
+    """Translate and recheck a bounded typed MIR claim with fresh Lean."""
+    from .formal import verify
 
-    s = read(request)
-    symbols = {
-        "add": "+",
-        "sub": "-",
-        "mul": "*",
-        "lt": "<",
-        "le": "≤",
-        "eq": "=",
-        "and": "∧",
-        "or": "∨",
-        "implies": "→",
-    }
+    return verify(request)
 
-    def render(t):
-        if type(t) == int:
-            return f"({t} : Int)"
-        if not isinstance(t, tuple):
-            raise ValueError("ground terms only")
-        if t[0] == "true":
-            return "True"
-        if t[0] == "false":
-            return "False"
-        if t[0] == "not":
-            return "(¬ " + render(t[1]) + ")"
-        if t[0] not in symbols or t[0] == "eq" and sort(t[1], {}, {}) != "Z":
-            raise ValueError("unsupported formal fragment")
-        return "(" + render(t[1]) + " " + symbols[t[0]] + " " + render(t[2]) + ")"
-
-    if s.gamma or request.get("signature"):
-        raise ValueError("closed arithmetic only")
-    src = "example : " + render(s.G[0]) + " := by decide\n"
-    binary = capabilities()["lean"]
-    if not binary:
-        return dict(status="unavailable", source=src)
-    with tempfile.TemporaryDirectory() as tmp:
-        p = subprocess.run(
-            [binary, "--stdin"],
-            input=src,
-            text=True,
-            capture_output=True,
-            cwd=tmp,
-            timeout=10,
-        )
-        if p.returncode or p.stdout.strip() or p.stderr.strip():
-            return dict(status="unverified", source=src)
-        return dict(status="certified", level="E5", source=src)

@@ -139,3 +139,26 @@ def specialize(s, d, budget):
         if len(candidates) >= budget:
             break
     return dict(candidates=candidates)
+
+def propose_cuts(context, goal):
+    """Propose bounded backwards lemmas; membership here grants no theorem."""
+    from .goal_distance import _estimate, _UNKNOWN
+
+    # A route can close by reaching the goal, or by reaching the negation of a
+    # known premise. Traverse implication consequents backward only to depth 3.
+    todo = {goal, *(("not", h) for h in context[:64])}
+    found = {}
+    rules = [h for h in context[:64] if isinstance(h, tuple) and h[0] == "implies"]
+    known = set(context)
+    for _ in range(3):
+        more = set()
+        for _, a, b in rules:
+            if b in todo and a != goal and a not in known and a not in found:
+                cost = _estimate(context, a)
+                if cost < _UNKNOWN:
+                    found[a] = cost
+                more.add(a)
+        if not more - todo:
+            break
+        todo.update(more)
+    return tuple(sorted(found, key=lambda x: (found[x], key(x)))[:8])
