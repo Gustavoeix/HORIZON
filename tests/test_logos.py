@@ -1,9 +1,9 @@
 import unittest, tempfile, itertools
-from nous.harness import invoke
+from frontier.harness import invoke
 from logos.morphe import key, term, subst, alpha, read
 from logos.aphairesis import generalize, match
-from nous.kriterion import freeze, paired
-from nous.synergia import schedule
+from frontier.kriterion import freeze, paired
+from frontier.synergia import schedule
 
 
 class Harness(unittest.TestCase):
@@ -237,7 +237,7 @@ class Harness(unittest.TestCase):
         self.assertEqual(self.call(**d)["status"], "open")
 
     def test_model_integrity(self):
-        from nous.memory import connect
+        from frontier.memory import connect
 
         with connect(self.root) as db:
             h = db.put(["known"])
@@ -251,7 +251,7 @@ class Harness(unittest.TestCase):
     def test_arithmetic_translation(self):
         from unittest.mock import patch
 
-        with patch("nous.backends.capabilities", return_value={"lean": None}):
+        with patch("frontier.backends.capabilities", return_value={"lean": None}):
             result = self.call("FORMAL", goal=["eq", ["add", 1, 2], 3])
             self.assertEqual(result["status"], "unavailable")
             self.assertIn("by decide", result["source"])

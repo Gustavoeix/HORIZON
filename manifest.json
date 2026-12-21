@@ -1,4 +1,14 @@
 {
+  "frontier/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "frontier/backends.py": "aba087d12c94ae87e055f507c8207a9bbfe2575e147a07774093e4d9d78194f2",
+  "frontier/exelixis.py": "79b943ef9b172ff91aada2fe49a2a3e66e8e0d0321327be6d2db71578ed7f243",
+  "frontier/harness.py": "90acc02f926bccc21e647de2d08703b71d3d60c755c9cc93c86e20bb15a0cf38",
+  "frontier/kosmos.py": "f77c220f616d3b9bb219d4e2ecb3b538c9a22edd300bdc8c128688f3a5d66054",
+  "frontier/kriterion.py": "c86f18128270133c2f46e010470a498fce4face2e1b180671c7af99479b50e8e",
+  "frontier/memory.py": "56f9111a6667adb704e3e96eb46b464500e4d65c831a0cf016e2c98024fbaca2",
+  "frontier/migration.py": "c0f556f18a7d3723570939f919adf474bf15695ddc399eb583878674d66916e1",
+  "frontier/praxis.py": "dbfd93686183549bb8d6955d60ce6f588efdef79a08d7a4e53b273ce27203473",
+  "frontier/synergia.py": "3da9cf87fcd3322d77daf0248b2fe41266cf969cf2f212390b9e7bfdb84234c5",
   "logos/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "logos/aphairesis.py": "b6b3f5f4ccfcc5ea9b2997ee8132629e51cac4534bcbb3dd9a09bc273a2570ab",
   "logos/apodeixis.py": "921cb172e7c70f78c548af4efcb4d6565e919198fd97539298517160c9540b98",
@@ -14,14 +24,5 @@
   "logos/procedure.py": "0819d269eb32759c528ca111a729268b03907aaebdb91f06f1ab11b5208253a7",
   "logos/search.py": "ba088288638e51dc9350ba794c237c20ef541f58a3f12eb849dd235070a9b467",
   "logos/synthesis.py": "197fd2f89bfc64bee6a2250e72b6dcc1a0736928f086582f54a25cd8ace5f9ba",
-  "logos/zetesis.py": "1ad4f038387143771c46a661fccf2d66533895809e2766ece614719e2e8bf0f6",
-  "nous/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-  "nous/backends.py": "aba087d12c94ae87e055f507c8207a9bbfe2575e147a07774093e4d9d78194f2",
-  "nous/exelixis.py": "79b943ef9b172ff91aada2fe49a2a3e66e8e0d0321327be6d2db71578ed7f243",
-  "nous/harness.py": "2d079ea5ac910344cb20c4d41b98297832b7e6a1999f5c0df726031bb20db4d4",
-  "nous/kosmos.py": "f77c220f616d3b9bb219d4e2ecb3b538c9a22edd300bdc8c128688f3a5d66054",
-  "nous/kriterion.py": "c86f18128270133c2f46e010470a498fce4face2e1b180671c7af99479b50e8e",
-  "nous/memory.py": "56f9111a6667adb704e3e96eb46b464500e4d65c831a0cf016e2c98024fbaca2",
-  "nous/praxis.py": "bd8f5a209631ddd6d20ce536385a9e36c45f9b31a17a5abe585dd95820da4f02",
-  "nous/synergia.py": "3da9cf87fcd3322d77daf0248b2fe41266cf969cf2f212390b9e7bfdb84234c5"
+  "logos/zetesis.py": "1ad4f038387143771c46a661fccf2d66533895809e2766ece614719e2e8bf0f6"
 }

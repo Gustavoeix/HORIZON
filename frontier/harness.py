@@ -30,7 +30,9 @@ def compact(result, full):
         for k, v in a["evidence"].items():
             if k in ("cursor", "nodes", "spent", "size", "root"):
                 continue
-            out[k] = v if len(wire(v)) <= 700 else dict(hash=key(v), detail="NOUS SHOW")
+            out[k] = (
+                v if len(wire(v)) <= 700 else dict(hash=key(v), detail="FRONTIER SHOW")
+            )
     if len(wire(out.get("open", []))) > 700:
         out["open"] = dict(count=len(out["open"]))
     if out.get("status") in ("open", "suspended"):
@@ -38,9 +40,30 @@ def compact(result, full):
     return out
 
 
-def invoke(command, data=None, root=".nous"):
+def invoke(command, data=None, root=".frontier"):
     d = dict(data or {})
-    cmd = command.upper().removeprefix("NOUS ")
+    cmd = command.upper().removeprefix("FRONTIER ").removeprefix("NOUS ")
+    if cmd == "MIGRATE":
+        from .migration import migrate
+
+        return migrate(target=root)
+    if cmd == "SEARCH":
+        d.setdefault("operators", ["search"])
+        cmd = "DISCOVER"
+    if cmd == "REASON":
+        d.setdefault(
+            "operators",
+            ["deduce", "reverse", "congruence", "egraph", "search", "finite", "ideal"],
+        )
+        cmd = "DISCOVER"
+    cmd = {
+        "LEARN": "LEARNING",
+        "ABSTRACT": "ANALOGY",
+        "SYNTHESIZE": "DISCOVERY",
+        "VERIFY": "CERTIFICATION",
+    }.get(cmd, cmd)
+    if d.get("mode") == "FORMAL":
+        cmd = "FORMAL"
     if cmd == "FORMAL":
         from .backends import lean_ground
 
@@ -54,7 +77,10 @@ def invoke(command, data=None, root=".nous"):
         if integrity() != expected:
             raise ValueError("source digest mismatch")
         return dict(
-            nous="2.0.0", logos="1.0", backends=capabilities(), sources=len(expected)
+            frontier="3.0.0-rc.1",
+            logos="1.1",
+            backends=capabilities(),
+            sources=len(expected),
         )
     if cmd == "BATCH":
         with ThreadPoolExecutor(2) as pool:
@@ -88,11 +114,20 @@ def invoke(command, data=None, root=".nous"):
     full = d.pop("full", False)
     if not isinstance(name, str) or not name:
         raise ValueError("mission")
+    if Path(root) == Path(".frontier") and not (Path(root) / "logos.sqlite").exists():
+        from .migration import migrate
+
+        migrate(target=root)
     with connect(root) as db:
         head = db.get("head:" + name)
         snap = db.load(head) if head else {}
         model = db.load(snap["policy"]) if head else {}
         library = db.load(snap["library"]) if head else []
+        if cmd == "CHECKPOINT":
+            if not head:
+                raise ValueError("empty mission")
+            db.set("snapshot:" + d.get("label", head), head)
+            return dict(checkpoint=head)
         if cmd in ("INIT", "STATUS"):
             return dict(
                 mission=name, checkpoint=head, policy=key(model), programs=len(library)

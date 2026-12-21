@@ -1,5 +1,5 @@
 import unittest, tempfile
-from nous.harness import invoke
+from frontier.harness import invoke
 
 
 class Integration(unittest.TestCase):
@@ -51,3 +51,29 @@ class Integration(unittest.TestCase):
                 self.call("CERTIFICATION", certificate=r["attempts"][0], **d)["status"],
                 "proved",
             )
+
+    def test_compat(self):
+        from nous.harness import invoke as old
+        from frontier.migration import migrate
+
+        with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:
+            r = old("NOUS DISCOVER", dict(goal=True), a)
+            self.assertEqual(migrate(a, b), "copied")
+            self.assertEqual(migrate(a, b), "existing")
+            self.assertEqual(
+                invoke("FRONTIER CHECKPOINT", {}, b)["checkpoint"], r["checkpoint"]
+            )
+
+    def test_procedures(self):
+        fit = self.call(
+            "FRONTIER SYNTHESIZE",
+            examples=[[-2, 2], [1, 1], [0, 0]],
+            templates=[["if", ["lt", "x", 0], "A", "B"]],
+        )
+        self.assertEqual(fit["status"], "sample_fit")
+        with self.assertRaises(ValueError):
+            self.call("DISCOVER", examples=[[1, 1]], templates=[["iterate", 1000, "x"]])
+        a = self.call("FRONTIER LEARN", objects={"p": "Bool"}, goal="p", full=True)
+        self.assertTrue(a["events"][-1]["state_in"])
+        self.assertTrue(self.call("FRONTIER REPLAY")["consistent"])
+        self.assertTrue(self.call("FRONTIER EVOLVE"))
