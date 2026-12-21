@@ -1,0 +1,616 @@
+{
+  "purpose": "Feature-aware new controls; frozen before inspecting any solver output. Mathematical cross-check, not blinded broad OOD model comparison.",
+  "baseline": "04eb4b7b67ea5dc521c159e2bd92efbe5d151636",
+  "budget": 75000,
+  "invariants": [
+    {
+      "name": "parabolic-coordinates",
+      "packet": {
+        "kind": "polynomial_first_integrals",
+        "variables": [
+          "u",
+          "v"
+        ],
+        "degree": 2,
+        "maps": {
+          "up": [
+            [
+              [
+                1,
+                [
+                  1,
+                  0
+                ]
+              ],
+              [
+                1,
+                [
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              [
+                1,
+                [
+                  0,
+                  1
+                ]
+              ],
+              [
+                1,
+                [
+                  0,
+                  0
+                ]
+              ],
+              [
+                2,
+                [
+                  1,
+                  0
+                ]
+              ]
+            ]
+          ],
+          "down": [
+            [
+              [
+                1,
+                [
+                  1,
+                  0
+                ]
+              ],
+              [
+                -1,
+                [
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              [
+                1,
+                [
+                  0,
+                  1
+                ]
+              ],
+              [
+                1,
+                [
+                  0,
+                  0
+                ]
+              ],
+              [
+                -2,
+                [
+                  1,
+                  0
+                ]
+              ]
+            ]
+          ]
+        },
+        "separate": {
+          "initial": [
+            2,
+            7
+          ],
+          "target": [
+            3,
+            11
+          ]
+        }
+      },
+      "expected": "separated by v-u^2"
+    },
+    {
+      "name": "cubical-coordinates",
+      "packet": {
+        "kind": "polynomial_first_integrals",
+        "variables": [
+          "u",
+          "v"
+        ],
+        "degree": 3,
+        "maps": {
+          "up": [
+            [
+              [
+                1,
+                [
+                  1,
+                  0
+                ]
+              ],
+              [
+                1,
+                [
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              [
+                1,
+                [
+                  0,
+                  1
+                ]
+              ],
+              [
+                1,
+                [
+                  0,
+                  0
+                ]
+              ],
+              [
+                3,
+                [
+                  1,
+                  0
+                ]
+              ],
+              [
+                3,
+                [
+                  2,
+                  0
+                ]
+              ]
+            ]
+          ],
+          "down": [
+            [
+              [
+                1,
+                [
+                  1,
+                  0
+                ]
+              ],
+              [
+                -1,
+                [
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              [
+                1,
+                [
+                  0,
+                  1
+                ]
+              ],
+              [
+                -1,
+                [
+                  0,
+                  0
+                ]
+              ],
+              [
+                3,
+                [
+                  1,
+                  0
+                ]
+              ],
+              [
+                -3,
+                [
+                  2,
+                  0
+                ]
+              ]
+            ]
+          ]
+        },
+        "separate": {
+          "initial": [
+            2,
+            11
+          ],
+          "target": [
+            3,
+            29
+          ]
+        }
+      },
+      "expected": "separated by v-u^3"
+    }
+  ],
+  "finite_terms": [
+    {
+      "name": "capped-branch-mass",
+      "packet": {
+        "kind": "finite_term_synthesis",
+        "algebra": {
+          "states": 6,
+          "observe": [
+            "enough",
+            "under",
+            "enough",
+            "under",
+            "enough",
+            "under"
+          ],
+          "operations": {
+            "empty": {
+              "arity": 0,
+              "table": [
+                3
+              ]
+            },
+            "leaf": {
+              "arity": 0,
+              "table": [
+                1
+              ]
+            },
+            "join": {
+              "arity": 2,
+              "table": [
+                2,
+                2,
+                2,
+                0,
+                2,
+                2,
+                2,
+                5,
+                2,
+                1,
+                0,
+                4,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                2,
+                0,
+                2,
+                4,
+                2,
+                2,
+                2,
+                4,
+                2,
+                5,
+                2,
+                0
+              ]
+            },
+            "edge": {
+              "arity": 1,
+              "table": [
+                2,
+                5,
+                2,
+                1,
+                0,
+                4
+              ]
+            }
+          }
+        }
+      },
+      "minimal": 4
+    },
+    {
+      "name": "unequal-source-size-same-observation",
+      "packet": {
+        "kind": "finite_term_equivalence",
+        "left": {
+          "states": 6,
+          "observe": [
+            "enough",
+            "under",
+            "enough",
+            "under",
+            "enough",
+            "under"
+          ],
+          "operations": {
+            "empty": {
+              "arity": 0,
+              "table": [
+                3
+              ]
+            },
+            "leaf": {
+              "arity": 0,
+              "table": [
+                1
+              ]
+            },
+            "join": {
+              "arity": 2,
+              "table": [
+                2,
+                2,
+                2,
+                0,
+                2,
+                2,
+                2,
+                5,
+                2,
+                1,
+                0,
+                4,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                2,
+                0,
+                2,
+                4,
+                2,
+                2,
+                2,
+                4,
+                2,
+                5,
+                2,
+                0
+              ]
+            },
+            "edge": {
+              "arity": 1,
+              "table": [
+                2,
+                5,
+                2,
+                1,
+                0,
+                4
+              ]
+            }
+          }
+        },
+        "right": {
+          "states": 5,
+          "observe": [
+            "enough",
+            "under",
+            "under",
+            "enough",
+            "under"
+          ],
+          "operations": {
+            "empty": {
+              "arity": 0,
+              "table": [
+                1
+              ]
+            },
+            "leaf": {
+              "arity": 0,
+              "table": [
+                4
+              ]
+            },
+            "join": {
+              "arity": 2,
+              "table": [
+                3,
+                0,
+                3,
+                3,
+                3,
+                0,
+                1,
+                2,
+                3,
+                4,
+                3,
+                2,
+                3,
+                3,
+                0,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                4,
+                0,
+                3,
+                2
+              ]
+            },
+            "edge": {
+              "arity": 1,
+              "table": [
+                3,
+                4,
+                0,
+                3,
+                2
+              ]
+            }
+          }
+        }
+      },
+      "expected": "verified"
+    },
+    {
+      "name": "altered-nonlinear-combination",
+      "packet": {
+        "kind": "finite_term_equivalence",
+        "left": {
+          "states": 6,
+          "observe": [
+            "enough",
+            "under",
+            "enough",
+            "under",
+            "enough",
+            "under"
+          ],
+          "operations": {
+            "empty": {
+              "arity": 0,
+              "table": [
+                3
+              ]
+            },
+            "leaf": {
+              "arity": 0,
+              "table": [
+                1
+              ]
+            },
+            "join": {
+              "arity": 2,
+              "table": [
+                2,
+                2,
+                2,
+                0,
+                2,
+                2,
+                2,
+                5,
+                2,
+                1,
+                0,
+                4,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                2,
+                0,
+                2,
+                4,
+                2,
+                2,
+                2,
+                4,
+                2,
+                5,
+                2,
+                0
+              ]
+            },
+            "edge": {
+              "arity": 1,
+              "table": [
+                2,
+                5,
+                2,
+                1,
+                0,
+                4
+              ]
+            }
+          }
+        },
+        "right": {
+          "states": 5,
+          "observe": [
+            "enough",
+            "under",
+            "under",
+            "enough",
+            "under"
+          ],
+          "operations": {
+            "empty": {
+              "arity": 0,
+              "table": [
+                1
+              ]
+            },
+            "leaf": {
+              "arity": 0,
+              "table": [
+                4
+              ]
+            },
+            "join": {
+              "arity": 2,
+              "table": [
+                3,
+                0,
+                3,
+                3,
+                3,
+                0,
+                1,
+                2,
+                3,
+                4,
+                3,
+                2,
+                3,
+                3,
+                0,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                4,
+                0,
+                3,
+                0
+              ]
+            },
+            "edge": {
+              "arity": 1,
+              "table": [
+                3,
+                4,
+                0,
+                3,
+                2
+              ]
+            }
+          }
+        }
+      },
+      "expected": "refuted",
+      "witness": "join(leaf,leaf)"
+    }
+  ]
+}

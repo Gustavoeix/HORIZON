@@ -8,6 +8,13 @@ FRONTIER is a native mathematical research harness for Codex and compatible Chat
 
 This is a **release candidate**, not evidence that FRONTIER increases the general mathematical ability of its host. See [measured evidence](BENCHMARKS.md) and [limits](LIMITATIONS.md).
 
+## Nonlinear and branching discovery
+
+[The next 5.1 update](docs/FORGE51-GENERALIZATION.md) composes conjectured
+representations with checked conservation laws, synthesizes evaluators
+for finite branching terms and accelerates existing rational computation.
+Old commands, certificates and the private research archive keep their scope.
+
 ## Extensible mathematical exploration
 
 [The checked host loop](docs/EXTENSIBLE-FORGE.md) accepts new type declarations

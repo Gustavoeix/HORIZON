@@ -1,0 +1,135 @@
+{
+  "scope": "public command ablation including isolated worker startup: only exact action kernel exchanged",
+  "warmup_per_arm": 1,
+  "repeats": 9,
+  "python": "3.12.16",
+  "tokens": null,
+  "baseline_sha256": "084b9aaaddc3f12131d97b8e4bc22a77a13a0200f60d8f0ee17b1dbfacc85a00",
+  "candidate_sha256": "0f0df0e3afb3f768fc6c335cf07fad2048095a263779c1bec1161e4d43c2900b",
+  "rows": [
+    {
+      "case": "synthesis",
+      "command": "FRONTIER RESEARCH",
+      "budget": 50000,
+      "outcome": "verified",
+      "stable_output_equal": true,
+      "logical_work": 7390,
+      "baseline_ns": [
+        127519614,
+        137864554,
+        125091214,
+        180418213,
+        127439916,
+        123282865,
+        120240586,
+        140965965,
+        138419541
+      ],
+      "candidate_ns": [
+        65842731,
+        59855574,
+        74044518,
+        83437611,
+        72635032,
+        62616167,
+        77994744,
+        63148851,
+        62590870
+      ],
+      "ratio_of_medians": 1.937
+    },
+    {
+      "case": "independent_replay",
+      "command": "FRONTIER VERIFY",
+      "budget": null,
+      "outcome": true,
+      "stable_output_equal": true,
+      "logical_work": null,
+      "baseline_ns": [
+        81803833,
+        101464377,
+        109418708,
+        122226358,
+        114194101,
+        116296209,
+        109213716,
+        96399823,
+        94345135
+      ],
+      "candidate_ns": [
+        56562916,
+        82951474,
+        82541405,
+        60419083,
+        67482739,
+        79836149,
+        67312227,
+        54894797,
+        66875383
+      ],
+      "ratio_of_medians": 1.622
+    },
+    {
+      "case": "rejected_certificate",
+      "command": "FRONTIER VERIFY",
+      "budget": null,
+      "outcome": false,
+      "stable_output_equal": true,
+      "logical_work": null,
+      "baseline_ns": [
+        81733589,
+        82087896,
+        82166167,
+        82115312,
+        82187217,
+        79613195,
+        84965218,
+        91458302,
+        99405315
+      ],
+      "candidate_ns": [
+        51672269,
+        51670356,
+        54982567,
+        52780672,
+        52152952,
+        55610071,
+        54432445,
+        58336532,
+        55839179
+      ],
+      "ratio_of_medians": 1.51
+    },
+    {
+      "case": "budget_exhaustion",
+      "command": "FRONTIER RESEARCH",
+      "budget": 450,
+      "outcome": "open",
+      "stable_output_equal": true,
+      "logical_work": 381,
+      "baseline_ns": [
+        53389878,
+        50952563,
+        47777351,
+        49342434,
+        47270353,
+        55844246,
+        48139986,
+        55333754,
+        50161357
+      ],
+      "candidate_ns": [
+        51082836,
+        52011956,
+        50836642,
+        61775618,
+        49346666,
+        59006720,
+        52787419,
+        55660335,
+        51533440
+      ],
+      "ratio_of_medians": 0.964
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "forge": {
+    "kind": "polynomial_projected_separation",
+    "variables": ["x", "y", "z"],
+    "maps": {
+      "advance": [
+        [[1, [1, 0, 0]], [1, [0, 2, 0]]],
+        [[-1, [0, 1, 0]]],
+        [[1, [0, 0, 1]], [1, [2, 0, 0]]]
+      ],
+      "retreat": [
+        [[1, [1, 0, 0]], [-1, [0, 2, 0]]],
+        [[-1, [0, 1, 0]]],
+        [[1, [0, 0, 1]], [1, [0, 1, 0]]]
+      ]
+    },
+    "observables": [[[1, [1, 0, 0]]]],
+    "degree": 2,
+    "max_features": 3,
+    "invariant_degree": 1,
+    "separate": {"initial": [0, 1, 0], "target": [42, 2, 0]}
+  },
+  "budget": 20000,
+  "evaluation": true
+}

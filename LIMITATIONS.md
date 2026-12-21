@@ -51,3 +51,9 @@ but the trusted constructors and proof procedures remain bounded. An
 open result is not a refutation. A checked finite-family or all-word
 identity is not an open-problem or hosted-inference benchmark. Unrestricted
 formalization and scientific amplification remain unverified.
+
+New nonlinear transport and finite-term synthesis operate within explicit
+bounded signatures. The system can synthesize exact reusable mathematical
+objects in those fragments, but still cannot infer arbitrary theories from
+prose or guarantee progress on open mathematics. Timing reported for local
+verification, generation and worker batching is not hosted token savings.

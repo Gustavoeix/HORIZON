@@ -18,7 +18,7 @@ MAX_EXPANSION = 512
 NAMES = re.compile(r"^[A-Za-z][A-Za-z0-9_.:/-]{0,63}$")
 PRIMITIVES=frozenset('eq le all not add sub compose transpose support indicator domain range card identity trace total scale reindex field record as rational'.split())
 ACTIONS = ('declare','define','operator','annihilator','invent','iterate','transport',
-           'invent_actions','run_actions','evolve','transfer_program','identity_law')
+           'invent_actions','run_actions','evolve','transfer_program','identity_law','investigate','derive','autonomous')
 
 
 def require(test, message):
@@ -141,6 +141,8 @@ def _fresh(p, env, spec):
 def _suggest(env):
     present={r['action'] for r in env.values()}
     out=['declare','define','operator','identity_law','annihilator','invent','invent_actions','transport','evolve']
+    out.extend(['investigate','autonomous'])
+    if any('typed_problem' in row for row in env.values()):out.append('derive')
     if 'invent' in present:out.append('iterate')
     if 'invent_actions' in present:out.append('run_actions')
     if 'evolve' in present:out.append('transfer_program')
@@ -170,6 +172,12 @@ def _apply(spec,space,env,p,budget,saved=None):
         ident=label(p[k]);require(ident in env,'unknown prior discovery')
         return env[ident]
 
+    if act in ('investigate','derive','autonomous'):
+        from . import live53
+        ans=live53.apply(p,env,budget,saved)
+        if ans['status']=='admitted':
+            ans.update(action=act,name=name)
+        return ans
     if act=='declare':
         _keys(p,'action name schema objects')
         from .objects52 import compile_objects
@@ -335,14 +343,14 @@ def _restore(spec,checkpoint):
         require(type(row) is dict and set(row)=={'proposal','status','evidence'},'malformed journal row')
         p=row['proposal']; sig=_same(p);require(sig not in seen,'duplicate journal step');seen.add(sig)
         require((row['status']=='admitted' and type(row['evidence']) is dict) or
-                (row['status']=='refuted_proposal' and p.get('action')=='annihilator'),'invalid journal status/evidence')
-        outcome=_apply(spec,space,env,p,100000,row['evidence'] if row['status']=='admitted' else None)
+                (row['status']=='refuted_proposal' and p.get('action') in ('annihilator','investigate') and type(row['evidence']) is dict),'invalid journal status/evidence')
+        outcome=_apply(spec,space,env,p,100000,row['evidence'] if row['status']=='admitted' or p.get('action')=='investigate' else None)
         if row['status']=='admitted':
-            require(outcome['status']=='admitted','invalid journal admission')
+            require(outcome['status']=='admitted' and wire(outcome['receipt'])==wire(row['evidence']),'invalid journal admission')
             _enroll(env,outcome,space)
         else:
-            require(row['status']=='refuted_proposal' and p.get('action')=='annihilator' and
-                    outcome['status']=='refuted_proposal' and row['evidence']==outcome['witness'],
+            require(row['status']=='refuted_proposal' and p.get('action') in ('annihilator','investigate') and
+                    outcome['status']=='refuted_proposal' and wire(row['evidence'])==wire(outcome['witness']),
                     'invalid counterexample in journal')
     return space,env,seen,cp
 

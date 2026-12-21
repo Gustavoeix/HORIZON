@@ -25,7 +25,7 @@ def rat(x):
     if type(x) is str:
         need(len(x)<=1300 and re.fullmatch(r"-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?",x), "exact rational required")
     else: need(type(x) in (Q,int), "floats and booleans are not exact inputs")
-    v=Q(x)
+    v=x if type(x) is Q else Q(x)
     return bound(v)
 
 def bound(v):
@@ -60,7 +60,29 @@ class Meter:
         if self.work+n>self.budget:raise ValueError("work budget exhausted")
         self.work+=n
 
-def dot(a,b):return bound(sum((bound(x*y) for x,y in zip(a,b)),ZERO))
+def dot(a,b):
+    """Exact sparse dot; retain the legacy product and final-sum bit bounds.
+
+    Integer products use Python integers (not floats or machine words).
+    Fractions are reduced before their bit bound is tested. As in v1, partial
+    sums may cancel: the sum bound applies only to the final exact value.
+    """
+    integral=0
+    fractional=None
+    for x,y in zip(a,b):
+        xn=x.numerator; yn=y.numerator
+        if not xn or not yn:continue
+        if x.denominator==1 and y.denominator==1:
+            p=xn*yn
+            if p.bit_length()>MAX_BITS:raise ValueError("rational width limit")
+            integral+=p
+        else:
+            p=bound(x*y)
+            fractional=p if fractional is None else fractional+p
+    if fractional is None:
+        if integral.bit_length()>MAX_BITS:raise ValueError("rational width limit")
+        return Q(integral) if integral else ZERO
+    return bound(fractional+integral if integral else fractional)
 
 def mv(A,x,m):
     m.pay(len(A)*max(1,len(x)))
@@ -232,6 +254,29 @@ def _path(M,x,w,m,maxlen):
         x=mv(M[k],x,m)
     return x
 
+class _ReplayPaths:
+    """Prefix sharing restricted to one locally parsed model and one seed.
+
+    Each cache hit is still charged dense logical work, exactly as _path.
+    Use only for the bounded certificate witnesses, not arbitrary user words.
+    """
+    def __init__(self,M,x,m):
+        self.M,self.m,self.cache=M,m,{():x}
+        self.n=len(x)
+
+    def read(self,w,maxlen):
+        need(type(w) in (list,tuple) and len(w)<=maxlen,"word length")
+        prefix=()
+        for k in w:
+            need(type(k) is str and k in self.M,"unknown action")
+            nxt=prefix+(k,)
+            if nxt in self.cache:
+                self.m.pay(self.n*max(1,self.n))
+            else:
+                self.cache[nxt]=mv(self.M[k],self.cache[prefix],self.m)
+            prefix=nxt
+        return self.cache[prefix]
+
 def _program(prog,keys,n):
     need(type(prog) is dict and set(prog)=={"op","model","actions","initial","observe"}
          and prog["op"]=="iterate_named_linear" and prog["model"]=="column","wrong typed program")
@@ -247,8 +292,9 @@ def verify_actions(actions,seed,observation,cert):
             and cert["source"]==dig([M,x,y]),"source mismatch")
         T,z,l=_program(cert["program"],M,n);d=len(z)
         paths=cert["reachable_words"];need(type(paths) is list and len(paths)<=n,"reachability witness size")
-        R=[_path(M,x,w,m,n) for w in paths]
-        Z=[_path(T,z,w,m,n) for w in paths];r=len(R)
+        source_paths=_ReplayPaths(M,x,m); target_paths=_ReplayPaths(T,z,m)
+        R=[source_paths.read(w,n) for w in paths]
+        Z=[target_paths.read(w,n) for w in paths];r=len(R)
         need(r>0 and paths[0]==[] or r==0 and not any(x) and not d,"invalid seed witness")
         need(type(cert["reachable_actions"]) is dict and set(cert["reachable_actions"])==set(M),"transition witnesses")
         for j in range(r):need(dot(y,R[j])==dot(l,Z[j]),"observable mismatch")
@@ -261,9 +307,10 @@ def verify_actions(actions,seed,observation,cert):
                     need(all(v[h]==dot(coeff,[u[h] for u in V]) for h in range(len(v))),"intertwining failed")
         pre,suf=cert["independent_prefixes"],cert["independent_suffixes"]
         need(type(pre) is list and type(suf) is list and len(pre)==d==len(suf),"invalid lower bound dimension")
-        columns=[_path(M,x,w,m,n) for w in pre]
+        columns=[source_paths.read(w,n) for w in pre]
         dual={k:trans(A,n) for k,A in M.items()}
-        rows=[_path(dual,y,list(reversed(w)),m,n) for w in suf if type(w) is list]
+        dual_paths=_ReplayPaths(dual,y,m)
+        rows=[dual_paths.read(list(reversed(w)),n) for w in suf if type(w) is list]
         need(len(rows)==d,"invalid suffix declaration")
         return independent_minor([[dot(row,col) for col in columns] for row in rows])
     except ERR:return False
@@ -324,7 +371,8 @@ def verify_transport(actions,seed,observation,program,certificate):
              and certificate["kind"]=="word_transfer.identity.v1","bad proof type")
         paths=certificate["prefixes"]
         need(type(paths) is list and len(paths)<=n,"bad subspace size")
-        R=[_path(S,x,w,m,n) for w in paths];r=len(R)
+        joint_paths=_ReplayPaths(S,x,m)
+        R=[joint_paths.read(w,n) for w in paths];r=len(R)
         need((r==0 and not any(x)) or (r and paths[0]==[]),"initial state not covered")
         need(all(dot(y,b)==0 for b in R),"distinguishing observable")
         B=certificate["actions_on_joint_span"]

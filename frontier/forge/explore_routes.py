@@ -5,9 +5,27 @@ All proof receipts are bound to the full input and replayed before admission.
 """
 from .ir import digest
 
+# A checked route supplies a constructor and a replay, not authority to
+# accept its own status. All extension imports are lazy.
+_EXTENSION_ROUTES = {
+    "polynomial_first_integrals": ("invariants53", "discover", "verify"),
+    "polynomial_observation_model": ("semiconjugacy53", "discover", "verify"),
+    "finite_term_synthesis": ("terms53", "solve", "verify"),
+    "finite_term_equivalence": ("terms53", "solve", "verify"),
+    "polynomial_projected_separation": ("projected53", "discover", "verify"),
+}
+
+
+def _extension(kind):
+    from importlib import import_module
+    mod, constructor, replay = _EXTENSION_ROUTES[kind]
+    package = import_module("." + mod, __package__)
+    return getattr(package, constructor), getattr(package, replay)
+
+
 KINDS = frozenset({"linear_recurrence", "action_recurrence", "observable_quotient",
                    "observable_comparison", "guarded_polynomial_descent", "universal_path_identity",
-                   "word_procedure_transport", "guarded_polynomial_duration", "universal_path_inclusion"})
+                   "word_procedure_transport", "guarded_polynomial_duration", "universal_path_inclusion"}) | frozenset(_EXTENSION_ROUTES)
 TAG = "forge_extensible_discovery/1"
 
 _ARGS = {
@@ -23,7 +41,7 @@ _ARGS = {
 
 def _args(p):
     kind = p["kind"]
-    if kind in {"guarded_polynomial_descent", "guarded_polynomial_duration"}:
+    if kind in _EXTENSION_ROUTES or kind in {"guarded_polynomial_descent", "guarded_polynomial_duration"}:
         return {}
     fields = _ARGS[kind]
     if set(p) - {"kind"} != fields:
@@ -40,7 +58,16 @@ def verify(problem, certificate):
         fields = _args(problem)
         kind = problem["kind"]
         polarity = "proof"
-        if kind == "universal_path_inclusion":
+        if kind in _EXTENSION_ROUTES:
+            _, replay = _extension(kind)
+            outcome = replay(problem, c)
+            if type(outcome) is dict:
+                if outcome.get("accepted") is True and outcome.get("polarity") in {"proof","refutation"}:
+                    return outcome
+                return {"accepted": False, "scope": kind,
+                        "reason": outcome.get("reason", "untyped replay outcome")}
+            safe = outcome
+        elif kind == "universal_path_inclusion":
             from .objects52 import compile_objects, check_path_inclusion
             return check_path_inclusion(compile_objects(fields["space"]), fields["left"], fields["right"], c)
         elif kind == "universal_path_identity":
@@ -76,7 +103,10 @@ def verify(problem, certificate):
 def solve(problem, budget, *, ablate=()):
     fields = _args(problem)
     kind = problem["kind"]
-    if kind in {"universal_path_identity", "universal_path_inclusion"}:
+    if kind in _EXTENSION_ROUTES:
+        construct, _ = _extension(kind)
+        raw = construct(problem, budget=budget)
+    elif kind in {"universal_path_identity", "universal_path_inclusion"}:
         from .objects52 import compile_objects, prove_path_identity, path_inclusion
         try:
             space = compile_objects(fields["space"], budget=budget)

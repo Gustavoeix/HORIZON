@@ -1,5 +1,11 @@
 # FRONTIER 5.1.0-rc.1 · FORGE 1.1
 
+Generalization pass: polynomial first integrals, nonlinear observation
+models and composed original-source separation, finite ranked-term
+program synthesis and equivalence. Adaptive journal operations, batched
+native verification and exact-kernel hot-path optimizations remain local;
+see [the scope and benchmarks](docs/FORGE51-GENERALIZATION.md).
+
 Extensible architecture correction: live type and operator declarations,
 original-claim program replay, cross-presentation transfer, and a resumable
 feedback loop. No change to the 5.1 or FORGE 1.1 version identifiers.

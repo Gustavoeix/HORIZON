@@ -1,0 +1,33 @@
+{
+  "scope": "one fixed native four-proposal sequence, identical checkpoint",
+  "worker_starts": {
+    "serial": 4,
+    "batch": 1
+  },
+  "wall_ns": {
+    "serial": [
+      256866010,
+      266375893,
+      240227490,
+      243424909,
+      252408337,
+      213292191,
+      275170565
+    ],
+    "batch": [
+      102847507,
+      66662920,
+      64215520,
+      71870548,
+      68334950,
+      63968908,
+      66992470
+    ]
+  },
+  "median_wall_ns": {
+    "serial": 252408337,
+    "batch": 66992470
+  },
+  "host_calls": 0,
+  "host_tokens": null
+}

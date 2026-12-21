@@ -1,0 +1,193 @@
+{
+  "scope": "bounded rational action kernel; no host comparison",
+  "python": "3.12.16",
+  "platform": "Linux/x86_64",
+  "clock": "perf_counter_ns",
+  "tokens": null,
+  "alternating_order": true,
+  "repeats": 9,
+  "baseline_sha256": "084b9aaaddc3f12131d97b8e4bc22a77a13a0200f60d8f0ee17b1dbfacc85a00",
+  "candidate_sha256": "0f0df0e3afb3f768fc6c335cf07fad2048095a263779c1bec1161e4d43c2900b",
+  "rows": [
+    {
+      "case": "sparse_integer_all_seeds",
+      "method": "discover",
+      "outcome": "verified",
+      "whole_output_equal": true,
+      "logical_work": 16775,
+      "baseline_ns": [
+        28819836,
+        29556693,
+        29349177,
+        29326744,
+        29047953,
+        28783522,
+        29191705,
+        28700040,
+        29433682
+      ],
+      "candidate_ns": [
+        9707684,
+        9644321,
+        9641847,
+        9740794,
+        9994837,
+        9332753,
+        9386641,
+        9352061,
+        9697599
+      ],
+      "ratio_of_medians": 3.027
+    },
+    {
+      "case": "dense_rational_all_seeds",
+      "method": "discover",
+      "outcome": "verified",
+      "whole_output_equal": true,
+      "logical_work": 510,
+      "baseline_ns": [
+        1325785,
+        1320437,
+        1307188,
+        1285405,
+        1449126,
+        1441034,
+        1319715,
+        1321098,
+        1451360
+      ],
+      "candidate_ns": [
+        1196174,
+        1166490,
+        1156685,
+        1166600,
+        1475917,
+        1476837,
+        1277574,
+        1251946,
+        1185949
+      ],
+      "ratio_of_medians": 1.104
+    },
+    {
+      "case": "two_named_actions",
+      "method": "discover_actions",
+      "outcome": "verified",
+      "whole_output_equal": true,
+      "logical_work": 7390,
+      "baseline_ns": [
+        39484373,
+        39240183,
+        41767208,
+        39211330,
+        38545567,
+        48840308,
+        47684624,
+        39733734,
+        38633639
+      ],
+      "candidate_ns": [
+        8206220,
+        7911846,
+        8112482,
+        8202986,
+        7711602,
+        10973240,
+        8114564,
+        8006777,
+        8106934
+      ],
+      "ratio_of_medians": 4.867
+    },
+    {
+      "case": "valid_minimality_replay",
+      "method": "verify_actions",
+      "outcome": true,
+      "whole_output_equal": true,
+      "logical_work": null,
+      "baseline_ns": [
+        31284031,
+        31001102,
+        32521294,
+        30110359,
+        31388985,
+        33557593,
+        30929417,
+        30356322,
+        31746882
+      ],
+      "candidate_ns": [
+        3555033,
+        3296671,
+        3340306,
+        3480833,
+        3414134,
+        3383018,
+        3363580,
+        3245085,
+        3403108
+      ],
+      "ratio_of_medians": 9.247
+    },
+    {
+      "case": "singular_minimality_witness",
+      "method": "verify_actions",
+      "outcome": false,
+      "whole_output_equal": true,
+      "logical_work": null,
+      "baseline_ns": [
+        29470636,
+        29490416,
+        29270171,
+        28942438,
+        29949773,
+        29226757,
+        29707214,
+        30629616,
+        30742441
+      ],
+      "candidate_ns": [
+        3442757,
+        3245806,
+        3177144,
+        3089876,
+        3175874,
+        3152469,
+        3196763,
+        3142634,
+        3236161
+      ],
+      "ratio_of_medians": 9.282
+    },
+    {
+      "case": "exhausted_search",
+      "method": "discover_actions",
+      "outcome": "open",
+      "whole_output_equal": true,
+      "logical_work": 381,
+      "baseline_ns": [
+        526757,
+        501559,
+        522760,
+        516372,
+        502752,
+        521779,
+        519656,
+        522691,
+        499276
+      ],
+      "candidate_ns": [
+        247906,
+        228176,
+        230369,
+        227556,
+        240595,
+        226173,
+        228287,
+        226283,
+        239763
+      ],
+      "ratio_of_medians": 2.276
+    }
+  ]
+}

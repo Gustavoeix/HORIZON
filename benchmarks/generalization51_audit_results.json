@@ -1,0 +1,137 @@
+{
+  "lock_sha": "e5562b646b93d8af730f26a69ed84f8d7387bff49607c6e76d238de6a546f582",
+  "source": "04eb4b7b67ea5dc521c159e2bd92efbe5d151636",
+  "rows": [
+    {
+      "name": "parabolic-coordinates",
+      "status": "verified",
+      "work": 230,
+      "interpolation_identities_checked": 18,
+      "replay": true,
+      "rejected": [
+        "replaced invariant by u",
+        "changed endpoints"
+      ],
+      "negative_statuses": [
+        "open",
+        "open",
+        "open"
+      ]
+    },
+    {
+      "name": "cubical-coordinates",
+      "status": "verified",
+      "work": 809,
+      "interpolation_identities_checked": 98,
+      "replay": true,
+      "rejected": [
+        "replaced invariant by u",
+        "changed endpoints"
+      ],
+      "negative_statuses": [
+        "open",
+        "open",
+        "open"
+      ]
+    },
+    {
+      "name": "capped-branch-mass",
+      "status": "verified",
+      "work": 222,
+      "replay": true,
+      "denotable_pairs_at_successive_saturation_steps": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "agrees_with_oracle": true,
+      "rejected": [
+        "incomplete receipt",
+        "altered output observation",
+        "altered mathematical witness"
+      ],
+      "one_unit": "open"
+    },
+    {
+      "name": "unequal-source-size-same-observation",
+      "status": "verified",
+      "work": 44,
+      "replay": true,
+      "denotable_pairs_at_successive_saturation_steps": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "agrees_with_oracle": true,
+      "rejected": [
+        "incomplete receipt",
+        "altered output observation",
+        "altered mathematical witness"
+      ],
+      "one_unit": "open"
+    },
+    {
+      "name": "altered-nonlinear-combination",
+      "status": "refuted",
+      "work": 8,
+      "replay": true,
+      "denotable_pairs_at_successive_saturation_steps": [
+        2,
+        4,
+        7,
+        8
+      ],
+      "agrees_with_oracle": true,
+      "rejected": [
+        "incomplete receipt",
+        "altered output observation",
+        "altered mathematical witness"
+      ],
+      "one_unit": "open"
+    }
+  ],
+  "matched_legacy": {
+    "problem": "existing exact 10-dimensional two-letter benchmark, minimal dimension 2",
+    "accepted_each": true,
+    "word_checks_per_program": 511,
+    "repeats": 4,
+    "results": {
+      "candidate": {
+        "wall_ns": [
+          167387253,
+          143793822,
+          147462131,
+          145646349
+        ],
+        "logical_work": [
+          4267,
+          4267,
+          4267,
+          4267
+        ],
+        "median_wall_ns": 146554240
+      },
+      "baseline": {
+        "wall_ns": [
+          141262747,
+          176346365,
+          136927622,
+          170686254
+        ],
+        "logical_work": [
+          4267,
+          4267,
+          4267,
+          4267
+        ],
+        "median_wall_ns": 155974500
+      }
+    },
+    "limits": "Local fresh CLI timing includes startup and worker dispatch; no tokens or host calls."
+  },
+  "host_tokens": null,
+  "host_runs": 0,
+  "scope": "Feature-aware controls, independently specified before evaluating; not a blind broad benchmark or a calibrated 8/10 score."
+}

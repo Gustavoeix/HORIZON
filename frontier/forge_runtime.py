@@ -19,7 +19,7 @@ _PACKET_MAX = 256_000
 
 def handles(command, request):
     return command in {"RESEARCH", "BENCHMARK", "FORGE CORPUS AUDIT", "FORGE LIBRARY STATUS", "FORGE LIBRARY ROLLBACK", "FORGE CAPABILITIES", "FORGE ALLOCATE", "FORGE CHECK PROGRAM",
-                       "FORGE EXPLORE", "FORGE EXPLORE VERIFY", "FORGE EXPLORE UNDO"} or (
+                       "FORGE EXPLORE", "FORGE EXPLORE VERIFY", "FORGE EXPLORE UNDO", "FORGE EXPLORE BATCH"} or (
         command in {"VERIFY", "STATUS", "RESUME"} and
         ("forge" in request or request.get("engine") == "forge")
     )
@@ -82,6 +82,16 @@ def _head(name):
 
 def dispatch(command, request, root):
     _bounded(request)
+    if command == "FORGE EXPLORE BATCH":
+        _fields(request, "spec proposals checkpoint budget seconds")
+        proposals = request.get("proposals")
+        if (type(request.get("spec")) is not dict or type(proposals) is not list
+            or not 1 <= len(proposals) <= 32 or any(type(p) is not dict for p in proposals)):
+            raise ValueError("expected a typed spec and 1..32 explicit proposals")
+        return _call("explore_batch", {"spec": request["spec"], "proposals": proposals,
+                     "checkpoint": request.get("checkpoint"),
+                     "budget": _number(request.get("budget", 10_000), _RESOURCE_MAX)},
+                     _number(request.get("seconds", 20), 120))
     if command in {"FORGE EXPLORE", "FORGE EXPLORE VERIFY", "FORGE EXPLORE UNDO"}:
         action = {"FORGE EXPLORE":"step", "FORGE EXPLORE VERIFY":"verify",
                   "FORGE EXPLORE UNDO":"rollback"}[command]
@@ -127,6 +137,12 @@ def dispatch(command, request, root):
                     {"target": "termination", "scope": "checked contextual word ranks or explicit cycle"},
                 ],
                 "exploration": {"command": "FORGE EXPLORE", "feedback": True,
+                                "batch_command": "FORGE EXPLORE BATCH",
+                                "nonlinear_routes": [
+                                    "polynomial_first_integrals", "polynomial_observation_model",
+                                    "polynomial_projected_separation",
+                                    "finite_term_synthesis", "finite_term_equivalence"
+                                ],
                                 "fixed_host_call_budget": False,
                                 "structured_proposals": True, "replay_before_reuse": True},
                 "archive_default": False, "training_default": False}
@@ -259,6 +275,14 @@ try:
     if sys.argv[3] == "research":
         from frontier.forge.engine import research
         result = research(**data)
+    elif sys.argv[3] == "explore_batch":
+        from frontier.forge.dialogue52 import drive
+        plan = iter(data["proposals"])
+        result = drive(data["spec"], lambda feedback: next(plan, None),
+                       budget=data["budget"], max_turns=len(data["proposals"]),
+                       checkpoint=data["checkpoint"])
+        result["proposal_dispatches"] = result.pop("host_callbacks")
+        result["host_calls"] = 0
     elif sys.argv[3].startswith("explore_"):
         from frontier.forge import dialogue52
         op = sys.argv[3].removeprefix("explore_")
