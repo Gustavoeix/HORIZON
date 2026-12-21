@@ -47,6 +47,28 @@ class Operator:
     def applicable(self, s, d):
         if self.target not in d:
             return False
+        if self.name == "scipy_graph":
+            return (
+                d.get("backend") == "scipy"
+                or d.get("backend", "auto") == "auto"
+                and d["graph"]["vertices"] > 12
+            )
+        if self.name == "modular":
+            return (
+                s.G[0] == ("false",)
+                and bool(s.gamma)
+                and all(
+                    isinstance(h, tuple)
+                    and h[0] == "eq"
+                    and sort(h[1], d.get("objects", {}), d.get("signature", {})) == "Z"
+                    and all(map(polynomial, h[1:]))
+                    for h in s.gamma
+                )
+            )
+        if self.name == "factor":
+            return registry["ideal"].applicable(s, d) and (
+                "factor" in d.get("operators", []) or d.get("factor")
+            )
         if self.name == "egraph":
             return isinstance(s.G[0], tuple) and s.G[0][0] == "eq"
         if self.name == "search":
@@ -108,6 +130,15 @@ class Operator:
                 from .search import explore
 
                 return explore(s, d, budget, start)
+            case "scipy_graph":
+                try:
+                    return heuresis.independent_hint(d)
+                except (ImportError, RuntimeError, OSError):
+                    return dict(reason="backend unavailable")
+            case "factor":
+                return heuresis.factors(s, d)
+            case "modular":
+                return heuresis.modular(s, d, budget)
             case "egraph":
                 from .egraph import saturate
 
@@ -160,6 +191,9 @@ class Operator:
 registry = {
     n: Operator(n, k, c)
     for n, k, c in [
+        ("modular", "goal", 1),
+        ("factor", "goal", 3),
+        ("scipy_graph", "graph", 2),
         ("egraph", "goal", 4),
         ("search", "goal", 6),
         ("sat", "goal", 5),

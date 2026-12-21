@@ -178,3 +178,74 @@ def graph(d, budget):
                 return dict(independent=v, symmetries=orbit, spent=used)
             if used >= budget:
                 return dict(symmetries=orbit, spent=used)
+
+
+def modular(s, d, budget):
+    """A missing residue class solution obstructs simultaneous integer equalities."""
+    from itertools import product
+    from .aporia import evaluate
+    from .morphe import free
+
+    names = sorted(set().union(*(free(t) for t in s.gamma)))
+    spent = 0
+    tested = {}
+    for n in (2, 3, 4, 5, 7, 8, 9):
+        if n ** len(names) > budget - spent:
+            break
+        for v in product(range(n), repeat=len(names)):
+            spent += 1
+            m = dict(zip(names, v))
+            if all(
+                (evaluate(a, m, d) - evaluate(b, m, d)) % n == 0 for _, a, b in s.gamma
+            ):
+                tested[str(n)] = v
+                break
+        else:
+            return dict(modulus=n, spent=spent)
+    return dict(residues=tested, spent=spent)
+
+
+def factors(s, d):
+    import sympy as sp
+
+    x = variables(d)
+    p = sp.expand(difference(s.G[0], x))
+    if p == 0 or not p.free_symbols:
+        return {}
+    c, parts = sp.factor_list(p, *x.values())
+    return dict(
+        content=int(c),
+        factors=[(str(a), e) for a, e in parts],
+        conditions=[str(a) + " = 0" for a, e in parts],
+    )
+
+
+def independent_hint(d):
+    """SciPy proposes an incumbent only. Integer edges are checked afterwards."""
+    import numpy as np
+    from scipy.optimize import milp, Bounds, LinearConstraint
+
+    g = d["graph"]
+    n = g["vertices"]
+    if type(n) != int or not 1 <= n <= 32:
+        raise ValueError("vertices")
+    rows = []
+    for a, b in g["edges"]:
+        if any(type(i) != int or not 0 <= i < n for i in (a, b)) or a == b:
+            raise ValueError("edge")
+        row = np.zeros(n)
+        row[[a, b]] = 1
+        rows.append(row)
+    constraints = LinearConstraint(rows, -np.inf, 1) if rows else None
+    result = milp(
+        -np.ones(n),
+        integrality=np.ones(n),
+        bounds=Bounds(0, 1),
+        constraints=constraints,
+        options={"time_limit": 1},
+    )
+    if result.x is None:
+        return {}
+    return dict(
+        independent=[i for i, z in enumerate(result.x) if z > 0.5], backend="scipy"
+    )

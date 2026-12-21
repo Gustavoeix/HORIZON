@@ -77,3 +77,52 @@ class Integration(unittest.TestCase):
         self.assertTrue(a["events"][-1]["state_in"])
         self.assertTrue(self.call("FRONTIER REPLAY")["consistent"])
         self.assertTrue(self.call("FRONTIER EVOLVE"))
+
+    def test_modular(self):
+        a = self.call(
+            "FRONTIER DISCOVER",
+            objects=dict(x="Z"),
+            context=[["eq", ["mul", 2, "x"], 1]],
+            goal=False,
+            operators=["modular"],
+        )
+        self.assertEqual((a["status"], a["modulus"]), ("proved", 2))
+
+    def test_factor(self):
+        a = self.call(
+            goal=["eq", ["mul", "x", "x"], 1], objects={"x": "Z"}, operators=["factor"]
+        )
+        self.assertEqual(len(a["factors"]), 2)
+        self.assertEqual(a["status"], "open")
+
+    def test_reject_redundant(self):
+        self.call("LEARN", goal=["le", 2, 3])
+        p = next(a for a in self.call("EVOLVE") if a["plan"] == ["then", "finite"])
+        with self.assertRaisesRegex(ValueError, "no work reduction"):
+            self.call("EVOLVE", approve=p["id"], holdout=[dict(goal=["le", 3, 5])])
+
+    def test_evolution(self):
+        ctx = [["le", i, i + 10] for i in range(9)]
+        r = self.call("LEARN", context=ctx, goal=["le", 2, 3])
+        p = next(a for a in self.call("EVOLVE") if a["plan"] == ["then", "finite"])
+        self.call(
+            "EVOLVE", approve=p["id"], holdout=[dict(context=ctx, goal=["le", 3, 5])]
+        )
+        self.assertEqual(
+            self.call(context=ctx, goal=["le", 6, 9])["actions"], ["finite"]
+        )
+        self.call("ROLLBACK")
+        self.call("ROLLBACK")
+        self.assertFalse(self.call("STRATEGIES"))
+
+    def test_scipy(self):
+        import importlib.util
+
+        if importlib.util.find_spec("scipy") is None:
+            self.skipTest("optional")
+        a = self.call(
+            graph=dict(vertices=3, edges=[[0, 1], [1, 2]]),
+            backend="scipy",
+            operators=["scipy_graph"],
+        )
+        self.assertEqual(a["status"], "maximum")

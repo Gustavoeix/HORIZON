@@ -132,6 +132,8 @@ def invoke(command, data=None, root=".frontier"):
             return dict(
                 mission=name, checkpoint=head, policy=key(model), programs=len(library)
             )
+        if cmd == "ANALOGY" and "abstraction" in d.get("ablate", []):
+            return []
         if cmd in ("INDEX", "ANALOGY"):
             from .kosmos import record, retrieve
 
@@ -214,7 +216,7 @@ def invoke(command, data=None, root=".frontier"):
             budget = min(32, budget)
         if mode == "LEARNING" and d.get("evaluation"):
             raise PermissionError("held-out")
-        frozen = d.get("unlearned", False)
+        frozen = d.get("unlearned", False) or "learning" in d.get("ablate", [])
         if frozen and mode == "LEARNING":
             raise ValueError("conflicting options")
         policy = {} if frozen else model

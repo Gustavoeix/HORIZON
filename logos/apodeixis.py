@@ -56,7 +56,25 @@ def replay(s, r):
 
 
 def audit(op, s, d, r, limit):
-    if op == "search":
+    if op == "modular" and "modulus" in r:
+        from .heuresis import variables, difference
+        from itertools import product
+        from .morphe import free
+
+        n = r["modulus"]
+        x = variables(d)
+        names = sorted(set().union(*(free(t) for t in s.gamma)))
+        if type(n) != int or n not in (2, 3, 4, 5, 7, 8, 9) or n ** len(names) > limit:
+            return "open", "E0"
+        import sympy as sp
+
+        polys = [sp.expand(difference(h, x)) for h in s.gamma]
+        if all(
+            any(int(p.subs(dict(zip([x[k] for k in names], v)))) % n for p in polys)
+            for v in product(range(n), repeat=len(names))
+        ):
+            return "proved", "E2"
+    elif op == "search":
         from .search import check
 
         if check(s, r):
@@ -83,7 +101,7 @@ def audit(op, s, d, r, limit):
             and not evaluate(s.G[0], m, d)
         ):
             return "refuted", "E2"
-    elif op == "graph" and "independent" in r:
+    elif op in ("graph", "scipy_graph") and "independent" in r:
         from itertools import combinations, islice
 
         v = r["independent"]

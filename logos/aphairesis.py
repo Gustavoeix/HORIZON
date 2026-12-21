@@ -40,3 +40,36 @@ def match(pattern, t, env, sig):
         return p == v
 
     return answers if walk(pattern, t) else None
+
+
+def unify(a, b, env, sig, variables):
+    """First order unification over selected free variables with occurs check."""
+    from .morphe import free, subst
+
+    if sort(a, env, sig) != sort(b, env, sig):
+        return None
+    pending = [(a, b)]
+    ans = {}
+    while pending:
+        x, y = pending.pop()
+        if x == y:
+            continue
+        if y in variables and x not in variables:
+            x, y = y, x
+        if x in variables:
+            if x in free(y) or env[x] != sort(y, env, sig):
+                return None
+            pending = [(subst(i, x, y), subst(j, x, y)) for i, j in pending]
+            ans = {k: subst(v, x, y) for k, v in ans.items()}
+            ans[x] = y
+        elif (
+            isinstance(x, tuple)
+            and isinstance(y, tuple)
+            and x[0] == y[0]
+            and x[0] not in binders
+            and len(x) == len(y)
+        ):
+            pending.extend(zip(x[1:], y[1:]))
+        else:
+            return None
+    return ans

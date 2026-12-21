@@ -22,6 +22,9 @@ def record(db, d):
         raise ValueError("source")
     h = db.put(d)
     for k, v in [
+        ("signature", key(d.get("signature", {}))),
+        *(("object", v) for v in d.get("objects", {}).values()),
+        *(("dependency", key(x)) for x in s.gamma),
         ("kind", kind),
         ("structure", key(s.O)),
         ("source", d["source"]),
@@ -50,6 +53,7 @@ def retrieve(db, d):
         out.append(
             dict(
                 id=h,
+                C=s.O,
                 P=base.gamma,
                 T=pat,
                 Q=s.G[0],

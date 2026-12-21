@@ -21,6 +21,26 @@ def run(d, model, mode, budget, resume):
     allowed = set(d.get("operators", registry))
     if not allowed <= registry.keys():
         raise ValueError("unknown operator")
+    disabled = set(d.get("ablate", []))
+    if "synthesis" in disabled:
+        allowed -= set(["induction", "synth", "reuse", "repairs"])
+    if "adaptive" in disabled:
+        allowed.discard("search")
+    if "external" in disabled:
+        allowed -= set(
+            [
+                "scipy_graph",
+                "factor",
+                "sat",
+                "ideal",
+                "modular",
+                "invariant",
+                "recurrence",
+            ]
+        )
+    if "evolution" in disabled:
+        priority = []
+        allowed.discard("reuse")
     remaining = [
         op
         for op in registry.values()
@@ -59,6 +79,7 @@ def run(d, model, mode, budget, resume):
         r = cert["evidence"]
         if op.name not in (
             "finite",
+            "modular",
             "search",
             "egraph",
             "deduce",
@@ -82,7 +103,7 @@ def run(d, model, mode, budget, resume):
     pending = None
     obligations = list(s.G)
     while remaining and budget > 0:
-        ordered = rank(s, d, remaining, model)
+        ordered = remaining if "adaptive" in disabled else rank(s, d, remaining, model)
         op = min(
             ordered,
             key=lambda v: (
