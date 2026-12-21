@@ -57,6 +57,17 @@ def invoke(command, data=None, root=".frontier"):
         )
         cmd = "DISCOVER"
     requested = cmd
+    from . import research36
+    if research36.handles(requested, d):
+        return research36.dispatch(requested, d)
+    if requested in {"DEEP SEARCH", "DEEP VERIFY", "MATHEMATICAL METHODS", "WEIGHTED CUT",
+                     "DISCOVERY LAB", "DISCOVERY REPAIR", "DISCOVERY REPAIR VERIFY", "INFER SEPARATOR", "INFER SEPARATOR VERIFY", "PREMISE AUDIT", "KOSMOS RESEARCH",
+                     "RESEARCH LEARN", "RESEARCH EVAL", "PAIDEIA TRACE", "PAIDEIA TRACE REPLAY"} or (
+                         requested == "VERIFY" and set(d) & {
+                             "methods35_spec", "discovery35_spec", "premise_spec", "weighted_cut_spec"
+                         }):
+        from .research35 import dispatch
+        return dispatch(requested, d)
     if requested in {"DISCOVER", "VERIFY"}:
         contracts = {
             "structure_spec": ("STRUCTURE", "STRUCTURE"),
@@ -439,8 +450,8 @@ def invoke(command, data=None, root=".frontier"):
         if integrity() != expected:
             raise ValueError("source digest mismatch")
         return dict(
-            frontier="3.4.0-rc.1",
-            logos="1.5",
+            frontier="3.6.0-rc.1",
+            logos="1.7",
             backends=capabilities(),
             sources=len(expected),
         )

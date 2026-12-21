@@ -6,8 +6,8 @@
 
 FRONTIER is a native mathematical research harness for Codex and ChatGPT with a compatible Linux workspace. The host interprets a problem and checks that the formalization matches the question. LOGOS can then search a proof graph, challenge a claim with a model, synthesize a procedure or replay a certificate. No model API or inference server is required.
 
-**Release candidate 3.4.0-rc.1** · LOGOS 1.5.
-[Research evidence and scope](docs/RESEARCH-WORKFLOW-3.4.md) · [Architecture](ARCHITECTURE.md) · [Changelog](CHANGELOG.md).
+**Release candidate 3.6.0-rc.1** · LOGOS 1.7.
+[Research evidence and scope](docs/RESEARCH-ENGINE-3.6.md) · [Architecture](ARCHITECTURE.md) · [Changelog](CHANGELOG.md).
 The benchmark suite measures scoped behavior; it does not establish general research-level improvement.
 
 ## Design principles
@@ -88,3 +88,7 @@ For measured results and test conditions, see [Validation 3.3](docs/VALIDATION-3
 ## Research dossiers
 
 Use `RESEARCH START/STEP/EXTEND/BRANCH/REPLAY` to track bounded investigations with explicit premises, budgets, and exact local certificates. See [the 3.4 evidence matrix](docs/RESEARCH-WORKFLOW-3.4.md). A finite witness or benchmark success does not close the associated general research question.
+
+## Research continuations in 3.6
+
+See the [3.6 implementation and evidence matrix](docs/RESEARCH-ENGINE-3.6.md) for versioned entry points, optional certification, independent replay, and acceptance criteria.

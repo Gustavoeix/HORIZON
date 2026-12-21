@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.6.0-rc.1 / LOGOS 1.7
+
+- Extend the staged research workflow with bounded, independently replayable mathematical operations and sharper evaluation gates.
+
+## 3.5.0-rc.1 / LOGOS 1.6
+
+- Add bounded research operators, independent certificate replay, and new research command surfaces.
+- Keep registered finite conclusions separate from the open mathematical questions that motivate them.
+
 ## 3.4.0-rc.1 / LOGOS 1.5
 
 - Add a version-bound research dossier with explicit scope, branching, extension and certificate replay.

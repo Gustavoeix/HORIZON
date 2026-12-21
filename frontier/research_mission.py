@@ -16,6 +16,13 @@ KINDS={
     "gluing":("TRANSFER","markov_gluing_spec"),
     "tiling":("SYNTHESIZE","tiling_spec"),
     "power_cycle":("GRAPH POWER CYCLE","power_cycle_spec"),
+    "methods35":("MATHEMATICAL METHODS","methods35_spec"),
+    "discovery35":("DISCOVERY LAB","discovery35_spec"),
+    "premise35":("PREMISE AUDIT","premise_spec"),
+    "weighted_cut35":("WEIGHTED CUT","weighted_cut_spec"),
+    "duality36":("EXACT LP","lp36_spec"),
+    "transfer36":("HOMOLOGY TRANSFER","transfer36_spec"),
+    "methods36":("LLL CONSTRUCT","library36_spec"),
 }
 OPS={
     "RESEARCH START":{"mission","question","literature_claim","tasks","budget"},

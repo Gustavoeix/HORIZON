@@ -36,3 +36,20 @@ See [the current acceptance matrix](docs/ACCEPTANCE-3.3.md) for the exact scope
 of the experimental components and [knowledge/strategy contracts](docs/KNOWLEDGE-AND-STRATEGY.md)
 for trust and persistence rules. The new gates are named additions; the baseline
 verification contracts and historical routes are retained.
+
+### Research extensions in 3.5
+
+The independent certificate boundary is shared by typed proof graph search,
+finite methods, separator discovery, and premise diagnostics. The host can use
+`frontier.research35.dispatch` or the public CLI to build a proposal. A proposal
+is not evidence until replay succeeds under its original scope. Bibliography
+and training have separate data admission paths and cannot silently assert
+lemmas. See [scope and acceptance](docs/RESEARCH-ENGINE-3.5.md).
+
+### Research extensions in 3.6
+
+The `frontier.research36` route layer adds independent verifier boundaries for
+linear duality, transfer, constructive discovery, strategic tournaments and
+trajectory replay. Existing commands remain available and old mission receipts
+retain their original verifier digest. The [3.6 evidence matrix](docs/RESEARCH-ENGINE-3.6.md)
+distinguishes mathematical scope, integration and scientific validation.
