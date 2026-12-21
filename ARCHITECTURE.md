@@ -1,44 +1,59 @@
-# Arquitetura cognitiva 1.0.0
+# NOUS 2.0.0 • Arquitetura e integração
 
-O coordenador do Codex ou ChatGPT mantém o enunciado literal e revisa a passagem da matemática informal para o formato computável. O ponto de entrada de pesquisa é nous.harness.invoke. O fluxo integrado é nous.discovery.discover. A sessão escolhe o diretório privado. O modelo de distribuição e os dados de missão têm ciclos de vida distintos.
+O hospedeiro traduz semântica e avalia relevância. O pacote nous controla recursos e armazenamento. O pacote logos contém o cálculo e o aprendizado. Nenhum importa legacy. No centro está o estado imutável S=(O, Γ, G, K, D, B, H). Objetos e portadores, contexto, alvos, evidência aceita, obrigações, obstáculos e histórico são versionados. advance compartilha tuplas e registra uma transição. Um novo estado não transforma sugestões em fatos.
 
-## Fluxo de uma missão
+```mermaid
+flowchart TD
+  U[Codex ou ChatGPT] --> H[HERMENEIA e METRON]
+  H -->|bypass| U
+  H --> C[CHRONOS e ANAMNESIS]
+  H -->|consulta explícita| K[KOSMOS e APHAIRESIS]
+  K --> U
+  C --> P[PRAXIS e PHYLAX]
+  P --> M[MORPHE]
+  M --> B[KUBERNESIS]
+  B --> Z[ZETESIS]
+  Z --> D[DIALEKTIKE]
+  Z --> E[HEURESIS]
+  Z --> S[SYNTHESIS]
+  Z --> A[APORIA]
+  D & E & S & A --> V[APODEIXIS]
+  V -->|obstáculo| Z
+  V --> L[PAIDEIA]
+  L --> T[TELEIOSIS]
+  T --> C
+  T --> U
+  C --> X[EXELIXIS]
+  X -->|biblioteca aprovada| P
+  U -. ponte autorizada .-> Y[SYNERGIA]
+  R[KRITERION] -. ambiente separado .-> H
+```
 
-1. **MATHESIS e ANALOGIA** recebem goal e context. representation.scope registra os quantificadores explícitos, endereços e variáveis externas. context_shape usa índices de ligadores e renomeação de símbolos livres. analogy procura vizinhos pelos vetores históricos. A aproximação só recupera referências.
-2. **DIANOIA e POIESIS** usam grounding.propose, ground_rules.infer e contracts.instantiate. Inferem tipos parciais, unificam premissas, produzem hipóteses em aberto, lemas por corte e construções por fibras. Escopos são separados no grafo. Variáveis universais recebem símbolos frescos. A substituição existencial renomeia ligadores com risco de captura.
-3. **PHRONESIS e HEURISTIKE** combinam distribuição de famílias, seleção hierárquica de operadores, estimador de custo futuro e histórico local. O custo imediato conta obrigações ausentes. Os pesos de combinação no código são escolhas de engenharia. Cada rota exige todas as suas premissas e compete com as demais. A fila expande estados únicos, priorizando filhos por ordem de estratégia. Ao esgotar budget, unexpanded registra as pendências.
-4. **APODEIXIS e ELEGCHOS** reconferem certificados e testemunhas nos formatos suportados. O ramo local contém resultados das entradas específicas. Para ligar um resultado local ao alvo geral é preciso conferir equivalência, domínios e todas as hipóteses.
-5. **TELEIOSIS** calcula o menor conjunto fechado a partir das premissas dadas e rotas cujos filhos já foram cobertos. Uma rota circular sem fundamento fica aberta. given identifica uma premissa fornecida. conditional exige revisão dos guardas, inclusive contratos originais. open conserva o residual. O estado geral não é promovido por um cálculo lateral.
-6. **SOPHIA e EXELIXIS** registram custos distintos em situações de escolha e adaptam a ordenação local. NOUS EVOLVE com policy igual a discovery reaproveita eventos posteriores ao cursor e salva pesos e cursor anteriores. O mesmo comando com rollback igual a true recupera essa versão. A evolução da biblioteca de macros tem uma trilha legada própria e requer autorização para validação.
-7. **ANAMNESIS, METRON e CHRONOS** usam transações SQLite, hashes de entrada, cache de modelos por processo e registros incrementais. Uma repetição usa o resultado persistido. refresh igual a true força nova busca. adapt igual a false congela a atualização local de custos. tokens é opcional e recebe a contagem real. O custo do grafo não mede tokens.
-8. **SYNERGIA** recebe do coordenador os dados relevantes de review_brief para tarefas por mission=task. A reserva e a chamada do hospedeiro são atos distintos. O limite inicial é zero e o teto é seis. A política de delegação está na skill.
+## Fronteiras
 
-## Contrato de NOUS DISCOVER
+1. HERMENEIA converte os comandos em dados, sem avaliar strings de programas. O modelo produz a MIR, preservando quantificadores e condições implícitas. A resposta compacta escala lacunas ao hospedeiro.
+2. METRON usa a requisição, identidade de missão, cursor, pesos, biblioteca, hashes de código e inventário de dependências. O cache só reutiliza conteúdo com hash válido. O modo LEARNING evita leituras de cache e a telemetria só registra tokens informados. As versões detectadas são um inventário do processo, que deve reiniciar após alterações no ambiente.
+3. PRAXIS usa processos Python isolados com entrada JSON, ambiente reduzido, diretório temporário, limites Linux de CPU, espaço de endereçamento de 768 MiB e tamanho de arquivos. O coordenador aplica timeout adicional de dois segundos. PHYLAX limita a linguagem a operadores registrados. Isso não equivale a isolar código hostil em máquina virtual. Não aceite plugins Python de terceiros nem bases SQLite não confiáveis. CHECK compara as fontes com o manifesto local e pressupõe uma revisão Git confiável.
+4. ZETESIS seleciona uma operação por vez. O auditor local de provas em logos/apodeixis.py verifica evidência, sem acesso de escrita ao núcleo pelo programa sintetizado. O controle de recursos tem prioridade sobre a tentativa de esgotar problemas abertos.
+5. TELEIOSIS encerra por resultado auditado, candidato com obrigações, esgotamento do portfólio ou suspensão. A política recebe consequências apenas em LEARNING. A memória persiste o registro da execução, inclusive tentativas improdutivas, e não incorpora um lema por frequência.
 
-O JSON tem ao menos um campo de alvo entre goal, problem, horn, finite e chain. O seletor discover de NOUS RESEARCH aceita o mesmo objeto. Para consulta compacta use NOUS OPERATORS ou NOUS DIAGNOSTICS.
+## Persistência
 
-| Campo | Representação |
-|---|---|
-| goal e context | Proposição prefixa e lista de proposições. Nomes são strings. Quantificadores usam [forall, nome, tipo, corpo] ou [exists, nome, tipo, corpo]. |
-| params | Ligações de metavariáveis de contratos sem o prefixo ?. witness fornece testemunha e values uma tabela inteira de extremos. |
-| equality_kind | set_ext ou fun_ext quando o tipo da igualdade permite essa decomposição. |
-| problem | Identidade algébrica com domain, lhs e rhs. Axiomas por domínio em nous/logic.py. |
-| horn | facts, rules e goal. A prova é relativa às regras. |
-| finite | states, edges, initial e safe. A análise cobre o sistema enumerado. |
-| chain | chain textual, order e premises com statement, order e source. Todas as premissas são condicionais. |
-| action | variables, actions com matrix e offset inteiros, initial e source. degree igual a 2 acrescenta produtos de coordenadas ao espaço de busca. |
-| map e polynomial | Tripla [f,x,y] para fibras e defeito ou igualdade polinomial textual para descobrir direções de nível. |
-| source_index | Índice da trilha de fundamentação entre as 17.705 entradas. |
-| program | id de um esquema de deep/programs.json.gz e claims em ordem topológica. Mantém as obrigações abertas. |
-| language e prefix | tex ou lean e pelo menos duas ações observadas para continuação estrutural. |
-| budget | Teto de expansões do planejador e de cada motor aplicável. O orçamento padrão depende do tamanho do alvo. |
+```mermaid
+flowchart LR
+  M[Missão] --> H[Último snapshot]
+  H --> A[Snapshot anterior]
+  H --> R[Requisição]
+  H --> O[Eventos e evidências]
+  H --> W[Pesos e programas]
+  B[Bifurcação] --> A
+  A --> W
+```
 
-Os modos históricos grounding, experimental_semantic, deep_semantic e structural de NOUS RESEARCH permanecem disponíveis para consultar artefatos específicos. Os contratos de domínio são condições matemáticas a revisar. Alguns operadores geram predicados fora da gramática tratada. Símbolos opacos conservam a obrigação.
+SQLite usa transação imediata e blobs JSON compactados endereçados por SHA-256. Compartilhamento por conteúdo evita duplicatas idênticas. Um snapshot referencia quatro blobs e um pai. O último commit completo sobrevive à interrupção. Não existe execução automática em segundo plano. Um timeout preserva o checkpoint anterior. RESUME avança a enumeração pelo índice de base mista. O auditor final revalida o espaço completo. Outras buscas podem exigir nova execução. ROLLBACK altera a cabeça, preservando a trilha e RESTORE permite recuperar o hash anterior. Bancos de dados de experimentos exigem raízes diferentes, pois o índice de referências é comum a cada raiz.
 
-## Treinamento, versionamento e restauração
+## Integrações
 
-O módulo consolidate lê os grafos salvos, os custos de fronteira e o modelo profundo. Cada lote de 256 trajetórias grava eventos comprimidos e substitui atomicamente training.json.gz com cursor, impressão de origem e pesos. A política geral agrupa ações observadas em famílias definidas manualmente e ajusta a distribuição das transições com contexto estrutural. A política fina parte dos pesos existentes e usa replay das decisões de custo distinto. A ordem dos símbolos e dos estados pode afetar o ajuste.
+BACKENDS informa disponibilidade testada com sondagens fixas. Para Python use sympy, scipy, cvxpy, python-flint, z3-solver e cvc5. Para executáveis use sage, gp, gap, Singular, lean e Mathlib. Probe de Mathlib exige projeto local confiável. Disponibilidade de executável não implica que uma teoria inteira esteja ligada ao portfólio. SymPy participa de cálculos reais. FORMAL gera apenas exemplos fechados de aritmética inteira e lógica em Lean quando disponível.
 
-O módulo contracts exige declaração com assinatura delimitada, parâmetros locais simples, pelo menos uma premissa e conclusão aplicável à gramática. Preserva tipos, guardas e índices de origem. As assinaturas extraídas exigem conferência da fonte e do escopo. O módulo release consolida o cursor, o número de trajetórias, os esquemas relacionais e hashes. Os dados de aprendizagem vêm dos índices existentes. Uma reconstrução do zero das assinaturas exige o banco original com a tabela blocks. A distribuição inclui o resultado e permite seu uso sem esse banco.
-
-Preserve a pasta .nous privada com os dois bancos fechados. O adaptador mantém transações próprias para missão e aprendizagem. Para restaurar os pesos distribuídos, abra outra pasta de memória com INIT. Para preservar a experiência local, restaure uma cópia consistente dos dois bancos. Para retroceder ao código anterior em ambiente separado, abra o commit c348f2f em outra árvore de trabalho com sua cópia da memória. Os manifestos de integridade são relativos à raiz confiável do pacote.
+A ponte opcional de SYNERGIA requer um objeto nativo com capacity, no_delegation, spawn, receive e close. O coordenador recebe consentimento fora da MIR, reparte orçamento e coleta resultados deduplicados. Os resultados precisam passar pela mesma auditoria. A extensão não cria sessões se a ponte estiver ausente.

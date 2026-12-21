@@ -1,0 +1,109 @@
+"""Small proof-producing calculus with local contexts and shared sequents."""
+
+from .morphe import alpha, key
+
+
+def derive(s, budget, reverse=False):
+    proof = {}
+    cuts = []
+    active = set()
+    spent = 0
+
+    def node(c, g, rule, refs=()):
+        k = key([c, g])
+        proof[k] = dict(context=c, goal=g, rule=rule, refs=refs)
+        return k
+
+    def solve(c, g):
+        nonlocal spent
+        k = key([c, g])
+        if k in proof:
+            return k
+        if k in active or spent >= budget:
+            return
+        spent += 1
+        active.add(k)
+        try:
+            if any(alpha(g) == alpha(h) for h in c):
+                return node(c, g, "given")
+            if g == ("true",) or isinstance(g, tuple) and g[0] == "eq" and g[1] == g[2]:
+                return node(c, g, "refl")
+            if isinstance(g, tuple) and g[0] == "implies":
+                a = solve(c + (g[1],), g[2])
+                if a:
+                    return node(c, g, "intro", [a])
+            if isinstance(g, tuple) and g[0] == "and":
+                a = solve(c, g[1])
+                b = solve(c, g[2])
+                if a and b:
+                    return node(c, g, "pair", [a, b])
+            rules = [h for h in c if isinstance(h, tuple) and h[0] == "implies"]
+            if reverse:
+                rules.reverse()
+            for h in rules:
+                if h[2] != g:
+                    continue
+                a = solve(c, h[1])
+                if a:
+                    return node(c, g, "mp", [node(c, h, "given"), a])
+                cuts.append(dict(validity=[c, h[1]], utility=[c + (h[1],), g]))
+            for h in c:
+                if isinstance(h, tuple) and h[0] == "and" and g in h[1:]:
+                    return node(c, g, "project", [node(c, h, "given")])
+        finally:
+            active.remove(k)
+
+    root = solve(s.gamma, s.G[0])
+    return dict(root=root, nodes=proof, cuts=cuts, spent=spent)
+
+
+def congruence(s, budget):
+    """Ground congruence closure with an ordered equality trace."""
+    from itertools import combinations
+    from .morphe import binders
+
+    terms = {}
+    facts = []
+
+    def collect(t):
+        if t in terms:
+            return
+        if isinstance(t, tuple) and t[0] not in binders:
+            for a in t[1:]:
+                collect(a)
+        terms[t] = t
+
+    for h in s.gamma + s.G:
+        if isinstance(h, tuple) and h[0] == "eq":
+            collect(h[1])
+            collect(h[2])
+
+    def root(t):
+        while terms[t] != t:
+            t = terms[t]
+        return t
+
+    def join(x, y, reason):
+        a, b = root(x), root(y)
+        if a != b:
+            terms[b] = a
+            facts.append((x, y, reason))
+
+    for h in s.gamma:
+        if isinstance(h, tuple) and h[0] == "eq":
+            join(h[1], h[2], "given")
+    spent = 0
+    while spent < budget:
+        before = len(facts)
+        table = {}
+        for t in terms:
+            if not isinstance(t, tuple) or t[0] in binders:
+                continue
+            sig = (t[0], tuple(root(x) for x in t[1:]))
+            join(t, table.setdefault(sig, t), "congruence")
+            spent += 1
+            if spent >= budget:
+                break
+        if before == len(facts):
+            break
+    return dict(trace=facts, spent=spent)

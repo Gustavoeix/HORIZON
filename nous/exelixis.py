@@ -1,41 +1,55 @@
-"""Consolidate measured frontier costs without executing discovery or evaluation."""
+"""Promote constrained expression trees for retrieval, never executable code."""
 
-from .core import update, digest
-import math
+from .praxis import worker
+from logos.morphe import key
 
 
-def evolve_policy(mem, rollback=False):
-    versions = mem.get("discovery_versions", [])
-    if rollback:
-        if not versions:
-            raise ValueError("No discovery snapshot")
-        entry = versions.pop()
-        mem.put("discovery_policy", entry["weights"])
-        mem.put("experience_cursor", entry["cursor"])
-        mem.put("discovery_versions", versions)
-        return dict(restored=entry["id"])
-    start = mem.get("experience_cursor", 0)
-    events = mem.db.execute(
-        "select id,data from events where kind='discovery_cost' and id>? order by id",
-        (start,),
-    ).fetchall()
-    if not events:
-        return dict(status="no new cost records", cursor=start)
-    import json
-
-    w = mem.get("discovery_policy", {})
-    snapshot = dict(weights=w.copy(), cursor=start, id=digest([start, w]))
-    for _, raw in events:
-        for state, costs in json.loads(raw):
-            if len(set(costs.values())) < 2:
-                continue
-            minimum = min(costs.values())
-            for action in sorted(costs):
-                if costs[action] == minimum:
-                    update(w, state, sorted(costs), action, 1, 0.005)
-    if not all(math.isfinite(x) for x in w.values()):
-        raise ArithmeticError("policy")
-    mem.put("discovery_versions", versions + [snapshot])
-    mem.put("discovery_policy", w)
-    mem.put("experience_cursor", events[-1][0])
-    return dict(status="experimental", snapshot=snapshot["id"], events=len(events))
+def promote(db, name, snap, model, library, d):
+    evidence = db.load(snap["result"])
+    if (
+        evidence.get("status") != "sample_fit"
+        or evidence["attempts"][-1]["action"] != "synth"
+    ):
+        raise ValueError("synthesis evidence required")
+    p = evidence["attempts"][-1]["evidence"]["program"]
+    if d.get("approve") != key(p) or p in library:
+        raise PermissionError("explicit unique program digest")
+    req = db.load(snap["request"])
+    if req.get("evaluation"):
+        raise PermissionError("held-out")
+    train = req["examples"]
+    hold = d["holdout"]
+    if not hold or {x for x, y in train} & {x for x, y in hold}:
+        raise ValueError("disjoint holdout")
+    for pairs in [train, hold]:
+        test = worker(
+            [
+                dict(examples=pairs, _library=[p], operators=["reuse"]),
+                {},
+                "DISCOVERY",
+                64,
+                0,
+            ],
+            5,
+        )
+        if test["status"] != "sample_fit":
+            raise ValueError("regression")
+    if evidence["events"][-1]["cost"] <= 1:
+        raise ValueError("no search saving")
+    record = dict(
+        status="experimental",
+        program=p,
+        source=snap["result"],
+        contract=dict(
+            P="integer input",
+            T=p,
+            Q="fits supplied pairs",
+            obligations=["generalization"],
+        ),
+        events=[],
+        attempts=[],
+    )
+    return dict(
+        checkpoint=db.commit(name, d, record, model, library + [p]),
+        status="experimental",
+    )

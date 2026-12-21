@@ -1,0 +1,23 @@
+{
+  "logos/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "logos/aphairesis.py": "b6b3f5f4ccfcc5ea9b2997ee8132629e51cac4534bcbb3dd9a09bc273a2570ab",
+  "logos/apodeixis.py": "87f7adb305c9b7eaab7e3ffc8784855038d6aa2168462e1b6d7297c8afe00b45",
+  "logos/aporia.py": "71d58324c644fc4c62aaf465e0852617663f5f77dc7bdfd742c39f7840383eab",
+  "logos/core.py": "abf9a8fada75f3b153f56c1206e115f21709098f0de852baf9ee8baf0c317de4",
+  "logos/dialektike.py": "aa9360bd397fdfb0f604bb8d4f5dbd04e016aa3cf08e6da90318ef3ace1c7990",
+  "logos/heuresis.py": "1c38bfd6630fe1335c826e438f1a35c63cf05a149519160351095f288764e656",
+  "logos/kubernesis.py": "c9f09c39c57320bb64a453c47c806bca5a07d0dcff7668b9683a56a0906ca407",
+  "logos/morphe.py": "33ada3aeff76f9c4d1b09900d9972bfae25e31d8dc4b169f0bbf562d73910d27",
+  "logos/paideia.py": "4807e8d090266c5a3fd84cc5e54681bdce5738fea8528d3d5ef64143962d74e0",
+  "logos/synthesis.py": "c4a635470ca82ede06d4813b4db9a1861acd943131213952d784a5ed03eef3c4",
+  "logos/zetesis.py": "8876ee16bcb789f6c52553d2e9fe24510972479d584d5e4020ca8564ab87e88c",
+  "nous/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "nous/backends.py": "aba087d12c94ae87e055f507c8207a9bbfe2575e147a07774093e4d9d78194f2",
+  "nous/exelixis.py": "89a27bba01266d0eedf493a2608c6d810387694f4986a930b208b4ba6dc2dbe7",
+  "nous/harness.py": "7b3eefa3a48cb02437ea90959291dce93c5db98c0e9d70f299173e66b3e6fb17",
+  "nous/kosmos.py": "f77c220f616d3b9bb219d4e2ecb3b538c9a22edd300bdc8c128688f3a5d66054",
+  "nous/kriterion.py": "c86f18128270133c2f46e010470a498fce4face2e1b180671c7af99479b50e8e",
+  "nous/memory.py": "56f9111a6667adb704e3e96eb46b464500e4d65c831a0cf016e2c98024fbaca2",
+  "nous/praxis.py": "904096af250668d1670b2c751056502a0c3411c8f26cbf39e2fcb81c60c5c7fb",
+  "nous/synergia.py": "3da9cf87fcd3322d77daf0248b2fe41266cf969cf2f212390b9e7bfdb84234c5"
+}

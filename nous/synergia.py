@@ -1,35 +1,29 @@
-"""Reservations only. Host must actually create, stop and reconcile agents."""
-
-from base.harness.runtime import execute
-
-ROLES = {
-    "DIANOIA": "THEORIA",
-    "POIESIS": "GENESIS",
-    "ANALOGIA": "ANALYSIS",
-    "HEURISTIKE": "COMPUTATIO",
-    "MATHESIS": "EPISTEME",
-    "ELEGCHOS": "ELEGCHOS",
-}
+"""External host capability, never inferred from problem data."""
 
 
-def coordinate(path, action, payload):
-    if action == "task":
-        payload = dict(payload, role=ROLES[payload["role"]])
-    if action not in {
-        "task",
-        "schedule",
-        "move",
-        "record",
-        "next",
-        "finish",
-        "pause",
-        "stop",
-        "deep",
-        "exact",
-        "strategy-gap",
-        "strategy-route",
-        "strategy-trial",
-        "strategy-next",
-    }:
-        raise ValueError("unsupported mission operation")
-    return execute(path, "main", action, payload)
+def schedule(host, tasks, consent, limit):
+    n = len(tasks)
+    if not n:
+        return []
+    if (
+        n not in (4, 6)
+        or n != consent
+        or host is None
+        or host.capacity < n
+        or not host.no_delegation
+    ):
+        raise PermissionError("native authorization and capacity required")
+    handles = []
+    try:
+        for task in tasks:
+            handles.append(host.spawn(task, budget=limit // n, delegate=False))
+        from logos.morphe import key
+
+        answers = {}
+        for h in handles:
+            a = host.receive(h)
+            answers[key(a)] = a
+        return list(answers.values())
+    finally:
+        for h in handles:
+            host.close(h)

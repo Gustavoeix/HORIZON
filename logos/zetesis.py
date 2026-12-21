@@ -1,0 +1,130 @@
+"""Budgeted best-first portfolio. State branches share immutable premises."""
+
+from time import perf_counter
+from .core import parse, registry
+from .paideia import features, learn, encode
+from .kubernesis import rank
+from .morphe import key
+
+
+def run(d, model, mode, budget, resume):
+    s = parse(d)
+    initial = s.id
+    attempts = []
+    events = []
+    allowed = set(d.get("operators", registry))
+    if not allowed <= registry.keys():
+        raise ValueError("unknown operator")
+    remaining = [
+        op
+        for op in registry.values()
+        if op.name in allowed
+        and op.applicable(s, d)
+        and (op.name != "reuse" or d.get("_library"))
+        and (mode != "LIGHT" or op.cost <= 4)
+    ]
+    if resume:
+        remaining = [op for op in remaining if op.name == "finite"]
+    if (
+        mode == "ADAPTIVE"
+        and d.get("host_ready")
+        and remaining
+        and not resume
+        and "goal" in d
+    ):
+        rows = model.get(features(s, d), {})
+        if all(
+            rows.get(o.name, [0, 0])[1] >= 3 and not rows[o.name][0] for o in remaining
+        ):
+            return dict(status="bypass", events=[], attempts=[])
+    if mode == "CERTIFICATION":
+        cert = d["certificate"]
+        op = registry[cert["action"]]
+        if (
+            op not in remaining
+            or cert["state"] != initial
+            or cert.get("version") != op.version
+        ):
+            raise ValueError("wrong certificate context")
+        r = cert["evidence"]
+        if op.name not in (
+            "finite",
+            "deduce",
+            "reverse",
+            "ideal",
+            "congruence",
+            "refute",
+            "sat",
+        ):
+            raise ValueError("not a proof operator")
+        status, level = op.verify(s, d, r, budget)
+        return dict(
+            status=status,
+            level=level,
+            open=op.obligations(status, s),
+            events=[],
+            attempts=[],
+        )
+    status = "open"
+    level = "E0"
+    pending = None
+    obligations = list(s.G)
+    while remaining and budget > 0:
+        op = rank(s, d, remaining, model)[0]
+        remaining.remove(op)
+        start = resume if op.name == "finite" else 0
+        tic = perf_counter()
+        r = op.execute(s, d, budget, start)
+        status, level = op.verify(s, d, r, budget + start)
+        elapsed = perf_counter() - tic
+        success = status in ("proved", "refuted", "maximum")
+        spent = max(1, r.get("spent", op.cost))
+        budget -= spent
+        cert = dict(
+            action=op.name,
+            state=initial,
+            evidence=r,
+            version=op.version,
+            origin="synthesized" if op.name == "reuse" else op.origin,
+        )
+        obligations = op.obligations(status, s)
+        new = s.advance(
+            op.name,
+            [key(cert)] if success else [],
+            obligations,
+            [] if success else [status],
+        )
+        event = dict(
+            encoding=encode(s, d),
+            feature=features(s, d),
+            action=op.name,
+            before=s.id,
+            after=new.id,
+            reward=int(success or status == "identity"),
+            seconds=elapsed,
+            cost=spent,
+            validity=level,
+            status=status,
+            evidence=key(cert),
+        )
+        events.append(event)
+        attempts.append(cert)
+        if mode == "LEARNING" and status != "sample_fit":
+            learn(model, event)
+        s = new
+        if "cursor" in r:
+            pending = r["cursor"]
+        if success or status in ("identity", "sample_fit", "maximum"):
+            break
+    if status == "open" and (pending or budget <= 0):
+        status = "suspended"
+    return dict(
+        status=status,
+        level=level,
+        open=obligations,
+        attempts=attempts,
+        events=events,
+        state=s.id,
+        cursor=pending if status == "suspended" else None,
+        remaining=max(0, budget),
+    )

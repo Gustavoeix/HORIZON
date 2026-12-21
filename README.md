@@ -1,72 +1,46 @@
-# NOUS 1.0.0 — Scientific Validation Pending
+# NOUS 2.0.0 — Adaptive Mathematical Intelligence
+**Powered by LOGOS 1.0 — Adaptive Mathematical Discovery Engine**
 
-**Adaptive Mathematical Intelligence** · Harness nativo para Codex e ChatGPT
+*Learning to discover, not merely learning to imitate.*
 
-[Relatório consolidado](RELEASE.md) · [Arquitetura e formatos](ARCHITECTURE.md) · [Manifesto](release/manifest.json) · [Skill](.agents/skills/nous/SKILL.md)
+Harness para sessões Codex ou ChatGPT com executor Linux, acesso aos arquivos, Python 3.11+ e SymPy 1.12 a 1.x. Não há serviço de inferência. A interface recebe expressões tipadas traduzidas pelo hospedeiro. Sem executor, apenas a documentação está disponível. Eficácia científica pendente.
 
-## Ativação definitiva
+## Ativação
 
-Abra a revisão v1.0.0 do repositório privado no Codex. No ChatGPT, disponibilize a árvore extraída com arquivos ocultos em ambiente com Python. A leitura de um link privado depende do acesso concedido ao hospedeiro. A execução requer Python 3.10+ com sqlite3 e zlib. A síntese algébrica usa SymPy. A reprodução dos vetores históricos usa NumPy. Não é necessário servidor de inferência.
+Abra a raiz no Codex com a skill nous. No ChatGPT disponibilize a árvore em um executor compatível e indique AGENTS.md e .agents/skills/nous/SKILL.md. Solicite “Use NOUS em modo ADAPTIVE, confira a tradução do problema e mostre as obrigações”. A instalação de uma integração na conta ChatGPT não é automática.
 
-> Ative o NOUS 1.0.0 seguindo AGENTS.md e .agents/skills/nous/SKILL.md. Execute NOUS CHECK. Para uma missão nova use NOUS INIT. Para recuperar a missão use NOUS PERSISTENCE RESUME. Use NOUS DISCOVER para a investigação.
-
-O adaptador interno é chamado a partir da raiz. O campo de comando deve ser escrito exatamente como indicado.
+Use o adaptador do Harness a partir da raiz. O último argumento pode ser um hífen para receber JSON pela entrada padrão.
 
 ```sh
 python -B -m nous.harness 'NOUS CHECK'
-python -B -m nous.harness 'NOUS INIT'
-python -B -m nous.harness 'NOUS DISCOVER' - < missao.json
-python -B -m nous.harness 'NOUS PERSISTENCE RESUME'
+python -B -m nous.harness 'NOUS INIT' '{"mission":"demo"}'
+python -B -m nous.harness 'NOUS DISCOVER' '{"mission":"demo","objects":{"x":"Z"},"context":[["eq",["mul","x","x"],1]],"goal":["eq",["mul","x",["mul","x","x"]],"x"]}'
+python -B -m nous.harness 'NOUS DISCOVERY' '{"mission":"fluxo","objects":{"x":"Z","y":"Z"},"maps":[{"x":["add","x",1],"y":["sub","y",1]}],"degree":2}'
 ```
 
-O arquivo de missão admite expressões prefixas. Formato ilustrativo, sem execução nesta publicação:
-
-```json
-{"goal":["subset",["image","f","A"],["image","f","B"]],"context":[["subset","A","B"]],"budget":64}
-```
-
-NOUS RESEARCH também encaminha goal ou discover ao fluxo integrado. Para usar o adaptador em uma sessão Python com diretório privado próprio, chame nous.harness.invoke(command, data, root). O padrão é .nous/. Inicie uma vez por missão. INIT restaura o checkpoint estrutural de 756 artigos em memória vazia. Os modelos de descoberta ficam no pacote e são lidos sob demanda. Os checkpoints históricos 100 e 200 alteram a base estrutural, mantendo o planejador da publicação. Nenhum artigo é baixado na ativação.
-
-Os comandos de validação e ingestão abaixo são interfaces disponíveis para missões autorizadas. Esta publicação não agenda execução.
+A primeira consulta pede uma consequência polinomial. A segunda procura quantidades conservadas. Interprete vetores segundo variables e basis. Um vetor associado aos monômios x e y com coeficientes 1 e 1 indica x+y. Verifique a correspondência da dinâmica com o enunciado.
 
 ## Comandos
 
-| Comando | Dados e efeito |
+Use `from nous.harness import invoke` e `invoke("NOUS DISCOVER", dados, root=".nous")`. Cada missão tem um ponteiro para o último snapshot escrito. Leitura de cache pode devolver um checkpoint anterior. Passe o hash a SHOW para recuperar aquela execução.
+
+| Comando NOUS | Operação |
 |---|---|
-| NOUS DISCOVER | Busca integrada, planos condicionais, análises simbólicas e persistência. |
-| NOUS CHECK | Integridade da base e do SQLite de aprendizagem, versão e manifesto do pacote. |
-| NOUS INIT | Inicializa a missão. Zero agentes por padrão. Para uma autorização de n, registrar agents e authorized_agents iguais a n, host_slots, native_tool, depth_one e tools observados. Somente de 0 a 6. |
-| NOUS RESEARCH | statement para fixar alvo, mission e payload para operações nativas, problem para equações, finite para indução ou horn para implicações. budget controla a busca. synthetic=true ativa treino apenas em dados artificiais. tokens recebe contagem real informada pelo hospedeiro. |
-| NOUS PERSISTENCE RESUME | Recupera último resultado, alvo, pendências, reconciliação e estado do estudo. Não retoma ingestão. |
-| NOUS LEARN — 50 PAPERS | Após autorização, seleciona 50 entradas alternando áreas do manifesto local. |
-| NOUS LEARN — N PAPERS | Substituir N pelo inteiro positivo autorizado. |
-| NOUS LEARN — FULL CORPUS | Escopo completo do manifesto autorizado. |
-| NOUS LEARNING STATUS | Estado, cursor, total e referências a fragmentos pendentes. |
-| NOUS LEARNING RESUME | Avança um checkpoint autorizado. |
-| NOUS LEARNING PAUSE | Suspende entre checkpoints. |
-| NOUS BENCHMARK | cases, budget e external opcionais conforme examples/benchmark.json, ou tasks e results conforme examples/study.json. O campo before permite comparação pareada. |
-| NOUS EVOLVE | policy=discovery para consolidar custos locais. A promoção de macros exige validação autorizada com suite de regressão. audit=true compara com a versão anterior e reverte se houver regressão. rollback=true desfaz a última promoção. |
-| NOUS OPERATORS | Axiomas, candidatos e operadores promovidos. |
-| NOUS KNOWLEDGE STATUS | Contagens, impressão digital da política e versões. |
-| NOUS DIAGNOSTICS | Inclui estatísticas de cache do processo, tokens registrados e situação da aprendizagem. |
+| CHECK, BACKENDS | Verificação de hashes e inventário. BACKENDS recebe names para sondagens reais. |
+| INIT, STATUS | Abrir o armazenamento ou consultar a cabeça da missão. A primeira escrita cria o snapshot. |
+| DISCOVER | mode padrão ADAPTIVE. Aceita também o nome do modo como comando. |
+| BYPASS, LIGHT, ADAPTIVE | Delegar diretamente ao hospedeiro, limitar operadores baratos ou ordenar dinamicamente. |
+| DISCOVERY, DEEP RESEARCH | Elevar orçamento padrão de busca para 512 ou 4096 unidades. |
+| LEARNING, REPLAY | Atualizar política local ou reconstruí-la em memória e comparar o hash. |
+| CERTIFICATION, FORMAL | Reexaminar certificate de uma tentativa ou traduzir aritmética fechada para Lean. |
+| SHOW, RESUME | Ver request/result por checkpoint ou continuar enumeração finita interrompida. |
+| BRANCH, ROLLBACK, RESTORE | Bifurcar com name, voltar um snapshot ou restaurar por checkpoint. |
+| INDEX, ANALOGY, QUERY | Registrar MIR com source e kind, buscar analogias ou consultar kind e pattern do índice. |
+| PROMOTE | Aprovar apenas um programa de síntese com approve igual ao hash do programa e holdout separado. |
+| BATCH | items de descoberta em até dois processos locais concorrentes. Bancos por hash da entrada. |
 
-## Linguagens verificáveis
+Use full=true para o histórico detalhado da execução, refresh=true para ignorar o cache e operators para limitar o portfólio. budget limita trabalho lógico e seconds limita CPU por processo. As unidades de busca não são tokens. O modo de aprendizagem não é ativado automaticamente.
 
-Uma folha é um identificador. Um par [a,b] representa uma operação binária. O símbolo e é reservado para a unidade. Os modelos são palavras livres com concatenação, naturais com soma ou produto, conjuntos finitos com união representados por máscaras e naturais com máximo. Escolha words, sum, product, union ou max. O certificado contém duas listas de passos até um termo comum. Cada passo tem nome de axioma e endereço binário, com [] para a raiz. A assinatura algébrica auxilia a busca. Uma prova exige reconstrução ou uma refutação exige uma atribuição concreta.
+[Arquitetura](ARCHITECTURE.md) · [MIR e exemplos](docs/MIR.md) · [Algoritmos e aprendizagem](docs/ALGORITHMS.md) · [Relatório e limites](docs/REPORT.md) · [Histórico](CHANGELOG.md)
 
-```json
-{"horn":{"facts":[["R","a","b"],["R","b","c"]],"rules":{"trans":{"if":[["R","?a","?b"],["R","?b","?c"]],"then":["R","?a","?c"]}},"goal":["R","a","c"],"family":"reachability"}}
-```
-
-Horn aceita regras positivas sem símbolos funcionais. Variáveis começam com ?. Toda variável da conclusão deve aparecer nas premissas. A prova depende das regras fornecidas. Em finite, forneça o sistema completo com IDs de estado, coordenadas inteiras, arestas dirigidas, iniciais e conjunto seguro. O resultado só vale para o sistema informado.
-
-## Pesquisa aberta e coordenação
-
-Após INIT, envie {"statement":"enunciado literal"} e depois {"mission":"deep","payload":{"protocol":"workflow"}}. O protocolo guia a pesquisa no hospedeiro. Para usar o escalonador, envie mission igual a task, schedule, move ou record com o payload descrito em [base](base/README.md). Os papéis de task são DIANOIA, POIESIS, ANALOGIA, HEURISTIKE, MATHESIS e ELEGCHOS. A camada de compatibilidade traduz para os IDs antigos. A reserva não autoriza nem inicia um agente. Conclua por finish só após auditoria.
-
-Os demais protocolos e comandos avançados continuam acessíveis no diretório base pelo módulo harness com --db ../.nous/mission.sqlite. Não reinicialize a missão por essa interface. Use os operadores de [indução, reserva e colagem](base/MATH-OPERATORS.md), [descoberta](base/DISCOVERY.md), [composição](base/OUTLINE.md) e [triagem](base/TRACTABILITY.md) quando aplicáveis.
-
-
-## Documentos de origem
-
-[Base ARITHMOS](base/README.md) · [Primeiro núcleo](RELATORIO.md) · [Aprendizagem estrutural](checkpoints/README.md) · [Semântica](semantic/README.md) · [Grafos](deep/README.md) · [Fundamentação](grounding/README.md) · [Protocolo de corpus](APRENDIZAGEM.md). Os números e instruções nos relatórios históricos referem-se às respectivas revisões.
+A versão 1 corrigida permanece em legacy/ e no commit 2261473. A tag v1.0.0 e a branch validation/v1.0.0 permanecem referências históricas. Nenhum desempenho anterior constitui resultado do LOGOS.

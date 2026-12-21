@@ -1,0 +1,30 @@
+test_abduction (test_logos.Harness.test_abduction) ... ok
+test_algebra (test_logos.Harness.test_algebra) ... ok
+test_arithmetic_translation (test_logos.Harness.test_arithmetic_translation) ... ok
+test_audit (test_logos.Harness.test_audit) ... ok
+test_batch (test_logos.Harness.test_batch) ... ok
+test_boolean_properties (test_logos.Harness.test_boolean_properties) ... ok
+test_cache_and_rollback (test_logos.Harness.test_cache_and_rollback) ... ok
+test_congruence (test_logos.Harness.test_congruence) ... ok
+test_contradiction (test_logos.Harness.test_contradiction) ... ok
+test_controls (test_logos.Harness.test_controls) ... ok
+test_cursor (test_logos.Harness.test_cursor) ... ok
+test_finite (test_logos.Harness.test_finite) ... ok
+test_generalize (test_logos.Harness.test_generalize) ... ok
+test_graph (test_logos.Harness.test_graph) ... ok
+test_integer (test_logos.Harness.test_integer) ... ok
+test_learning_replay (test_logos.Harness.test_learning_replay) ... ok
+test_library (test_logos.Harness.test_library) ... ok
+test_model_integrity (test_logos.Harness.test_model_integrity) ... ok
+test_no_free_variable_conflation (test_logos.Harness.test_no_free_variable_conflation) ... ok
+test_ratio (test_logos.Harness.test_ratio) ... ok
+test_sat (test_logos.Harness.test_sat) ... ok
+test_scope (test_logos.Harness.test_scope) ... ok
+test_sorts (test_logos.Harness.test_sorts) ... ok
+test_synthesis (test_logos.Harness.test_synthesis) ... ok
+test_uninterpreted_carrier (test_logos.Harness.test_uninterpreted_carrier) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 3.970s
+
+OK

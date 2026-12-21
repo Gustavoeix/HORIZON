@@ -1,230 +1,212 @@
-"""Native host command adapter. No server or model client."""
+"""Native Codex/ChatGPT adapter. No daemon, model API or autonomous delegation."""
 
-import json
-import re
-import sys
+import json, sys, subprocess
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from logos.morphe import key, wire
+from .memory import connect
+from .praxis import capabilities, worker, integrity, ROOT
 
-from base.bootstrap import check
-from base.harness import engines, runtime
+MODES = {
+    "LIGHT": 32,
+    "ADAPTIVE": 128,
+    "DISCOVERY": 512,
+    "DEEP RESEARCH": 4096,
+    "LEARNING": 256,
+    "CERTIFICATION": 4096,
+}
 
-from .core import Memory, cycle, digest
-from .release import integrity
-from .evaluation import audit, benchmark, evolve, rollback
-from .logic import DOMAINS, moves, nodes, term
-from .mathesis import advance, status
-from .poiesis import concepts, induction, validate_finite
 
-
-def dispatch(mem, command, data, mission):
-    d = data
-    if command == "NOUS CHECK":
-        check(engines.ROOT)
-        return dict(
-            version="1.0.0",
-            release=integrity(),
-            base=dict(
-                version=(engines.ROOT / "VERSION").read_text().strip(),
-                files=engines.verify(),
-            ),
-            sqlite=mem.db.execute("pragma integrity_check").fetchone()[0],
-        )
-    if command == "NOUS INIT":
-        if d.get("agents", 0) and d.get("authorized_agents") != d["agents"]:
-            raise PermissionError("explicit count")
-        from .checkpoint import restore
-
-        if d.get("checkpoint", True):
-            restore(mem, d.get("papers", 756))
-        return runtime.execute(mission, "main", "init", d)
-    if command == "NOUS PERSISTENCE RESUME":
-        out = dict(last=mem.get("last"), learning=status(mem))
-        if Path(mission).exists():
-            out["mission"] = runtime.execute(mission, "main", "resume")
-        return out
-    if command == "NOUS DISCOVER" or (
-        command == "NOUS RESEARCH" and ("goal" in d or "discover" in d)
-    ):
-        from .discovery import discover
-
-        request = d.get("discover", d)
-        result = discover(mem, request)
-        if "tokens" in d:
-            if type(d["tokens"]) != int or d["tokens"] < 0:
-                raise ValueError("tokens")
-            mem.record("tokens", d["tokens"])
-        mem.put("last", dict(problem=request, result=result))
-        mem.record(
-            "discovery",
-            dict(id=result["id"], status=result["status"], cached=result["cache_hit"]),
-        )
+def compact(result, full):
+    if full:
         return result
-    if command == "NOUS RESEARCH":
-        if "grounding" in d:
-            from .grounding import dispatch as ground
-
-            return ground(d["grounding"])
-        if "deep_semantic" in d:
-            from .deep import plan
-
-            return plan(d["deep_semantic"])
-        if "experimental_semantic" in d:
-            from .semantic import dispatch_experimental
-
-            return dispatch_experimental(d["experimental_semantic"])
-        if "structural" in d:
-            from .structural import plan
-
-            request = d["structural"]
-            model = mem.get("phase2_model")
-            if not model:
-                raise ValueError("structural checkpoint required")
-            if len(request["context"]) < 2 or request["language"] not in model[1]:
-                raise ValueError("provide two actions and a known language")
-            return {"suggestions": plan(model, request["language"], request["context"])}
-        if "mission" in d:
-            from .synergia import coordinate
-
-            return coordinate(mission, d["mission"], d.get("payload", {}))
-        if "statement" in d:
-            return runtime.execute(mission, "main", "target", d)
-        if "horn" in d:
-            from .horn import solve
-
-            p = d["horn"]
-            r = solve(mem, p, d.get("budget", 100), d.get("synthetic") is True)
-        elif "finite" in d:
-            p = d["finite"]
-            r = induction(**p)
-            if not validate_finite(p, r):
-                raise ArithmeticError("invalid finite certificate")
-        elif "curriculum" in d:
-            if d.get("synthetic") is not True:
-                raise PermissionError("synthetic curriculum only")
-            suite = sorted(
-                d["curriculum"],
-                key=lambda p: sum(len(list(nodes(term(p[k])))) for k in ("lhs", "rhs")),
-            )
-            r = []
-            for i, p in enumerate(suite):
-                before = mem.get("theta", {})
-                r.append(cycle(mem, p, d.get("budget", 100), i))
-                if d.get("validation"):
-                    from .evaluation import guard_policy
-
-                    guard_policy(mem, before, d["validation"], d.get("budget", 100))
-                    if mem.get("pool"):
-                        evolve(mem, d["validation"], d.get("budget", 100))
-            p = suite
-        else:
-            p = d["problem"]
-            budget = d.get(
-                "budget",
-                max(32, 8 * sum(len(list(nodes(term(p[k])))) for k in ("lhs", "rhs"))),
-            )
-            r = cycle(
-                mem,
-                p,
-                budget,
-                d.get("seed", 0),
-                d.get("synthetic") is True,
-                d.get("certificate"),
-            )
-            r["concepts"] = concepts(p)
-        if "tokens" in d:
-            if type(d["tokens"]) != int or d["tokens"] < 0:
-                raise ValueError("tokens")
-            mem.record("tokens", d["tokens"])
-        mem.put("last", dict(problem=p, result=r))
-        mem.record("research", dict(problem=p, result=r))
-        return r
-    if command == "NOUS LEARNING STATUS":
-        out = status(mem)
-        if mem.get("structural_status"):
-            out["structural"] = mem.get("structural_status")
-        if "chunk" in d:
-            if d.get("authorization") != command or d["chunk"] not in {
-                h for hs in out["chunks"].values() for h in hs
-            }:
-                raise PermissionError("review scope")
-            out["text"] = mem.get("chunk:" + d["chunk"])
-        return out
-    if command == "NOUS LEARNING PAUSE":
-        job = mem.get("job")
-        if not job or job["status"] == "complete":
-            raise ValueError("no active job")
-        job["status"] = "paused"
-        mem.put("job", job)
-        return status(mem)
-    match = re.fullmatch(r"NOUS LEARN (?:— |- )?(?:(\d+) PAPERS|FULL CORPUS)", command)
-    if match or command == "NOUS LEARNING RESUME":
-        return advance(mem, command, d, int(match[1]) if match and match[1] else None)
-    if command == "NOUS OPERATORS":
-        from .discovery import artifact
-        from .ground_rules import rules
-
-        return dict(
-            contracts=sorted(rules),
-            induced=sorted(artifact("release/contracts.json.gz")["schemas"]),
-            relational=sorted(artifact("semantic/experimental.json.gz")["catalog"]),
-            mechanisms=sorted(artifact("deep/model.json.gz")["catalog"]),
-            domains=DOMAINS,
-            active=mem.get("ops", {}),
-            candidates=mem.get("pool", {}),
-        )
-    if command in ("NOUS KNOWLEDGE STATUS", "NOUS DIAGNOSTICS"):
-        tokens = mem.history("tokens", -1)
-        return dict(
-            version="1.0.0",
-            discovery_policy=digest(mem.get("discovery_policy", {})),
-            events=mem.counts(),
-            theta=len(mem.get("theta", {})),
-            fingerprint=digest(mem.get("theta", {})),
-            versions=len(mem.get("versions", [])),
-            tokens=sum(tokens) if tokens else None,
-            cache=moves.cache_info()._asdict(),
-            learning=status(mem),
-        )
-    if command == "NOUS EVOLVE":
-        if d.get("policy") == "discovery":
-            from .exelixis import evolve_policy
-
-            return evolve_policy(mem, d.get("rollback", False))
-        if d.get("rollback"):
-            return dict(event=rollback(mem))
-        return (audit if d.get("audit") else evolve)(
-            mem, d["suite"], d.get("budget", 100)
-        )
-    if command == "NOUS BENCHMARK":
-        from .studies import paired, report
-
-        if "tasks" in d:
-            families = set(d["training_families"])
-            for kind in ["training", "horn_training"]:
-                families.update(x["problem"]["family"] for x in mem.history(kind, -1))
-            for kind in ("evolution", "policy_guard"):
-                for event in mem.history(kind, -1):
-                    families.update(p["family"] for p in event["suite"])
-            r = report(d["tasks"], d["results"], families)
-        else:
-            r = benchmark(mem, d["cases"], d.get("external"), d.get("budget", 200))
-            if "before" in d:
-                r["change"] = paired(d["before"], r)
-        mem.record("benchmark", r)
-        return r
-    raise ValueError(command)
+    out = {k: v for k, v in result.items() if k not in ("attempts", "events")}
+    out["actions"] = [a["action"] for a in result.get("attempts", [])]
+    for a in result.get("attempts", []):
+        for k, v in a["evidence"].items():
+            if k in ("nodes", "spent", "size", "root"):
+                continue
+            out[k] = v if len(wire(v)) <= 700 else dict(hash=key(v), detail="NOUS SHOW")
+    if len(wire(out.get("open", []))) > 700:
+        out["open"] = dict(count=len(out["open"]))
+    if out.get("status") in ("open", "suspended"):
+        out["handoff"] = "review scope, missing hypotheses or budget"
+    return out
 
 
 def invoke(command, data=None, root=".nous"):
-    folder = Path(root)
-    folder.mkdir(parents=True, exist_ok=True)
-    mem = Memory(folder / "memory.sqlite")
-    try:
-        with mem.db:
-            mem.db.execute("begin immediate")
-            return dispatch(mem, command, data or {}, str(folder / "mission.sqlite"))
-    finally:
-        mem.db.close()
+    d = dict(data or {})
+    cmd = command.upper().removeprefix("NOUS ")
+    if cmd == "FORMAL":
+        from .backends import lean_ground
+
+        return lean_ground(d)
+    if cmd == "BACKENDS":
+        from .backends import probe
+
+        return {k: probe(k) for k in d.get("names", ["sympy"])}
+    if cmd == "CHECK":
+        expected = json.loads((ROOT / "manifest.json").read_text())
+        if integrity() != expected:
+            raise ValueError("source digest mismatch")
+        return dict(
+            nous="2.0.0", logos="1.0", backends=capabilities(), sources=len(expected)
+        )
+    if cmd == "BATCH":
+        with ThreadPoolExecutor(2) as pool:
+            return list(
+                pool.map(
+                    lambda x: invoke("DISCOVER", x, Path(root) / ("batch-" + key(x))),
+                    d["items"],
+                )
+            )
+    if d.get("agents"):
+        raise PermissionError("use trusted host bridge")
+    if cmd in MODES or cmd == "BYPASS":
+        d["mode"] = cmd
+        cmd = "DISCOVER"
+    if cmd == "DISCOVER" and d.get("mode") == "BYPASS":
+        return dict(status="bypass")
+    if cmd == "DISCOVER" and not set(d) & {
+        "goal",
+        "maps",
+        "graph",
+        "samples",
+        "examples",
+    }:
+        return dict(
+            status="bypass" if d.get("host_ready") else "clarify",
+            required=["typed goal or discovery data"],
+        )
+    if len(wire(d)) > 256000 or any(k.startswith("_") for k in d):
+        raise ValueError("input boundary")
+    name = d.pop("mission", "default")
+    full = d.pop("full", False)
+    if not isinstance(name, str) or not name:
+        raise ValueError("mission")
+    with connect(root) as db:
+        head = db.get("head:" + name)
+        snap = db.load(head) if head else {}
+        model = db.load(snap["policy"]) if head else {}
+        library = db.load(snap["library"]) if head else []
+        if cmd in ("INIT", "STATUS"):
+            return dict(
+                mission=name, checkpoint=head, policy=key(model), programs=len(library)
+            )
+        if cmd in ("INDEX", "ANALOGY"):
+            from .kosmos import record, retrieve
+
+            return record(db, d) if cmd == "INDEX" else retrieve(db, d)
+        if cmd == "QUERY":
+            return db.query(d["kind"], d["pattern"])
+        if cmd == "SHOW":
+            snap = db.load(d.get("checkpoint", head))
+            return dict(
+                snapshot=snap,
+                request=db.load(snap["request"]),
+                result=db.load(snap["result"]),
+            )
+        if cmd == "BRANCH":
+            if not head or db.get("head:" + d["name"]):
+                raise ValueError("branch conflict")
+            db.set("head:" + d["name"], head)
+            return dict(checkpoint=head)
+        if cmd == "ROLLBACK":
+            if not snap.get("parent"):
+                raise ValueError("no parent")
+            db.set("head:" + name, snap["parent"])
+            return dict(checkpoint=snap["parent"], redo=head)
+        if cmd == "RESTORE":
+            saved = db.load(d["checkpoint"])
+            for field in ("request", "result", "policy", "library"):
+                db.load(saved[field])
+            db.set("head:" + name, d["checkpoint"])
+            return dict(checkpoint=d["checkpoint"])
+        if cmd == "REPLAY":
+            from logos.paideia import replay
+
+            events = []
+            h = head
+            while h:
+                row = db.load(h)
+                result = db.load(row["result"])
+                if result.get("mode") == "LEARNING":
+                    events[:0] = result["events"]
+                h = row["parent"]
+            return dict(
+                events=len(events), consistent=key(replay(events)) == key(model)
+            )
+        if cmd == "PROMOTE":
+            from .exelixis import promote
+
+            return promote(db, name, snap, model, library, d)
+        cursor = 0
+        if cmd == "RESUME":
+            last = db.load(snap["result"])
+            cursor = last.get("cursor")
+            if not cursor:
+                return compact(dict(last, checkpoint=head), full)
+            d = db.load(snap["request"]) | {
+                k: d[k] for k in ("budget", "seconds") if k in d
+            }
+        elif cmd != "DISCOVER":
+            raise ValueError("command")
+        mode = d.get("mode", "ADAPTIVE")
+        if mode not in MODES:
+            raise ValueError("mode")
+        budget = d.get("budget", MODES[mode])
+        seconds = d.get("seconds", 10)
+        if (
+            type(budget) != int
+            or not 1 <= budget <= 100000
+            or type(seconds) != int
+            or not 1 <= seconds <= 120
+        ):
+            raise ValueError("resources")
+        if mode == "LIGHT":
+            budget = min(32, budget)
+        if mode == "LEARNING" and d.get("evaluation"):
+            raise PermissionError("held-out")
+        frozen = d.get("unlearned", False)
+        if frozen and mode == "LEARNING":
+            raise ValueError("conflicting options")
+        policy = {} if frozen else model
+        programs = [] if frozen else library
+        refresh = d.pop("refresh", False)
+        ck = "cache:" + key(
+            [d, cursor, policy, programs, integrity(), capabilities(), name]
+        )
+        if not refresh and mode != "LEARNING" and not cursor:
+            old = db.get(ck)
+            if old:
+                cached = db.load(old["result"])
+                if not cached.get("cursor") or old["checkpoint"] == head:
+                    return compact(
+                        dict(
+                            cached,
+                            checkpoint=old["checkpoint"],
+                            cache_hit=True,
+                            tokens_reported=d.get("tokens"),
+                        ),
+                        full,
+                    )
+        try:
+            out = worker(
+                [dict(d, _library=programs), policy, mode, budget, cursor], seconds
+            )
+        except (TimeoutError, subprocess.TimeoutExpired):
+            return dict(status="resource_limit", checkpoint=head)
+        if mode == "LEARNING":
+            from logos.paideia import learn
+
+            for event in out["events"]:
+                if event["status"] != "sample_fit":
+                    learn(model, event)
+        out.update(cache_hit=False, tokens_reported=d.get("tokens"), mode=mode)
+        h = db.commit(name, d, out, model, library)
+        if mode != "LEARNING":
+            db.set(ck, dict(result=db.put(out), checkpoint=h))
+        return compact(dict(out, checkpoint=h), full)
 
 
 if __name__ == "__main__":

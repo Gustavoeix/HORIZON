@@ -1,0 +1,78 @@
+"""PHYLAX: only fixed Python modules and JSON cross the worker boundary."""
+
+import json, sys, subprocess, os, tempfile, shutil, importlib.metadata as metadata
+from functools import lru_cache
+from pathlib import Path
+from logos.morphe import key, wire
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+@lru_cache
+def capabilities():
+    out = {"python": sys.version}
+    for name in [
+        "sympy",
+        "python-flint",
+        "z3-solver",
+        "cvc5",
+        "scipy",
+        "cvxpy",
+        "numpy",
+    ]:
+        try:
+            out[name] = metadata.version(name)
+        except metadata.PackageNotFoundError:
+            out[name] = None
+    for name in ["sage", "gp", "gap", "Singular", "lean", "lake"]:
+        out[name] = shutil.which(name)
+    out["Mathlib"] = bool((ROOT / "Mathlib").is_dir())
+    return out
+
+
+def integrity():
+    import hashlib
+
+    return {
+        str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
+        for folder in ("logos", "nous")
+        for p in sorted((ROOT / folder).glob("*.py"))
+    }
+
+
+def worker(payload, seconds):
+    if sys.platform != "linux":
+        raise RuntimeError("requires Linux resource isolation")
+    with tempfile.TemporaryDirectory() as tmp:
+        r = subprocess.run(
+            [sys.executable, "-I", "-B", "-c", WORKER, str(ROOT), str(seconds)],
+            input=wire(payload),
+            text=True,
+            timeout=seconds + 2,
+            capture_output=True,
+            cwd=tmp,
+            env={"PATH": os.defpath, "HOME": tmp, "OPENBLAS_NUM_THREADS": "1"},
+        )
+    if r.returncode < 0:
+        raise TimeoutError("worker resource limit")
+    if r.returncode:
+        raise RuntimeError("worker unavailable")
+    result = json.loads(r.stdout)
+    if "error" in result:
+        raise ValueError(result["error"])
+    return result
+
+
+WORKER = """
+import sys,json,resource
+for k,n in [(resource.RLIMIT_AS,768<<20),(resource.RLIMIT_CPU,int(sys.argv[2])),(resource.RLIMIT_FSIZE,0),(resource.RLIMIT_CORE,0)]:
+ resource.setrlimit(k,(n,n))
+sys.path.insert(0,sys.argv[1])
+from logos.zetesis import run
+try:
+ a=json.load(sys.stdin)
+ out=json.dumps(run(*a),allow_nan=False)
+ if len(out)>4000000:raise ValueError('result limit')
+ print(out)
+except Exception as e:print(json.dumps({'error':type(e).__name__+': '+str(e)[:200]}))
+"""
