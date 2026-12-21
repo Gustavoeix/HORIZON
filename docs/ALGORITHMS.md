@@ -1,35 +1,18 @@
-# Catálogo e política de aprendizagem
+# Algorithm catalogue
 
-Todos os operadores de logos/core.py são manuais na versão 1.0, salvo a expressão fornecida pela biblioteca de reuse. Evidências geradas mantêm origem, versão, hash e custo. A seleção aceita uma lista operators. A ordem dessa lista restringe alternativas, sem substituir o controlador.
+[Typed inputs](MIR.md) enter logos/core.py. Each operator declares a version, applicability, estimated cost, execution, audit and obligations. Outputs include a status, evidence and any open goals. The limits below exclude arbitrary-precision bit costs.
 
-| Operadores | Procedimento | Evidência e limite |
+| Operator | Method, assumptions and check | Complexity and failure |
 |---|---|---|
-| deduce, reverse | Busca retrospectiva memoizada sobre sequentes, duas ordens de implicações, composição por modus ponens, introdução e projeção de conjunções, reflexividade | DAG com checagem de contexto e ciclos. Cortes não provados preservam validade e utilidade separadas |
-| congruence | Fecho de igualdades por união de classes e assinaturas de termos | Replay das junções por classes explícitas, sem entrar sob ligadores |
-| finite | Produto cartesiano dos portadores declarados, interpretação de quantificadores, busca de modelo e minimização de contexto contraditório por deleção | Testemunha reavaliada ou auditoria exaustiva. Núcleo minimal por inclusão apenas na passagem integral |
-| sat | DPLL2 do SymPy para proposições | Recalcula o modelo. UNSAT isolado não recebe prova |
-| refute | Enumeração de caixas inteiras por raio crescente | Modelo exato. Falta de testemunha não prova validade |
-| repairs | Enumeração por cardinalidade de até 12 guardas fornecidas, eliminação de supersets e de soluções vacuamente verdadeiras | Hipóteses candidatas. Use guards em domínio finito. Nenhuma inserção automática |
-| induction | Substituição livre de captura em variável inteira indicada por induct | Base, passo com hipótese não negativa e ramo negativo permanecem obrigações |
-| ideal | Divisão multivariada e bases de Gröbner sobre Q | Redução independente do alvo em ordem graduada. Pertença é suficiente, não necessária. Não resolve desigualdades gerais |
-| invariant | Base de monômios sem constante, interseção dos núcleos de I∘F−I para todas as transformações | Revalida por substituição simultânea. Verifica congruências por divisibilidade de coeficientes, razões por produto cruzado, decréscimo constante e norma quadrática por sinal de monômios pares |
-| graph | Busca descendente por conjuntos independentes, amostra limitada de permutações preservando arestas | Valida testemunha e exclui cardinalidade seguinte. Simetrias auxiliares podem ser incompletas |
-| recurrence | Núcleo racional de matrizes de janelas da sequência | Recalcula todas as janelas com frações exatas. Nenhuma extrapolação justificada |
-| synth | Síntese enumerativa guiada por contraexemplos com x, 0, ±1, soma, subtração e produto | Deduplicação por vetor de valores, reinício ao achar contraexemplo e classes de fibras nos pontos fornecidos |
-| reuse | Aplicação de termos promovidos e composição por substituição | Ajuste em todos os pares da nova tarefa, ainda experimental |
+| deduce, reverse, search | Memoized local sequents or [proof graph](SEARCH.md), scoped assumptions, modus ponens, implication introduction and replay | Exponential worst case. Cuts expose separate validity and utility obligations |
+| specialize | Match a single universal consequent and substitute a typed witness. Recompute the instance and check any antecedent | Linear scan plus first-order matching. Nested binders may prevent matches |
+| congruence, egraph | Ground equalities and guarded equalities with explicit antecedents. Union-find merges classes. Hash-cons operator plus child representatives, rebuild until stable or bounded. Generate integer identities and distributivity, minimize tree size by cost relaxation. Replay merges with separate explicit classes | Saturation can grow exponentially. Extraction up to quadratic passes over represented terms for bounded arity. Minimum refers to represented alternatives only |
+| finite, sat, repairs | Enumerate a product of declared carriers, use SymPy DPLL2 as witness source, or enumerate nonvacuous guard subsets. Replay valuations. Deletion minimizes inconsistent premises in complete single-pass enumeration | Product of cardinalities times formula evaluation. At most 12 guards. Unsupported SAT unsatisfiability stays open |
+| refute, modular | Grow boxes over free integers or test simultaneous polynomial equalities modulo small integers. Replay witnesses or re-evaluate all residues symbolically | O(m^n) for n variables modulo m. Only absence of solutions modulo m proves an integer obstruction |
+| ideal, factor | Polynomial reduction over Q, alternate-order Gröbner check, or integer factor candidates for zero sets | Gröbner bases can be doubly exponential. Factor candidates remain open |
+| invariant | Kernel of stacked substitution differences in a bounded monomial basis. Recheck conserved forms by substitution, ratios by cross-products, congruences by coefficient divisibility and quadratic norm by coefficient signs | Basis grows as binomial(n+d,d). Cubic dense linear algebra for square systems. Check denominators, initial data and descent bounds separately |
+| recurrence | Exact rational window kernels and fraction replay | Up to quartic dense work in sample count. Fits are empirical |
+| graph, scipy_graph | Enumerate independent sets and bounded permutations or obtain a SciPy MILP incumbent. Check integer edges and exclude the next cardinality exhaustively | Exponential verification, at most 32 vertices. Unchecked optimality remains open |
+| synth, reuse, induction | [Restricted grammar](STRATEGY_SYNTHESIS.md), sample replay, or base, successor and negative obligations over integers | Bounded enumeration. No universal conclusion from a fit or an induction skeleton |
 
-## Controlador e custo
-
-A busca usa portfólio best-first e deduplicação de sequentes dentro da prova. KUBERNESIS calcula a estimativa p=(sucessos+1+rede)/(tentativas+3), um bônus UCB e penalidades de tempo, trabalho, risco e tokens estimados. O controlador desconta enumerações que excedem o orçamento previsto. Configure weights com explore, time, compute, risk e tokens. estimated_tokens é uma tabela opcional por ação. Sob host_ready o ADAPTIVE pode delegar quando todas as alternativas do contexto acumularam pelo menos três tentativas sem recompensa. Não há medição direta da competência do hospedeiro.
-
-## Aprendizagem local
-
-LEARNING registra estado antes e depois, operação, custo lógico, tempo, classe epistêmica e hash da evidência. Usa estatística contextual e uma rede pequena por ação com seis unidades tanh, saída logística e gradiente online de entropia cruzada. O vetor inclui relações, tipos inteiros, volume de termos, objetos livres, hipóteses, barreiras, obrigações e profundidade de histórico. Um prior compartilhado por ação generaliza sinais estruturais entre contextos, sem garantia de transferência.
-
-Recompensa binária para fechamento auditado, refutação, extremo verificado ou lei de evolução exata na tarefa própria. Ajustes de amostra ficam de fora da atualização. Uma busca sem fechamento recebe zero, sem inferência de impossibilidade. Tempo, custo, redundância e incerteza afetam escolha. REPLAY reconstrói os parâmetros da história de LEARNING sem chamar o modelo. Não há atualização dos pesos do GPT.
-
-Em EXELIXIS o hash aprovado identifica uma expressão, jamais código. PROMOTE reavalia treino e novos pontos com abscissas distintas do treino, rejeita regressão ou custo original de uma unidade. O critério de economia é estritamente local à busca de um termo. A promoção torna a expressão disponível como heurística sob rollback. Não lhe atribui validade universal. Uma referência indexada por INDEX permanece uma analogia com obrigações e não modifica a política.
-
-## Inspiração e fronteiras
-
-Prova com checagem separada segue o princípio de ATP e AlphaProof. O portfólio e os auxiliares se inspiram na separação entre geração e dedução de AlphaGeometry. DreamCoder motiva compressão por biblioteca e composição restrita. FunSearch e AlphaEvolve motivam seleção com verificação externa ao gerador, aqui limitada à gramática de termos. CEGIS fornece contraexemplos discriminantes. Fecho de congruência implementa a parte equacional em termos fechados ou com constantes livres, sem saturação geral de e-graphs. Nenhum desses sistemas foi reproduzido. A política local é um bandit contextual, sem reivindicação de RL de longo horizonte, treinamento em larga escala ou meta-aprendizagem comprovada.
+Inspect full evidence by checkpoint. Backends share some libraries with their auditors. See [verification boundaries](VERIFICATION.md).

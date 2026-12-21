@@ -1,0 +1,305 @@
+{
+  "frontier.__init__": {
+    "calls": [],
+    "symbols": []
+  },
+  "frontier.backends": {
+    "calls": [
+      "frontier.praxis",
+      "logos.morphe"
+    ],
+    "symbols": [
+      "probe",
+      "lean_ground"
+    ]
+  },
+  "frontier.exelixis": {
+    "calls": [
+      "frontier.praxis",
+      "logos.core",
+      "logos.morphe",
+      "logos.paideia",
+      "logos.procedure"
+    ],
+    "symbols": [
+      "promote",
+      "evolve"
+    ]
+  },
+  "frontier.harness": {
+    "calls": [
+      "frontier.backends",
+      "frontier.exelixis",
+      "frontier.kosmos",
+      "frontier.memory",
+      "frontier.migration",
+      "frontier.praxis",
+      "logos.morphe",
+      "logos.paideia"
+    ],
+    "symbols": [
+      "compact",
+      "invoke"
+    ]
+  },
+  "frontier.kosmos": {
+    "calls": [
+      "logos.aphairesis",
+      "logos.morphe"
+    ],
+    "symbols": [
+      "record",
+      "retrieve",
+      "references"
+    ]
+  },
+  "frontier.kriterion": {
+    "calls": [
+      "frontier.harness",
+      "logos.morphe"
+    ],
+    "symbols": [
+      "freeze",
+      "local",
+      "compare",
+      "paired",
+      "aggregate"
+    ]
+  },
+  "frontier.memory": {
+    "calls": [
+      "logos.morphe"
+    ],
+    "symbols": [
+      "Store",
+      "connect"
+    ]
+  },
+  "frontier.migration": {
+    "calls": [
+      "frontier.memory"
+    ],
+    "symbols": [
+      "migrate"
+    ]
+  },
+  "frontier.praxis": {
+    "calls": [
+      "logos.morphe",
+      "logos.zetesis"
+    ],
+    "symbols": [
+      "capabilities",
+      "integrity",
+      "worker"
+    ]
+  },
+  "frontier.synergia": {
+    "calls": [
+      "logos.morphe"
+    ],
+    "symbols": [
+      "schedule",
+      "coordinate"
+    ]
+  },
+  "logos.__init__": {
+    "calls": [],
+    "symbols": []
+  },
+  "logos.aphairesis": {
+    "calls": [
+      "logos.morphe"
+    ],
+    "symbols": [
+      "generalize",
+      "match",
+      "unify"
+    ]
+  },
+  "logos.apodeixis": {
+    "calls": [
+      "logos.aporia",
+      "logos.egraph",
+      "logos.heuresis",
+      "logos.morphe",
+      "logos.search"
+    ],
+    "symbols": [
+      "replay",
+      "audit",
+      "equality_trace"
+    ]
+  },
+  "logos.aporia": {
+    "calls": [
+      "logos.exact",
+      "logos.morphe"
+    ],
+    "symbols": [
+      "carrier",
+      "evaluate",
+      "space",
+      "search",
+      "refute",
+      "sat_witness",
+      "repairs"
+    ]
+  },
+  "logos.core": {
+    "calls": [
+      "logos.apodeixis",
+      "logos.aporia",
+      "logos.dialektike",
+      "logos.egraph",
+      "logos.heuresis",
+      "logos.morphe",
+      "logos.search",
+      "logos.synthesis"
+    ],
+    "symbols": [
+      "parse",
+      "polynomial",
+      "decidable",
+      "Operator"
+    ]
+  },
+  "logos.dialektike": {
+    "calls": [
+      "logos.aphairesis",
+      "logos.morphe"
+    ],
+    "symbols": [
+      "derive",
+      "congruence",
+      "specialize"
+    ]
+  },
+  "logos.egraph": {
+    "calls": [
+      "logos.apodeixis",
+      "logos.morphe"
+    ],
+    "symbols": [
+      "rules",
+      "children",
+      "Graph",
+      "saturate",
+      "check"
+    ]
+  },
+  "logos.exact": {
+    "calls": [],
+    "symbols": [
+      "matrix",
+      "mm",
+      "infer"
+    ]
+  },
+  "logos.heuresis": {
+    "calls": [
+      "logos.aporia",
+      "logos.morphe"
+    ],
+    "symbols": [
+      "expr",
+      "variables",
+      "difference",
+      "ideal",
+      "system",
+      "invariant",
+      "recurrence",
+      "graph",
+      "modular",
+      "factors",
+      "independent_hint"
+    ]
+  },
+  "logos.kubernesis": {
+    "calls": [
+      "logos.aporia",
+      "logos.morphe",
+      "logos.paideia"
+    ],
+    "symbols": [
+      "rank"
+    ]
+  },
+  "logos.morphe": {
+    "calls": [
+      "logos.exact"
+    ],
+    "symbols": [
+      "wire",
+      "key",
+      "intern",
+      "term",
+      "free",
+      "subst",
+      "alpha",
+      "sort",
+      "State",
+      "read"
+    ]
+  },
+  "logos.paideia": {
+    "calls": [
+      "logos.morphe"
+    ],
+    "symbols": [
+      "features",
+      "learn",
+      "replay",
+      "encode",
+      "network",
+      "group",
+      "trajectory"
+    ]
+  },
+  "logos.procedure": {
+    "calls": [
+      "logos.core",
+      "logos.morphe"
+    ],
+    "symbols": [
+      "compile_function",
+      "strategy",
+      "candidates"
+    ]
+  },
+  "logos.search": {
+    "calls": [
+      "logos.morphe"
+    ],
+    "symbols": [
+      "moves",
+      "decode",
+      "check",
+      "explore"
+    ]
+  },
+  "logos.synthesis": {
+    "calls": [
+      "logos.aporia",
+      "logos.morphe",
+      "logos.procedure"
+    ],
+    "symbols": [
+      "synth",
+      "induction",
+      "compose"
+    ]
+  },
+  "logos.zetesis": {
+    "calls": [
+      "logos.core",
+      "logos.kubernesis",
+      "logos.morphe",
+      "logos.paideia",
+      "logos.procedure"
+    ],
+    "symbols": [
+      "run"
+    ]
+  }
+}

@@ -1,3 +1,17 @@
+test_compat (test_frontier.Integration.test_compat) ... ok
+test_egraph (test_frontier.Integration.test_egraph) ... ok
+test_evolution (test_frontier.Integration.test_evolution) ... ok
+test_exact (test_frontier.Integration.test_exact) ... ok
+test_factor (test_frontier.Integration.test_factor) ... ok
+test_guide (test_frontier.Integration.test_guide) ... ok
+test_modular (test_frontier.Integration.test_modular) ... ok
+test_procedures (test_frontier.Integration.test_procedures) ... ok
+test_reject_redundant (test_frontier.Integration.test_reject_redundant) ... ok
+test_rewrite_scope_and_guards (test_frontier.Integration.test_rewrite_scope_and_guards) ... ok
+test_safety (test_frontier.Integration.test_safety) ... ok
+test_scipy (test_frontier.Integration.test_scipy) ... ok
+test_search (test_frontier.Integration.test_search) ... ok
+test_specialize (test_frontier.Integration.test_specialize) ... ok
 test_abduction (test_logos.Harness.test_abduction) ... ok
 test_algebra (test_logos.Harness.test_algebra) ... ok
 test_arithmetic_translation (test_logos.Harness.test_arithmetic_translation) ... ok
@@ -25,6 +39,6 @@ test_synthesis (test_logos.Harness.test_synthesis) ... ok
 test_uninterpreted_carrier (test_logos.Harness.test_uninterpreted_carrier) ... ok
 
 ----------------------------------------------------------------------
-Ran 25 tests in 3.970s
+Ran 39 tests in 8.214s
 
 OK

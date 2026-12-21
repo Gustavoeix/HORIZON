@@ -1,46 +1,72 @@
-# NOUS 2.0.0 — Adaptive Mathematical Intelligence
-**Powered by LOGOS 1.0 — Adaptive Mathematical Discovery Engine**
+![FRONTIER — Adaptive Mathematical Intelligence. Powered by LOGOS. Beyond known mathematics.](assets/frontier-banner.svg)
 
-*Learning to discover, not merely learning to imitate.*
+# FRONTIER
 
-Harness para sessões Codex ou ChatGPT com executor Linux, acesso aos arquivos, Python 3.11+ e SymPy 1.12 a 1.x. Não há serviço de inferência. A interface recebe expressões tipadas traduzidas pelo hospedeiro. Sem executor, apenas a documentação está disponível. Eficácia científica pendente.
+**Adaptive Mathematical Intelligence** · Powered by LOGOS, the Adaptive Mathematical Discovery Engine
 
-## Ativação
+FRONTIER is a native mathematical research harness for Codex and ChatGPT with a compatible Linux workspace. The host interprets a problem and checks that the formalization matches the question. LOGOS can then search a proof graph, challenge a claim with a model, synthesize a procedure or replay a certificate. No model API or inference server is required.
 
-Abra a raiz no Codex com a skill nous. No ChatGPT disponibilize a árvore em um executor compatível e indique AGENTS.md e .agents/skills/nous/SKILL.md. Solicite “Use NOUS em modo ADAPTIVE, confira a tradução do problema e mostre as obrigações”. A instalação de uma integração na conta ChatGPT não é automática.
+**Release candidate 3.0.0-rc.1** · Operational checks passed. Scientific validation pending.
 
-Use o adaptador do Harness a partir da raiz. O último argumento pode ser um hífen para receber JSON pela entrada padrão.
+## Design principles
+
+- Keep premises, conjectures, computed facts and remaining obligations separate.
+- Use exact local computation where the representation permits it.
+- Learn from verified outcomes and keep a reversible record of each intervention.
+- Return control when symbolic work has little expected value.
+
+## Architecture
+
+![Request path through FRONTIER](assets/frontier-architecture.svg)
+
+The [FRONTIER layer](frontier/) manages resources, persistence, host interaction and evaluation. The [LOGOS layer](logos/) works on typed mathematical states. [Architecture and trust boundaries](ARCHITECTURE.md)
+
+## Mathematical discovery
+
+**Implemented** — typed terms, scoped proof search, union-find equality saturation, exact polynomial calculations, finite models, graph search, counterexamples and resumable exploration. Some operations decide a restricted fragment. Others return obligations.
+
+**Experimental** — strategy induction, integer program synthesis, transfer by analogy, learned routing and strategy promotion. The controller combines contextual statistics, a small trainable predictor and explicit costs. Only learning missions update the policy. Neither training nor inference modifies the host model.
+
+**Planned** — broader formal proof translation, more external mathematical backends and independent studies of transfer to unseen problem families.
+
+## Quick start
+
+Open the repository in a host workspace with Linux, Python 3.11+ and SymPy 1.12–1.x. SciPy is optional. Use the [native skill](.agents/skills/frontier/SKILL.md) or invoke its adapter from the repository root.
 
 ```sh
-python -B -m nous.harness 'NOUS CHECK'
-python -B -m nous.harness 'NOUS INIT' '{"mission":"demo"}'
-python -B -m nous.harness 'NOUS DISCOVER' '{"mission":"demo","objects":{"x":"Z"},"context":[["eq",["mul","x","x"],1]],"goal":["eq",["mul","x",["mul","x","x"]],"x"]}'
-python -B -m nous.harness 'NOUS DISCOVERY' '{"mission":"fluxo","objects":{"x":"Z","y":"Z"},"maps":[{"x":["add","x",1],"y":["sub","y",1]}],"degree":2}'
+python -B -m frontier.harness 'FRONTIER CHECK'
+python -B -m frontier.harness 'FRONTIER INIT' '{"mission":"parity"}'
+python -B -m frontier.harness 'FRONTIER DISCOVER' '{"mission":"parity","objects":{"x":"Z"},"goal":false,"context":[["eq",["mul",2,"x"],1]],"operators":["modular"]}'
 ```
 
-A primeira consulta pede uma consequência polinomial. A segunda procura quantidades conservadas. Interprete vetores segundo variables e basis. Um vetor associado aos monômios x e y com coeficientes 1 e 1 indica x+y. Verifique a correspondência da dinâmica com o enunciado.
+The last call asks whether the given integer equation implies a contradiction. A residue obstruction modulo two establishes the implication. Do not interpret this as a proof of an unrelated goal under consistent premises.
 
-## Comandos
+## Commands
 
-Use `from nous.harness import invoke` e `invoke("NOUS DISCOVER", dados, root=".nous")`. Cada missão tem um ponteiro para o último snapshot escrito. Leitura de cache pode devolver um checkpoint anterior. Passe o hash a SHOW para recuperar aquela execução.
-
-| Comando NOUS | Operação |
+| Prefix each command with FRONTIER | Purpose |
 |---|---|
-| CHECK, BACKENDS | Verificação de hashes e inventário. BACKENDS recebe names para sondagens reais. |
-| INIT, STATUS | Abrir o armazenamento ou consultar a cabeça da missão. A primeira escrita cria o snapshot. |
-| DISCOVER | mode padrão ADAPTIVE. Aceita também o nome do modo como comando. |
-| BYPASS, LIGHT, ADAPTIVE | Delegar diretamente ao hospedeiro, limitar operadores baratos ou ordenar dinamicamente. |
-| DISCOVERY, DEEP RESEARCH | Elevar orçamento padrão de busca para 512 ou 4096 unidades. |
-| LEARNING, REPLAY | Atualizar política local ou reconstruí-la em memória e comparar o hash. |
-| CERTIFICATION, FORMAL | Reexaminar certificate de uma tentativa ou traduzir aritmética fechada para Lean. |
-| SHOW, RESUME | Ver request/result por checkpoint ou continuar enumeração finita interrompida. |
-| BRANCH, ROLLBACK, RESTORE | Bifurcar com name, voltar um snapshot ou restaurar por checkpoint. |
-| INDEX, ANALOGY, QUERY | Registrar MIR com source e kind, buscar analogias ou consultar kind e pattern do índice. |
-| PROMOTE | Aprovar apenas um programa de síntese com approve igual ao hash do programa e holdout separado. |
-| BATCH | items de descoberta em até dois processos locais concorrentes. Bancos por hash da entrada. |
+| CHECK, BACKENDS | Verify sources, inspect dependencies or probe selected tools |
+| INIT, STATUS, SHOW | Open a mission, inspect its head or retrieve evidence |
+| DISCOVER, REASON, SEARCH | Route a typed request, focus on reasoning or explore sequents |
+| SYNTHESIZE, ABSTRACT | Fit a restricted program or retrieve typed analogies |
+| LEARN, REPLAY, STRATEGIES | Update local parameters, replay events or inspect promoted plans |
+| EVOLVE, PROMOTE | Inspect and approve a strategy or a fitted expression |
+| VERIFY, FORMAL | Replay a certificate or submit closed arithmetic to optional Lean |
+| CHECKPOINT, BRANCH, RESUME, ROLLBACK, RESTORE | Label, fork, continue or recover work |
+| BYPASS | Return directly to the host |
 
-Use full=true para o histórico detalhado da execução, refresh=true para ignorar o cache e operators para limitar o portfólio. budget limita trabalho lógico e seconds limita CPU por processo. As unidades de busca não são tokens. O modo de aprendizagem não é ativado automaticamente.
+ADAPTIVE is the default. Additional modes are LIGHT, DISCOVERY, DEEP RESEARCH, LEARNING, CERTIFICATION and FORMAL. [Host integration and examples](docs/HOST_INTEGRATION.md)
 
-[Arquitetura](ARCHITECTURE.md) · [MIR e exemplos](docs/MIR.md) · [Algoritmos e aprendizagem](docs/ALGORITHMS.md) · [Relatório e limites](docs/REPORT.md) · [Histórico](CHANGELOG.md)
+## Verification and scientific status
 
-A versão 1 corrigida permanece em legacy/ e no commit 2261473. A tag v1.0.0 e a branch validation/v1.0.0 permanecem referências históricas. Nenhum desempenho anterior constitui resultado do LOGOS.
+A proof is scoped to its typed inputs. A sample fit does not imply a universal identity. An unsuccessful search is not a refutation. [Verification model](docs/VERIFICATION.md)
+
+[Local checks](docs/local-checks.txt) cover synthetic tasks, migration and safety. No claim of mathematical superiority, autonomous original discovery or generalization has been independently validated. [Study design](docs/SCIENTIFIC_VALIDATION.md)
+
+## Research notes
+
+[Implementation report](docs/REPORT.md) · [Compliance matrix](docs/COMPLIANCE.md) · [Representation](docs/MIR.md) · [Algorithms](docs/ALGORITHMS.md) · [Search](docs/SEARCH.md) · [Learning](docs/LEARNING.md) · [Synthesis](docs/STRATEGY_SYNTHESIS.md) · [Evolution](docs/EVOLUTION.md) · [Migration](docs/MIGRATION.md) · [Changes](CHANGELOG.md)
+
+## License
+
+No repository-wide license is declared. Obtain permission before redistribution. Historical material retains its original terms.

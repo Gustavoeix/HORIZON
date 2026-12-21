@@ -1,0 +1,7 @@
+# Migration and rollback
+
+The previous harness is pinned at bb600d1. The v1.0.0 tag, validation/v1.0.0 branch and legacy/ tree remain historical. Use git worktree add --detach ../historical-nous bb600d1 for isolated reproduction with a private copy of the original mission data. The historical [validation report](https://github.com/Gustavoeix/NOUS/blob/validation/v1.0.0/science/REPORT.md) is not evidence for FRONTIER.
+
+Active Python imports use frontier. Deprecated nous imports and NOUS commands resolve to the new adapter. They are not a frozen v2 runtime. On first ordinary access with the default root, an absent .frontier/logos.sqlite is copied from .nous/logos.sqlite by a read-only SQLite backup. FRONTIER MIGRATE requests this explicitly. A staged copy is integrity checked and all blob hashes and references are read before linking without overwrite. Existing destinations remain authoritative. Stop concurrent old writers before switching. Non-LOGOS databases stay untouched. Keep older caches private. Old policy events are replayable but previous certificates may require the old operator and parser versions.
+
+Snapshots preserve parent links. CHECKPOINT returns the latest hash. Use BRANCH before exploration, ROLLBACK for a parent and RESTORE with a known hash. Never publish private databases. Changed source digests invalidate old cache keys. For a code rollback use a new worktree instead of changing published history.

@@ -1,0 +1,9 @@
+# Evidence and future study protocol
+
+The [local checks](local-checks.txt) use synthetic requests. Run python -B -m unittest discover -s tests -v from the root. No comparative performance campaign was run. Scientific superiority, original discovery and efficiency per host token remain unestablished.
+
+frontier.kriterion.freeze hashes cases and rejects exact duplicates or overlap with labeled training families. Semantic contamination needs separate review. compare requires an isolated provider and independent reviewer. Assign A to the host, B to the historical NOUS checkout, C to FRONTIER with unlearned=true and D to FRONTIER with a frozen policy and library. The external provider must enforce the arm bindings, model, effort, prompt, tool access and budget. Different session identifiers alone do not establish isolation.
+
+Use ablate arrays with adaptive, learning, synthesis, abstraction, evolution or external. These remove proof-space search and dynamic ranking, learned artifacts, synthesis operators, explicit analogies, promoted procedures or selected external math operators respectively. This is path-level control. In particular external does not disable a separate FORMAL request, and abstraction affects explicit retrieval. The local helper uses empty isolated roots. Experiments with trained artifacts require independent seeded snapshots. Never call LEARN or EVOLVE in evaluation sessions.
+
+aggregate reports reviewed solution rate, proof validity, useful lemmas, counterexamples, transfer, progress and costs when present. Missing counts stay unknown. False-proof rates require explicit proof claims and reviews. paired computes paired mean differences and a two-sided exact discordance test for complete binary pairs. Pre-register sampling, review and uncertainty procedures before trials. Worker CPU, wall time, peak KiB, work units and caller-reported tokens are distinct. Cached telemetry refers to the original worker run.
