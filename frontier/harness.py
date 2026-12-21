@@ -64,6 +64,8 @@ def invoke(command, data=None, root=".frontier"):
     }.get(cmd, cmd)
     if d.get("mode") == "FORMAL":
         cmd = "FORMAL"
+    if d.get("evaluation") and cmd in ("EVOLVE", "PROMOTE"):
+        raise PermissionError("held-out data")
     if cmd == "FORMAL":
         from .backends import lean_ground
 

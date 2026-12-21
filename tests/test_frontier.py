@@ -126,3 +126,28 @@ class Integration(unittest.TestCase):
             operators=["scipy_graph"],
         )
         self.assertEqual(a["status"], "maximum")
+
+    def test_specialize(self):
+        d = dict(
+            objects={"a": "T"},
+            signature={"P": ["T", "Bool"], "Q": ["T", "Bool"]},
+            goal=["Q", "a"],
+            context=[["forall", "x", "T", ["implies", ["P", "x"], ["Q", "x"]]]],
+        )
+        self.assertEqual(self.call(operators=["specialize"], **d)["status"], "open")
+        d["context"].append(["P", "a"])
+        self.assertEqual(self.call(**d)["status"], "proved")
+
+    def test_safety(self):
+        from frontier.kosmos import references
+
+        with self.assertRaises(PermissionError):
+            references(None, "A000001")
+        self.assertEqual(
+            self.call("REASON", goal=["eq", 1, 1], ablate=["external", "adaptive"])[
+                "status"
+            ],
+            "proved",
+        )
+        with self.assertRaises(ValueError):
+            self.call(strategy=["python", "eval"], goal=True)

@@ -80,6 +80,7 @@ def run(d, model, mode, budget, resume):
         if op.name not in (
             "finite",
             "modular",
+            "specialize",
             "search",
             "egraph",
             "deduce",

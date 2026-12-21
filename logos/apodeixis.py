@@ -56,7 +56,24 @@ def replay(s, r):
 
 
 def audit(op, s, d, r, limit):
-    if op == "modular" and "modulus" in r:
+    if op == "specialize" and "specialization" in r:
+        from .morphe import subst, sort
+
+        a = r["specialization"]
+        h = s.gamma[a["source"]]
+        if isinstance(h, tuple) and h[0] == "forall":
+            v = term(a["witness"])
+            if sort(v, d.get("objects", {}), d.get("signature", {})) == h[2]:
+                instance = subst(h[3], h[1], v)
+                if instance == term(a["instance"]) and (
+                    instance == s.G[0]
+                    or isinstance(instance, tuple)
+                    and instance[0] == "implies"
+                    and instance[1] in s.gamma
+                    and instance[2] == s.G[0]
+                ):
+                    return "proved", "E4"
+    elif op == "modular" and "modulus" in r:
         from .heuresis import variables, difference
         from itertools import product
         from .morphe import free

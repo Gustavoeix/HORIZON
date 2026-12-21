@@ -107,3 +107,35 @@ def congruence(s, budget):
         if before == len(facts):
             break
     return dict(trace=facts, spent=spent)
+
+
+def specialize(s, d, budget):
+    """Eliminate a universal quantifier by matching its consequent against the goal."""
+    from .aphairesis import unify
+    from .morphe import subst
+
+    env = d.get("objects", {})
+    sig = d.get("signature", {})
+    fresh = "fresh"
+    while fresh in env:
+        fresh += "_"
+    candidates = []
+    for i, h in enumerate(s.gamma):
+        if not isinstance(h, tuple) or h[0] != "forall":
+            continue
+        _, x, t, body = h
+        opened = subst(body, x, fresh)
+        conditional = isinstance(opened, tuple) and opened[0] == "implies"
+        target = opened[2] if conditional else opened
+        binding = unify(target, s.G[0], {**env, fresh: t}, sig, {fresh})
+        if not binding or fresh not in binding:
+            continue
+        value = binding[fresh]
+        instance = subst(body, x, value)
+        candidate = dict(source=i, witness=value, instance=instance)
+        if not conditional or instance[1] in s.gamma:
+            return dict(specialization=candidate)
+        candidates.append(dict(**candidate, missing=instance[1]))
+        if len(candidates) >= budget:
+            break
+    return dict(candidates=candidates)

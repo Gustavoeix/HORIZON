@@ -64,3 +64,32 @@ def retrieve(db, d):
             )
         )
     return sorted(out, key=lambda row: len(row["obligations"]))[:3]
+
+
+def references(provider, identifier, authorized=False):
+    """Resolve a single explicit identifier through a host-approved provider."""
+    import re
+
+    schemes = {
+        "arxiv": (r"[0-9]{4}[.][0-9]{4,5}(v[0-9]+)?", "https://arxiv.org/abs/"),
+        "oeis": (r"A[0-9]{6}", "https://oeis.org/"),
+        "mathlib": (
+            r"Mathlib(/[A-Za-z0-9_]+)+[.]lean",
+            "https://raw.githubusercontent.com/leanprover-community/mathlib4/master/",
+        ),
+    }
+    if not authorized:
+        raise PermissionError("source authorization required")
+    pattern, url = schemes[provider.name]
+    if not re.fullmatch(pattern, identifier):
+        raise ValueError("identifier")
+    address = url + identifier
+    data = provider.fetch(address, max_bytes=65536)
+    if type(data) != str or len(data.encode()) > 65536:
+        raise ValueError("response limit")
+    return dict(
+        source=address,
+        digest=key(data),
+        excerpt=data[:600],
+        status="unverified reference",
+    )

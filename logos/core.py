@@ -69,6 +69,8 @@ class Operator:
             return registry["ideal"].applicable(s, d) and (
                 "factor" in d.get("operators", []) or d.get("factor")
             )
+        if self.name == "specialize":
+            return any(isinstance(h, tuple) and h[0] == "forall" for h in s.gamma)
         if self.name == "egraph":
             return isinstance(s.G[0], tuple) and s.G[0][0] == "eq"
         if self.name == "search":
@@ -139,6 +141,8 @@ class Operator:
                 return heuresis.factors(s, d)
             case "modular":
                 return heuresis.modular(s, d, budget)
+            case "specialize":
+                return dialektike.specialize(s, d, budget)
             case "egraph":
                 from .egraph import saturate
 
@@ -194,6 +198,7 @@ registry = {
         ("modular", "goal", 1),
         ("factor", "goal", 3),
         ("scipy_graph", "graph", 2),
+        ("specialize", "goal", 1),
         ("egraph", "goal", 4),
         ("search", "goal", 6),
         ("sat", "goal", 5),

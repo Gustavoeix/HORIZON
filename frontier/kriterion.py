@@ -94,5 +94,13 @@ def aggregate(trials):
         ):
             values = [t["review"].get(k) for t in rows]
             metrics[k] = sum(values) if None not in values else None
+        metrics["solution_rate"] = solved / len(rows)
+        claims = [r for r in rows if r["raw"].get("status") == "proved"]
+        metrics["false_proof_rate"] = (
+            sum(r["review"]["valid_proof"] is False for r in claims) / len(claims)
+            if claims
+            and all(type(r["review"].get("valid_proof")) == bool for r in claims)
+            else None
+        )
         result[arm] = metrics
     return result
