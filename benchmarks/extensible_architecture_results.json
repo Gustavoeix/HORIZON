@@ -1,0 +1,15 @@
+{
+  "scope": "one block-structured family; exact sparse kernels, not Astra inference",
+  "source_dimension": 10,
+  "reachable_dimension": 10,
+  "quotient_dimension": 2,
+  "test_words": 1023,
+  "setup_wall_ns": 86567335,
+  "source_nonzero_products": 164903,
+  "quotient_nonzero_products": 25605,
+  "source_median_eval_ns": 212192668,
+  "quotient_median_eval_ns": 33750833,
+  "setup_logical_work": 4267,
+  "host_tokens": null,
+  "host_comparison": null
+}

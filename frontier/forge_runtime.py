@@ -18,7 +18,8 @@ _PACKET_MAX = 256_000
 
 
 def handles(command, request):
-    return command in {"RESEARCH", "BENCHMARK", "FORGE CORPUS AUDIT", "FORGE LIBRARY STATUS", "FORGE LIBRARY ROLLBACK", "FORGE CAPABILITIES", "FORGE ALLOCATE", "FORGE CHECK PROGRAM"} or (
+    return command in {"RESEARCH", "BENCHMARK", "FORGE CORPUS AUDIT", "FORGE LIBRARY STATUS", "FORGE LIBRARY ROLLBACK", "FORGE CAPABILITIES", "FORGE ALLOCATE", "FORGE CHECK PROGRAM",
+                       "FORGE EXPLORE", "FORGE EXPLORE VERIFY", "FORGE EXPLORE UNDO"} or (
         command in {"VERIFY", "STATUS", "RESUME"} and
         ("forge" in request or request.get("engine") == "forge")
     )
@@ -81,6 +82,24 @@ def _head(name):
 
 def dispatch(command, request, root):
     _bounded(request)
+    if command in {"FORGE EXPLORE", "FORGE EXPLORE VERIFY", "FORGE EXPLORE UNDO"}:
+        action = {"FORGE EXPLORE":"step", "FORGE EXPLORE VERIFY":"verify",
+                  "FORGE EXPLORE UNDO":"rollback"}[command]
+        allowed = {"step":"proposal checkpoint", "verify":"checkpoint", "rollback":"checkpoint keep"}[action]
+        _fields(request, "spec budget seconds " + allowed)
+        if type(request.get("spec")) is not dict:
+            raise ValueError("a typed exploration spec is required")
+        if action != "step" and type(request.get("checkpoint")) is not dict:
+            raise ValueError("a portable checkpoint is required")
+        if action != "step" and "budget" in request:
+            raise ValueError("budget applies to new proposals; replay is bounded by the worker")
+        payload = {"spec": request["spec"]}
+        if action == "step":
+            payload["budget"] = _number(request.get("budget", 10_000), _RESOURCE_MAX)
+        for k in allowed.split():
+            if k in request:
+                payload[k] = request[k]
+        return _call("explore_" + action, payload, _number(request.get("seconds", 20), 120))
     if command == "FORGE CHECK PROGRAM":
         _fields(request, "forge program seconds")
         return _call("program", {"problem": request["forge"], "program": request["program"]},
@@ -107,6 +126,9 @@ def dispatch(command, request, root):
                     {"kind": "partition_leading_term", "scope": "minimum energy and exact leading coefficient"},
                     {"target": "termination", "scope": "checked contextual word ranks or explicit cycle"},
                 ],
+                "exploration": {"command": "FORGE EXPLORE", "feedback": True,
+                                "fixed_host_call_budget": False,
+                                "structured_proposals": True, "replay_before_reuse": True},
                 "archive_default": False, "training_default": False}
     if command in {"BENCHMARK", "FORGE CORPUS AUDIT"}:
         _fields(request, "seconds suite")
@@ -237,6 +259,11 @@ try:
     if sys.argv[3] == "research":
         from frontier.forge.engine import research
         result = research(**data)
+    elif sys.argv[3].startswith("explore_"):
+        from frontier.forge import dialogue52
+        op = sys.argv[3].removeprefix("explore_")
+        result = {"step":dialogue52.step, "verify":dialogue52.check_knowledge,
+                  "rollback":dialogue52.rollback}[op](**data)
     elif sys.argv[3] == "program":
         from frontier.forge.discovery51 import check_program
         result = check_program(**data)

@@ -43,3 +43,11 @@ general theorems outside the declared fragments. Countermodel refutation is
 relative to the exact supplied theory. Archived data no longer feeds the
 native discovery route. No measured, matched-budget Astra-only comparison
 or new open-problem solution was produced by this refactor.
+
+## Extensible exploration scope
+
+Finite object schemas and reusable operator bodies can be added by the host,
+but the trusted constructors and proof procedures remain bounded. An
+open result is not a refutation. A checked finite-family or all-word
+identity is not an open-problem or hosted-inference benchmark. Unrestricted
+formalization and scientific amplification remain unverified.

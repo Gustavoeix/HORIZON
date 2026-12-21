@@ -34,3 +34,11 @@ separate opt-in paths. Inside FORGE, a contextual, separation or Horn candidate
 is checked by PROOF against the original packet before RUNTIME publishes a
 receipt. Checkpoint reuse in a portfolio starts with replay, not trust in the
 checkpoint. See [the refactor report](docs/REPORT51-DISCOVERY.md).
+
+## Host-to-proof-to-host exploration
+
+`FRONTIER FORGE EXPLORE` allows an active typed mathematical session to gain
+new representations and operators from checked proposals. It feeds reusable
+programs, transformations and counterexamples back to the host. The journal
+never licenses the unresolved prose goal and is verified before reuse.
+See [architecture, reproducible evidence and scope](docs/EXTENSIBLE-FORGE.md).

@@ -1,0 +1,58 @@
+{
+  "case": "Exact translated quadratic coefficients; k=10,000+31i, i=0..20, alternating order",
+  "median_ns": {
+    "candidate_from_scratch": 730517,
+    "integer_binary_power_from_scratch": 64475
+  },
+  "timings_ns": {
+    "candidate_from_scratch": [
+      1010299,
+      790495,
+      765749,
+      730056,
+      2854808,
+      790295,
+      736986,
+      742585,
+      632673,
+      714133,
+      686472,
+      732059,
+      658070,
+      677969,
+      663909,
+      696036,
+      618742,
+      889401,
+      730517,
+      744999,
+      722725
+    ],
+    "integer_binary_power_from_scratch": [
+      73348,
+      66348,
+      68030,
+      64475,
+      66798,
+      64215,
+      66969,
+      64215,
+      87379,
+      59708,
+      59768,
+      59147,
+      58245,
+      58556,
+      83563,
+      58526,
+      55602,
+      2134096,
+      68912,
+      63353,
+      66137
+    ]
+  },
+  "comparable_host_calls": 0,
+  "host_tokens": null,
+  "scope": "Cost includes synthesis and receipt checking for the candidate; conventional integer binary powering computes only the requested value. Local microbenchmark in a shared environment; no extrapolation."
+}

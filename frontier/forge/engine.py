@@ -11,9 +11,10 @@ import json
 from time import perf_counter_ns
 from .ir import ObligationGraph, Obligation, wire
 from .discovery51 import KINDS as DISCOVERY_KINDS
+from .explore_routes import KINDS as EXPLORE_KINDS, TAG as EXPLORE_TAG
 from .structural import structural_packet, research_structural, replay as replay_structural, disproves
 
-MECHANISMS = frozenset(("synthesis", "library", "reformulation", "structural", "lemma", "theory", "historical", "tangent", "subdivision", "quotient_refinement", "cegis", "equality_saturation", "evolution", "proof_hypergraph", "order", "recombine", "cycle_shortcut"))
+MECHANISMS = frozenset(("synthesis", "library", "reformulation", "structural", "lemma", "theory", "historical", "tangent", "subdivision", "quotient_refinement", "cegis", "equality_saturation", "evolution", "proof_hypergraph", "order", "recombine", "cycle_shortcut", "extensible_discovery", "nonlinear", "recombination", "cegis"))
 PACKING = frozenset(("independent_set", "set_packing"))
 MAX_BUDGET = 1_000_000
 
@@ -34,6 +35,9 @@ def _mir(p):
 
 
 def _call_proof(problem, cert):
+    if cert.get("kind") == EXPLORE_TAG:
+        from .explore_routes import verify as verify_exploration
+        return verify_exploration(problem, cert)
     if cert.get("kind") == "discovery51_receipt":
         from .discovery51 import verify_route
         return verify_route(problem, cert)
@@ -112,6 +116,9 @@ def _conclusion(kind, cert):
 
 
 def _exact_goal(problem, cert):
+    if cert.get("kind") == EXPLORE_TAG:
+        verdict = _call_proof(problem, cert)
+        return verdict.get("accepted") is True and verdict.get("polarity") == "proof"
     if cert.get("kind") == "discovery51_receipt":
         verdict = _call_proof(problem, cert)
         return (verdict.get("accepted") is True and verdict.get("polarity") != "refutation"
@@ -148,6 +155,11 @@ def research(problem, *, budget=10000, library=None, ablate=(), evaluation=True,
         raise PermissionError("held-out evaluation cannot learn")
     if type(ablate) not in (set, frozenset, tuple, list) or not set(ablate) <= MECHANISMS:
         raise ValueError("unknown ablation")
+    if type(problem) is dict and problem.get("kind") in EXPLORE_KINDS:
+        if "extensible_discovery" in ablate:
+            return {"status": "open", "work": 0, "budget": budget, "reason": "exploration route ablated"}
+        from .explore_routes import solve as solve_exploration
+        return solve_exploration(problem, budget, ablate=ablate)
     if type(problem) is dict and problem.get("kind") in DISCOVERY_KINDS:
         if problem["kind"] == "research_hypergraph" and "proof_hypergraph" in ablate:
             return {"status": "open", "work": 0, "budget": budget, "reason": "proof hypergraph ablated"}
@@ -198,7 +210,9 @@ def research(problem, *, budget=10000, library=None, ablate=(), evaluation=True,
             graph.add(key, "typed-capabilities", cost=2)
             return key
         kind = p["kind"]
-        if kind in DISCOVERY_KINDS:
+        if kind in EXPLORE_KINDS and "extensible_discovery" in enabled:
+            graph.add(key, "extensible-discovery", cost=2)
+        elif kind in DISCOVERY_KINDS:
             if kind != "research_hypergraph" or "proof_hypergraph" in enabled:
                 graph.add(key, "discovery-route", cost=2)
         elif kind == "all_of":
@@ -247,6 +261,12 @@ def research(problem, *, budget=10000, library=None, ablate=(), evaluation=True,
                 charge(result["work"])
                 if result["status"]=="verified":cert=result["certificate"]
                 else:event["reason"]=result.get("reason","structural subgoal not proved")
+            elif action == "extensible-discovery":
+                from .explore_routes import solve as solve_exploration
+                result = solve_exploration(p, available, ablate=ablate)
+                charge(result["work"])
+                if result["status"] == "verified":
+                    cert = result["certificate"]
             elif action == "discovery-route":
                 from .discovery51 import route
                 result = route(p, available, ablate=ablate)

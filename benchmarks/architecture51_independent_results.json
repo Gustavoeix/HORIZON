@@ -1,0 +1,266 @@
+{
+  "baseline_commit": "65c07cc236939765bd97c294c720eb49de843dcc",
+  "cases": [
+    {
+      "candidate": [
+        {
+          "kind": "linear_recurrence",
+          "logical_work": 36,
+          "replayed": true,
+          "status": "verified",
+          "wall_ns": 138117392
+        },
+        {
+          "kind": "observable_quotient",
+          "logical_work": 30,
+          "replayed": true,
+          "status": "verified",
+          "wall_ns": 109357412
+        }
+      ],
+      "id": "walks-on-triangular-graph",
+      "old_interface": [
+        {
+          "kind": "linear_recurrence",
+          "logical_work": 0,
+          "replayed": false,
+          "status": "open",
+          "wall_ns": 118581927
+        },
+        {
+          "kind": "observable_quotient",
+          "logical_work": 0,
+          "replayed": false,
+          "status": "open",
+          "wall_ns": 111934882
+        }
+      ],
+      "oracle": {
+        "annihilator_matches": true,
+        "both_verified": true,
+        "budget_declines": 2,
+        "iteration_checks": 20,
+        "logical_discovery_work": [
+          36,
+          30
+        ],
+        "quotient_dimension": 1,
+        "quotient_matches": true,
+        "source_dimension": 3,
+        "tamper_rejections": 4
+      }
+    },
+    {
+      "candidate": [
+        {
+          "kind": "linear_recurrence",
+          "logical_work": 59,
+          "replayed": true,
+          "status": "verified",
+          "wall_ns": 92255968
+        },
+        {
+          "kind": "observable_quotient",
+          "logical_work": 95,
+          "replayed": true,
+          "status": "verified",
+          "wall_ns": 83066600
+        }
+      ],
+      "id": "alternating-damped-sum",
+      "old_interface": [
+        {
+          "kind": "linear_recurrence",
+          "logical_work": 0,
+          "replayed": false,
+          "status": "open",
+          "wall_ns": 99323834
+        },
+        {
+          "kind": "observable_quotient",
+          "logical_work": 0,
+          "replayed": false,
+          "status": "open",
+          "wall_ns": 101307594
+        }
+      ],
+      "oracle": {
+        "annihilator_matches": true,
+        "both_verified": true,
+        "budget_declines": 2,
+        "iteration_checks": 20,
+        "logical_discovery_work": [
+          59,
+          95
+        ],
+        "quotient_dimension": 2,
+        "quotient_matches": true,
+        "source_dimension": 4,
+        "tamper_rejections": 4
+      }
+    },
+    {
+      "candidate": [
+        {
+          "kind": "linear_recurrence",
+          "logical_work": 70,
+          "replayed": true,
+          "status": "verified",
+          "wall_ns": 82057047
+        },
+        {
+          "kind": "observable_quotient",
+          "logical_work": 103,
+          "replayed": true,
+          "status": "verified",
+          "wall_ns": 82611168
+        }
+      ],
+      "id": "renewal-cohorts",
+      "old_interface": [
+        {
+          "kind": "linear_recurrence",
+          "logical_work": 0,
+          "replayed": false,
+          "status": "open",
+          "wall_ns": 99910204
+        },
+        {
+          "kind": "observable_quotient",
+          "logical_work": 0,
+          "replayed": false,
+          "status": "open",
+          "wall_ns": 96992181
+        }
+      ],
+      "oracle": {
+        "annihilator_matches": true,
+        "both_verified": true,
+        "budget_declines": 2,
+        "iteration_checks": 20,
+        "logical_discovery_work": [
+          70,
+          103
+        ],
+        "quotient_dimension": 3,
+        "quotient_matches": true,
+        "source_dimension": 3,
+        "tamper_rejections": 4
+      }
+    },
+    {
+      "candidate": [
+        {
+          "kind": "linear_recurrence",
+          "logical_work": 70,
+          "replayed": true,
+          "status": "verified",
+          "wall_ns": 83258703
+        },
+        {
+          "kind": "observable_quotient",
+          "logical_work": 119,
+          "replayed": true,
+          "status": "verified",
+          "wall_ns": 86185288
+        }
+      ],
+      "id": "truncated-polynomial-translation",
+      "old_interface": [
+        {
+          "kind": "linear_recurrence",
+          "logical_work": 0,
+          "replayed": false,
+          "status": "open",
+          "wall_ns": 97624894
+        },
+        {
+          "kind": "observable_quotient",
+          "logical_work": 0,
+          "replayed": false,
+          "status": "open",
+          "wall_ns": 96748736
+        }
+      ],
+      "oracle": {
+        "annihilator_matches": true,
+        "both_verified": true,
+        "budget_declines": 2,
+        "iteration_checks": 20,
+        "logical_discovery_work": [
+          70,
+          119
+        ],
+        "quotient_dimension": 3,
+        "quotient_matches": true,
+        "source_dimension": 3,
+        "tamper_rejections": 4
+      }
+    },
+    {
+      "candidate": [
+        {
+          "kind": "linear_recurrence",
+          "logical_work": 10,
+          "replayed": true,
+          "status": "verified",
+          "wall_ns": 89338273
+        },
+        {
+          "kind": "observable_quotient",
+          "logical_work": 19,
+          "replayed": true,
+          "status": "verified",
+          "wall_ns": 83588906
+        }
+      ],
+      "id": "silent-mode",
+      "old_interface": [
+        {
+          "kind": "linear_recurrence",
+          "logical_work": 0,
+          "replayed": false,
+          "status": "open",
+          "wall_ns": 100208843
+        },
+        {
+          "kind": "observable_quotient",
+          "logical_work": 0,
+          "replayed": false,
+          "status": "open",
+          "wall_ns": 100488164
+        }
+      ],
+      "oracle": {
+        "annihilator_matches": true,
+        "both_verified": true,
+        "budget_declines": 2,
+        "iteration_checks": 20,
+        "logical_discovery_work": [
+          10,
+          19
+        ],
+        "quotient_dimension": 1,
+        "quotient_matches": true,
+        "source_dimension": 2,
+        "tamper_rejections": 4
+      }
+    }
+  ],
+  "host_tokens": null,
+  "legacy_matched_control": {
+    "baseline": {
+      "logical_work": 67,
+      "matching_old_interface": true,
+      "wall_ns": 126306841
+    },
+    "candidate": {
+      "logical_work": 67,
+      "matching_old_interface": true,
+      "wall_ns": 89046479
+    }
+  },
+  "lock_sha": "4d116834e741e7f645ee90e49a745af75f338d5d19bf5747873b8dd564621f0b",
+  "matched_host_runs": 0,
+  "scientific_scope": "Five feature-aware finite linear cases. Old unsupported interface is not general mathematical failure. Three mathematical readings sharing a Q-linear representation are not three unrelated algebraic domains. No genuine per-host token or paired superiority claim."
+}

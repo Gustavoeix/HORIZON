@@ -1,5 +1,9 @@
 # FRONTIER 5.1.0-rc.1 · FORGE 1.1
 
+Extensible architecture correction: live type and operator declarations,
+original-claim program replay, cross-presentation transfer, and a resumable
+feedback loop. No change to the 5.1 or FORGE 1.1 version identifiers.
+
 Discovery refactor, without a version bump: split archive and live dispatch,
 added contextual program evolution, finite separator lemma synthesis, scoped
 incremental proof graph, and bounded local portfolio allocation. No host-level

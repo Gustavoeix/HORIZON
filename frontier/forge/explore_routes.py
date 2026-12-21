@@ -1,0 +1,115 @@
+"""The same checked mathematical objects can be used locally or in a host session.
+
+Packets ask for mathematical constructions, not arbitrary code execution.
+All proof receipts are bound to the full input and replayed before admission.
+"""
+from .ir import digest
+
+KINDS = frozenset({"linear_recurrence", "action_recurrence", "observable_quotient",
+                   "observable_comparison", "guarded_polynomial_descent", "universal_path_identity",
+                   "word_procedure_transport", "guarded_polynomial_duration", "universal_path_inclusion"})
+TAG = "forge_extensible_discovery/1"
+
+_ARGS = {
+    "linear_recurrence": {"matrix", "seed"},
+    "action_recurrence": {"actions", "seed", "observation"},
+    "observable_quotient": {"matrix", "initial", "observables"},
+    "observable_comparison": {"left", "right"},
+    "universal_path_identity": {"space", "left", "right"},
+    "universal_path_inclusion": {"space", "left", "right"},
+    "word_procedure_transport": {"actions", "seed", "observation", "program"},
+}
+
+
+def _args(p):
+    kind = p["kind"]
+    if kind in {"guarded_polynomial_descent", "guarded_polynomial_duration"}:
+        return {}
+    fields = _ARGS[kind]
+    if set(p) - {"kind"} != fields:
+        raise ValueError("use the original closed discovery contract")
+    return {k: p[k] for k in fields}
+
+
+def verify(problem, certificate):
+    try:
+        if (set(certificate) != {"kind", "problem", "receipt"} or certificate["kind"] != TAG
+                or certificate["problem"] != digest(problem)):
+            return {"accepted": False, "reason": "original discovery claim differs"}
+        c = certificate["receipt"]
+        fields = _args(problem)
+        kind = problem["kind"]
+        polarity = "proof"
+        if kind == "universal_path_inclusion":
+            from .objects52 import compile_objects, check_path_inclusion
+            return check_path_inclusion(compile_objects(fields["space"]), fields["left"], fields["right"], c)
+        elif kind == "universal_path_identity":
+            from .objects52 import compile_objects, verify_path_identity
+            safe = verify_path_identity(compile_objects(fields["space"]), fields["left"], fields["right"], c)
+        elif kind == "word_procedure_transport":
+            from .invent52 import verify_transport
+            safe = verify_transport(**fields, certificate=c)
+            if safe is True and c.get("kind") == "word_transfer.counterexample.v1":
+                polarity = "refutation"
+        elif kind in {"guarded_polynomial_descent", "guarded_polynomial_duration"}:
+            from .evolution52 import verify
+            safe = verify(problem, c)
+        elif kind == "observable_quotient":
+            from .transport52 import verify_transport
+            safe = verify_transport(**fields, certificate=c)
+        elif kind == "observable_comparison":
+            from .transport52 import verify_equal
+            safe = verify_equal(**fields, certificate=c)
+            if safe is True and c.get("conclusion") == "separated":
+                polarity = "refutation"
+        elif kind == "action_recurrence":
+            from .invent52 import verify_actions
+            safe = verify_actions(**fields, cert=c)
+        else:
+            from .invent52 import verify
+            safe = verify(**fields, cert=c)
+        return {"accepted": safe is True, "scope": kind, "polarity": polarity} if safe is True else {"accepted":False, "scope":kind}
+    except (ValueError, TypeError, ArithmeticError, KeyError, IndexError, RecursionError) as exc:
+        return {"accepted": False, "reason": str(exc)[:180]}
+
+
+def solve(problem, budget, *, ablate=()):
+    fields = _args(problem)
+    kind = problem["kind"]
+    if kind in {"universal_path_identity", "universal_path_inclusion"}:
+        from .objects52 import compile_objects, prove_path_identity, path_inclusion
+        try:
+            space = compile_objects(fields["space"], budget=budget)
+        except (ValueError, ArithmeticError, TypeError, KeyError, IndexError) as exc:
+            return {"status":"open", "certificate":None, "work":budget, "reason":str(exc)[:180]}
+        prove = prove_path_identity if kind == "universal_path_identity" else path_inclusion
+        raw = prove(space, fields["left"], fields["right"], budget=budget-space.compile_work)
+        raw = raw | {"work": raw["work"] + space.compile_work}
+    elif kind == "word_procedure_transport":
+        from .invent52 import transport_program
+        raw = transport_program(**fields, budget=budget)
+    elif kind in {"guarded_polynomial_descent", "guarded_polynomial_duration"}:
+        from .evolution52 import discover
+        raw = discover(problem, budget=budget, ablate=tuple(sorted(set(ablate) & {"nonlinear", "recombination", "cegis"})))
+    elif kind == "observable_quotient":
+        from .transport52 import discover_transport
+        raw = discover_transport(**fields, budget=budget)
+    elif kind == "observable_comparison":
+        from .transport52 import transfer_equal
+        raw = transfer_equal(**fields, budget=budget)
+    elif kind == "action_recurrence":
+        from .invent52 import discover_actions
+        raw = discover_actions(**fields, budget=budget)
+    else:
+        from .invent52 import discover
+        raw = discover(**fields, budget=budget)
+    spent = raw.get("work")
+    if type(spent) is not int or not 0 <= spent <= budget:
+        raise RuntimeError("discovery work contract violated")
+    cert = raw.get("certificate")
+    receipt = {"kind": TAG, "problem": digest(problem), "receipt": cert}
+    verdict = verify(problem, receipt) if cert is not None else {"accepted": False}
+    checked = verdict["accepted"] is True
+    return raw | {"status": ("refuted" if verdict["polarity"] == "refutation" else "verified") if checked else "open", "budget": budget, "work": spent,
+                  "certificate": receipt if checked else None, "replay": verdict,
+                  "engine": "FORGE 1.1"}

@@ -8,6 +8,13 @@ FRONTIER is a native mathematical research harness for Codex and compatible Chat
 
 This is a **release candidate**, not evidence that FRONTIER increases the general mathematical ability of its host. See [measured evidence](BENCHMARKS.md) and [limits](LIMITATIONS.md).
 
+## Extensible mathematical exploration
+
+[The checked host loop](docs/EXTENSIBLE-FORGE.md) accepts new type declarations
+and executable mathematical definitions in an active session. The host can
+propose the next question after seeing verified procedures or counterexamples.
+The same local replay boundary verifies the original typed claim.
+
 ## Discovery refactor (same FRONTIER 5.1 / FORGE 1.1)
 
 The active route does not train models or ingest historical manuscripts.
