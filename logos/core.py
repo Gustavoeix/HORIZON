@@ -47,6 +47,12 @@ class Operator:
     def applicable(self, s, d):
         if self.target not in d:
             return False
+        if self.name == "egraph":
+            return isinstance(s.G[0], tuple) and s.G[0][0] == "eq"
+        if self.name == "search":
+            return (
+                bool(s.gamma) or "algorithm" in d or "search" in d.get("operators", [])
+            )
         if self.name == "sat":
 
             def boolean(t):
@@ -98,6 +104,14 @@ class Operator:
         match self.name:
             case "deduce" | "reverse":
                 return dialektike.derive(s, budget, self.name == "reverse")
+            case "search":
+                from .search import explore
+
+                return explore(s, d, budget, start)
+            case "egraph":
+                from .egraph import saturate
+
+                return saturate(s, d, budget)
             case "sat":
                 return aporia.sat_witness(s)
             case "induction":
@@ -146,6 +160,8 @@ class Operator:
 registry = {
     n: Operator(n, k, c)
     for n, k, c in [
+        ("egraph", "goal", 4),
+        ("search", "goal", 6),
         ("sat", "goal", 5),
         ("graph", "graph", 3),
         ("induction", "goal", 3),

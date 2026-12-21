@@ -24,7 +24,11 @@ def run(d, model, mode, budget, resume):
         and (mode != "LIGHT" or op.cost <= 4)
     ]
     if resume:
-        remaining = [op for op in remaining if op.name == "finite"]
+        remaining = [
+            op
+            for op in remaining
+            if op.name == ("search" if isinstance(resume, dict) else "finite")
+        ]
     if (
         mode == "ADAPTIVE"
         and d.get("host_ready")
@@ -49,6 +53,8 @@ def run(d, model, mode, budget, resume):
         r = cert["evidence"]
         if op.name not in (
             "finite",
+            "search",
+            "egraph",
             "deduce",
             "reverse",
             "ideal",
@@ -72,10 +78,12 @@ def run(d, model, mode, budget, resume):
     while remaining and budget > 0:
         op = rank(s, d, remaining, model)[0]
         remaining.remove(op)
-        start = resume if op.name == "finite" else 0
+        start = resume if op.name in ("search", "finite") else 0
         tic = perf_counter()
         r = op.execute(s, d, budget, start)
-        status, level = op.verify(s, d, r, budget + start)
+        status, level = op.verify(
+            s, d, r, budget + (start if type(start) == int else 0)
+        )
         elapsed = perf_counter() - tic
         success = status in ("proved", "refuted", "maximum")
         spent = max(1, r.get("spent", op.cost))
@@ -99,6 +107,15 @@ def run(d, model, mode, budget, resume):
             feature=features(s, d),
             action=op.name,
             before=s.id,
+            state_in=vars(s),
+            state_out=vars(new),
+            obligations=obligations,
+            reason=(
+                "verified"
+                if success
+                else "budget" if "cursor" in r else "unresolved obligations"
+            ),
+            proof_steps=len(r.get("path", r.get("trace", []))),
             after=new.id,
             reward=int(success or status == "identity"),
             seconds=elapsed,

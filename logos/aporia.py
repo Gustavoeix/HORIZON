@@ -19,6 +19,11 @@ ops.update(
 )
 
 
+from .exact import OPS
+
+ops.update(OPS)
+
+
 def carrier(s, d):
     return [False, True] if s == "Bool" else d["domains"][s]
 

@@ -56,7 +56,17 @@ def replay(s, r):
 
 
 def audit(op, s, d, r, limit):
-    if op in ("deduce", "reverse"):
+    if op == "search":
+        from .search import check
+
+        if check(s, r):
+            return "proved", "E4"
+    elif op == "egraph":
+        from .egraph import check
+
+        if check(s, d, r):
+            return "proved", "E4"
+    elif op in ("deduce", "reverse"):
         if replay(s, r):
             return "proved", "E4"
     elif op == "congruence":

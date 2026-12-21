@@ -1,6 +1,7 @@
 """MIR 1. Nominal sorts, lexical binders, immutable interned terms."""
 
 import json, hashlib, re
+from .exact import OPS, infer
 from functools import lru_cache
 from dataclasses import dataclass, replace
 
@@ -78,10 +79,18 @@ def sort(t, env, sig):
     op, *args = t
     if op in binders:
         x, s, b = args
+        term(s)
         if type(x) != str or type(s) != str or sort(b, {**env, x: s}, sig) != "Bool":
             raise ValueError("binder")
         return "Bool"
     a = [sort(x, env, sig) for x in args]
+    if op in OPS:
+        return infer(op, args, a)
+    if len(a) == 2 and a[0] == a[1] and a[0] in ("Q", "R", "N"):
+        if op in ("le", "lt"):
+            return "Bool"
+        if op in ("add", "mul") or op == "sub" and a[0] != "N":
+            return a[0]
     if op in ("true", "false") and not a:
         return "Bool"
     if (
@@ -141,15 +150,18 @@ def read(d):
         if (
             op
             in "true false not and or implies forall exists eq le lt add sub mul".split()
+            or op in OPS
             or not isinstance(a, list)
             or not a
             or any(type(t) != str for t in a)
         ):
             raise ValueError("signature")
         term(op)
+        for name in a:
+            term(name)
     for s, values in d.get("domains", {}).items():
         if (
-            s in ("Z", "Bool")
+            s in ("Z", "Bool", "N", "R", "Q")
             or not isinstance(values, list)
             or not values
             or any(type(v) != str for v in values)

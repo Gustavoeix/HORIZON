@@ -21,10 +21,14 @@ def compact(result, full):
     if full:
         return result
     out = {k: v for k, v in result.items() if k not in ("attempts", "events")}
+    if isinstance(out.get("cursor"), dict):
+        out["cursor"] = dict(
+            steps=out["cursor"]["steps"], pending=len(out["cursor"]["front"])
+        )
     out["actions"] = [a["action"] for a in result.get("attempts", [])]
     for a in result.get("attempts", []):
         for k, v in a["evidence"].items():
-            if k in ("nodes", "spent", "size", "root"):
+            if k in ("cursor", "nodes", "spent", "size", "root"):
                 continue
             out[k] = v if len(wire(v)) <= 700 else dict(hash=key(v), detail="NOUS SHOW")
     if len(wire(out.get("open", []))) > 700:
