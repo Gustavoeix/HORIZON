@@ -1,0 +1,335 @@
+{
+  "plan": {
+    "protocol": "frontier-33-proof-family-controls-v1",
+    "training": [
+      {
+        "family": "instruction-conjunction",
+        "objects": {
+          "p": "Bool",
+          "q": "Bool"
+        },
+        "context": [
+          "p",
+          "q"
+        ],
+        "goal": [
+          "and",
+          "p",
+          "q"
+        ],
+        "operators": [
+          "search"
+        ]
+      },
+      {
+        "family": "instruction-view",
+        "objects": {
+          "p": "Bool",
+          "q": "Bool"
+        },
+        "context": [
+          [
+            "and",
+            "p",
+            "q"
+          ]
+        ],
+        "goal": "q",
+        "operators": [
+          "search"
+        ]
+      },
+      {
+        "family": "instruction-given",
+        "objects": {
+          "x": "Bool"
+        },
+        "context": [],
+        "goal": [
+          "implies",
+          "x",
+          [
+            "and",
+            "x",
+            "x"
+          ]
+        ],
+        "operators": [
+          "search"
+        ]
+      },
+      {
+        "family": "instruction-choice",
+        "objects": {
+          "x": "Bool",
+          "y": "Bool"
+        },
+        "context": [
+          "x"
+        ],
+        "goal": [
+          "or",
+          "y",
+          "x"
+        ],
+        "operators": [
+          "search"
+        ]
+      }
+    ],
+    "evaluation": [
+      {
+        "family": "target-disj-elimination",
+        "objects": {
+          "a": "Bool",
+          "b": "Bool",
+          "c": "Bool"
+        },
+        "context": [
+          [
+            "or",
+            "a",
+            "b"
+          ],
+          [
+            "implies",
+            "a",
+            "c"
+          ],
+          [
+            "implies",
+            "b",
+            "c"
+          ]
+        ],
+        "goal": "c",
+        "operators": [
+          "search"
+        ]
+      },
+      {
+        "family": "target-horn-relay",
+        "objects": {
+          "p": "Bool",
+          "q": "Bool",
+          "r": "Bool",
+          "s": "Bool",
+          "t": "Bool",
+          "u": "Bool"
+        },
+        "context": [
+          "p",
+          [
+            "implies",
+            "p",
+            "q"
+          ],
+          [
+            "implies",
+            "r",
+            "s"
+          ],
+          [
+            "implies",
+            "p",
+            "t"
+          ],
+          [
+            "implies",
+            "t",
+            "u"
+          ],
+          [
+            "implies",
+            "u",
+            "t"
+          ],
+          [
+            "implies",
+            "q",
+            "r"
+          ]
+        ],
+        "goal": "s",
+        "operators": [
+          "search"
+        ]
+      },
+      {
+        "family": "target-implication-with-cases",
+        "objects": {
+          "h": "Bool",
+          "i": "Bool",
+          "j": "Bool",
+          "k": "Bool"
+        },
+        "context": [
+          [
+            "implies",
+            "h",
+            "i"
+          ],
+          [
+            "implies",
+            "j",
+            "k"
+          ]
+        ],
+        "goal": [
+          "implies",
+          [
+            "or",
+            "h",
+            "j"
+          ],
+          [
+            "or",
+            "i",
+            "k"
+          ]
+        ],
+        "operators": [
+          "search"
+        ]
+      },
+      {
+        "family": "target-disj-elimination",
+        "objects": {
+          "a": "Bool",
+          "b": "Bool",
+          "c": "Bool"
+        },
+        "context": [
+          [
+            "or",
+            "a",
+            "b"
+          ],
+          [
+            "implies",
+            "a",
+            "c"
+          ]
+        ],
+        "goal": "c",
+        "operators": [
+          "search"
+        ]
+      },
+      {
+        "family": "target-horn-relay",
+        "objects": {
+          "p": "Bool",
+          "q": "Bool",
+          "r": "Bool",
+          "s": "Bool",
+          "t": "Bool",
+          "u": "Bool"
+        },
+        "context": [
+          "p",
+          [
+            "implies",
+            "p",
+            "q"
+          ],
+          [
+            "implies",
+            "r",
+            "s"
+          ],
+          [
+            "implies",
+            "p",
+            "t"
+          ],
+          [
+            "implies",
+            "t",
+            "u"
+          ],
+          [
+            "implies",
+            "u",
+            "t"
+          ]
+        ],
+        "goal": "s",
+        "operators": [
+          "search"
+        ]
+      },
+      {
+        "family": "target-implication-with-cases",
+        "objects": {
+          "h": "Bool",
+          "i": "Bool",
+          "j": "Bool",
+          "k": "Bool"
+        },
+        "context": [
+          [
+            "implies",
+            "h",
+            "i"
+          ]
+        ],
+        "goal": [
+          "implies",
+          [
+            "or",
+            "h",
+            "j"
+          ],
+          [
+            "or",
+            "i",
+            "k"
+          ]
+        ],
+        "operators": [
+          "search"
+        ]
+      }
+    ],
+    "arms": [
+      [
+        "tuned_astar",
+        "astar",
+        false
+      ],
+      [
+        "neural_astar_cold",
+        "neural_astar",
+        true
+      ],
+      [
+        "neural_astar_trained",
+        "neural_astar",
+        false
+      ],
+      [
+        "tuned_mcts",
+        "mcts",
+        false
+      ],
+      [
+        "neural_mcts_cold",
+        "neural_mcts",
+        true
+      ],
+      [
+        "neural_mcts_trained",
+        "neural_mcts",
+        false
+      ]
+    ],
+    "repeats": 2,
+    "budget": 72,
+    "seconds": 12,
+    "oracle": "independent exhaustive Boolean truth table plus certificate replay",
+    "split": "training uses one-step logical introductions/projection; hold-out relations use disjunctive cases, Horn relay and nested implication",
+    "limit": "synthetic Boolean families only. Host not invoked; tokens not measured."
+  },
+  "sha256": "55c9227b7e1f58f4a2293d3b8c073ab61d72967d1316f3d2e03a6bee2e06a056"
+}

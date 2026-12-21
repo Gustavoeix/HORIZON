@@ -6,7 +6,9 @@
 
 FRONTIER is a native mathematical research harness for Codex and ChatGPT with a compatible Linux workspace. The host interprets a problem and checks that the formalization matches the question. LOGOS can then search a proof graph, challenge a claim with a model, synthesize a procedure or replay a certificate. No model API or inference server is required.
 
-**Release candidate 3.2.0-rc.1 (private research candidate)** · Powered by LOGOS 1.3. [Acceptance matrix](docs/LOGOS-ROTEIRO-INTEGRAL.md) · [Previous audit](docs/AUDITORIA-MATEMATICA.md).
+**Release candidate 3.3.0-rc.1** · LOGOS 1.4.
+[Acceptance matrix](docs/ACCEPTANCE-3.3.md) · [Architecture](ARCHITECTURE.md) · [Changelog](CHANGELOG.md).
+The benchmark suite measures scoped behavior; it does not establish general research-level improvement.
 
 ## Design principles
 
@@ -70,3 +72,15 @@ A proof is scoped to its typed inputs. A sample fit does not imply a universal i
 ## License
 
 No repository-wide license is declared. Obtain permission before redistribution. Historical material retains its original terms.
+
+
+## New opt-in commands
+
+- `FORMALIZE`: controlled English → typed MIR, with ambiguity and hypothesis checks.
+- `SEARCH`: `neural_astar` or `neural_mcts`; `LEARNING` can opt in to verified trajectory learning.
+- `DISCOVER` and `VERIFY`: typed `projector_spec` and `recursive_spec` contracts.
+- `ATTENTION TRAIN/CALIBRATE/PREDICT/EVALUATE` and `CONTINUAL STAGE/ACCEPT`: optional offline learning with separate evaluation.
+- `PLAN GRAPH`, `LEMMA DISCOVER`, `KG STORE/QUERY/REPLAY`, `STRATEGY EVOLVE/ACTIVATE/ROLLBACK/RUN`, and `ADAPTIVE SESSION`: provenance, checked reuse, gated strategies, and host handoff.
+- `PRAXIS` portfolio selection and independently replayable composed exact arithmetic.
+
+For measured results and test conditions, see [Validation 3.3](docs/VALIDATION-3.3.md). For checked reuse and rollback, see [Knowledge and strategy](docs/KNOWLEDGE-AND-STRATEGY.md).

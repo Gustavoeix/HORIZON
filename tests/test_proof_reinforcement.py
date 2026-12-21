@@ -30,3 +30,15 @@ class ProofReinforcement(TestCase):
             invoke("RL EVAL",dict(cases=[aka],policy=r["policy"]))
         with self.assertRaises(PermissionError):
             invoke("RL TRAIN",dict(cases=self.training,evaluation=True))
+
+    def test_verified_intermediate_profile(self):
+        goal=True
+        for _ in range(24):
+            goal=["and",True,goal]
+        row=dict(family="deep-chain",goal=goal)
+        r=invoke("RL TRAIN",dict(cases=[row],epochs=2,horizon=64,credit="verified-intermediate"))
+        self.assertGreater(r["verified_local_closures"],0)
+        self.assertEqual(r["replayed_proofs"],2)
+        cap=invoke("RL TRAIN",dict(cases=[row],epochs=1,horizon=2,credit="verified-intermediate"))
+        self.assertEqual(cap["replayed_proofs"],0)
+        self.assertEqual(cap["verified_local_closures"],1)

@@ -58,6 +58,9 @@ def learn(policy, event):
     if event.get("search_policy_examples"):
         from .search_policy import observe as observe_search
         observe_search(policy, event)
+    if event.get("proof_neural_rows"):
+        from .proof_guidance import observe as observe_proof
+        observe_proof(policy, event)
     observe(policy, event)
     trajectory(policy, event)
     network(policy, event["action"], event["encoding"], event["reward"])

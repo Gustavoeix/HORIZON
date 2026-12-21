@@ -1,0 +1,147 @@
+{
+  "cases": [
+    {
+      "source": "For every integer x, if x >= 3 then x > 2.",
+      "mir": {
+        "goal": [
+          "forall",
+          "v0",
+          "Z",
+          [
+            "implies",
+            [
+              "le",
+              3,
+              "v0"
+            ],
+            [
+              "lt",
+              2,
+              "v0"
+            ]
+          ]
+        ]
+      },
+      "correspondence": "corresponds",
+      "kernel": {
+        "status": "certified",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "profile": "omega",
+        "backend": "lean",
+        "statement_sha256": "0a5944f406626f493db755b16a9677e40a042ef1974fd9a41f76a67200d6478d"
+      }
+    },
+    {
+      "source": "For every integer x, x + 0 = x.",
+      "mir": {
+        "goal": [
+          "forall",
+          "v0",
+          "Z",
+          [
+            "eq",
+            [
+              "add",
+              "v0",
+              0
+            ],
+            "v0"
+          ]
+        ]
+      },
+      "correspondence": "corresponds",
+      "kernel": {
+        "status": "certified",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "profile": "omega",
+        "backend": "lean",
+        "statement_sha256": "922cebca476a4888a37132ebea97988225e8f5d829fc1ccabac9ec6adfa18135"
+      }
+    },
+    {
+      "source": "For every positive real x, x + x > x.",
+      "mir": {
+        "goal": [
+          "forall",
+          "v0",
+          "R",
+          [
+            "implies",
+            [
+              "lt",
+              [
+                "real",
+                0,
+                1
+              ],
+              "v0"
+            ],
+            [
+              "lt",
+              "v0",
+              [
+                "add",
+                "v0",
+                "v0"
+              ]
+            ]
+          ]
+        ]
+      },
+      "correspondence": "corresponds",
+      "kernel": {
+        "status": "certified",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "profile": "linarith",
+        "backend": "mathlib",
+        "statement_sha256": "f73825f4f6cd504a8689df9f3ec15c8a677db2a606c8078a5f4001c9bf002790"
+      }
+    },
+    {
+      "source": "For every integer x, x is positive.",
+      "mir": {
+        "goal": [
+          "forall",
+          "v0",
+          "Z",
+          [
+            "lt",
+            0,
+            "v0"
+          ]
+        ]
+      },
+      "correspondence": "corresponds",
+      "kernel": {
+        "status": "unverified",
+        "profile": "omega",
+        "backend": "lean",
+        "statement_sha256": "455c08924387bef5447279953c54b1826e325811f0e3dd881234e70edea87af2"
+      }
+    }
+  ],
+  "unresolved_source": {
+    "source": "For every real a, for every real b, for every real c, if a * c = b * c then cancelling c gives a = b.",
+    "status": "needs_clarification",
+    "code": "hidden_hypothesis",
+    "obligations": [
+      {
+        "kind": "nonzero_factor",
+        "variable": "c",
+        "sort": "R",
+        "needed": "State that c is nonzero in the hypotheses before cancelling."
+      }
+    ],
+    "scope": "no omitted assumption added; no accepted MIR"
+  }
+}

@@ -3,6 +3,7 @@
 Reward is an axiom-free replayed closure, not a prediction. An unfinished
 trajectory is not a refutation, and cannot enter the knowledge store.
 """
+from dataclasses import replace
 from math import isfinite
 from random import Random
 from .morphe import key, read, wire
@@ -52,19 +53,29 @@ def _features(state, why, target):
                 g in c,target_goal in h,role(why),min(len(h),8),bool(target)])
 
 
-def _episode(s,q,steps,rng=None):
+def _episode(s,q,steps,rng=None,*,intermediate=False,explore_rate=5):
     current=((s.gamma,s.G[0]),)
-    path=[]; record=[]; visited={key(current)}
+    path=[]; record=[]; visited={key(current)}; credited=set()
     for _ in range(steps):
         outgoing=[(why,nxt,_features(current,why,nxt)) for why,nxt in moves(current)
                    if key(nxt) not in visited]
         if not outgoing:
             break
-        if rng is not None and rng.randrange(5)==0:
+        if rng is not None and rng.randrange(explore_rate)==0:
             a,nxt,tag=rng.choice(outgoing)
         else:
             a,nxt,tag=max(outgoing,key=lambda x:q.get(x[2],0.0))
-        record.append(tag)
+        credit=0
+        if intermediate and a in ("given/refl","contradiction") and len(nxt)<len(current):
+            c,g=current[0]; lid=key([c,g])
+            if lid not in credited:
+                # A locally closed leaf has a complete one-step proof of its
+                # own sequent. It is not a proof of the parent trajectory.
+                local=replace(s,gamma=c,G=(g,))
+                if not check(local,{"path":[(a,())]}):
+                    raise ValueError("unverified intermediate reward")
+                credited.add(lid); credit=1
+        record.append((tag,credit) if intermediate else tag)
         path.append((a,nxt))
         current=nxt
         if not current:
@@ -76,35 +87,44 @@ def _episode(s,q,steps,rng=None):
     return record,None
 
 
-def train(cases,epochs=16,horizon=16,seed=73919):
-    _n(epochs,1,32,"epochs");_n(horizon,1,32,"horizon");_n(seed,0,2**31-1,"seed")
+def train(cases,epochs=16,horizon=16,seed=73919,credit="terminal"):
+    if credit not in ("terminal","verified-intermediate"):
+        raise ValueError("credit profile")
+    intermediate=credit=="verified-intermediate"
+    _n(epochs,1,32,"epochs");_n(horizon,1,96 if intermediate else 32,"horizon");_n(seed,0,2**31-1,"seed")
     if type(cases) is not list or not 1<=len(cases)<=16:
         raise ValueError("training corpus size")
     records=[_record(x) for x in cases]
     seen={t for s,t in records}
     if len(seen)!=len(cases):
         raise ValueError("duplicate or renamed training state")
-    rng=Random(seed); q={}; closed=work=0
+    rng=Random(seed); q={}; closed=work=verified_leaves=0
+    seen_episodes=0
     for _ in range(epochs):
         order=list(range(len(cases))); rng.shuffle(order)
         for i in order:
-            route,c=_episode(records[i][0],q,horizon,rng)
-            closed+=int(c is not None);work+=len(route)
+            denominator=5 if not intermediate else (3 if closed*2<seen_episodes else 8)
+            route,c=_episode(records[i][0],q,horizon,rng,intermediate=intermediate,explore_rate=denominator)
+            closed+=int(c is not None);work+=len(route);seen_episodes+=1
             value=1.0 if c else 0.
-            # Completed transitions incur a cost. An open run never gets a theorem label.
-            for x in reversed(route):
-                value=round(0.96*value-0.02,12)
+            # An open trajectory never gets a theorem label.
+            for entry in reversed(route):
+                x,leaf=entry if intermediate else (entry,0)
+                verified_leaves+=leaf
+                value=round(0.96*value-0.02+0.05*leaf,12)
+                value=max(-2.,min(2.,value))
                 if x in q or len(q)<CAP:
                     v=q.get(x,0.)
                     q[x]=round(v+0.22*(value-v),12)
     return {"status":"trained","algorithm":"discounted Monte Carlo policy improvement",
             "policy":{"version":VERSION,"values":q,"families":sorted({r["family"] for r in cases}),
                       "states":sorted(seen),"seed":seed},
-            "episodes":epochs*len(cases),"replayed_proofs":closed,"selected_edges":work}
+            "episodes":epochs*len(cases),"replayed_proofs":closed,"selected_edges":work,
+            "credit_profile":credit,"verified_local_closures":verified_leaves}
 
 
 def evaluate(cases,policy,horizon=16):
-    _n(horizon,1,32,"horizon")
+    _n(horizon,1,96,"horizon")
     if type(cases) is not list or not 1<=len(cases)<=24 or not isinstance(policy,dict):
         raise ValueError("test matrix")
     q = policy.get("values")

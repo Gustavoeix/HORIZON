@@ -166,6 +166,10 @@ def run(d, model, mode, budget, resume):
             edge_model = model.get("search_edge_policy_v1")
             if edge_model:
                 exec_request = dict(d, _search_policy=edge_model)
+        if op.name == "search" and "proof_neural" not in disabled:
+            proof_model = model.get("proof_neural_v1")
+            if proof_model:
+                exec_request = dict(exec_request, _proof_neural=proof_model)
         r = op.execute(s, exec_request, grant, start)
         reported = r.get("spent", op.cost)
         if type(reported) is not int or not 0 <= reported <= grant:
@@ -251,6 +255,12 @@ def run(d, model, mode, budget, resume):
             ):
                 from .search_policy import examples
                 event["search_policy_examples"] = examples(s, r)
+            if (
+                op.name == "search" and event["reward"] and level == "E4"
+                and d.get("train_proof_neural") is True and "proof_neural" not in disabled
+            ):
+                from .proof_guidance import collect
+                event["proof_neural_rows"] = collect(s, r)
         events.append(event)
         attempts.append(cert)
         if mode == "LEARNING" and status != "sample_fit":

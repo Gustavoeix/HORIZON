@@ -61,8 +61,10 @@ def invoke(command, data=None, root=".frontier"):
         contracts = {
             "structure_spec": ("STRUCTURE", "STRUCTURE"),
             "rewrite_spec": ("HEURESIS", "VERIFY"),
+            "recursive_spec": ("SYNTHESIZE", "VERIFY"),
             "automata_spec": ("SYNTHESIZE", "VERIFY"),
             "dirichlet_spec": ("TRANSFER", "TRANSFER"),
+            "projector_spec": ("TRANSFER", "TRANSFER"),
             "reachability_spec": ("TRANSFER", "TRANSFER"),
             "difference_spec": ("SYNTHESIZE", "VERIFY"),
         }
@@ -84,6 +86,71 @@ def invoke(command, data=None, root=".frontier"):
         "SYNTHESIZE": "DISCOVERY",
         "VERIFY": "CERTIFICATION",
     }.get(cmd, cmd)
+    if requested == "PRAXIS VERIFY" or (requested == "PRAXIS" and d.get("backend") in ("auto","portfolio","replay")):
+        if len(wire(d)) > 256000 or any(k.startswith("_") for k in d) or d.get("agents"):
+            raise ValueError("portfolio payload boundary")
+        from .backend_portfolio import invoke_portfolio
+        if requested == "PRAXIS VERIFY":
+            if not isinstance(d.get("receipt"),dict):
+                raise ValueError("verification requires a portfolio receipt")
+            d["backend"] = "replay"
+        return invoke_portfolio(d)
+    if requested == "PLAN GRAPH":
+        from .proof_plan import plan
+        return plan(d, root, invoke)
+    if requested == "LEMMA DISCOVER":
+        from .lemma_lab import discover
+        return discover(d, root, invoke)
+    if requested == "ADAPTIVE SESSION":
+        from .adaptive_session import run
+        return run(d, root, invoke)
+    if requested in {"STRATEGY EVOLVE", "STRATEGY ACTIVATE", "STRATEGY ROLLBACK", "STRATEGY STATUS", "STRATEGY RUN"}:
+        from .strategy_lab import dispatch
+        return dispatch(requested, d, root, invoke)
+    if requested in {"KG STORE", "KG QUERY", "KG REPLAY"}:
+        from .knowledge_graph import dispatch
+        return dispatch(requested, d, root, invoke)
+    if requested == "FORMALIZE":
+        from logos.formalization import formalize
+        if len(wire(d))>256000 or set(d)-{"source","glossary","candidate"} or "source" not in d:
+            raise ValueError("submit only text, glossary and optional candidate MIR")
+        if "candidate" in d and not isinstance(d["candidate"],dict):
+            raise ValueError("candidate correspondence requires a structured proposal")
+        return formalize(d["source"], d.get("glossary"), d.get("candidate"))
+    if requested == "TRANSFER" and "projector_spec" in d:
+        from logos.projector_transfer import solve, verify
+        if len(wire(d))>256000 or set(d)-{"projector_spec","budget","certificate","evaluation","ablate"}:
+            raise ValueError("submit only the projection transfer contract")
+        if "abstraction" in d.get("ablate",[]):
+            return dict(status="open",obligation="abstraction disabled")
+        if "certificate" in d:
+            if not isinstance(d["certificate"],dict):
+                raise ValueError("verification requires evidence")
+            return dict(status=verify(d["projector_spec"],d["certificate"]))
+        return solve(d["projector_spec"],d.get("budget",100000))
+    if requested in {"ATTENTION TRAIN", "ATTENTION CALIBRATE", "ATTENTION PREDICT", "ATTENTION EVALUATE"}:
+        from importlib.util import find_spec
+        if len(wire(d))>240000 or any(k.startswith("_") for k in d):
+            raise ValueError("attention request boundary")
+        if find_spec("torch") is None:
+            return dict(status="unavailable",reason="optional CPU PyTorch is not installed")
+        from logos.attentive_policy import dispatch_attentive
+        return dispatch_attentive(requested, d)
+    if requested in {"CONTINUAL MISSION", "CONTINUAL COMMIT", "CONTINUAL ROLLBACK",
+                     "CONTINUAL CURRENT", "CONTINUAL RECOMMEND"}:
+        from importlib.util import find_spec
+        if requested in {"CONTINUAL MISSION","CONTINUAL COMMIT","CONTINUAL RECOMMEND"} and find_spec("torch") is None:
+            return dict(status="unavailable",reason="optional CPU PyTorch is not installed")
+        from .intermission_store import dispatch
+        return dispatch(requested, d, root)
+    if requested in {"CONTINUAL STAGE", "CONTINUAL ACCEPT"}:
+        from importlib.util import find_spec
+        if len(wire(d))>240000 or any(k.startswith("_") for k in d):
+            raise ValueError("continual request boundary")
+        if find_spec("torch") is None:
+            return dict(status="unavailable",reason="optional CPU PyTorch is not installed")
+        from logos.continual import dispatch_continual
+        return dispatch_continual(requested, d)
     if requested in {"LEARN METHODS", "LEARN ROUTE"}:
         from .learn_methods import learning, route
         if len(wire(d)) > 256000 or any(k.startswith("_") for k in d):
@@ -98,7 +165,8 @@ def invoke(command, data=None, root=".frontier"):
         if requested == "RL TRAIN":
             if d.get("evaluation"):
                 raise PermissionError("held-out data")
-            return train(d["cases"], d.get("epochs", 16), d.get("horizon", 16), d.get("seed", 73919))
+            return train(d["cases"], d.get("epochs", 16), d.get("horizon", 16), d.get("seed", 73919),
+                         d.get("credit", "terminal"))
         return evaluate(d["cases"], d["policy"], d.get("horizon", 16))
     if requested in {"HOST HANDOFF", "HOST REVIEW"}:
         from .host_protocol import prepare, review_proposal
@@ -179,6 +247,24 @@ def invoke(command, data=None, root=".frontier"):
             verdict = verify(d[spec_key], d["certificate"])
             return dict(status=verdict if verdict in {"proved", "refuted"} else "rejected")
         return solve(d[spec_key], d.get("budget", 10000))
+    if requested in {"SYNTHESIZE", "VERIFY", "EXECUTE RECURSIVE", "PREDICT RECURSIVE"} and "recursive_spec" in d:
+        if len(wire(d)) > 256000 or set(d) - {"recursive_spec", "budget", "certificate", "initial", "max_steps", "evaluation", "ablate"}:
+            raise ValueError("submit only the guarded recursion specification")
+        if "synthesis" in d.get("ablate", []):
+            return dict(status="open", obligation="synthesis disabled")
+        from logos.guarded_recursion import synthesize_recursive, verify_recursive, compile_recursive
+        budget = d.get("budget",50000)
+        if requested == "SYNTHESIZE":
+            if set(d) & {"initial","certificate","max_steps"}:
+                raise ValueError("the synthesis statement is universal over initial states")
+            return synthesize_recursive(d["recursive_spec"], budget)
+        if requested == "VERIFY":
+            if set(d) & {"initial","max_steps"}:
+                raise ValueError("single input belongs to execution, not universal verification")
+            return verify_recursive(d["recursive_spec"], d["certificate"], budget)
+        run, predict = compile_recursive(d["recursive_spec"], d["certificate"], budget)
+        return (run(d["initial"],d.get("max_steps",10000)) if requested=="EXECUTE RECURSIVE"
+                else predict(d["initial"]))
     if requested in {"SYNTHESIZE", "VERIFY", "RECOGNIZE"} and "automata_spec" in d:
         if len(wire(d)) > 256000 or set(d) - {"automata_spec", "budget", "certificate", "word", "evaluation", "ablate"}:
             raise ValueError("submit only the regular-language specification and its options")
@@ -265,7 +351,7 @@ def invoke(command, data=None, root=".frontier"):
         from .backends import lean_ground
 
         if set(d) & {"maps", "graph", "samples", "examples", "structure_spec", "rewrite_spec",
-                     "automata_spec", "dirichlet_spec", "reachability_spec", "difference_spec"}:
+                     "automata_spec", "dirichlet_spec", "projector_spec", "reachability_spec", "difference_spec", "recursive_spec"}:
             raise ValueError("FORMAL accepts a single typed MIR goal")
         return lean_ground(d)
     if cmd == "BACKENDS":
@@ -277,8 +363,8 @@ def invoke(command, data=None, root=".frontier"):
         if integrity() != expected:
             raise ValueError("source digest mismatch")
         return dict(
-            frontier="3.2.0-rc.1",
-            logos="1.3",
+            frontier="3.3.0-rc.1",
+            logos="1.4",
             backends=capabilities(),
             sources=len(expected),
         )

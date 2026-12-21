@@ -1,3 +1,17 @@
+# Changelog
+
+## 3.3.0-rc.1 / LOGOS 1.4
+
+- Add policy/value-guided PUCT and A*, complete trajectory replay and bounded verified intermediate credit.
+- Add controlled English formalization with typed hypotheses and a separate correspondence check.
+- Add checked complex-to-real projection transfer and guarded recursive synthesis.
+- Add optional graph attention, held-out calibration and continual rehearsal gates.
+- Add provenance-bearing knowledge graph, checked premise weakening, adaptive sessions and reversible strategy evolution.
+- Add exact backend portfolios, independent compositional receipts and controlled benchmark runners.
+
+This candidate is not a claim of unrestricted formalization, general synthesis, or scientific superiority.
+The historical command set remains available; new routes are explicit and proof authority requires replay.
+
 # Changes
 
 ## 3.0.0-rc.1 • FRONTIER

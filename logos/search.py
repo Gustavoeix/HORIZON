@@ -190,6 +190,9 @@ def explore(s, d, limit, checkpoint=None):
     base = key(root)
     domain = _domain(s)
     method = d.get("algorithm", "astar" if len(s.gamma) < 6 else "beam")
+    if method in ("neural_astar", "neural_mcts"):
+        from .neural_search import run as neural_search
+        return neural_search(s, d, limit, checkpoint)
     if method == "mixed":
         from .mixed_search import explore as mixed
         return mixed(s, d, limit, checkpoint)

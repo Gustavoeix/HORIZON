@@ -214,6 +214,7 @@ def _children(f,lemmas,bridges,abduce,ablate):
 
 def explore(s,d,limit,cursor=None):
     from .search_policy import prior
+    from .proof_guidance import logits as proof_logits, value as proof_value
     from .search_routes import bidirectional
     root=_frame(s)
     lemmas,bridges=_proposals(root,d)
@@ -223,7 +224,13 @@ def explore(s,d,limit,cursor=None):
     if type(abduce) is not bool or type(horn) is not bool:
         raise ValueError("mixed search switches must be bool")
     policy=d.get("_search_policy",{})
-    scope=key([root,lemmas,bridges,ablate,abduce,horn,policy])
+    neural=d.get("proof_neural",False)
+    if type(neural) is not bool:
+        raise ValueError("proof_neural must be bool")
+    proof_model=d.get("_proof_neural",{}) if neural and "proof_neural" not in ablate else {}
+    # Preserve existing mixed checkpoints when the new policy is disabled.
+    bindings=[root,lemmas,bridges,ablate,abduce,horn,policy]
+    scope=key(bindings+[proof_model] if proof_model else bindings)
     base=key((root,))
     if cursor:
         if cursor.get("route")!="mixed" or cursor.get("scope")!=scope:
@@ -238,6 +245,7 @@ def explore(s,d,limit,cursor=None):
     spent=0
     expanded=0
     horn_work=0
+    learned_queries=0
 
     def quality(t):
         return heuristic(tuple((f[1],f[2]) for f in t))
@@ -250,7 +258,8 @@ def explore(s,d,limit,cursor=None):
                 trace.append(action)
             parent=prev
         return dict(algorithm="mixed",mixed=trace[::-1],spent=spent,expanded=expanded,
-                    visited=len(nodes),horn_work=horn_work,neural_guidance=bool(policy))
+                    visited=len(nodes),horn_work=horn_work,neural_guidance=bool(policy or proof_model),
+                    proof_neural_queries=learned_queries)
 
     while queue and len(nodes)<_MAX_NODES and spent<limit:
         missing, priority, distance, cost, guidance, ident=heapq.heappop(queue)
@@ -260,7 +269,14 @@ def explore(s,d,limit,cursor=None):
         t=tuple(map(_read_frame,encoded))
         # Each pending item owns its declarations; choosing one frame to
         # attack does not export assumptions or symbols to any other frame.
-        i=min(range(len(t)),key=lambda j:(quality((t[j],)), j))
+        def focus_score(j):
+            nonlocal learned_queries
+            guide=0.
+            if proof_model:
+                learned_queries+=1
+                guide=proof_value(proof_model,((t[j][1],t[j][2]),))
+            return quality((t[j],)), -guide, j
+        i=min(range(len(t)),key=focus_score)
         f=t[i]
         spent+=1
         expanded+=1
@@ -301,6 +317,11 @@ def explore(s,d,limit,cursor=None):
             focused=(t[i],)+t[:i]+t[i+1:]
             p=prior(policy,tuple((x[1],x[2]) for x in focused),edge,
                     tuple((x[1],x[2]) for x in after)) if policy else 0.0
+            if proof_model:
+                here=tuple((x[1],x[2]) for x in focused)
+                there=tuple((x[1],x[2]) for x in after)
+                p+=proof_logits(proof_model,here,[(edge,there)])[0]+proof_value(proof_model,there)
+                learned_queries+=2
             # Prefer an explicitly decomposed route over irrelevant hypothesis
             # expansion at equal unresolved count. Each tactic gets one bit,
             # so repeated uses give no extra priority.
@@ -309,5 +330,5 @@ def explore(s,d,limit,cursor=None):
     pending=bool(queue) and len(nodes)<_MAX_NODES
     stop="budget" if pending else "state limit" if len(nodes)>=_MAX_NODES else "frontier exhausted"
     return dict(algorithm="mixed",spent=spent,expanded=expanded,visited=len(nodes),horn_work=horn_work,
-                reason=stop,**({"cursor":dict(route="mixed",scope=scope,nodes=nodes,queue=queue)} if pending else {}))
+                reason=stop,proof_neural_queries=learned_queries,**({"cursor":dict(route="mixed",scope=scope,nodes=nodes,queue=queue)} if pending else {}))
 
