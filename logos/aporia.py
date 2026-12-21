@@ -22,6 +22,7 @@ ops.update(
 from .exact import OPS
 
 ops.update(OPS)
+ops["if"] = lambda cond, a, b: a if cond else b
 
 
 def carrier(s, d):

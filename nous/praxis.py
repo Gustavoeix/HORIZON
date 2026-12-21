@@ -71,7 +71,12 @@ sys.path.insert(0,sys.argv[1])
 from logos.zetesis import run
 try:
  a=json.load(sys.stdin)
- out=json.dumps(run(*a),allow_nan=False)
+ import time
+ start=time.perf_counter()
+ result=run(*a)
+ usage=resource.getrusage(resource.RUSAGE_SELF)
+ result['telemetry']=dict(cpu=usage.ru_utime+usage.ru_stime,wall=time.perf_counter()-start,peak_kib=usage.ru_maxrss)
+ out=json.dumps(result,allow_nan=False)
  if len(out)>4000000:raise ValueError('result limit')
  print(out)
 except Exception as e:print(json.dumps({'error':type(e).__name__+': '+str(e)[:200]}))

@@ -84,6 +84,8 @@ def sort(t, env, sig):
             raise ValueError("binder")
         return "Bool"
     a = [sort(x, env, sig) for x in args]
+    if op == "if" and a == ["Bool", "Z", "Z"]:
+        return "Z"
     if op in OPS:
         return infer(op, args, a)
     if len(a) == 2 and a[0] == a[1] and a[0] in ("Q", "R", "N"):

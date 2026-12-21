@@ -10,6 +10,12 @@ from .morphe import key
 def run(d, model, mode, budget, resume):
     s = parse(d)
     initial = s.id
+    from .procedure import strategy
+
+    start_feature = features(s, d)
+    learned = model.get("strategies", {}).get(start_feature, {})
+    plan = d.get("strategy", learned.get("plan"))
+    priority = strategy(plan, d) if plan else []
     attempts = []
     events = []
     allowed = set(d.get("operators", registry))
@@ -76,7 +82,13 @@ def run(d, model, mode, budget, resume):
     pending = None
     obligations = list(s.G)
     while remaining and budget > 0:
-        op = rank(s, d, remaining, model)[0]
+        ordered = rank(s, d, remaining, model)
+        op = min(
+            ordered,
+            key=lambda v: (
+                priority.index(v.name) if v.name in priority else len(priority)
+            ),
+        )
         remaining.remove(op)
         start = resume if op.name in ("search", "finite") else 0
         tic = perf_counter()
@@ -103,6 +115,19 @@ def run(d, model, mode, budget, resume):
             [] if success else [status],
         )
         event = dict(
+            prefix=[e["action"] for e in events] + [op.name],
+            start=start_feature,
+            transferred=learned.get("version") if not d.get("strategy") else None,
+            used=(
+                [
+                    key(n["goal"])
+                    for n in r.get("nodes", {}).values()
+                    if n["rule"] == "mp"
+                ]
+                if success
+                else []
+            ),
+            blocked=[key(c["validity"][1]) for c in r.get("cuts", [])],
             encoding=encode(s, d),
             feature=features(s, d),
             action=op.name,

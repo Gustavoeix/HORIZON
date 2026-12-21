@@ -12,7 +12,21 @@ def synth(d, budget):
     def value(t, i):
         return evaluate(t, {"x": pairs[i][0]}, {})
 
+    from .procedure import compile_function
+
     used = 0
+    if d.get("templates"):
+        from itertools import product
+        from .morphe import subst
+
+        for pattern in d["templates"]:
+            for a, b in product(("x", 0, 1, -1, ("sub", 0, "x")), repeat=2):
+                if used >= budget:
+                    return dict(spent=used)
+                used += 1
+                t = compile_function(subst(subst(term(pattern), "A", a), "B", b))
+                if all(value(t, i) == p[1] for i, p in enumerate(pairs)):
+                    return dict(program=t, spent=used, template=pattern)
     tests = [0]
     while used < budget:
         seen = {}

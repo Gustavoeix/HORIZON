@@ -27,6 +27,7 @@ def features(s, d):
 
 
 def learn(policy, event):
+    trajectory(policy, event)
     network(policy, event["action"], event["encoding"], event["reward"])
     row = policy.setdefault(event["feature"], {}).setdefault(
         event["action"], [0, 0, 0.0]
@@ -103,3 +104,39 @@ def network(model, a, x, target=None):
                 hidden[i][j] += step * out[i] * (1 - z * z) * v
             out[i] += step * z
     return p
+
+
+def group(a):
+    if a in ("sat", "finite", "refute", "repairs"):
+        return "model"
+    if a in ("synth", "reuse", "invariant", "graph", "recurrence", "relations"):
+        return "construct"
+    if a in ("egraph", "ideal", "congruence"):
+        return "algebra"
+    return "logic"
+
+
+def trajectory(model, e):
+    """Learn discounted prefix values separately from direct verification credit."""
+    if "prefix" not in e:
+        return
+    table = model.setdefault("trajectory", {})
+    actions = e["prefix"]
+
+    def observe(k, value):
+        r = table.setdefault(key(k), [0.0, 0])
+        r[1] += 1
+        r[0] += (value - r[0]) / r[1]
+
+    observe(["group", e["start"], group(e["action"])], e["reward"])
+    observe(["state", e["feature"]], e["reward"])
+    observe(["sequence", e["start"], actions], e["reward"])
+    if e["reward"]:
+        for i in range(1, len(actions)):
+            observe(["sequence", e["start"], actions[:i]], 0.8 ** (len(actions) - i))
+    for lemma in e.get("used", []):
+        observe(["lemma", lemma], 1)
+    for lemma in e.get("blocked", []):
+        observe(["lemma", lemma], 0)
+    if e.get("transferred"):
+        observe(["transfer", e["transferred"]], e["reward"])

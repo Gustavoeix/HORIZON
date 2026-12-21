@@ -138,8 +138,16 @@ def invoke(command, data=None, root=".nous"):
                     events[:0] = result["events"]
                 h = row["parent"]
             return dict(
-                events=len(events), consistent=key(replay(events)) == key(model)
+                events=len(events),
+                consistent=key(replay(events))
+                == key({k: v for k, v in model.items() if k != "strategies"}),
             )
+        if cmd == "EVOLVE":
+            from .exelixis import evolve
+
+            return evolve(db, name, snap, model, library, d)
+        if cmd == "STRATEGIES":
+            return model.get("strategies", {})
         if cmd == "PROMOTE":
             from .exelixis import promote
 
