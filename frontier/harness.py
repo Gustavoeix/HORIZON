@@ -57,6 +57,9 @@ def invoke(command, data=None, root=".frontier"):
         )
         cmd = "DISCOVER"
     requested = cmd
+    from . import research37
+    if research37.handles(requested, d):
+        return research37.dispatch(requested, d)
     from . import research36
     if research36.handles(requested, d):
         return research36.dispatch(requested, d)
@@ -450,8 +453,8 @@ def invoke(command, data=None, root=".frontier"):
         if integrity() != expected:
             raise ValueError("source digest mismatch")
         return dict(
-            frontier="3.6.0-rc.1",
-            logos="1.7",
+            frontier="3.7.0-rc.1",
+            logos="1.8",
             backends=capabilities(),
             sources=len(expected),
         )

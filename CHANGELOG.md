@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.7.0-rc.1 / LOGOS 1.8
+
+- Extend the exact method library with bounded results and independent certificate replay.
+- Separate structural source records from semantically rechecked evidence admitted to learning.
+
 ## 3.6.0-rc.1 / LOGOS 1.7
 
 - Extend the staged research workflow with bounded, independently replayable mathematical operations and sharper evaluation gates.

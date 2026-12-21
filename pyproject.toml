@@ -1,6 +1,6 @@
 [project]
 name="frontier-logos-harness"
-version="3.6.0-rc.1"
+version="3.7.0-rc.1"
 requires-python=">=3.11"
 dependencies=["sympy>=1.12,<2"]
 [project.optional-dependencies]

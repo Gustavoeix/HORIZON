@@ -53,3 +53,11 @@ linear duality, transfer, constructive discovery, strategic tournaments and
 trajectory replay. Existing commands remain available and old mission receipts
 retain their original verifier digest. The [3.6 evidence matrix](docs/RESEARCH-ENGINE-3.6.md)
 distinguishes mathematical scope, integration and scientific validation.
+
+### Exact methods and corpus admission in 3.7
+
+The new typed entry points share the persistent research workflow but keep
+their own hypotheses, work accounting and certificate replay. A proof of a
+finite contract cannot change the label of an open global investigation. The
+corpus interface separates provenance and admitted evidence from inventory;
+see [method scopes and validation](docs/METHODS-AND-GROUNDING-3.7.md).

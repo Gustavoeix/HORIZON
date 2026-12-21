@@ -23,6 +23,11 @@ KINDS={
     "duality36":("EXACT LP","lp36_spec"),
     "transfer36":("HOMOLOGY TRANSFER","transfer36_spec"),
     "methods36":("LLL CONSTRUCT","library36_spec"),
+    "additive37":("ADDITIVE ENERGY","additive37_spec"),
+    "analytic37":("ANALYTIC SERIES","analytic37_spec"),
+    "fourier37":("FOURIER HEAT","fourier37_spec"),
+    "stability37":("GRAPH STABILITY","stability37_spec"),
+    "sdp37":("SEMIDEFINITE","sdp37_spec"),
 }
 OPS={
     "RESEARCH START":{"mission","question","literature_claim","tasks","budget"},
