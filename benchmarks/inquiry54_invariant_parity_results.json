@@ -1,0 +1,11 @@
+{
+  "seed": 530054,
+  "maps": 100,
+  "discover_comparisons": 400,
+  "replay_comparisons": 132,
+  "full_budget_outcomes": {
+    "verified": 33,
+    "open": 67
+  },
+  "all_equal": true
+}

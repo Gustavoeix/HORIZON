@@ -1,0 +1,149 @@
+{
+  "mixed_evidence": {
+    "budget": 300,
+    "declared": {
+      "metrics": {
+        "dispatches": 8,
+        "search_calls": 3,
+        "provider_work": 63,
+        "replay_calls": 8,
+        "witness_cache_hits": 0,
+        "target_cache_hits": 0,
+        "envelope_rejections": 0,
+        "repeated_open_searches_skipped": 0,
+        "gate_blocks": 1,
+        "unmetered_grant_forfeited": 0,
+        "logical_charged": 79
+      },
+      "status": {
+        "search_word": "proved",
+        "search_incidence": "proved",
+        "word_receipt": "proved",
+        "incidence_receipt": "proved",
+        "crossed": "rejected",
+        "bad": "rejected",
+        "same_bad": "rejected",
+        "conditional": "proved",
+        "bad_premise": "blocked"
+      }
+    },
+    "adaptive": {
+      "metrics": {
+        "dispatches": 8,
+        "search_calls": 2,
+        "provider_work": 18,
+        "replay_calls": 5,
+        "witness_cache_hits": 1,
+        "target_cache_hits": 1,
+        "envelope_rejections": 1,
+        "repeated_open_searches_skipped": 0,
+        "gate_blocks": 1,
+        "unmetered_grant_forfeited": 0,
+        "logical_charged": 31
+      },
+      "status": {
+        "search_word": "proved",
+        "search_incidence": "proved",
+        "word_receipt": "proved",
+        "incidence_receipt": "proved",
+        "crossed": "rejected",
+        "bad": "rejected",
+        "same_bad": "rejected",
+        "conditional": "proved",
+        "bad_premise": "blocked"
+      }
+    }
+  },
+  "no_reusable_evidence": {
+    "budget": 300,
+    "declared": {
+      "metrics": {
+        "dispatches": 4,
+        "search_calls": 4,
+        "provider_work": 73,
+        "replay_calls": 4,
+        "witness_cache_hits": 0,
+        "target_cache_hits": 0,
+        "envelope_rejections": 0,
+        "repeated_open_searches_skipped": 0,
+        "gate_blocks": 0,
+        "unmetered_grant_forfeited": 0,
+        "logical_charged": 81
+      },
+      "status": {
+        "word": "proved",
+        "incidence": "proved",
+        "termination": "proved",
+        "context": "proved"
+      }
+    },
+    "adaptive": {
+      "metrics": {
+        "dispatches": 4,
+        "search_calls": 4,
+        "provider_work": 73,
+        "replay_calls": 4,
+        "witness_cache_hits": 0,
+        "target_cache_hits": 0,
+        "envelope_rejections": 0,
+        "repeated_open_searches_skipped": 0,
+        "gate_blocks": 0,
+        "unmetered_grant_forfeited": 0,
+        "logical_charged": 81
+      },
+      "status": {
+        "word": "proved",
+        "incidence": "proved",
+        "termination": "proved",
+        "context": "proved"
+      }
+    }
+  },
+  "underfunded": {
+    "budget": 22,
+    "declared": {
+      "metrics": {
+        "dispatches": 2,
+        "search_calls": 2,
+        "provider_work": 18,
+        "replay_calls": 1,
+        "witness_cache_hits": 0,
+        "target_cache_hits": 0,
+        "envelope_rejections": 0,
+        "repeated_open_searches_skipped": 0,
+        "gate_blocks": 0,
+        "unmetered_grant_forfeited": 0,
+        "logical_charged": 21
+      },
+      "status": {
+        "search_word": "proved",
+        "search_incidence": "open",
+        "word_receipt": "open",
+        "incidence_receipt": "open",
+        "termination": "open"
+      }
+    },
+    "adaptive": {
+      "metrics": {
+        "dispatches": 5,
+        "search_calls": 1,
+        "provider_work": 8,
+        "replay_calls": 3,
+        "witness_cache_hits": 0,
+        "target_cache_hits": 2,
+        "envelope_rejections": 0,
+        "repeated_open_searches_skipped": 0,
+        "gate_blocks": 0,
+        "unmetered_grant_forfeited": 0,
+        "logical_charged": 16
+      },
+      "status": {
+        "search_word": "proved",
+        "search_incidence": "proved",
+        "word_receipt": "proved",
+        "incidence_receipt": "proved",
+        "termination": "proved"
+      }
+    }
+  }
+}

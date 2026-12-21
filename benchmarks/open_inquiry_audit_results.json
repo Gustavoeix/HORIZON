@@ -1,0 +1,60 @@
+{
+  "lock_sha256": "7501d5853fd445de235fde8fb9a354130e36f34077094f458da0405ae555fadd",
+  "controls": [
+    "arbitrary cylinders (prose)",
+    "polynomial shear",
+    "unseen mode in a recurrence"
+  ],
+  "inquiry": {
+    "prose": "open",
+    "typed_goal": "not_supplied",
+    "rival_pairs": 1,
+    "expected_true_route": "blocked_on_declared_test",
+    "expected_false_route": "condition_met",
+    "rejects": [
+      "changed statement",
+      "changed native goal",
+      "changed discriminator source",
+      "wrong witness time",
+      "goal search without a formal goal"
+    ],
+    "shared_discriminator_was_reused": true,
+    "public_replay": true
+  },
+  "matched_statuses": [
+    "verified",
+    "open",
+    "verified",
+    "refuted"
+  ],
+  "matched_logical_work": [
+    125,
+    1,
+    95,
+    95
+  ],
+  "baseline": "d00c5e8610598b28171e6ffac7e31ed25dfecbd1",
+  "public_output_equal_except_wall_seconds": true,
+  "typed_return_bridge": {
+    "independent_oracle": "A^n (5,0) = (5,0) for all n; changed observers disagree by 3 at n=0 for initial (5,1).",
+    "countertransport": "refutation; dependent proof job blocked",
+    "intermediary_count": 1,
+    "checked_two_premise_chain": true,
+    "rejected": [
+      "changed goal",
+      "refuted relation offered as positive",
+      "wrong premise certificate",
+      "disconnected path",
+      "changed negative rule"
+    ]
+  },
+  "secondary_relational_synthesis": {
+    "lock_sha256": "26442ccdc0a53b5ef1fdc0ff741d71c0e893b16af740c06f9fcf60bd12a8e71d",
+    "family": "positive existential conjunctions under set semantics",
+    "no_supplied_views": true,
+    "reuses_discovered_view": 2,
+    "finite_relational_interpretations": 256,
+    "independent_countermodel": true,
+    "translation_scope": "manually encoded, not an English-to-theorem test"
+  }
+}

@@ -19,7 +19,8 @@ _PACKET_MAX = 256_000
 
 def handles(command, request):
     return command in {"RESEARCH", "BENCHMARK", "FORGE CORPUS AUDIT", "FORGE LIBRARY STATUS", "FORGE LIBRARY ROLLBACK", "FORGE CAPABILITIES", "FORGE ALLOCATE", "FORGE CHECK PROGRAM",
-                       "FORGE EXPLORE", "FORGE EXPLORE VERIFY", "FORGE EXPLORE UNDO", "FORGE EXPLORE BATCH"} or (
+                       "FORGE EXPLORE", "FORGE EXPLORE VERIFY", "FORGE EXPLORE UNDO", "FORGE EXPLORE BATCH",
+                       "FORGE INQUIRY", "FORGE INQUIRY VERIFY", "FORGE INQUIRY BATCH", "FORGE INQUIRY PORTFOLIO"} or (
         command in {"VERIFY", "STATUS", "RESUME"} and
         ("forge" in request or request.get("engine") == "forge")
     )
@@ -82,6 +83,23 @@ def _head(name):
 
 def dispatch(command, request, root):
     _bounded(request)
+    if command == "FORGE INQUIRY PORTFOLIO":
+        _fields(request, "jobs budget policy seconds")
+        payload = {k: v for k, v in request.items() if k not in {"engine", "agents", "seconds"}}
+        return _call("inquiry_portfolio", payload, _number(request.get("seconds", 30), 120))
+    if command in {"FORGE INQUIRY", "FORGE INQUIRY VERIFY", "FORGE INQUIRY BATCH"}:
+        check, batch = command.endswith("VERIFY"), command.endswith("BATCH")
+        _fields(request, "spec checkpoint seconds" if check else
+                "spec proposals checkpoint budget seconds" if batch else "spec proposal checkpoint budget seconds")
+        if type(request.get("spec")) is not dict:
+            raise ValueError("research requires the original question spec")
+        if check and type(request.get("checkpoint")) is not dict:
+            raise ValueError("inquiry replay requires an explicit checkpoint")
+        payload = {k: v for k, v in request.items() if k not in {"engine", "agents", "seconds"}}
+        if "budget" in payload and (type(payload["budget"]) is not int or not 0 <= payload["budget"] <= _RESOURCE_MAX):
+            raise ValueError("inquiry work budget must be 0..100000")
+        return _call("inquiry_verify" if check else "inquiry_batch" if batch else "inquiry_step",
+                     payload, _number(request.get("seconds", 20), 120))
     if command == "FORGE EXPLORE BATCH":
         _fields(request, "spec proposals checkpoint budget seconds")
         proposals = request.get("proposals")
@@ -145,6 +163,9 @@ def dispatch(command, request, root):
                                 ],
                                 "fixed_host_call_budget": False,
                                 "structured_proposals": True, "replay_before_reuse": True},
+                "inquiry": {"command": "FORGE INQUIRY", "checkpoint_replay": "FORGE INQUIRY VERIFY",
+                            "portfolio": "FORGE INQUIRY PORTFOLIO", "batch": "FORGE INQUIRY BATCH",
+                            "prose_is_never_a_certificate": True, "host_inference_default": False},
                 "archive_default": False, "training_default": False}
     if command in {"BENCHMARK", "FORGE CORPUS AUDIT"}:
         _fields(request, "seconds suite")
@@ -275,6 +296,14 @@ try:
     if sys.argv[3] == "research":
         from frontier.forge.engine import research
         result = research(**data)
+    elif sys.argv[3] == "inquiry_portfolio":
+        from frontier.forge.schedule54 import run
+        result = run(data)
+    elif sys.argv[3] in {"inquiry_verify", "inquiry_step", "inquiry_batch"}:
+        from frontier.forge import inquiry54
+        f = {"inquiry_verify":inquiry54.replay,"inquiry_step":inquiry54.step,
+             "inquiry_batch":inquiry54.batch}[sys.argv[3]]
+        result = f(**data)
     elif sys.argv[3] == "explore_batch":
         from frontier.forge.dialogue52 import drive
         plan = iter(data["proposals"])

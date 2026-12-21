@@ -1,0 +1,9 @@
+{
+  "spec": {
+    "statement": "Does every n-vertex simple graph exceeding ex(n,C4) by one edge have at least c sqrt(n) four-cycles for some absolute c>0 and all sufficiently large n? Erdős problem 60.",
+    "gaps": [
+      {"id": "local", "question": "When adding a nonedge uv to a C4-free graph, preserve all witnesses to the new four-cycles in a smaller representation."},
+      {"id": "global", "question": "Find a uniform lower bound or a structural reduction near ex(n,C4) for every sufficiently large n."}
+    ]
+  }
+}

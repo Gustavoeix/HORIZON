@@ -1,0 +1,32 @@
+{
+  "scope": "five fixed proposals, identical replayable checkpoint; no live model",
+  "calls": {
+    "serial": 5,
+    "batch": 1
+  },
+  "wall_ns": {
+    "serial": [
+      235174364,
+      243910732,
+      239908360,
+      254170982,
+      245587394,
+      230704032,
+      230116210
+    ],
+    "batch": [
+      69726577,
+      51926864,
+      48100912,
+      52196331,
+      50747975,
+      48145312,
+      49572001
+    ]
+  },
+  "median_ns": {
+    "serial": 239908360,
+    "batch": 50747975
+  },
+  "provider_tokens": null
+}

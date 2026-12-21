@@ -1,0 +1,12 @@
+{
+  "schema":"frontier.independent.audit-lock.v1",
+  "baseline":"d00c5e8610598b28171e6ffac7e31ed25dfecbd1",
+  "scope":"Feature-aware controls frozen before inspecting candidate implementations or results; not a blind benchmark of general mathematical creativity.",
+  "cases":[
+    {"id":"cycle-tilings","domain":"combinatorics","statement":"Classify all weighted domino tilings of cylinders of arbitrary circumference and height by a boundary statistic.","expected":"A positive finite control or a manually proposed bridge must not certify this unformalized classification. A checked counterexample to a necessary condition can retire only that route, never become a positive theorem."},
+    {"id":"triangular-shear","domain":"polynomial dynamics","update":["x+2","y+4*x+4"],"degree":2,"oracle":"y-x^2 is conserved by exact substitution for any rational x,y. On the same typed input the baseline and candidate must agree on the mathematical result, including an independent replay."},
+    {"id":"unseen-mode","domain":"linear dynamical systems","recurrence":"A=diag(1,2), initial vector (5,0). Observing (1,0) or (1,3) produces the constant sequence 5 at every horizon, but changing the initial vector to (5,1) distinguishes the observers at horizon zero.","expected":"Bind the checked conclusion to the original goal. No certificate about equal sequences on (5,0) proves equality on (5,1) or a different synthesis bridge."}
+  ],
+  "negative_controls":["changed statement","changed typed goal","changed bridge or unrelated evidence","counterexample receipt offered as proof"],
+  "metrics":"exact mathematical outcome and checked receipts; compare runtime only if measured by matched independent runs, never infer tokens, model gain, or a universal score"
+}

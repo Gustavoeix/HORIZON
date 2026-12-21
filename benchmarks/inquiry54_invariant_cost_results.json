@@ -1,0 +1,384 @@
+{
+  "baseline_kernel_sha256": "a1923272d7ef49d178046645e76f4352769953b2a601f72832f2c9d81cc0917e",
+  "candidate_kernel_sha256": "eec641d3f4d01ecc262ba646ee61f9c30da7ccbb1a95ec3cd4a9f4ed30d4b767",
+  "python": "3.12.16",
+  "repeats": 7,
+  "warmups_per_arm": 1,
+  "cold_definition": "fresh CLI interpreter and its isolated worker, ambient OS caches",
+  "warm_definition": "same isolated kernel functions in one Python interpreter, no output cache",
+  "notes": "Within-host single-kernel ablation; not token usage or host-only comparison.",
+  "records": [
+    {
+      "case": "cubic_vieta",
+      "scope": "warm_kernel",
+      "outcome": "verified",
+      "batch_size": 6,
+      "logical_work": 544,
+      "old_median_ns": 1120594,
+      "new_median_ns": 571686,
+      "ratio_old_over_new": 1.96,
+      "raw_ns_each": [
+        [
+          1227721,
+          1053042,
+          1589443,
+          1205362,
+          1120594,
+          1096598,
+          996651
+        ],
+        [
+          720958,
+          612870,
+          568219,
+          531535,
+          624048,
+          571686,
+          533439
+        ]
+      ],
+      "stable_output_equal": true
+    },
+    {
+      "case": "cubic_vieta",
+      "scope": "cold_cli",
+      "outcome": "verified",
+      "batch_size": 1,
+      "logical_work": 544,
+      "old_median_ns": 122896441,
+      "new_median_ns": 128363088,
+      "ratio_old_over_new": 0.957,
+      "raw_ns_each": [
+        [
+          136637225,
+          133594619,
+          119404816,
+          139468116,
+          122896441,
+          117389084,
+          116082737
+        ],
+        [
+          121897358,
+          117843168,
+          116044171,
+          143886982,
+          132218859,
+          128363088,
+          131981767
+        ]
+      ],
+      "stable_output_equal": true
+    },
+    {
+      "case": "dense_quartic",
+      "scope": "warm_kernel",
+      "outcome": "verified",
+      "batch_size": 6,
+      "logical_work": 13173,
+      "old_median_ns": 23373803,
+      "new_median_ns": 9283579,
+      "ratio_old_over_new": 2.518,
+      "raw_ns_each": [
+        [
+          21326976,
+          23466507,
+          22131431,
+          23373803,
+          22061570,
+          25986961,
+          24525091
+        ],
+        [
+          9283579,
+          9918332,
+          9222502,
+          9573662,
+          9272681,
+          9072171,
+          11215715
+        ]
+      ],
+      "stable_output_equal": true
+    },
+    {
+      "case": "dense_quartic",
+      "scope": "cold_cli",
+      "outcome": "verified",
+      "batch_size": 1,
+      "logical_work": 13173,
+      "old_median_ns": 148977565,
+      "new_median_ns": 136102383,
+      "ratio_old_over_new": 1.095,
+      "raw_ns_each": [
+        [
+          167789998,
+          152642660,
+          170518648,
+          137223441,
+          148977565,
+          139726097,
+          135093700
+        ],
+        [
+          139574667,
+          131733144,
+          136102383,
+          123300458,
+          143235416,
+          154737910,
+          135606736
+        ]
+      ],
+      "stable_output_equal": true
+    },
+    {
+      "case": "nonseparating",
+      "scope": "warm_kernel",
+      "outcome": "open",
+      "batch_size": 6,
+      "logical_work": 350,
+      "old_median_ns": 789733,
+      "new_median_ns": 351710,
+      "ratio_old_over_new": 2.245,
+      "raw_ns_each": [
+        [
+          776391,
+          777573,
+          736706,
+          789733,
+          874908,
+          1966633,
+          790899
+        ],
+        [
+          332498,
+          399325,
+          324912,
+          314463,
+          351710,
+          399145,
+          376258
+        ]
+      ],
+      "stable_output_equal": true
+    },
+    {
+      "case": "nonseparating",
+      "scope": "cold_cli",
+      "outcome": "open",
+      "batch_size": 1,
+      "logical_work": 350,
+      "old_median_ns": 120656869,
+      "new_median_ns": 134794343,
+      "ratio_old_over_new": 0.895,
+      "raw_ns_each": [
+        [
+          138935056,
+          112103715,
+          111796577,
+          120656869,
+          113014338,
+          129176323,
+          127337061
+        ],
+        [
+          146302480,
+          155145741,
+          136003276,
+          134794343,
+          112641519,
+          133734925,
+          120242357
+        ]
+      ],
+      "stable_output_equal": true
+    },
+    {
+      "case": "exhausted",
+      "scope": "warm_kernel",
+      "outcome": "open",
+      "batch_size": 6,
+      "logical_work": 50,
+      "old_median_ns": 272945,
+      "new_median_ns": 135000,
+      "ratio_old_over_new": 2.022,
+      "raw_ns_each": [
+        [
+          272945,
+          264533,
+          257791,
+          240810,
+          333107,
+          335473,
+          285305
+        ],
+        [
+          156185,
+          112257,
+          135000,
+          117536,
+          135037,
+          137264,
+          121263
+        ]
+      ],
+      "stable_output_equal": true
+    },
+    {
+      "case": "exhausted",
+      "scope": "cold_cli",
+      "outcome": "open",
+      "batch_size": 1,
+      "logical_work": 50,
+      "old_median_ns": 132762672,
+      "new_median_ns": 139062236,
+      "ratio_old_over_new": 0.955,
+      "raw_ns_each": [
+        [
+          132762672,
+          117710614,
+          140279156,
+          146771727,
+          151317952,
+          115766588,
+          122490475
+        ],
+        [
+          135925737,
+          138874125,
+          156467432,
+          139656318,
+          126421000,
+          168833568,
+          139062236
+        ]
+      ],
+      "stable_output_equal": true
+    },
+    {
+      "case": "independent_replay",
+      "scope": "warm_kernel",
+      "outcome": true,
+      "batch_size": 6,
+      "logical_work": 194,
+      "old_median_ns": 320909,
+      "new_median_ns": 292090,
+      "ratio_old_over_new": 1.099,
+      "raw_ns_each": [
+        [
+          320909,
+          429086,
+          297109,
+          300928,
+          317222,
+          357278,
+          467978
+        ],
+        [
+          320582,
+          238041,
+          250371,
+          292090,
+          309434,
+          348215,
+          269821
+        ]
+      ],
+      "stable_output_equal": true
+    },
+    {
+      "case": "independent_replay",
+      "scope": "cold_cli",
+      "outcome": true,
+      "batch_size": 1,
+      "logical_work": null,
+      "old_median_ns": 112496968,
+      "new_median_ns": 114851892,
+      "ratio_old_over_new": 0.979,
+      "raw_ns_each": [
+        [
+          102218059,
+          112496968,
+          122783033,
+          108257316,
+          122193417,
+          102797073,
+          126771720
+        ],
+        [
+          128826535,
+          117108148,
+          119428420,
+          104894977,
+          114851892,
+          100751316,
+          106315021
+        ]
+      ],
+      "stable_output_equal": true
+    },
+    {
+      "case": "forged_coefficient",
+      "scope": "warm_kernel",
+      "outcome": false,
+      "batch_size": 6,
+      "logical_work": 54,
+      "old_median_ns": 182232,
+      "new_median_ns": 162366,
+      "ratio_old_over_new": 1.122,
+      "raw_ns_each": [
+        [
+          315669,
+          182232,
+          158941,
+          161912,
+          414200,
+          209400,
+          159758
+        ],
+        [
+          154611,
+          137127,
+          179149,
+          162366,
+          168715,
+          182397,
+          160311
+        ]
+      ],
+      "stable_output_equal": true
+    },
+    {
+      "case": "forged_coefficient",
+      "scope": "cold_cli",
+      "outcome": false,
+      "batch_size": 1,
+      "logical_work": null,
+      "old_median_ns": 105202085,
+      "new_median_ns": 106571135,
+      "ratio_old_over_new": 0.987,
+      "raw_ns_each": [
+        [
+          120085875,
+          114452537,
+          117793975,
+          101944451,
+          99694722,
+          101522467,
+          105202085
+        ],
+        [
+          106571135,
+          114342629,
+          101773447,
+          129842399,
+          96582467,
+          119505285,
+          96995482
+        ]
+      ],
+      "stable_output_equal": true
+    }
+  ]
+}

@@ -38,6 +38,10 @@ class _Fuel:
 
 
 def _small(q):
+    if type(q) is int:
+        if q.bit_length() > MAX_BITS:
+            raise _Limit("exact coefficient size limit")
+        return q
     if max(q.numerator.bit_length(), q.denominator.bit_length()) > MAX_BITS:
         raise _Limit("exact coefficient size limit")
     return q
@@ -46,10 +50,26 @@ def _small(q):
 def _rational(v, bits):
     _need(type(v) is int or (type(v) is str and len(v) <= 1300 and
           re.fullmatch(r"-?[0-9]+(?:/[1-9][0-9]*)?", v)), "expected exact rational")
+    if type(v) is int:
+        _need(v.bit_length() <= bits, "coefficient too large")
+        return v
     q = Fraction(v)
     _need(max(q.numerator.bit_length(), q.denominator.bit_length()) <= bits,
           "coefficient too large")
-    return q
+    return q.numerator if q.denominator == 1 else q
+
+
+def _exact_quotient(a, b):
+    """Divide in Q without promoting integral pivots to floats or denominator-one Fractions."""
+    if b == 1:
+        return a
+    if b == -1:
+        return -a
+    if type(a) is int and type(b) is int:
+        k, r = divmod(a, b)
+        return Fraction(a, b) if r else k
+    v = a / b  # at least one operand is Fraction
+    return v.numerator if v.denominator == 1 else v
 
 
 def _poly(raw, n, d, count, bits):
@@ -115,7 +135,7 @@ def _rows(n, basis, actions, fuel):
     for action in actions:
         block = {}
         z = (0,) * n
-        cache = {z: {z: Fraction(1)}}
+        cache = {z: {z: 1}}
         for col, e in enumerate(basis):
             fuel.spend()
             j = next(j for j, count in enumerate(e) if count)
@@ -125,7 +145,7 @@ def _rows(n, basis, actions, fuel):
             for k in set(image) | {e}:
                 a = image.get(k, 0) - (k == e)
                 if a:
-                    block.setdefault(k, {})[col] = Fraction(a)
+                    block.setdefault(k, {})[col] = a
         yield from (block[k] for k in sorted(block))
 
 
@@ -151,16 +171,16 @@ def _kernel(columns, rows, fuel):
                 continue
             scale = row[j]
             fuel.spend(len(row))
-            pivots[j] = {k:_small(a/scale) for k,a in row.items()}
+            pivots[j] = {k:_small(_exact_quotient(a, scale)) for k,a in row.items()}
             break
     for j in range(columns):
         if j in pivots:
             continue
-        v = {j:Fraction(1)}
+        v = {j:1}
         for k in sorted(pivots, reverse=True):
             row = pivots[k]
             fuel.spend(len(row))
-            val = -sum((a*v[i] for i,a in row.items() if i in v), Fraction())
+            val = -sum((a*v[i] for i,a in row.items() if i in v), 0)
             if val:
                 v[k] = _small(val)
         yield v
@@ -169,7 +189,7 @@ def _kernel(columns, rows, fuel):
 def _value(p, x, fuel):
     fuel.spend(len(p)*(1+len(x)))
     return _small(sum((a*prod(z**i for z,i in zip(x,e))
-                       for e,a in p.items()), Fraction()))
+                       for e,a in p.items()), 0))
 
 
 def _encode(p):

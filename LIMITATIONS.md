@@ -57,3 +57,8 @@ bounded signatures. The system can synthesize exact reusable mathematical
 objects in those fragments, but still cannot infer arbitrary theories from
 prose or guarantee progress on open mathematics. Timing reported for local
 verification, generation and worker batching is not hosted token savings.
+
+The open inquiry workbench does not infer the meaning of arbitrary prose by
+itself. Workbench replay validates typed claims only, and a checked return
+requires a valid mathematical bridge. The Erdős 60 inquiry remains open.
+No paired live-host inference result or broad creativity score is claimed.

@@ -13,6 +13,8 @@ _EXTENSION_ROUTES = {
     "finite_term_synthesis": ("terms53", "solve", "verify"),
     "finite_term_equivalence": ("terms53", "solve", "verify"),
     "polynomial_projected_separation": ("projected53", "discover", "verify"),
+    "relational_view_invention": ("ideas54", "discover", "verify"),
+    "discovery_return_bridge": ("compose54", "discover", "verify"),
 }
 
 

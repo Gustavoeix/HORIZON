@@ -8,6 +8,13 @@ FRONTIER is a native mathematical research harness for Codex and compatible Chat
 
 This is a **release candidate**, not evidence that FRONTIER increases the general mathematical ability of its host. See [measured evidence](BENCHMARKS.md) and [limits](LIMITATIONS.md).
 
+## Open mathematical inquiry
+
+[The inquiry workflow](docs/FORGE51-OPEN-INQUIRY.md) starts from the original
+statement and open gaps, tests rival ideas and only then composes checked
+consequences. It includes a bounded native agenda and a one-worker batch path.
+The prose goal does not become a theorem because a related lemma is verified.
+
 ## Nonlinear and branching discovery
 
 [The next 5.1 update](docs/FORGE51-GENERALIZATION.md) composes conjectured

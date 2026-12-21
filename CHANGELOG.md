@@ -1,5 +1,11 @@
 # FRONTIER 5.1.0-rc.1 · FORGE 1.1
 
+Open inquiry pass: arbitrary original questions, rival hypotheses with
+checked discriminators, newly synthesized relational views, checked returns
+to a typed claim, and evidence-gated native scheduling. Added one-worker
+batch and exact-polynomial kernel optimizations. Numerical scope and open
+limitations are in the [report](docs/FORGE51-OPEN-INQUIRY.md).
+
 Generalization pass: polynomial first integrals, nonlinear observation
 models and composed original-source separation, finite ranked-term
 program synthesis and equivalence. Adaptive journal operations, batched
