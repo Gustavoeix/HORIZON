@@ -151,3 +151,39 @@ class Integration(unittest.TestCase):
         )
         with self.assertRaises(ValueError):
             self.call(strategy=["python", "eval"], goal=True)
+
+    def test_rewrite_scope_and_guards(self):
+        d = dict(
+            operators=["egraph"],
+            objects={"p": "Bool", "x": "Z", "y": "Z"},
+            goal=["eq", "x", "y"],
+            context=[["implies", "p", ["eq", "x", "y"]]],
+        )
+        self.assertEqual(self.call(**d)["status"], "open")
+        d["context"].append("p")
+        self.assertEqual(self.call(**d)["status"], "proved")
+        with self.assertRaises(ValueError):
+            self.call(goal=True, signature={"if": ["Bool"]})
+
+    def test_guide(self):
+        d = dict(
+            mission="example",
+            objects={"p": "Bool", "q": "Bool"},
+            context=["p", ["implies", "p", "q"]],
+            goal="q",
+        )
+        r = self.call("FRONTIER SEARCH", **d, algorithm="astar", full=True)
+        self.assertEqual(
+            self.call("FRONTIER VERIFY", **d, certificate=r["attempts"][-1])["status"],
+            "proved",
+        )
+        self.assertEqual(
+            self.call(
+                "FRONTIER DISCOVER",
+                objects={"x": "Z"},
+                goal=False,
+                context=[["eq", ["mul", 2, "x"], 1]],
+                operators=["modular"],
+            )["status"],
+            "proved",
+        )

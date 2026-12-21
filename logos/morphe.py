@@ -152,6 +152,7 @@ def read(d):
         if (
             op
             in "true false not and or implies forall exists eq le lt add sub mul".split()
+            or op == "if"
             or op in OPS
             or not isinstance(a, list)
             or not a
