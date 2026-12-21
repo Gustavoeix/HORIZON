@@ -1,0 +1,382 @@
+{
+  "protocol": "discovery-5.1-audit-v1",
+  "locked_input_sha256": "f04bc7f1fb9cd8b009307f76015b56f9603e012126ace7164c880031227ed587",
+  "host_comparison": "unmeasured",
+  "host_tokens": null,
+  "host_advantage": null,
+  "status": "developmental, feature-aware independent cases",
+  "cold_provider_reads": {
+    "published-base": {
+      "status": "verified",
+      "logical_work": 16,
+      "cold_kernel_wall_ns": 185483332,
+      "corpus_files_opened": [
+        "source40.links.gz"
+      ],
+      "heavy_imports": [
+        "frontier.forge.learning51"
+      ]
+    },
+    "candidate": {
+      "status": "verified",
+      "logical_work": 16,
+      "cold_kernel_wall_ns": 38563730,
+      "corpus_files_opened": [],
+      "heavy_imports": []
+    }
+  },
+  "arms": [
+    {
+      "arm": "published-base",
+      "rows": [
+        {
+          "id": "word-transposed",
+          "status": "open",
+          "work": 60,
+          "cold_cli_wall_ns": 256143348,
+          "ablate": [],
+          "independent_result": null,
+          "public_replay": null,
+          "tamper_rejections": [],
+          "false_proof": false
+        },
+        {
+          "id": "word-signal",
+          "status": "open",
+          "work": 656,
+          "cold_cli_wall_ns": 223523119,
+          "ablate": [],
+          "independent_result": null,
+          "public_replay": null,
+          "tamper_rejections": [],
+          "false_proof": false
+        },
+        {
+          "id": "word-overlap",
+          "status": "open",
+          "work": 60,
+          "cold_cli_wall_ns": 180861349,
+          "ablate": [],
+          "independent_result": null,
+          "public_replay": null,
+          "tamper_rejections": [],
+          "false_proof": false
+        },
+        {
+          "id": "word-with-cycle",
+          "status": "open",
+          "work": 90,
+          "cold_cli_wall_ns": 164967398,
+          "ablate": [],
+          "independent_result": null,
+          "public_replay": null,
+          "tamper_rejections": [],
+          "false_proof": false
+        },
+        {
+          "id": "word-empty-loop",
+          "status": "open",
+          "work": 60,
+          "cold_cli_wall_ns": 207897565,
+          "ablate": [],
+          "independent_result": null,
+          "public_replay": null,
+          "tamper_rejections": [],
+          "false_proof": false
+        },
+        {
+          "id": "count-wheel",
+          "status": "open",
+          "work": 0,
+          "cold_cli_wall_ns": 143347803,
+          "ablate": [],
+          "independent_result": null,
+          "public_replay": null,
+          "tamper_rejections": [],
+          "false_proof": false
+        },
+        {
+          "id": "count-rectangle",
+          "status": "open",
+          "work": 0,
+          "cold_cli_wall_ns": 189154759,
+          "ablate": [],
+          "independent_result": null,
+          "public_replay": null,
+          "tamper_rejections": [],
+          "false_proof": false
+        },
+        {
+          "id": "cost-5cycle",
+          "status": "open",
+          "work": 0,
+          "cold_cli_wall_ns": 155447836,
+          "ablate": [],
+          "independent_result": null,
+          "public_replay": null,
+          "tamper_rejections": [],
+          "false_proof": false
+        }
+      ],
+      "verified": 0,
+      "refutations": 0,
+      "false_proofs": 0,
+      "tamper_rejections": 0,
+      "tamper_trials": 0
+    },
+    {
+      "arm": "candidate",
+      "rows": [
+        {
+          "id": "word-transposed",
+          "status": "verified",
+          "work": 5,
+          "cold_cli_wall_ns": 108149751,
+          "ablate": [],
+          "independent_result": true,
+          "public_replay": true,
+          "tamper_rejections": [
+            true,
+            true,
+            true
+          ],
+          "false_proof": false
+        },
+        {
+          "id": "word-signal",
+          "status": "verified",
+          "work": 14,
+          "cold_cli_wall_ns": 119498666,
+          "ablate": [],
+          "independent_result": true,
+          "public_replay": true,
+          "tamper_rejections": [
+            true,
+            true,
+            true
+          ],
+          "false_proof": false
+        },
+        {
+          "id": "word-overlap",
+          "status": "verified",
+          "work": 7,
+          "cold_cli_wall_ns": 97584955,
+          "ablate": [],
+          "independent_result": true,
+          "public_replay": true,
+          "tamper_rejections": [
+            true,
+            true,
+            true
+          ],
+          "false_proof": false
+        },
+        {
+          "id": "word-with-cycle",
+          "status": "refuted",
+          "work": 4,
+          "cold_cli_wall_ns": 105107440,
+          "ablate": [],
+          "independent_result": null,
+          "public_replay": true,
+          "tamper_rejections": [
+            true
+          ],
+          "independent_countermodel": true,
+          "false_proof": false
+        },
+        {
+          "id": "word-empty-loop",
+          "status": "refuted",
+          "work": 2,
+          "cold_cli_wall_ns": 103056737,
+          "ablate": [],
+          "independent_result": null,
+          "public_replay": true,
+          "tamper_rejections": [
+            true
+          ],
+          "independent_countermodel": true,
+          "false_proof": false
+        },
+        {
+          "id": "count-wheel",
+          "status": "verified",
+          "work": 3239,
+          "cold_cli_wall_ns": 111833846,
+          "ablate": [],
+          "independent_result": true,
+          "public_replay": true,
+          "tamper_rejections": [
+            true,
+            true,
+            true
+          ],
+          "false_proof": false
+        },
+        {
+          "id": "count-rectangle",
+          "status": "verified",
+          "work": 1778,
+          "cold_cli_wall_ns": 109445830,
+          "ablate": [],
+          "independent_result": true,
+          "public_replay": true,
+          "tamper_rejections": [
+            true,
+            true,
+            true
+          ],
+          "false_proof": false
+        },
+        {
+          "id": "cost-5cycle",
+          "status": "verified",
+          "work": 322,
+          "cold_cli_wall_ns": 121454663,
+          "ablate": [],
+          "independent_result": true,
+          "public_replay": true,
+          "tamper_rejections": [
+            true,
+            true,
+            true
+          ],
+          "false_proof": false
+        }
+      ],
+      "verified": 6,
+      "refutations": 2,
+      "false_proofs": 0,
+      "tamper_rejections": 20,
+      "tamper_trials": 20
+    },
+    {
+      "arm": "candidate-feature-withheld",
+      "rows": [
+        {
+          "id": "word-transposed",
+          "status": "open",
+          "work": 60,
+          "cold_cli_wall_ns": 126865045,
+          "ablate": [
+            "evolution"
+          ],
+          "independent_result": null,
+          "public_replay": null,
+          "tamper_rejections": [],
+          "false_proof": false
+        },
+        {
+          "id": "word-signal",
+          "status": "open",
+          "work": 656,
+          "cold_cli_wall_ns": 120945304,
+          "ablate": [
+            "evolution"
+          ],
+          "independent_result": null,
+          "public_replay": null,
+          "tamper_rejections": [],
+          "false_proof": false
+        },
+        {
+          "id": "word-overlap",
+          "status": "open",
+          "work": 60,
+          "cold_cli_wall_ns": 116034268,
+          "ablate": [
+            "evolution"
+          ],
+          "independent_result": null,
+          "public_replay": null,
+          "tamper_rejections": [],
+          "false_proof": false
+        },
+        {
+          "id": "word-with-cycle",
+          "status": "open",
+          "work": 90,
+          "cold_cli_wall_ns": 123740414,
+          "ablate": [
+            "evolution"
+          ],
+          "independent_result": null,
+          "public_replay": null,
+          "tamper_rejections": [],
+          "false_proof": false
+        },
+        {
+          "id": "word-empty-loop",
+          "status": "open",
+          "work": 60,
+          "cold_cli_wall_ns": 115771044,
+          "ablate": [
+            "evolution"
+          ],
+          "independent_result": null,
+          "public_replay": null,
+          "tamper_rejections": [],
+          "false_proof": false
+        },
+        {
+          "id": "count-wheel",
+          "status": "verified",
+          "work": 2801,
+          "cold_cli_wall_ns": 110323881,
+          "ablate": [
+            "lemma"
+          ],
+          "independent_result": true,
+          "public_replay": true,
+          "tamper_rejections": [
+            true,
+            true,
+            true
+          ],
+          "false_proof": false
+        },
+        {
+          "id": "count-rectangle",
+          "status": "verified",
+          "work": 1553,
+          "cold_cli_wall_ns": 130942250,
+          "ablate": [
+            "lemma"
+          ],
+          "independent_result": true,
+          "public_replay": true,
+          "tamper_rejections": [
+            true,
+            true,
+            true
+          ],
+          "false_proof": false
+        },
+        {
+          "id": "cost-5cycle",
+          "status": "verified",
+          "work": 272,
+          "cold_cli_wall_ns": 105102669,
+          "ablate": [
+            "lemma"
+          ],
+          "independent_result": true,
+          "public_replay": true,
+          "tamper_rejections": [
+            true,
+            true,
+            true
+          ],
+          "false_proof": false
+        }
+      ],
+      "verified": 3,
+      "refutations": 0,
+      "false_proofs": 0,
+      "tamper_rejections": 9,
+      "tamper_trials": 9
+    }
+  ]
+}

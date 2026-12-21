@@ -1,5 +1,11 @@
 # FRONTIER 5.1.0-rc.1 · FORGE 1.1
 
+Discovery refactor, without a version bump: split archive and live dispatch,
+added contextual program evolution, finite separator lemma synthesis, scoped
+incremental proof graph, and bounded local portfolio allocation. No host-level
+advantage is claimed. See [the refactor report](docs/REPORT51-DISCOVERY.md).
+
+
 - Added structural applicability matching and replay with explicit hypotheses.
 - Added bounded exact invention of affine potentials, lemmas and composed proof programs.
 - Added typed finite stochastic reformulation with original-space replay.

@@ -1,0 +1,118 @@
+{
+  "scope": "Four previously published development tasks, all input permutations. Not held out. Observations within one Python process; median clocks machine-dependent, not tokens.",
+  "source_digest": "69f2c6f91da4ecea7933b602cf87db678b8410caa4f3bf6e830493e6e21290f8",
+  "rows": [
+    {
+      "budget": 24,
+      "adaptive_win_tie_loss": [
+        6,
+        6,
+        12
+      ],
+      "adaptive": {
+        "verifications": 24,
+        "logical_units": 462,
+        "median_local_wall_ns": 1739334,
+        "median_local_cpu_ns": 1738988
+      },
+      "fifo": {
+        "verifications": 36,
+        "logical_units": 560,
+        "median_local_wall_ns": 1695599,
+        "median_local_cpu_ns": 1695179
+      }
+    },
+    {
+      "budget": 48,
+      "adaptive_win_tie_loss": [
+        18,
+        6,
+        0
+      ],
+      "adaptive": {
+        "verifications": 69,
+        "logical_units": 1024,
+        "median_local_wall_ns": 2440959,
+        "median_local_cpu_ns": 2440566
+      },
+      "fifo": {
+        "verifications": 42,
+        "logical_units": 1146,
+        "median_local_wall_ns": 1744802,
+        "median_local_cpu_ns": 1744326
+      }
+    },
+    {
+      "budget": 64,
+      "adaptive_win_tie_loss": [
+        6,
+        18,
+        0
+      ],
+      "adaptive": {
+        "verifications": 72,
+        "logical_units": 1410,
+        "median_local_wall_ns": 2639020,
+        "median_local_cpu_ns": 2638430
+      },
+      "fifo": {
+        "verifications": 66,
+        "logical_units": 1524,
+        "median_local_wall_ns": 2700045,
+        "median_local_cpu_ns": 2699506
+      }
+    },
+    {
+      "budget": 96,
+      "adaptive_win_tie_loss": [
+        0,
+        18,
+        6
+      ],
+      "adaptive": {
+        "verifications": 90,
+        "logical_units": 1914,
+        "median_local_wall_ns": 3205815,
+        "median_local_cpu_ns": 3205027
+      },
+      "fifo": {
+        "verifications": 96,
+        "logical_units": 1656,
+        "median_local_wall_ns": 3123259,
+        "median_local_cpu_ns": 3122624
+      }
+    },
+    {
+      "budget": 128,
+      "adaptive_win_tie_loss": [
+        0,
+        24,
+        0
+      ],
+      "adaptive": {
+        "verifications": 96,
+        "logical_units": 2082,
+        "median_local_wall_ns": 3223736,
+        "median_local_cpu_ns": 3223184
+      },
+      "fifo": {
+        "verifications": 96,
+        "logical_units": 1656,
+        "median_local_wall_ns": 3108562,
+        "median_local_cpu_ns": 3107978
+      }
+    }
+  ],
+  "six_aliases": {
+    "with_reuse_calls": 1,
+    "without_reuse_calls": 6,
+    "with_reuse_work": 9,
+    "without_reuse_work": 54,
+    "expanded_input_bytes": 1807,
+    "factored_catalog_bytes": 378,
+    "resume_search_calls": 0,
+    "resume_boundary_replays": 1
+  },
+  "host_tokens": null,
+  "host_comparison": "not measured"
+}

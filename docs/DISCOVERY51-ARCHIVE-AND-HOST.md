@@ -1,0 +1,29 @@
+# Discovery-only execution in FRONTIER 5.1 / FORGE 1.1
+
+## Actual removals and preserved boundaries
+
+- The public `frontier.harness` is now a compact native front door. Importing it no longer evaluates the historical 650-line dispatcher, backend inventory, neural routing or compatibility commands. Deliberately invoking an older API still lazily starts its historical implementation. `FRONTIER CHECK` is an explicit integrity/backend diagnostic, not a per-action provider probe.
+- Ordinary operation no longer automatically creates a converted copy of a historical NOUS database on first use. If a migration is wanted, explicitly run `FRONTIER MIGRATE` before creating a new destination. Existing databases are preserved.
+- The structural planner formerly imported all four providers while matching **every** leaf. It now uses a conclusion-family index and imports only potentially applicable providers. Complete type, relation, focus and assumption checks still run before a result can be certified. Installation tests compare the index to every provider's declared signatures. Extensibility is explicit; neither filenames nor import paths from input are executable.
+- The previous minimum-decision-error method read, authenticated and decompressed the historical 24,749-row index to construct a proof for fresh mathematical inputs, even though the problem only concerns finite nonnegative masses. The runtime now computes the same matching and decoder from the **current atoms only**, and certifies their common bound. Neither discovery nor replay imports the training/archive module. Certificate format and polarity are unchanged. The former `historical` ablation remains an alias disabling this legacy-origin mathematical operator, **not** a test of fresh training.
+- Split the executable observation/sensor kernels out of `learning51`. Archived source evidence, pinned links and old mathematical receipts are preserved. `FRONTIER FORGE CORPUS AUDIT {"suite":"5.1"}` is an explicit archival action. Older Python compatibility APIs still allow rechecking a selected provenance root. The ordinary 5.1 benchmark no longer processes corpus controls as an implicit side effect. To reproduce the archival library comparison explicitly, call `frontier.forge.learning51.library_controls51()`. Historical neural commands, optional dependencies and reported experimental results remain for compatibility: no new model, training dataset or training path is introduced here.
+- The ordinary proof/mission store is operational evidence, not a training dataset. FORGE still requires explicit authorization to admit operational abstractions; a held-out run cannot train them or mutate mission memory. No claim is made about turning bibliographic rows into mathematical understanding.
+
+## Reproduce and interpret the I/O audit
+
+Run from a fresh checkout:
+
+```sh
+python -B -m unittest tests.test_archive_boundary51
+python -B benchmarks/archive_boundary51.py /path/to/checkout-at-0ff5c4e
+```
+
+See [measured receipt](../benchmarks/archive_boundary51_receipt.json). On the same exact mixed probability/decision-error packet, the two builds returned **identical certificates** and their respective replay accepted. In five alternating cold-CLI pairs, the medians were 237.5 ms previously and 98.7 ms after the refactor on this machine. The previous process opened a 2,432,520-byte compressed archive; the new one opened no files in the historical knowledge directory and imported two mathematical providers instead of four. A fresh interpreter audit hook rejects historical-file access during a decision proof and its replay. Wall time includes process creation and is neither a model speed comparison nor a claim about all problems. OS-level physical reads, host token counts and GPU workloads were not measured.
+
+## Trusted host integration
+
+`FRONTIER FORGE EVIDENCE DELTA` accepts a typed `forge` problem, a bounded list of `{scope,certificate}` proposals, optional `known` evidence digests and optional per-proposal `seconds` (1–5). An empty proposal list enumerates permitted scope keys. Whole goals and original explicit conjuncts or scalar operands preserve their exact ambient hypotheses. An unknown scope or broken certificate is rejected. A known digest suppresses retransmission; it does not assert truth or bypass replay. Each new record includes proof polarity when present; an unclassified legacy certificate is labeled a certificate, not a sufficient proof of the goal.
+
+For actual agent launches, a trusted host can call `frontier.synergia.native_forge(host,problem,consent,work)`. Zero means no launch. Positive fan-out requires explicit consent for exactly four or six, sufficient host capacity, prohibition of further delegation and confirmed Astra 6.2 Ultra. The host publishes the immutable mathematical input **once** by digest. Different roles get its reference and integer work shares summing exactly to the supplied budget. Distinct candidate evidence is verified locally; proposals about a new lemma require independently checked evidence of how it bears on the original goal; agreement among workers is not proof. Fresh evidence blobs are published once and only their references go to remaining handles. The host must implement immutable blob publication, retrieval, protected fan-out, message delivery, cleanup, and enforcement of its own inference budgets. This software records no invented tokens or host fees. Completion is consumed in submission order; references do not prove that every worker read or benefited from the update.
+
+Public research, exchange and verification are tested through the adapter; six-handle protocol behavior is tested with a recording transport. This is not an end-to-end trial of a real paid host using that transport. This build's six implementation agents do not supply benchmark evidence.

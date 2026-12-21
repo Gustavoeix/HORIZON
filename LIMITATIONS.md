@@ -35,3 +35,11 @@ runtime or free DAG sharing. Its equality-saturation and counterexample-guided
 search are bounded; a certified equal circuit satisfying the cost request is
 not a global minimum theorem. A local theory contains checked dependent
 inferences only, not a claim to general autonomous theorem selection.
+
+## Discovery refactor
+
+Verified contextual ranks, finite factor tables and Horn graphs do not prove
+general theorems outside the declared fragments. Countermodel refutation is
+relative to the exact supplied theory. Archived data no longer feeds the
+native discovery route. No measured, matched-budget Astra-only comparison
+or new open-problem solution was produced by this refactor.

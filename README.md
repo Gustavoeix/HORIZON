@@ -8,6 +8,14 @@ FRONTIER is a native mathematical research harness for Codex and compatible Chat
 
 This is a **release candidate**, not evidence that FRONTIER increases the general mathematical ability of its host. See [measured evidence](BENCHMARKS.md) and [limits](LIMITATIONS.md).
 
+## Discovery refactor (same FRONTIER 5.1 / FORGE 1.1)
+
+The active route does not train models or ingest historical manuscripts.
+FORGE now derives and checks contextual ranking programs, invents finite
+separator lemmas and resumes a scoped dependency graph. The host can submit
+typed programs; the verifier does not accept model confidence as evidence.
+See [implementation and limits](docs/REPORT51-DISCOVERY.md).
+
 ## Start here
 
 Open the repository in a Linux workspace with Python 3.11+ and SymPy 1.12–1.x. Invoke the adapter from the repository root.

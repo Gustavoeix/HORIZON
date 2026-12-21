@@ -16,7 +16,16 @@ from time import perf_counter_ns
 from .ir import digest, wire
 
 # Module paths are a closed installation manifest, never supplied by a packet.
-PROVIDERS = ("creative", "reform51", "algorithms51", "learning51")
+# A small lexical index of typed *conclusions*, not a list of solutions.
+# Only matching providers are imported for a goal. The provider still checks
+# the full subject/relation signature, and PROOF still replays the evidence.
+# capability_catalog and the registry consistency test enumerate all targets.
+PROVIDERS = {
+    "creative": frozenset(("termination", "unreachable")),
+    "reform51": frozenset(("first_hit_probability", "first_hit_sequence")),
+    "algorithms51": frozenset(("lower_bound", "equivalent_within_cost")),
+    "observations": frozenset(("unavoidable_error", "minimum_probe_cost")),
+}
 _ERR = (ValueError, TypeError, KeyError, IndexError, ArithmeticError, RecursionError)
 _MAX_OBJECTS = 96
 _SET_ARITY = {"subset": 2, "disjoint": 2, "equal_sets": 2, "nonempty": 1, "empty": 1}
@@ -80,10 +89,12 @@ def _validate(p):
             raise ValueError("target has an unbound subject")
 
 
-def _modules():
+def _modules(target=None):
     # Bundled dependencies are optional during isolated worktree testing. A
     # broken import inside a present module is a real installation error.
-    for name in PROVIDERS:
+    for name, targets in PROVIDERS.items():
+        if target is not None and target not in targets:
+            continue
         path=f"{__package__}.{name}"
         try:
             mod=importlib.import_module(path)
@@ -263,7 +274,7 @@ def _possibilities(p):
         _set_atom(g,p["objects"])
         matches.append((1,"compose_set_hypotheses",None,{"on":focus,"relation_index":None}))
     definitions=[(i,r) for i,r in enumerate(p["relations"]) if r["on"]==focus]
-    for mod,s in _modules():
+    for mod,s in _modules(pred):
         if s["target_type"]!=pred: continue
         known_targets.append(s)
         if typ!=s["object_type"]:continue
@@ -361,7 +372,7 @@ def replay(p,cert):
 def _off(mod,ablate):
     if "structural" in ablate:return True
     tag=mod.__name__.rsplit(".",1)[-1] if mod is not None else "sets"
-    keys={"sets":set(), "creative":{"synthesis"}, "reform51":{"reformulation"}, "learning51":{"library","historical"}}
+    keys={"sets":set(), "creative":{"synthesis"}, "reform51":{"reformulation"}, "observations":{"library","historical"}}
     return bool(keys.get(tag,set()) & set(ablate))
 
 

@@ -1,6 +1,6 @@
 """PHYLAX: only fixed Python modules and JSON cross the worker boundary."""
 
-import json, sys, subprocess, os, tempfile, shutil, importlib.metadata as metadata
+import json, sys, subprocess, os, tempfile, shutil
 from functools import lru_cache
 from pathlib import Path
 from logos.morphe import key, wire
@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 @lru_cache
 def capabilities():
+    import importlib.metadata as metadata
     out = {"python": sys.version}
     for name in [
         "sympy",

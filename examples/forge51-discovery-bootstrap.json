@@ -1,0 +1,109 @@
+{
+  "forge": {
+    "kind": "research_hypergraph",
+    "atoms": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "facts": [
+      "A",
+      "B"
+    ],
+    "goal": "E",
+    "edges": [
+      {
+        "relation": "sufficient",
+        "premises": [
+          "C",
+          "D"
+        ],
+        "conclusion": "B"
+      },
+      {
+        "relation": "sufficient",
+        "premises": [
+          "A",
+          "B"
+        ],
+        "conclusion": "C"
+      },
+      {
+        "relation": "sufficient",
+        "premises": [
+          "A",
+          "D"
+        ],
+        "conclusion": "C"
+      },
+      {
+        "relation": "sufficient",
+        "premises": [
+          "A",
+          "E"
+        ],
+        "conclusion": "C"
+      },
+      {
+        "relation": "sufficient",
+        "premises": [
+          "B",
+          "D"
+        ],
+        "conclusion": "C"
+      },
+      {
+        "relation": "sufficient",
+        "premises": [
+          "B",
+          "E"
+        ],
+        "conclusion": "C"
+      },
+      {
+        "relation": "sufficient",
+        "premises": [
+          "D",
+          "E"
+        ],
+        "conclusion": "C"
+      },
+      {
+        "relation": "sufficient",
+        "premises": [
+          "B",
+          "C"
+        ],
+        "conclusion": "D"
+      },
+      {
+        "relation": "sufficient",
+        "premises": [
+          "B",
+          "E"
+        ],
+        "conclusion": "D"
+      },
+      {
+        "relation": "sufficient",
+        "premises": [
+          "C",
+          "E"
+        ],
+        "conclusion": "D"
+      },
+      {
+        "relation": "sufficient",
+        "premises": [
+          "C",
+          "D"
+        ],
+        "conclusion": "E"
+      }
+    ]
+  },
+  "budget": 2,
+  "mission": "bootstrap-proof"
+}

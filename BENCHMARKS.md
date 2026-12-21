@@ -61,3 +61,11 @@ library, 1/4 with the previous library, 2/4 with the source-specific route,
 and 4/4 with the generalized route. A classical minority-weight solver also
 obtained 4/4 and was faster locally. No controlled Astra-alone result or
 comparative host-token measurement was made.
+
+## FRONTIER 5.1 discovery refactor
+
+See the [independent locked controls](docs/DISCOVERY51-INDEPENDENT-AUDIT.md)
+and [report, including the later shortcut and negative results](docs/REPORT51-DISCOVERY.md).
+These compare bounded local executable paths, not Astra with and without FORGE.
+The original 5.1 evidence remains historical. Corpus validation is now explicit
+under `FRONTIER FORGE CORPUS AUDIT`, not a regular benchmark side effect.

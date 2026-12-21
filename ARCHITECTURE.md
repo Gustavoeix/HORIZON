@@ -25,3 +25,12 @@ mathematical obligations and evidence they support. A candidate produced by
 routing is not a proof: the checker replays it against the source packet and
 distinguishes positive, refuting and incomplete outcomes. This changes the
 path for structural requests without deleting historical packet handlers.
+
+## Corpus-free discovery path
+
+The native dispatch launches bounded local work and imports only providers
+relevant to the contract. Historical training and corpus commands remain
+separate opt-in paths. Inside FORGE, a contextual, separation or Horn candidate
+is checked by PROOF against the original packet before RUNTIME publishes a
+receipt. Checkpoint reuse in a portfolio starts with replay, not trust in the
+checkpoint. See [the refactor report](docs/REPORT51-DISCOVERY.md).

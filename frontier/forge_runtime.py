@@ -18,7 +18,7 @@ _PACKET_MAX = 256_000
 
 
 def handles(command, request):
-    return command in {"RESEARCH", "BENCHMARK", "FORGE CORPUS AUDIT", "FORGE LIBRARY STATUS", "FORGE LIBRARY ROLLBACK", "FORGE CAPABILITIES"} or (
+    return command in {"RESEARCH", "BENCHMARK", "FORGE CORPUS AUDIT", "FORGE LIBRARY STATUS", "FORGE LIBRARY ROLLBACK", "FORGE CAPABILITIES", "FORGE ALLOCATE", "FORGE CHECK PROGRAM"} or (
         command in {"VERIFY", "STATUS", "RESUME"} and
         ("forge" in request or request.get("engine") == "forge")
     )
@@ -81,6 +81,16 @@ def _head(name):
 
 def dispatch(command, request, root):
     _bounded(request)
+    if command == "FORGE CHECK PROGRAM":
+        _fields(request, "forge program seconds")
+        return _call("program", {"problem": request["forge"], "program": request["program"]},
+                     _number(request.get("seconds", 10), 120))
+    if command == "FORGE ALLOCATE":
+        _fields(request, "jobs budget policy quantum reuse resume wall_ms cpu_ms input_bytes_limit seconds")
+        payload = {k: v for k, v in request.items() if k not in {"seconds", "engine", "agents"}}
+        resume = payload.pop("resume", None)
+        return _call("allocate", {"request": payload, "resume": resume},
+                     _number(request.get("seconds", 30), 120))
     if command == "VERIFY":
         _fields(request, "forge certificate seconds")
         if not isinstance(request.get("forge"), dict) or not isinstance(request.get("certificate"), dict):
@@ -90,7 +100,14 @@ def dispatch(command, request, root):
     if command == "FORGE CAPABILITIES":
         _fields(request, "")
         from .forge.structural import capability_catalog
-        return {"engine": "FORGE 1.1", "capabilities": capability_catalog()}
+        return {"engine": "FORGE 1.1", "capabilities": capability_catalog(),
+                "discovery_routes": [
+                    {"kind": "research_hypergraph", "scope": "finite ground Horn", "resumable": True},
+                    {"kind": "separator_marginal", "scope": "exact bounded-width finite factors"},
+                    {"kind": "partition_leading_term", "scope": "minimum energy and exact leading coefficient"},
+                    {"target": "termination", "scope": "checked contextual word ranks or explicit cycle"},
+                ],
+                "archive_default": False, "training_default": False}
     if command in {"BENCHMARK", "FORGE CORPUS AUDIT"}:
         _fields(request, "seconds suite")
         suite = request.get("suite", "5.0")
@@ -124,7 +141,7 @@ def dispatch(command, request, root):
         if command == "STATUS":
             return {"engine": "forge", "mission": mission, "checkpoint": previous,
                     "status": old["status"], "work": old.get("work")}
-        if old["status"] == "verified" and old.get("certificate"):
+        if old["status"] in {"verified", "refuted", "inconsistent_premises"} and old.get("certificate"):
             return old | {"checkpoint": previous, "resumed": False}
         config = prior["request"].copy()
         for field in ("budget", "seconds"):
@@ -132,12 +149,14 @@ def dispatch(command, request, root):
                 config[field] = request[field]
         # An open symbolic search is deterministically restarted with the new
         # limit unless the engine exposes an explicit resumable cursor.
-        return _research(config, root, parent=previous) | {"resumed": True, "restart": True}
+        cursor = old.get("discovery_cursor")
+        return _research(config, root, parent=previous, cursor=cursor) | {
+            "resumed": True, "restart": cursor is None}
     _fields(request, "forge mission budget seconds ablate evaluation learn library_version")
     return _research(request, root)
 
 
-def _research(request, root, parent=None):
+def _research(request, root, parent=None, cursor=None):
     problem = request.get("forge")
     if not isinstance(problem, dict):
         raise ValueError("RESEARCH expects a typed problem in the forge field")
@@ -155,6 +174,8 @@ def _research(request, root, parent=None):
     head = _head(mission)
     # Held-out runs never touch mission state or install new library knowledge.
     payload = {"problem": problem, "budget": budget, "ablate": sorted(set(ablate)), "evaluation": evaluation}
+    if cursor is not None:
+        payload["cursor"] = cursor
     version = request.get("library_version")
     if "library_version" in request and (not evaluation or not isinstance(version, str)
                                          or re.fullmatch(r"[a-f0-9]{64}", version) is None):
@@ -216,6 +237,12 @@ try:
     if sys.argv[3] == "research":
         from frontier.forge.engine import research
         result = research(**data)
+    elif sys.argv[3] == "program":
+        from frontier.forge.discovery51 import check_program
+        result = check_program(**data)
+    elif sys.argv[3] == "allocate":
+        from frontier.forge.allocation51 import run
+        result = run(data["request"], resume=data["resume"])
     elif sys.argv[3] == "verify":
         from frontier.forge.engine import verify
         result = verify(**data)
@@ -229,8 +256,7 @@ try:
     else:
         if data["suite"] == "5.1":
             from frontier.forge.audit51 import benchmark51
-            from frontier.forge.learning51 import library_controls51
-            result = benchmark51() | {"corpus_library_controls": library_controls51()}
+            result = benchmark51()
         else:
             from frontier.forge.benchmark import benchmark
             result = benchmark()

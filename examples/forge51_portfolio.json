@@ -1,0 +1,208 @@
+{
+  "jobs": [
+    {
+      "id": "incidence_walk",
+      "packet": {
+        "objects": {
+          "S": {
+            "type": "finite_carrier",
+            "states": [
+              "p",
+              "q",
+              "r",
+              "s"
+            ]
+          }
+        },
+        "relations": [
+          {
+            "on": "S",
+            "type": "incidence_blocks",
+            "blocks": [
+              [
+                "p",
+                "q"
+              ],
+              [
+                "q",
+                "r",
+                "s"
+              ]
+            ]
+          }
+        ],
+        "target": {
+          "type": "first_hit_probability",
+          "on": "S",
+          "success": [
+            "s"
+          ],
+          "failure": [
+            "p"
+          ]
+        }
+      }
+    },
+    {
+      "id": "nested_termination",
+      "packet": {
+        "objects": {
+          "S": {
+            "type": "nonnegative_lattice",
+            "axes": [
+              "fuel",
+              "queue"
+            ]
+          }
+        },
+        "relations": [
+          {
+            "on": "S",
+            "type": "affine_steps",
+            "rules": [
+              {
+                "matrix": [
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "offset": [
+                  -1,
+                  0
+                ],
+                "guard": [
+                  1,
+                  0
+                ]
+              },
+              {
+                "matrix": [
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "offset": [
+                  0,
+                  -1
+                ],
+                "guard": [
+                  0,
+                  1
+                ]
+              }
+            ]
+          }
+        ],
+        "target": {
+          "type": "termination",
+          "on": "S"
+        }
+      }
+    },
+    {
+      "id": "contextual_rewrite",
+      "packet": {
+        "objects": {
+          "W": {
+            "type": "finite_alphabet",
+            "symbols": [
+              "R",
+              "B",
+              "A"
+            ]
+          }
+        },
+        "relations": [
+          {
+            "on": "W",
+            "type": "substring_rewrite_rules",
+            "pairs": [
+              {
+                "lhs": [
+                  "R",
+                  "A"
+                ],
+                "rhs": [
+                  "A",
+                  "B",
+                  "B",
+                  "A"
+                ]
+              },
+              {
+                "lhs": [
+                  "B"
+                ],
+                "rhs": [
+                  "A",
+                  "A"
+                ]
+              }
+            ]
+          }
+        ],
+        "target": {
+          "type": "termination",
+          "on": "W"
+        }
+      }
+    },
+    {
+      "id": "erdos60_polynomial",
+      "packet": {
+        "objects": {
+          "p": {
+            "type": "polynomial",
+            "variables": [
+              "t"
+            ],
+            "terms": [
+              {
+                "powers": [
+                  1
+                ],
+                "coefficient": "1"
+              },
+              {
+                "powers": [
+                  2
+                ],
+                "coefficient": "-1"
+              }
+            ]
+          }
+        },
+        "relations": [
+          {
+            "type": "rational_box",
+            "on": "p",
+            "bounds": [
+              [
+                "0",
+                "1"
+              ]
+            ]
+          }
+        ],
+        "target": {
+          "type": "lower_bound",
+          "on": "p",
+          "value": "0"
+        }
+      }
+    }
+  ],
+  "policy": "adaptive",
+  "quantum": 4,
+  "budget": 48
+}

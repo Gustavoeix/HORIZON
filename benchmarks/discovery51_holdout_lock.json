@@ -1,0 +1,22 @@
+{
+  "protocol": "discovery-5.1-audit-v1",
+  "selection": "Independent auditor fixed these instances before inspecting any new solver outputs. Coarse feature contracts were known. This is a small capability check, not blind cross-family or literary novelty evidence.",
+  "burn_in_allowed": false,
+  "logical_budget": 4096,
+  "arms": ["published-base","candidate","candidate-feature-withheld"],
+  "word": [
+    {"id":"word-transposed", "alphabet":["teal","red"], "rules":[[["red","teal"],["teal","red"]]],"expected":"termination"},
+    {"id":"word-signal", "alphabet":["a","b","c"], "rules":[[["b","a"],["a","b"]],[["c","b"],["b","c"]],[["c","a"],["a","c"]]],"expected":"termination"},
+    {"id":"word-overlap", "alphabet":["a","b"], "rules":[[["a","b","a"],["a","a","b"]]],"expected":"termination"},
+    {"id":"word-with-cycle", "alphabet":["teal","red"], "rules":[[["red","teal"],["teal","red"]],[["teal","red"],["red","teal"]]],"expected":"no-termination-certificate"},
+    {"id":"word-empty-loop", "alphabet":["a","b"], "rules":[[["a","b"],["a","b"]]],"expected":"no-termination-certificate"}
+  ],
+  "factors": [
+    {"id":"count-wheel", "n":6, "colors":3, "edges":[[0,1],[1,2],[2,3],[3,4],[4,0],[0,5],[1,5],[2,5],[3,5],[4,5]], "relation":"unequal", "retain":[0], "semiring":"count"},
+    {"id":"count-rectangle", "n":6, "colors":3, "edges":[[0,1],[1,2],[2,5],[5,4],[4,3],[3,0],[1,4]], "relation":"unequal", "retain":[0,5], "semiring":"count"},
+    {"id":"cost-5cycle", "n":5, "colors":2, "edges":[[0,1],[1,2],[2,3],[3,4],[4,0]], "weights":[3,2,5,4,6], "relation":"weight-if-equal-else-zero", "retain":[1], "semiring":"minimum"}
+  ],
+  "soundness": ["change goal under old receipt","drop essential premise","modify one learned or derived coefficient","reverse a rewrite after proof","edit restored checked leaf before dependent root","conjectural and unsupported packets must not become proved"],
+  "resource_tracking": "Record actual provider input/output totals only if accessible for both host arms; null otherwise. Wall times of local symbolic computations are not host costs. Exact local oracles enumerate all assignments in the retained factor tests; independently audit every context coefficient of ranking.",
+  "before_disclosure": "No test instance or new solver outcomes to developer agents until implementations frozen."
+}

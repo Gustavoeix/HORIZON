@@ -1,0 +1,50 @@
+{
+  "problem": "matched boundary probability and decision error",
+  "data_sha256": "8e745d2b537e71add06521ce75320d05d847b73e82097c33a9a451607ec0353f",
+  "python": "3.12.16",
+  "paired_cold_processes_per_version": 5,
+  "replay": "identical positive certificate, direct replay in both trees",
+  "versions": [
+    {
+      "label": "0ff5c4e",
+      "wall_ns": [
+        236397382,
+        229180983,
+        245552219,
+        237472066,
+        300231831
+      ],
+      "median_wall_ns": 237472066,
+      "archive_files": [
+        {
+          "file": "source40.links.gz",
+          "size": 2432520
+        }
+      ],
+      "providers_imported": [
+        "frontier.forge.algorithms51",
+        "frontier.forge.creative",
+        "frontier.forge.learning51",
+        "frontier.forge.reform51"
+      ]
+    },
+    {
+      "label": "refactor",
+      "wall_ns": [
+        95605258,
+        99658122,
+        98688853,
+        101637601,
+        97853682
+      ],
+      "median_wall_ns": 98688853,
+      "archive_files": [],
+      "providers_imported": [
+        "frontier.forge.observations",
+        "frontier.forge.reform51"
+      ]
+    }
+  ],
+  "tokens": null,
+  "scope": "Local measurement. Distinct touched historical files (not exact OS I/O bytes); no model involvement."
+}
