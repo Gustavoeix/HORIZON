@@ -1,6 +1,6 @@
-# FRONTIER 5.0 architecture
+# FRONTIER 5.1 architecture
 
-FORGE 1.0 is the reasoning engine. The active system comprises exactly six components; file-level subdivisions are not subsystems.
+FORGE 1.1 is the reasoning engine. The active system comprises exactly six components; file-level subdivisions are not subsystems.
 
 | Component | Responsibility |
 | --- | --- |
@@ -16,3 +16,12 @@ The execution path is one loop, not a dialogue among software components: scope 
 LIBRARY and retrieval can suggest what to attempt; they cannot bless an argument. PROOF does not trust the route label, whether the proposal came from symbolic synthesis, memory, or a human. No generated Python is executed. Missing premises do not turn into assumptions. Learning is selective and explicit; no inference campaign or neural training occurs on activation.
 
 The same trusted, historical mathematical code remains callable where needed. Package names and historical entry points are compatibility surfaces, not active conceptual components; see [migration](MIGRATION.md) and [archived architecture](docs/ARCHITECTURE40.md).
+
+## Structural routing in FORGE 1.1
+
+For a typed structural request, capabilities match a target and its bound
+object and require explicit relations on that object. They declare which
+mathematical obligations and evidence they support. A candidate produced by
+routing is not a proof: the checker replays it against the source packet and
+distinguishes positive, refuting and incomplete outcomes. This changes the
+path for structural requests without deleting historical packet handlers.

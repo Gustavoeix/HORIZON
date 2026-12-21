@@ -1,3 +1,12 @@
+# FRONTIER 5.1.0-rc.1 · FORGE 1.1
+
+- Added structural applicability matching and replay with explicit hypotheses.
+- Added bounded exact invention of affine potentials, lemmas and composed proof programs.
+- Added typed finite stochastic reformulation with original-space replay.
+- Added guarded polynomial exploration and historical source-grounding controls.
+- Reproduced the 5.0 benchmark, added opt-in 5.1 ablation evaluation, retained earlier certificates and commands.
+- General host amplification and corpus-wide assimilation remain unverified.
+
 # FRONTIER 5.0.0-rc.1 · FORGE 1.0
 
 - Introduced the six-component FORGE architecture with a shared mathematical research path.

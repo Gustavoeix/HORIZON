@@ -8,3 +8,30 @@
 - General inductive logic programming, unrestricted higher-order synthesis, evolutionary discovery, and domain-independent reformulation are not claimed. Optional solver and formal backends depend on local availability.
 
 The polynomial synthesis packet supports one to four variables, small exact rational coefficients and bounded exponents/terms. The binomial moment specialization is a polynomial fragment; it is not general hypergeometric summation. The lattice transfer needs globally valid affine bounds and independent slice coordinates. The poset transfer requires a pivot covering every Hasse edge. No claim of full domain coverage is made for number theory, additive or extremal combinatorics, Fourier analysis, or optimization.
+
+## FORGE 1.1
+
+Structural routing is executable for registered typed objects, relations and
+goals. New combinations can share an obligation graph without a bespoke
+problem-kind handler, but the registry still bounds what can be interpreted.
+Natural-language interpretation is external. Unrecognized relations, missing
+hypotheses and unproved reductions remain open.
+
+The invention grammar can synthesize affine potentials and lexicographic
+ranking programs over natural counters. A found ranking is universal on its
+explicit affine guards. The grammar is not a complete decision procedure for
+termination and does not prove termination from a finite trace. The stochastic
+transfer supports finite rational data with reachable absorbing boundary. Box
+bounds use finite-degree exact arithmetic and bounded refinement; a negative
+example is evidence against a bound, not a proof of it.
+
+No neural policy is promoted. Unrestricted theory formation, general discovery
+of mathematical concepts, comprehensive domain coverage, corpus-wide semantic
+assimilation, and equal-budget superiority over the host are not established.
+Thresholds, counts and tradeoffs are specific to the pinned evaluations.
+
+The circuit superoptimizer measures arithmetic-tree operations, not circuit
+runtime or free DAG sharing. Its equality-saturation and counterexample-guided
+search are bounded; a certified equal circuit satisfying the cost request is
+not a global minimum theorem. A local theory contains checked dependent
+inferences only, not a claim to general autonomous theorem selection.

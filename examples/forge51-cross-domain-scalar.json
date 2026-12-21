@@ -1,0 +1,18 @@
+{
+  "evaluation": true,
+  "forge": {
+    "objects": {
+      "W": {"type":"finite_carrier","states":["a","s","f"]},
+      "D": {"type":"observation_space"}
+    },
+    "relations": [
+      {"on":"W","type":"weighted_arcs","arcs":[["a","s",1],["a","f",2]]},
+      {"on":"D","type":"weighted_labeled_observations","atoms":[["x",0,"1/3"],["x",1,"2/3"]]}
+    ],
+    "target": {
+      "type":"compare_exact","relation":"==",
+      "left":{"query":{"type":"first_hit_probability","on":"W","success":["s"],"failure":["f"]},"select":{"state":"a"}},
+      "right":{"query":{"type":"unavoidable_error","on":"D"},"select":{"quantity":"minimum_error_mass"}}
+    }
+  }
+}

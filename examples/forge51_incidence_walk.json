@@ -1,0 +1,44 @@
+{
+  "forge": {
+    "objects": {
+      "S": {
+        "type": "finite_carrier",
+        "states": [
+          "p",
+          "q",
+          "r",
+          "s"
+        ]
+      }
+    },
+    "relations": [
+      {
+        "on": "S",
+        "type": "incidence_blocks",
+        "blocks": [
+          [
+            "p",
+            "q"
+          ],
+          [
+            "q",
+            "r",
+            "s"
+          ]
+        ]
+      }
+    ],
+    "target": {
+      "type": "first_hit_probability",
+      "on": "S",
+      "success": [
+        "s"
+      ],
+      "failure": [
+        "p"
+      ]
+    }
+  },
+  "evaluation": true,
+  "budget": 1000
+}

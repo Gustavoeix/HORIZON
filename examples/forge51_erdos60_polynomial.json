@@ -1,0 +1,17 @@
+{
+  "evaluation": true,
+  "forge": {
+    "objects": {
+      "p": {
+        "type": "polynomial",
+        "variables": ["t"],
+        "terms": [
+          {"powers":[1], "coefficient":"1"},
+          {"powers":[2], "coefficient":"-1"}
+        ]
+      }
+    },
+    "relations":[{"type":"rational_box", "on":"p", "bounds":[["0","1"]]}],
+    "target":{"type":"lower_bound","on":"p","value":"0"}
+  }
+}

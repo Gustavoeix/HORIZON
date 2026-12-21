@@ -1,0 +1,184 @@
+{
+  "accounting": "Two source-selected host interpretations; no model calls in the runtime. Compiled at most one reusable schema. The two source spans come from one manuscript.",
+  "executable_historical_operators": 1,
+  "extracted_fragments": 2,
+  "full_historical_proofs_verified": 0,
+  "git_blob": "37305e19574ff62ea248fe2b255cb94d726bffba",
+  "independently_replayed_rational_fragment_instances": 4,
+  "learned_contract": {
+    "id": "fiber-error-matching/v1",
+    "operator": "match-then-certify",
+    "proof": [
+      [
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        0,
+        1
+      ]
+    ],
+    "schema": [
+      "lower-bound",
+      [
+        "sum",
+        [
+          "weight",
+          {
+            "sort": "paired experiment",
+            "var": "p0"
+          }
+        ]
+      ],
+      [
+        "if-equal",
+        [
+          "observation",
+          {
+            "sort": "paired experiment",
+            "var": "p0"
+          }
+        ]
+      ],
+      [
+        "if-opposite",
+        [
+          "target",
+          {
+            "sort": "paired experiment",
+            "var": "p0"
+          }
+        ]
+      ],
+      [
+        "capacity",
+        {
+          "sort": "paired experiment",
+          "var": "p0"
+        }
+      ],
+      [
+        "hypotheses",
+        "finite atoms",
+        "exact nonnegative weights",
+        "binary target",
+        "decision constant on equal observations"
+      ]
+    ],
+    "source_ids": [
+      "c803975eefa9d0239d4ee24875bd237d0df8a836267a2c06c9381ce3281ab02a",
+      "a09919860c24229b664bfc055f179efe5db02b895444a45908a098a19acaa592"
+    ]
+  },
+  "manual_semantic_annotations": 2,
+  "manuscripts": 756,
+  "parsed_statements_in_this_pass": 2,
+  "path": "preprints/L1-Embeddings-of-Graphs-of-Bounded-Treewidth-September-23-2026/build/02-cut-laws.tex",
+  "proof_fragments": [
+    {
+      "construction": "opposite threshold halves",
+      "paper": "M336",
+      "proof_digest": "aeb636e9eb1abd22673cbf8555ba6d0ce727f4fa3e406a39bbeaa69d34c5d0d7",
+      "proof_length": 461,
+      "proof_offset": 16246,
+      "source_dependencies": [
+        "eq:uncertainty-symmetrization"
+      ],
+      "statement_hash": "6a1f3738cf0685dfeb12876993ba0c531cccb789891be23c2d58dc0f2d8427a2",
+      "statement_label": "lem:height-gap",
+      "trajectory": "c803975eefa9d0239d4ee24875bd237d0df8a836267a2c06c9381ce3281ab02a"
+    },
+    {
+      "construction": "opposite perturbations at a common threshold",
+      "paper": "M336",
+      "proof_digest": "c29790d1748b79910f10a2713b7da33270d916153ba3241740c35cecfc3ae1d7",
+      "proof_length": 866,
+      "proof_offset": 17302,
+      "source_dependencies": [
+        "eq:uncertainty-symmetrization",
+        "eq:launch-uncertainty",
+        "eq:sweep-separation",
+        "eq:paired-separation"
+      ],
+      "statement_hash": "18565c8fc044c62b937bb20dc922808d289e375da8f9598e7a32e83d43084823",
+      "statement_label": "lem:launch-gap",
+      "trajectory": "a09919860c24229b664bfc055f179efe5db02b895444a45908a098a19acaa592"
+    }
+  ],
+  "repository": "openai/math",
+  "revision": "25d68c071b4859f800ddbe07a3d51f37830104d2",
+  "scope": "Rational finite threshold-instance reconstruction and a general binary pointwise certificate rule. Neither original universal real lemma is formally certified here. No full proofs or corpus-wide semantic assimilation.",
+  "source_authentication": "original blob + parsed theorem/proof",
+  "source_controls": [
+    {
+      "attained_error": "2",
+      "proposed_lower_bound": "2",
+      "source": "height-gap"
+    },
+    {
+      "attained_error": "2",
+      "proposed_lower_bound": "2",
+      "source": "height-gap"
+    },
+    {
+      "attained_error": "6",
+      "proposed_lower_bound": "6",
+      "source": "paired-launch"
+    },
+    {
+      "attained_error": "0",
+      "proposed_lower_bound": "0",
+      "source": "paired-launch"
+    }
+  ],
+  "source_linked_records": 24749,
+  "source_replayed_this_invocation": true,
+  "transfer_controls": {
+    "cheaper_designs_certified": 3,
+    "comparison": "Exhaustive decision enumeration avoided; summing minority weights by fiber is already linear. No gain over that classical rule claimed.",
+    "decoder_instances": [
+      {
+        "atom_count": 4,
+        "enumerated_decision_atom_evaluations": 16,
+        "exact_risk": "1/2",
+        "matching_edges": 2
+      },
+      {
+        "atom_count": 16,
+        "enumerated_decision_atom_evaluations": 512,
+        "exact_risk": "11",
+        "matching_edges": 7
+      }
+    ],
+    "general_utility_shown": false,
+    "minimum_sensor_cost": "5",
+    "sensor_mask": 3
+  },
+  "transfer_domains": [
+    "finite decision theory",
+    "minimum-cost binary sensor design"
+  ],
+  "uninterpreted_rows_this_pass": 24747,
+  "validated_generalizations_in_finite_scope": 1,
+  "verified_common_pointwise_inference_rules": 1
+}

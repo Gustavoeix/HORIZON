@@ -460,8 +460,8 @@ def invoke(command, data=None, root=".frontier"):
         if integrity() != expected:
             raise ValueError("source digest mismatch")
         return dict(
-            frontier="5.0.0-rc.1",
-            forge="1.0", logos="2.0", episteme="1.0",
+            frontier="5.1.0-rc.1",
+            forge="1.1", logos="2.0", episteme="1.0",
             default_agents=0,
             backends=capabilities(),
             sources=len(expected),

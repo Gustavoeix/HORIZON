@@ -10,8 +10,9 @@ from __future__ import annotations
 import json
 from time import perf_counter_ns
 from .ir import ObligationGraph, Obligation, wire
+from .structural import structural_packet, research_structural, replay as replay_structural, disproves
 
-MECHANISMS = frozenset(("synthesis", "library", "reformulation"))
+MECHANISMS = frozenset(("synthesis", "library", "reformulation", "structural", "lemma", "theory", "historical", "tangent", "subdivision", "quotient_refinement", "cegis", "equality_saturation"))
 PACKING = frozenset(("independent_set", "set_packing"))
 MAX_BUDGET = 1_000_000
 
@@ -32,6 +33,8 @@ def _mir(p):
 
 
 def _call_proof(problem, cert):
+    if structural_packet(problem):
+        return replay_structural(problem, cert)
     kind = problem["kind"]
     if kind == "all_of":
         parts = _parts(problem)
@@ -105,6 +108,8 @@ def _conclusion(kind, cert):
 
 
 def _exact_goal(problem, cert):
+    if structural_packet(problem):
+        return not disproves(cert)
     if problem["kind"] == "bipartite_common_neighborhood":
         return cert.get("proves_target") is True
     if problem["kind"] == "restricted_linear_image":
@@ -135,6 +140,8 @@ def research(problem, *, budget=10000, library=None, ablate=(), evaluation=True,
         raise PermissionError("held-out evaluation cannot learn")
     if type(ablate) not in (set, frozenset, tuple, list) or not set(ablate) <= MECHANISMS:
         raise ValueError("unknown ablation")
+    if structural_packet(problem):
+        return research_structural(problem,budget=budget,ablate=ablate,library=library,learn=learn,evaluation=evaluation)
     enabled = MECHANISMS - set(ablate)
     graph = ObligationGraph()
     opened, mappings = set(), {}
@@ -156,6 +163,9 @@ def research(problem, *, budget=10000, library=None, ablate=(), evaluation=True,
         if key in opened:
             return key
         opened.add(key)
+        if structural_packet(p):
+            graph.add(key, "typed-capabilities", cost=2)
+            return key
         kind = p["kind"]
         if kind == "all_of":
             deps = [add_goal(child) for child in _parts(p)]
@@ -198,7 +208,12 @@ def research(problem, *, budget=10000, library=None, ablate=(), evaluation=True,
         event = {"obligation":r.goal, "action":action}
         cert = None
         try:
-            if action == "and-introduction":
+            if action == "typed-capabilities":
+                result = research_structural(p,budget=available,ablate=ablate,library=library,evaluation=evaluation)
+                charge(result["work"])
+                if result["status"]=="verified":cert=result["certificate"]
+                else:event["reason"]=result.get("reason","structural subgoal not proved")
+            elif action == "and-introduction":
                 cert = {"kind": "conjunction", "children": {k:graph.checked[k] for k in r.needs}}
             elif action == "instantiate-library":
                 from .library import reuse
@@ -278,7 +293,7 @@ def research(problem, *, budget=10000, library=None, ablate=(), evaluation=True,
                         graph.reject(r, "bounds rejected")
                 elif graph.submit(r, cert, check):
                     event["status"] = "verified"
-                    if p["kind"] == "polynomial_antidifference":
+                    if p.get("kind") == "polynomial_antidifference":
                         admissions.append((p, graph.checked[r.goal]))
                 else:
                     event["status"] = "rejected"

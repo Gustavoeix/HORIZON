@@ -22,3 +22,33 @@ A held-out request is cold unless it explicitly names a frozen `library_version`
 Other executable cases include bounded typed sequents and conjunctions of explicit subgoals, set packing and independent sets, rational-polynomial antidifferences, and binomial moments. See [reformulation details](docs/FORGE-REFORMULATIONS.md) for the input assumptions and exact scope of order counting and packing.
 
 See [restricted integer images](docs/FORGE-GRID-IMAGE.md) and [uniform dependent random choice](docs/FORGE-UNIFORM-DRC.md) for exact additive and extremal methods. The latter certifies a guarantee for **every** simple bipartite graph with the supplied size and edge floor, not by enumerating that graph class.
+
+## Structure-based requests (5.1)
+
+A structural request's `forge` value declares `objects`, `relations` and a
+`target`. Relations bind explicitly to an object; the controller matches
+its type and the target before running any mathematical operation. Keeping
+the hypotheses explicit is part of the verification boundary.
+
+Try `examples/forge51_erdos60_polynomial.json`: it asks FORGE to verify the
+algebraic inequality used in the scoped [Erdős #60 pilot](docs/RESEARCH51-ERDOS60.md).
+This example checks one sublemma, not the open conjecture.
+
+Use `FRONTIER FORGE CORPUS AUDIT '{"suite":"5.1"}'` to replay the
+source-linked structural extraction and transfer checks. The 5.0 audit is
+still the default. No corpus sweep or host call is performed by either command.
+
+Try the [nested termination example](examples/forge51_nested_termination.json)
+for a synthesized proof program, or
+[incidence probabilities](examples/forge51_incidence_walk.json) for an exact
+reformulation. The template, input data, discovered terms and verified
+consequences are distinct. The [creative synthesis notes](docs/FORGE51_CREATIVE.md)
+state the transition assumptions and explain why the solved nested example
+requires more than one scalar affine rank.
+
+Use `FRONTIER FORGE CAPABILITIES` to inspect typed signatures, hypothesis
+requirements, what is transformed and what must be replayed. Cost values are
+route priorities, not empirical runtime. The
+[cross-domain scalar example](examples/forge51-cross-domain-scalar.json)
+compares values by discharging two separate proof obligations and replaying
+the relation between their certified outputs.

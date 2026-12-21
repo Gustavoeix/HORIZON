@@ -18,3 +18,46 @@ Ablate synthesis, verified library reuse and reformulation individually and toge
 The remaining full-system case returned a verified interval, not an exact answer. On this same packet, library reuse reduced counted FORGE work from **405 to 222** without changing the 6 exact outcomes. These counts are internal operations, not tokens or FLOPs. The separate common-fragment comparison gave **5/5** exact natural-index polynomial summations for both the pinned 4.0 kernel and cold FORGE; neither won on completions. See [all eight local ablations and per-case replay receipts](benchmarks/forge50_observed.json) and [pinned 4.0 checkout receipt](benchmarks/forge50_pinned_legacy.json).
 
 Run `python -B benchmarks/forge_poset_scope.py` from the checkout to reproduce the restricted-poset coverage census. This is a scope check, not part of the seven-case benchmark or evidence of a host advantage.
+
+## 5.1 baseline reproduction
+
+Before development, the pinned 5.0 tree (`6f37b3c985f859e2602951250cd99151132728c7`) reproduced the frozen packet `b542796e1b239dbfe859c0b971f66c941ff2d76138badaa4dce74a95a8581d77`. It verified 6 exact answers out of 7 both with and without library reuse; logical search work was 222 vs 405 respectively. See the [fresh receipt](benchmarks/forge51_reproduced_baseline.json). These remain internal counts and rule out no end-to-end or host-token overhead.
+
+Rerun the previously shipped suite with `FRONTIER BENCHMARK` (default 5.0). Run the new bounded evaluation with `FRONTIER BENCHMARK '{"suite":"5.1"}'`. The [Erdős #60 pilot](docs/RESEARCH51-ERDOS60.md) is reported separately, not as a solved or previously unseen benchmark item.
+
+All 183 saved baseline work units came from three affine-fiber cases
+(41→11, 76→19 and 134→38). The other four cases were unchanged. Separately,
+the development/library acquisition used 90 counted work units, not an
+end-to-end time estimate. The aggregate 405→222 does not demonstrate savings
+across all four source families.
+
+## 5.1 independent validation
+
+The independent audit froze eleven typed controls before integration:
+eight positive tasks, one false inequality, and two expected abstentions.
+The complete engine proved **8/8** positive tasks, refuted the false
+inequality with a witness, and abstained twice. Independent mathematical
+oracles agreed on all accepted certificates.
+
+| Mechanism removed | Positive tasks proved (out of 8) |
+|---|---:|
+| None | 8 |
+| Structural matching (new entry path) | 0 |
+| Lemma invention | 7 |
+| Program synthesis | 6 |
+| Library | 7 |
+| Reformulation | 6 |
+| Local theory composition | 6 |
+| Historical learning route | 7 |
+
+The structural ablation disables the new entry path; it is not a test of
+the old engine's ability after manual translation. The historical and
+library switches overlap on this packet; their effects are not additive.
+Reported work units are not interchangeable across algorithms. See the
+[full per-case receipt](benchmarks/forge51_independent_heldout.json).
+
+A separate common-budget corpus/library control gave 1/4 with the empty
+library, 1/4 with the previous library, 2/4 with the source-specific route,
+and 4/4 with the generalized route. A classical minority-weight solver also
+obtained 4/4 and was faster locally. No controlled Astra-alone result or
+comparative host-token measurement was made.

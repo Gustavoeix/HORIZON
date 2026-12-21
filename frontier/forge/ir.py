@@ -58,6 +58,9 @@ class Obligation:
 
     @classmethod
     def parse(cls, data):
+        if type(data) is dict and "kind" not in data and any(k in data for k in ("objects","relations","target")):
+            payload = wire(data)
+            return cls(hashlib.sha256(payload.encode("ascii")).hexdigest(), "structural", payload)
         if type(data) is not dict or type(data.get("kind")) is not str:
             raise ValueError("a mathematical obligation requires an explicit kind")
         if not (0 < len(data["kind"]) <= 128):

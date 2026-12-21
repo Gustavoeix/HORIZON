@@ -1,0 +1,252 @@
+{
+  "cases": [
+    {
+      "actual": "verified",
+      "case": "concavity",
+      "certificate": {
+        "kind": "bernstein_box_v1",
+        "tree": {
+          "lower": "0"
+        }
+      },
+      "controller_work": 2,
+      "expected": "verified",
+      "host_calls": 0,
+      "host_tokens": null,
+      "independent_oracle": true,
+      "independent_replay_ns": 621065,
+      "native_verify": true,
+      "research_ns": 96920829,
+      "standalone_verification_ns": 70258838
+    },
+    {
+      "actual": "verified",
+      "case": "touching_quartic",
+      "certificate": {
+        "kind": "bernstein_box_v1",
+        "tree": {
+          "axis": 0,
+          "left": {
+            "lower": "0"
+          },
+          "right": {
+            "lower": "0"
+          }
+        }
+      },
+      "controller_work": 4,
+      "expected": "verified",
+      "host_calls": 0,
+      "host_tokens": null,
+      "independent_oracle": true,
+      "independent_replay_ns": 807031,
+      "native_verify": true,
+      "research_ns": 102635507,
+      "standalone_verification_ns": 75066237
+    },
+    {
+      "actual": "verified",
+      "case": "coupled_squares",
+      "certificate": {
+        "kind": "quadratic_tangent_box_v1",
+        "point": [
+          "11/15",
+          "2/5"
+        ],
+        "squares": [
+          {
+            "linear": [
+              "1",
+              "-1"
+            ],
+            "weight": "1"
+          },
+          {
+            "linear": [
+              "0",
+              "1"
+            ],
+            "weight": "1"
+          }
+        ],
+        "value": "0"
+      },
+      "controller_work": 3,
+      "expected": "verified",
+      "host_calls": 0,
+      "host_tokens": null,
+      "independent_oracle": true,
+      "independent_replay_ns": 327203,
+      "native_verify": true,
+      "research_ns": 69535381,
+      "standalone_verification_ns": 75601146
+    },
+    {
+      "actual": "refuted",
+      "case": "false_concavity",
+      "certificate": {
+        "kind": "rational_box_counterexample_v1",
+        "point": [
+          "0"
+        ],
+        "value": "0"
+      },
+      "controller_work": 2,
+      "expected": "refuted",
+      "host_calls": 0,
+      "host_tokens": null,
+      "independent_oracle": true,
+      "independent_replay_ns": 123562,
+      "native_verify": true,
+      "research_ns": 74004266,
+      "standalone_verification_ns": 71445378
+    },
+    {
+      "actual": "verified",
+      "case": "factor",
+      "certificate": {
+        "expression": [
+          "mul",
+          "x",
+          [
+            "add",
+            "x",
+            "y"
+          ]
+        ],
+        "kind": "rational_circuit_identity_v1",
+        "operations": 2
+      },
+      "controller_work": 5,
+      "expected": "verified",
+      "host_calls": 0,
+      "host_tokens": null,
+      "independent_oracle": true,
+      "independent_replay_ns": 85847,
+      "native_verify": true,
+      "research_ns": 70507254,
+      "standalone_verification_ns": 76577431
+    },
+    {
+      "actual": "verified",
+      "case": "global_cancel",
+      "certificate": {
+        "expression": "4",
+        "kind": "rational_circuit_identity_v1",
+        "operations": 0
+      },
+      "controller_work": 12,
+      "expected": "verified",
+      "host_calls": 0,
+      "host_tokens": null,
+      "independent_oracle": true,
+      "independent_replay_ns": 130753,
+      "native_verify": true,
+      "research_ns": 84187770,
+      "standalone_verification_ns": 80294213
+    },
+    {
+      "actual": "open",
+      "case": "spurious_fit",
+      "certificate": null,
+      "controller_work": 7,
+      "expected": "open",
+      "host_calls": 0,
+      "host_tokens": null,
+      "independent_oracle": null,
+      "independent_replay_ns": 170,
+      "native_verify": null,
+      "research_ns": 64901252,
+      "standalone_verification_ns": 2023
+    }
+  ],
+  "paired_ablation": [
+    {
+      "budget": 16,
+      "case": "factor",
+      "disabled": [],
+      "independent_replay": true,
+      "status": "verified",
+      "wall_seconds": 0.078517,
+      "work": 5
+    },
+    {
+      "budget": 16,
+      "case": "factor",
+      "disabled": [
+        "cegis"
+      ],
+      "independent_replay": true,
+      "status": "verified",
+      "wall_seconds": 0.070536,
+      "work": 5
+    },
+    {
+      "budget": 16,
+      "case": "factor",
+      "disabled": [
+        "equality_saturation"
+      ],
+      "independent_replay": null,
+      "status": "open",
+      "wall_seconds": 0.068344,
+      "work": 16
+    },
+    {
+      "budget": 16,
+      "case": "factor",
+      "disabled": [
+        "cegis",
+        "equality_saturation"
+      ],
+      "independent_replay": null,
+      "status": "open",
+      "wall_seconds": 0.082718,
+      "work": 2
+    },
+    {
+      "budget": 16,
+      "case": "global_cancel",
+      "disabled": [],
+      "independent_replay": true,
+      "status": "verified",
+      "wall_seconds": 0.073598,
+      "work": 12
+    },
+    {
+      "budget": 16,
+      "case": "global_cancel",
+      "disabled": [
+        "cegis"
+      ],
+      "independent_replay": null,
+      "status": "open",
+      "wall_seconds": 0.069496,
+      "work": 7
+    },
+    {
+      "budget": 16,
+      "case": "global_cancel",
+      "disabled": [
+        "equality_saturation"
+      ],
+      "independent_replay": true,
+      "status": "verified",
+      "wall_seconds": 0.071794,
+      "work": 7
+    },
+    {
+      "budget": 16,
+      "case": "global_cancel",
+      "disabled": [
+        "cegis",
+        "equality_saturation"
+      ],
+      "independent_replay": null,
+      "status": "open",
+      "wall_seconds": 0.118796,
+      "work": 2
+    }
+  ],
+  "scope": "Development controls only, not held-out or host evidence. Single-run inclusive local timing, not comparable tokens."
+}

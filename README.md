@@ -1,8 +1,8 @@
-![FRONTIER — Next-Generation Mathematical Intelligence. Powered by FORGE. Beyond known mathematics.](assets/frontier-banner.svg)
+![FRONTIER — Autonomous Mathematical Intelligence. Powered by FORGE. Beyond known mathematics.](assets/frontier-banner.svg)
 
-# FRONTIER 5.0 RC1
+# FRONTIER 5.1 RC1
 
-**Powered by FORGE 1.0** · Beyond known mathematics.
+**Powered by FORGE 1.1** · Beyond known mathematics.
 
 FRONTIER is a native mathematical research harness for Codex and compatible ChatGPT workspaces. It uses exact local computation to discover, compose and replay mathematical arguments. It does not supply a standalone assistant, call a model API, or launch agents on its own.
 
@@ -32,6 +32,6 @@ A research response separates its status, checked result, certificate, trace and
 - **PROOF** replays evidence against the given problem, independently of search.
 - **RUNTIME** handles the native host interface, limits and persistence.
 
-[Architecture](ARCHITECTURE.md) · [Research workflow](RESEARCH.md) · [Benchmarks](BENCHMARKS.md) · [Migration](MIGRATION.md) · [Limitations](LIMITATIONS.md) · [Technical report](docs/REPORT50.md) · [Changelog](CHANGELOG.md)
+[Architecture](ARCHITECTURE.md) · [Research workflow](RESEARCH.md) · [Benchmarks](BENCHMARKS.md) · [Migration](MIGRATION.md) · [Limitations](LIMITATIONS.md) · [Technical report](docs/REPORT51.md) · [Changelog](CHANGELOG.md)
 
 Historical releases, artifacts and terminology remain in Git and the repository. For the previous generation's theory and certificates see the [4.0 report](docs/REPORT40.md) and [checked translation graph dossier](docs/RESEARCH40.md). No repository-wide license is declared; historical material retains its original terms.

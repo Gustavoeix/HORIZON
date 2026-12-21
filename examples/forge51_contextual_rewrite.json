@@ -1,0 +1,1 @@
+{"forge":{"objects":{"W":{"type":"finite_alphabet","symbols":["R","B","A"]}},"relations":[{"on":"W","type":"substring_rewrite_rules","pairs":[{"lhs":["R","A"],"rhs":["A","B","B","A"]},{"lhs":["B"],"rhs":["A","A"]}]}],"target":{"type":"termination","on":"W"}},"evaluation":true,"budget":128}

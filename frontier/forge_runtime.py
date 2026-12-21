@@ -15,11 +15,10 @@ from logos.morphe import wire
 
 _RESOURCE_MAX = 100_000
 _PACKET_MAX = 256_000
-_ABLATIONS = frozenset(("synthesis", "library", "reformulation"))
 
 
 def handles(command, request):
-    return command in {"RESEARCH", "BENCHMARK", "FORGE CORPUS AUDIT", "FORGE LIBRARY STATUS", "FORGE LIBRARY ROLLBACK"} or (
+    return command in {"RESEARCH", "BENCHMARK", "FORGE CORPUS AUDIT", "FORGE LIBRARY STATUS", "FORGE LIBRARY ROLLBACK", "FORGE CAPABILITIES"} or (
         command in {"VERIFY", "STATUS", "RESUME"} and
         ("forge" in request or request.get("engine") == "forge")
     )
@@ -88,9 +87,16 @@ def dispatch(command, request, root):
             return {"status": "rejected", "accepted": False, "reason": "one problem and an actual certificate required"}
         return _call("verify", {"problem": request["forge"], "certificate": request["certificate"]},
                      _number(request.get("seconds", 10), 120))
+    if command == "FORGE CAPABILITIES":
+        _fields(request, "")
+        from .forge.structural import capability_catalog
+        return {"engine": "FORGE 1.1", "capabilities": capability_catalog()}
     if command in {"BENCHMARK", "FORGE CORPUS AUDIT"}:
-        _fields(request, "seconds")
-        return _call("benchmark" if command == "BENCHMARK" else "corpus", {},
+        _fields(request, "seconds suite")
+        suite = request.get("suite", "5.0")
+        if suite not in ("5.0", "5.1"):
+            raise ValueError("choose suite 5.0 or 5.1")
+        return _call("benchmark" if command == "BENCHMARK" else "corpus", {"suite": suite},
                      _number(request.get("seconds", 30), 120))
     if command in {"FORGE LIBRARY STATUS", "FORGE LIBRARY ROLLBACK"}:
         _fields(request, "expected" if command.endswith("ROLLBACK") else "")
@@ -140,8 +146,9 @@ def _research(request, root, parent=None):
     mission = request.get("mission", "default")
     evaluation = _flag(request.get("evaluation", False))
     learn = _flag(request.get("learn", False))
+    from .forge.engine import MECHANISMS
     ablate = request.get("ablate", [])
-    if not isinstance(ablate, list) or any(not isinstance(a, str) or a not in _ABLATIONS for a in ablate):
+    if not isinstance(ablate, list) or any(not isinstance(a, str) or a not in MECHANISMS for a in ablate):
         raise ValueError("invalid FORGE ablation")
     if evaluation and learn:
         raise PermissionError("held-out research cannot update the library")
@@ -213,11 +220,20 @@ try:
         from frontier.forge.engine import verify
         result = verify(**data)
     elif sys.argv[3] == "corpus":
-        from frontier.forge.library import audit_corpus
-        result = audit_corpus()
+        if data["suite"] == "5.1":
+            from frontier.forge.learning51 import audit_corpus51
+            result = audit_corpus51()
+        else:
+            from frontier.forge.library import audit_corpus
+            result = audit_corpus()
     else:
-        from frontier.forge.benchmark import benchmark
-        result = benchmark()
+        if data["suite"] == "5.1":
+            from frontier.forge.audit51 import benchmark51
+            from frontier.forge.learning51 import library_controls51
+            result = benchmark51() | {"corpus_library_controls": library_controls51()}
+        else:
+            from frontier.forge.benchmark import benchmark
+            result = benchmark()
     encoded = json.dumps(result, allow_nan=False)
     if len(encoded.encode()) > 4000000:
         raise ValueError("FORGE result exceeds size limit")

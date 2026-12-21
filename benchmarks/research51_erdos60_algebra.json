@@ -1,0 +1,20 @@
+{
+  "problem_key": "89c2fc14807362addf17ef57ddb9a1996c3a442192a1e7b77527dc5efc038ec0",
+  "status": "verified",
+  "certificate": {
+    "kind": "capability_derivation",
+    "problem_key": "89c2fc14807362addf17ef57ddb9a1996c3a442192a1e7b77527dc5efc038ec0",
+    "operator": "polynomial.box_lower_bound",
+    "binding": {
+      "on": "p",
+      "relation_index": 0
+    },
+    "witness": {
+      "kind": "bernstein_box_v1",
+      "tree": {
+        "lower": "0"
+      }
+    }
+  },
+  "work": 2
+}

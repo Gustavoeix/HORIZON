@@ -1,4 +1,4 @@
-# FRONTIER 5.0 • FORGE 1.0
+# FRONTIER 5.1 • FORGE 1.1
 
 For mathematical work, activate [.agents/skills/frontier/SKILL.md](.agents/skills/frontier/SKILL.md). Start with `python -B -m frontier.harness 'FRONTIER CHECK'`. Use explicit typed hypotheses and choose a bounded contract. Do not invent a formalization for ambiguous statements. Replay the original problem and certificate with VERIFY before claiming a result.
 
