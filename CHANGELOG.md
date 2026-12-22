@@ -1,5 +1,7 @@
 # HORIZON 5.1 RC1 · PRISM 1.1
 
+- Require explicit single-request ATLAS activation. Old ATLAS commands now require the ACTIVATE prefix.
+- Add PRISM quadratic positivity and sharp-bound discovery, LENS formula extraction, source operator composition and replayed auxiliary models. See [scope and examples](docs/PRISM-THEORY.md).
 - Added the HORIZON command interface, component names, manifesto and architecture artwork.
 - Integrated the supplied adaptive patch and added APEX polynomial path sums with independently checked potentials and bounded impossibility certificates.
 - Added a reproducible comparison and tests for replay, tampering, budget exhaustion and degree bounds.

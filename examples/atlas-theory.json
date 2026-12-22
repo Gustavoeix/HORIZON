@@ -1,0 +1,10 @@
+{
+  "conjecture":"How strongly does the energy of a four-vertex path control differences between nonadjacent vertices?",
+  "target":{"kind":"quadratic_nonnegative","matrix":[[1,-1,0,0],[-1,2,-1,0],[0,-1,2,-1],[0,0,-1,1]]},
+  "papers":[
+    {"source":"Illustrative note A","domain":"statistics","text":"Two samples. $$2*(a^2+b^2)-(a+b)^2=(a-b)^2>=0$$"},
+    {"source":"Illustrative note B","domain":"electrical networks","text":"Dissipation. $$(v_1-v_2)^2>=0$$"},
+    {"source":"Negative control","domain":"analysis","text":"A tempting but false estimate. $$x^2+y^2>=3*x*y$$"}
+  ],
+  "lemma_limit":8
+}

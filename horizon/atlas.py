@@ -158,7 +158,7 @@ def dossier(q, nodes, paths):
 
 def run(q):
     start = perf_counter()
-    require(not set(q)-{"catalog","conjecture","target","routes","hypotheses","sources","budget","policy",
+    require(not set(q)-{"papers","lemma_limit","reading_budget","catalog","conjecture","target","routes","hypotheses","sources","budget","policy",
                         "attempts","patience","direct_cost","per_check","evidence"}, "unknown ATLAS field")
     nodes, paths, records, generated = plan(q)
     literature = dossier(q, nodes, paths)
@@ -170,6 +170,27 @@ def run(q):
     require(policy in ("gain","declared","direct"), "invalid policy")
     evidence = q.get("evidence", {})
     require(type(evidence) is dict, "expected certificate map")
+    tested_directions = 0
+    if attempts and policy != "direct" and ("papers" in q or
+            (q.get("target") or {}).get("kind") in ("quadratic_nonnegative","quadratic_sharp")):
+        from .reading import read
+        allowance = min(remaining//2, bounded(q.get("reading_budget", 2000), 0, 100000))
+        study = read(q.get("papers", []), q.get("target"), allowance,
+                     bounded(q.get("lemma_limit",4),0,16))
+        literature["study"] = study
+        tested_directions = study.get("directions_tested", 0)
+        study["summary"] = dict(
+            distinct_operators=sum(o["status"]=="proved" for o in study["operators"].values()),
+            negative_examples=sum(o["status"]=="refuted" for o in study["operators"].values()),
+            generated_directions=study.get("directions_tested",0),
+            sharp_positive_bounds=len(study["lemmas"]),
+            obstacles=len(study["obstacles"]),
+            verified_composition="composed" in study)
+        remaining -= study["spent"]
+        if (q.get("target") or {}).get("kind") == "quadratic_nonnegative":
+            candidate = study.get("compressed") or study.get("composed")
+            if candidate:
+                evidence = {**evidence, digest(q["target"]):candidate}
     trace, tried, cache = [], set(), {}
     stale = 0
     costs = {k: h.get("cost", 1) for k,h in nodes.items()}
@@ -306,7 +327,7 @@ def run(q):
     literature["agenda"] = reading_plan(q["conjecture"],literature["uncovered"],required)
     return dict(conjecture=q["conjecture"], target_status=target_status, records=records,
                 hypotheses=nodes, evidence=cache, trace=trace, stop=reason,
-                literature=literature, generated=generated+len(children), spent=budget-remaining,
+                literature=literature, generated=generated+len(children)+tested_directions, spent=budget-remaining,
                 conditional_ready=any(not p for p in live), remaining_cost=measure(live),
                 open_routes=[sorted(p) for p in live],
                 unavoidable=required,

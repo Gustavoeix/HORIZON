@@ -85,3 +85,68 @@ def reading_plan(conjecture, uncovered, bottlenecks):
     return [dict(facet=facet, question=prompt, focus=bottlenecks[:8],
                  suggested_query=conjecture[:190]+" "+facet.replace("_"," "))
             for facet,prompt in zip(FACETS,questions) if facet in uncovered]
+
+
+def arxiv(entries):
+    """Import bounded arXiv HTML math annotations from explicitly selected IDs."""
+    from html.parser import HTMLParser
+    from http.client import HTTPException
+    import re
+    import time
+
+    class Reader(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.items = []
+            self.seen = 0
+            self.used = 0
+            self.in_title = False
+            self.title = ""
+
+        def handle_starttag(self, tag, attrs):
+            if tag == "title":
+                self.in_title = True
+            if tag == "math":
+                self.seen += 1
+                expr = dict(attrs).get("alttext") or ""
+                if not any(x in expr for x in ("=",r"\ge",r"\le","≥","≤")):
+                    return
+                if not 1 <= len(expr) <= 1500 or "$" in expr or self.used+len(expr)>29000:
+                    return
+                self.items.append("$$"+expr+"$$")
+                self.used += len(expr)+5
+
+        def handle_endtag(self, tag):
+            if tag == "title":
+                self.in_title = False
+
+        def handle_data(self, data):
+            if self.in_title:
+                self.title = (self.title+data)[:500]
+
+    if type(entries) is not list or not 1 <= len(entries) <= 3:
+        raise ValueError("select 1–3 public arXiv records per request")
+    for entry in entries:
+        if (type(entry) is not dict or set(entry)!={"id","domain"}
+                or type(entry["id"]) is not str
+                or not re.fullmatch(r"[0-9]{4}\.[0-9]{4,5}(?:v[1-9][0-9]{0,2})?",entry["id"])
+                or type(entry["domain"]) is not str or not 1 <= len(entry["domain"].strip()) <= 120):
+            raise ValueError("expected a modern arXiv ID and domain")
+    papers, log = [], []
+    for i,entry in enumerate(entries):
+        if i:
+            time.sleep(3)
+        url = "https://arxiv.org/html/"+entry["id"]
+        reader = Reader()
+        try:
+            with urlopen(url, timeout=10) as stream:
+                html = stream.read(4000001)
+            reader.feed(html[:4000000].decode("utf-8",errors="replace"))
+            reader.close()
+            log.append(dict(source=url, title=reader.title, math_tags=reader.seen,
+                            extracted=len(reader.items),truncated=len(html)>4000000))
+            if reader.items:
+                papers.append(dict(source=url,domain=entry["domain"],text="\n".join(reader.items)))
+        except (OSError,HTTPException,ValueError):
+            log.append(dict(source=url,error="HTML unavailable"))
+    return papers,log

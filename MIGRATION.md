@@ -2,7 +2,7 @@
 
 Use `python -B -m horizon.harness` from the source root. The command prefix changes from FRONTIER to HORIZON. FORGE becomes PRISM, LIBRARY becomes ATLAS, WORKBENCH becomes VECTOR, SCOUT becomes LENS, PROOF becomes AXIOM, RUNTIME becomes PULSE and Adaptive MRA becomes APEX.
 
-Use `HORIZON APEX`, `HORIZON APEX ASSIST`, `HORIZON APEX REPLAY` or `HORIZON PRISM ATLAS STATUS`. Pass the original typed object under `prism` and select `engine: "prism"` for mission operations. Legacy input keys remain supported. Use one problem key per request.
+Use `HORIZON APEX`, `HORIZON APEX ASSIST`, `HORIZON APEX REPLAY` or `HORIZON ATLAS ACTIVATE STATUS`. Pass the original typed object under `prism` and select `engine: "prism"` for mission operations. Legacy input keys remain supported. Use one problem key per request.
 
 The public Python interface is `horizon.prism`. Internal module paths, legacy examples, historical documentation, worker diagnostics, receipt tags and the private `.frontier` store retain compatibility names. Keep existing stores private. New distribution name is `horizon-prism-harness`. The version stays at 5.1 RC1 with PRISM 1.1.
 

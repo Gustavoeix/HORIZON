@@ -1,5 +1,18 @@
 # HORIZON · Evidence
 
+## PRISM · Variance identity
+
+Run `python -B -m benchmarks.prism_compression`. Both proofs establish $n\sum x_i^2-(\sum x_i)^2\ge0$ for all real inputs. The reference is the classical sum over all pairs. PRISM receives the matrix only. AXIOM checks both proofs. The benchmark measures one step per positive weighted square, with density and canonical certificate bytes reported separately.
+
+| Variables | Classical steps | PRISM steps | Classical bytes | PRISM bytes |
+|---:|---:|---:|---:|---:|
+| 4 | 6 | 3 | 332 | 289 |
+| 8 | 28 | 7 | 930 | 441 |
+| 16 | 120 | 15 | 5150 | 1000 |
+| 32 | 496 | 31 | 36438 | 3115 |
+
+At eight variables the coefficient count fell from 56 to 35. Construction plus external replay took a median 285 µs for the reference and 367 µs for PRISM in one local run with 11 timed repetitions after warmup. PRISM also replays during construction and certifies minimality. At 32 variables the same run took 9.22 ms and 8.64 ms respectively. Times vary. These measurements compare proof representations for one family, without a general inference speed or creativity claim.
+
 ## ATLAS vs direct search
 
 Run `python -B -m benchmarks.atlas`. Both policies receive 100 logical units, five attempts and patience two per problem. Every final certificate is independently replayed. Results from the 56 development controls follow.

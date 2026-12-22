@@ -15,7 +15,7 @@ Use VERIFY with the same `forge` object and the full returned `certificate`. Omi
 
 Record source references and keep previous results accessible. Do not assert that a transformation is reversible unless the certified contract establishes both directions. Keep a research question open when it falls outside the executable fragment.
 
-Inspect the provenance ledger with `HORIZON PRISM CORPUS AUDIT`; this is an audit, not bulk training. `HORIZON PRISM ATLAS STATUS` reports the current library version. To undo one opt-in admission, use `HORIZON PRISM ATLAS ROLLBACK` with that version as `expected`. Neither command rolls back prior research receipts.
+Inspect the provenance ledger with `HORIZON PRISM CORPUS AUDIT`; this is an audit, not bulk training. `HORIZON ATLAS ACTIVATE STATUS` reports the current library version. To undo one opt-in admission, use `HORIZON ATLAS ACTIVATE ROLLBACK` with that version as `expected`. Neither command rolls back prior research receipts.
 
 A held-out request is cold unless it explicitly names a frozen `library_version` (the immutable digest reported by the library status command). This opens the library read-only, does not read mission history, and cannot learn from the held-out request.
 

@@ -85,14 +85,14 @@ class Atlas(unittest.TestCase):
     def test_snapshot_and_untrusted_evidence(self):
         with TemporaryDirectory() as root:
             q = self.q | {"learn":True}
-            first = invoke("ATLAS RUN",q,root)
-            second = invoke("ATLAS RUN",q,root)
+            first = invoke("ATLAS ACTIVATE",q,root)
+            second = invoke("ATLAS ACTIVATE",q,root)
             self.assertTrue(second["trace"][0]["replay"])
-            saved = invoke("ATLAS SHOW",{"snapshot":first["snapshot"]},root)
+            saved = invoke("ATLAS ACTIVATE SHOW",{"snapshot":first["snapshot"]},root)
             self.assertEqual(saved["request"]["target"],self.p)
             with self.assertRaises(ValueError):
-                invoke("ATLAS RUN",q | {"evaluation":True},root)
-            out = invoke("ATLAS RUN",self.q | {"evaluation":True},root)
+                invoke("ATLAS ACTIVATE",q | {"evaluation":True},root)
+            out = invoke("ATLAS ACTIVATE",self.q | {"evaluation":True},root)
             self.assertFalse(out["trace"][0]["replay"])
             evidence = {digest(self.p):{"forged":True}}
             self.assertEqual(run(self.q | {"evidence":evidence,"attempts":1})["target_status"],"conjectural")

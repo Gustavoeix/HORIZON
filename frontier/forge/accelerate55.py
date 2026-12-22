@@ -5,7 +5,7 @@ from time import perf_counter_ns
 
 from .ir import digest, wire
 
-KINDS = frozenset({"recurrence_shortcut", "minimum_horn_proof", "proof_macro_synthesis",
+KINDS = frozenset({"quadratic_sharp", "quadratic_nonnegative", "recurrence_shortcut", "minimum_horn_proof", "proof_macro_synthesis",
                    "network_boundary_shortcut", "proof_macro_application",
                    "polynomial_path_sum", "equational_shortcut", "finite_operator_synthesis", "reasoning_bottleneck",
                    "finite_operator_transport", "adaptive_insight_selection",
@@ -27,6 +27,14 @@ def summarize(problem, certificate, verdict):
     """Canonical guidance derived only from a replayed certificate."""
     kind = problem["kind"]
     c = certificate["receipt"]
+    if kind == "quadratic_sharp":
+        return {"decision":"sharp_directional_bound", "coefficient":c["coefficient"],
+                "contact":c["contact"]}
+    if kind == "quadratic_nonnegative":
+        if "counterexample" in c:
+            return {"decision":"refutation", "vector":c["counterexample"]}
+        return {"decision":"weighted_squares","steps":len(c["squares"]),
+                "minimum":len(c["pivots"]) == len(c["squares"])}
     if verdict.get("polarity") == "refutation":
         if kind == "polynomial_path_sum":
             return {"decision": "refutation", "scope": verdict.get("scope", "polynomial potential under the declared degree bound"), "weights": len(c["obstruction"])}

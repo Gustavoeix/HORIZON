@@ -22,10 +22,18 @@ Our purpose is not to accelerate computation alone, but to expand the possibilit
 
 ## ATLAS · Research before proof
 
-Map a conjecture into competing routes, check shared lemmas and identify the obstacles left after each investigation. [Build a research map](docs/ATLAS.md) · [Try the example](examples/atlas-network.json)
+**ATLAS is off by default.** Use `HORIZON ATLAS ACTIVATE` for a single request. Map a conjecture into competing routes, check shared lemmas and identify the obstacles left after each investigation. [Build a research map](docs/ATLAS.md) · [Try the example](examples/atlas-network.json)
 
 ```sh
-python -B -m horizon.harness 'HORIZON ATLAS RUN' - < examples/atlas-network.json
+python -B -m horizon.harness 'HORIZON ATLAS ACTIVATE' - < examples/atlas-network.json
+```
+
+## PRISM · Discovering sharp inequalities
+
+PRISM constructs minimal weighted-square certificates, finds negative witnesses and computes optimal directional bounds. [See the derivation and the optional LENS reader](docs/PRISM-THEORY.md).
+
+```sh
+python -B -m horizon.harness 'HORIZON APEX' - < examples/prism-sharp.json
 ```
 
 ## One identity for every path

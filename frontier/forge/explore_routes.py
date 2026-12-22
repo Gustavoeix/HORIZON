@@ -8,6 +8,8 @@ from .ir import digest
 # A checked route supplies a constructor and a replay, not authority to
 # accept its own status. All extension imports are lazy.
 _EXTENSION_ROUTES = {
+    "quadratic_sharp": ("quadratic", "discover_bound", "verify_bound"),
+    "quadratic_nonnegative": ("quadratic", "discover", "verify"),
     "polynomial_first_integrals": ("invariants53", "discover", "verify"),
     "polynomial_observation_model": ("semiconjugacy53", "discover", "verify"),
     "finite_term_synthesis": ("terms53", "solve", "verify"),

@@ -1,13 +1,17 @@
 # ATLAS · A research map for one conjecture
 
+**Explicit activation only.** `HORIZON ATLAS ACTIVATE` runs one request and leaves ATLAS off afterward. Supply the packet as JSON on stdin using the trailing dash shown below. The previous unguarded commands are disabled. PLAN, READ, LITERATURE, SHOW, STATUS and ROLLBACK require the same activation prefix. Normal PRISM and APEX commands never launch this workflow. Direct internal Python functions are available for development and tests.
+
+[Read source mathematics, generate auxiliary models and discover sharp inequalities](PRISM-THEORY.md).
+
 Begin with the precise statement, its domain and quantifiers. Preserve the original wording while revising individual routes. A typed target is optional. Without a target the host can organize evidence and test lemmas, but the conjecture stays open.
 
 ## First investigation
 
 ```sh
-python -B -m horizon.harness 'HORIZON ATLAS PLAN' '{"conjecture":"Does the cost depend only on the endpoints?"}'
-python -B -m horizon.harness 'HORIZON ATLAS RUN' - < examples/atlas-network.json
-python -B -m horizon.harness 'HORIZON ATLAS RUN' - < examples/atlas-path.json
+python -B -m horizon.harness 'HORIZON ATLAS ACTIVATE PLAN' '{"conjecture":"Does the cost depend only on the endpoints?"}'
+python -B -m horizon.harness 'HORIZON ATLAS ACTIVATE' - < examples/atlas-network.json
+python -B -m horizon.harness 'HORIZON ATLAS ACTIVATE' - < examples/atlas-path.json
 ```
 
 The [network](../examples/atlas-network.json) has two competing reductions and a shared gap. The linear candidate fails, making the cheapest remaining route **more** expensive (2 to 5). The quadratic result then reduces it to 1. The observed one-step examples leave the bridge unverified. The [typed version](../examples/atlas-path.json) specifies the full polynomial problem, so a certificate can be checked directly on both moves.
@@ -19,7 +23,7 @@ PLAN creates an offline reading agenda for uncovered facets. It includes prior p
 Only the separate LITERATURE command sends the supplied public query strings to Crossref. Use up to six strings and 50 results per string. Keep private conjectures local.
 
 ```sh
-python -B -m horizon.harness 'HORIZON ATLAS LITERATURE' '{"queries":["polynomial invariants dynamical systems"],"limit":5}'
+python -B -m horizon.harness 'HORIZON ATLAS ACTIVATE LITERATURE' '{"queries":["polynomial invariants dynamical systems"],"limit":5}'
 ```
 
 Copy the returned records into the request's `catalog` array or use the Python interface.
@@ -29,9 +33,9 @@ from horizon.harness import invoke
 import json
 from pathlib import Path
 q = json.loads(Path("examples/atlas-network.json").read_text())
-papers = invoke("ATLAS LITERATURE", {"queries":["polynomial invariants dynamical systems"]})
+papers = invoke("ATLAS ACTIVATE LITERATURE", {"queries":["polynomial invariants dynamical systems"]})
 q["catalog"] = papers["records"]
-plan = invoke("ATLAS PLAN", q)
+plan = invoke("ATLAS ACTIVATE PLAN", q)
 print(plan["literature"]["leads"])
 ```
 
@@ -53,6 +57,6 @@ For an eligible lemma the priority is the estimated success probability times th
 
 ## Reuse
 
-The default is stateless. Supply a previous report's `evidence` map to replay certificates by canonical contract digest. With `learn: true`, the local SQLite store under `.frontier` saves a snapshot and offers the last report's certificates on the same statement and target. Resubmit the current graph and notes. Only evidence used in the new report carries forward. Use `HORIZON ATLAS SHOW` with the returned `snapshot` ID for historical inspection. Evaluation forbids learning and bypasses the local store. For clean controls omit caller-supplied evidence too.
+The default is stateless. Supply a previous report's `evidence` map to replay certificates by canonical contract digest. With `learn: true`, the local SQLite store under `.frontier` saves a snapshot and offers the last report's certificates on the same statement and target. Resubmit the current graph and notes. Only evidence used in the new report carries forward. Use `HORIZON ATLAS ACTIVATE SHOW` with the returned `snapshot` ID for historical inspection. Evaluation forbids learning and bypasses the local store. For clean controls omit caller-supplied evidence too.
 
 [Paired measurements](../BENCHMARKS.md) · [Implementation](../horizon/atlas.py) · [Regression tests](../tests/test_atlas.py)

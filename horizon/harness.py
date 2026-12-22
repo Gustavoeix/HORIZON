@@ -9,17 +9,36 @@ COMPONENTS = ["PRISM", "ATLAS", "VECTOR", "LENS", "AXIOM", "PULSE", "APEX"]
 def invoke(command, data=None, root=".frontier"):
     cmd = command.upper().strip().removeprefix("HORIZON ")
     request = dict(data or {})
-    if cmd in ("ATLAS RUN", "PRISM ATLAS RUN", "ATLAS PLAN"):
-        from .atlas import dispatch
-        if cmd == "ATLAS PLAN":
-            request["attempts"] = 0
-        return dispatch(request, root)
-    if cmd == "ATLAS SHOW":
-        from .atlas import show
-        return show(request, root)
-    if cmd == "ATLAS LITERATURE":
-        from .lens import search
-        return search(request)
+    if cmd == "ATLAS ACTIVATE" or cmd.startswith("ATLAS ACTIVATE "):
+        action = cmd[len("ATLAS ACTIVATE"):].strip() or "RUN"
+        if not request and action == "RUN":
+            return {"activation":"single request", "state":"awaiting input",
+                    "usage":"HORIZON ATLAS ACTIVATE with a JSON conjecture packet",
+                    "persistent":False}
+        if action in ("PLAN", "RUN"):
+            from .atlas import dispatch
+            if action == "PLAN":
+                request["attempts"] = 0
+            return dispatch(request, root)
+        if action == "READ":
+            from .atlas import dispatch
+            from .lens import arxiv
+            papers, log = arxiv(request.pop("arxiv", None))
+            request["papers"] = request.get("papers", []) + papers
+            report = dispatch(request, root)
+            report["retrieval"] = log
+            return report
+        if action == "SHOW":
+            from .atlas import show
+            return show(request, root)
+        if action == "LITERATURE":
+            from .lens import search
+            return search(request)
+        if action in ("STATUS", "ROLLBACK"):
+            return native("FORGE LIBRARY " + action, request, root)
+        raise ValueError("unknown ATLAS action")
+    if "ATLAS" in cmd.split():
+        raise PermissionError("ATLAS is off. Use HORIZON ATLAS ACTIVATE for one request.")
     if "prism" in request:
         if "forge" in request:
             raise ValueError("provide one problem")
@@ -31,7 +50,6 @@ def invoke(command, data=None, root=".frontier"):
         cmd = "FORGE ACCELERATE" + cmd[4:]
     elif cmd.startswith("PRISM "):
         cmd = "FORGE " + cmd[6:]
-    cmd = cmd.replace("FORGE ATLAS ", "FORGE LIBRARY ")
     out = native(cmd, request, root)
     if cmd == "CHECK":
         out["horizon"] = out.pop("frontier")
@@ -40,7 +58,7 @@ def invoke(command, data=None, root=".frontier"):
     if isinstance(out, dict) and out.get("engine") in ("FORGE 1.1", "forge"):
         out["engine"] = "PRISM 1.1" if out["engine"] == "FORGE 1.1" else "prism"
     if cmd == "FORGE CAPABILITIES":
-        out["atlas"] = ["ATLAS PLAN", "ATLAS LITERATURE", "ATLAS RUN", "ATLAS SHOW"]
+        out["atlas"] = {"default":"off","once":"ATLAS ACTIVATE","actions":["PLAN","RUN","LITERATURE","READ","SHOW","STATUS","ROLLBACK"]}
         for block in ("exploration", "inquiry", "accelerator"):
             for key, value in out[block].items():
                 if isinstance(value, str):
