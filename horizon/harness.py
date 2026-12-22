@@ -9,6 +9,17 @@ COMPONENTS = ["PRISM", "ATLAS", "VECTOR", "LENS", "AXIOM", "PULSE", "APEX"]
 def invoke(command, data=None, root=".frontier"):
     cmd = command.upper().strip().removeprefix("HORIZON ")
     request = dict(data or {})
+    if cmd in ("ATLAS RUN", "PRISM ATLAS RUN", "ATLAS PLAN"):
+        from .atlas import dispatch
+        if cmd == "ATLAS PLAN":
+            request["attempts"] = 0
+        return dispatch(request, root)
+    if cmd == "ATLAS SHOW":
+        from .atlas import show
+        return show(request, root)
+    if cmd == "ATLAS LITERATURE":
+        from .lens import search
+        return search(request)
     if "prism" in request:
         if "forge" in request:
             raise ValueError("provide one problem")
@@ -29,6 +40,7 @@ def invoke(command, data=None, root=".frontier"):
     if isinstance(out, dict) and out.get("engine") in ("FORGE 1.1", "forge"):
         out["engine"] = "PRISM 1.1" if out["engine"] == "FORGE 1.1" else "prism"
     if cmd == "FORGE CAPABILITIES":
+        out["atlas"] = ["ATLAS PLAN", "ATLAS LITERATURE", "ATLAS RUN", "ATLAS SHOW"]
         for block in ("exploration", "inquiry", "accelerator"):
             for key, value in out[block].items():
                 if isinstance(value, str):

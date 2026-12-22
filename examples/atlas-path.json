@@ -1,0 +1,69 @@
+{
+  "conjecture": "Do arbitrary finite shear paths admit one polynomial endpoint formula of degree at most three?",
+  "target": {
+    "kind": "polynomial_path_sum",
+    "degree": 3,
+    "branches": [
+      {
+        "next": [
+          [
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              0,
+              1
+            ]
+          ]
+        ],
+        "cost": [
+          [
+            1,
+            0,
+            2
+          ]
+        ]
+      },
+      {
+        "next": [
+          [
+            [
+              1,
+              1,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ]
+          ]
+        ],
+        "cost": [
+          [
+            1,
+            2,
+            0
+          ]
+        ]
+      }
+    ]
+  }
+}

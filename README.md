@@ -20,6 +20,14 @@ Through PRISM, we seek to uncover hidden structures, invent mathematical concept
 
 Our purpose is not to accelerate computation alone, but to expand the possibilities of mathematical thought.
 
+## ATLAS · Research before proof
+
+Map a conjecture into competing routes, check shared lemmas and identify the obstacles left after each investigation. [Build a research map](docs/ATLAS.md) · [Try the example](examples/atlas-network.json)
+
+```sh
+python -B -m horizon.harness 'HORIZON ATLAS RUN' - < examples/atlas-network.json
+```
+
 ## One identity for every path
 
 Start at a rational point $(x,y)$. At each step, choose either move.

@@ -1,0 +1,19 @@
+{
+  "conjecture": "Can every finite shear path cost be recovered from its endpoints?",
+  "hypotheses": [
+    {"id":"linear", "statement":"A linear potential suffices", "chance":20,
+     "problem":{"kind":"polynomial_path_sum","degree":1,"branches":[
+       {"next":[[[1,1,0],[1,0,1]],[[1,0,1]]],"cost":[[1,0,2]]},
+       {"next":[[[1,1,0]],[[1,0,1],[1,1,0]]],"cost":[[1,2,0]]}]}},
+    {"id":"quadratic", "statement":"A common quadratic potential exists",
+     "facet":"invariants", "cost":4, "chance":75,
+     "problem":{"kind":"polynomial_path_sum","degree":2,"branches":[
+       {"next":[[[1,1,0],[1,0,1]],[[1,0,1]]],"cost":[[1,0,2]]},
+       {"next":[[[1,1,0]],[[1,0,1],[1,1,0]]],"cost":[[1,2,0]]}]}},
+    {"id":"bridge", "statement":"Relate the supplied cost convention to the original path problem",
+     "experiment":{"protocol":"Check both one-step moves at (1,1)","observations":"Each costs 1 and increases xy by 1."}}
+  ],
+  "routes":[["linear","bridge"],["quadratic","bridge"]],
+  "sources":[{"facet":"known_proofs","url":"docs/APEX-PATH-SUM.md","note":"The telescoping argument requires costs evaluated before each move.","links":["bridge"]}],
+  "budget":60
+}

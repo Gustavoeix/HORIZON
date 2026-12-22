@@ -29,7 +29,7 @@ def summarize(problem, certificate, verdict):
     c = certificate["receipt"]
     if verdict.get("polarity") == "refutation":
         if kind == "polynomial_path_sum":
-            return {"decision": "refutation", "scope": verdict["scope"], "weights": len(c["obstruction"])}
+            return {"decision": "refutation", "scope": verdict.get("scope", "polynomial potential under the declared degree bound"), "weights": len(c["obstruction"])}
         insight = {"decision":"refutation","scope":"the declared claim, not another conjecture"}
         for k in ("index","actual","claimed","closed","model"):
             if k in c and _fits(c[k], 500):
@@ -69,7 +69,7 @@ def summarize(problem, certificate, verdict):
             insight["operator"] = c["operator"]
     elif kind == "polynomial_path_sum":
         insight = {"decision": "sum_by_endpoints", "identity": "P(end) - P(start)",
-                   "terms": len(c["potential"]), "scope": verdict["scope"]}
+                   "terms": len(c["potential"]), "scope": verdict.get("scope", "polynomial potential under the declared degree bound")}
         if _fits(c["potential"], 1400):
             insight["potential"] = c["potential"]
     elif kind == "equational_shortcut":

@@ -357,6 +357,9 @@ try:
     if sys.argv[3] == "research":
         from frontier.forge.engine import research
         result = research(**data)
+    elif sys.argv[3] == "atlas":
+        from horizon.atlas import run
+        result = run(data)
     elif sys.argv[3] == "accelerator_assist":
         from frontier.forge.select56 import run
         result = run(data)

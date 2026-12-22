@@ -1,5 +1,18 @@
 # HORIZON · Evidence
 
+## ATLAS vs direct search
+
+Run `python -B -m benchmarks.atlas`. Both policies receive 100 logical units, five attempts and patience two per problem. Every final certificate is independently replayed. Results from the 56 development controls follow.
+
+| Family | Cases | Direct work | ATLAS work |
+| --- | ---: | ---: | ---: |
+| Shifts | 20 | 160 | 160 |
+| Contradictory costs | 20 | 220 | 60 |
+| Shears | 16 | 160 | 112 |
+| Total | 56 | 540 | 332 |
+
+Both solved all 56. Logical work fell by 38.5%. The first adaptive prototype cost 876 units. After observing these controls we avoided one-coordinate decomposition, added a direct conflict witness and limited failed transfers. These are development results, with no held-out improvement claim. Work is a proxy, excluding planning and internal replay complexity. In one in-process run median time on shears rose from 0.745 to 0.966 ms despite less logical work. Timings vary. Both policies use the ATLAS runner, excluding process startup, storage and online retrieval. No gain in general conjecture resolution has been established.
+
 ## Polynomial path sums
 
 Run `python -B -m benchmarks.path_sum` from the root. Python 3.12.14, SymPy 1.14.0, budget 10,000 per case. The same [generator](benchmarks/path_sum.py) ran against commit `9a1083f14a6d5c5d07215d42c704fc303d371f2a` plus the supplied adaptive patch and against this candidate.
