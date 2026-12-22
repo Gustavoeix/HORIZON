@@ -150,3 +150,71 @@ def arxiv(entries):
         except (OSError,HTTPException,ValueError):
             log.append(dict(source=url,error="HTML unavailable"))
     return papers,log
+
+
+def follow(request):
+    """Best-first bibliography expansion on Crossref DOI edges, never arbitrary URLs."""
+    from heapq import heappop, heappush
+    import re
+    from urllib.parse import quote
+    from http.client import HTTPException
+
+    if set(request)-{"queries","limit","seeds","depth","max_lookups","focus"}:
+        raise ValueError("unknown citation parameters")
+    depth,cap = request.get("depth",2),request.get("max_lookups",12)
+    if type(depth) is not int or not 0<=depth<=5 or type(cap) is not int or not 1<=cap<=40:
+        raise ValueError("depth 0–5 and 1–40 DOI lookups")
+    seeds = request.get("seeds",[])
+    focus = request.get("focus","")
+    if type(seeds) is not list or len(seeds)>40 or type(focus) is not str or len(focus)>2000:
+        raise ValueError("invalid seeds or local focus")
+    def doi(x):
+        if type(x) is str and re.fullmatch(r"10\.[0-9]{4,9}/[!-~]{1,180}",x.strip()):
+            return x.strip().lower()
+    def words(text):
+        return set(re.findall(r"[^\W\d_]{4,}",text.lower()))
+    if not all(doi(s) for s in seeds) or not (seeds or request.get("queries")):
+        raise ValueError("supply public DOI seeds or search queries")
+    results = search({k:request[k] for k in ("queries","limit") if k in request}) if "queries" in request else {}
+    vocabulary = words(focus+" "+" ".join(request.get("queries",[])))
+    records,queued,edges,errors = {},[],set(),[]
+    def enqueue(key,level,priority):
+        if key and level<=depth:
+            heappush(queued,(level,-priority,key))
+    def ingest(key,title,refs,level):
+        score = len(words(title)&vocabulary)
+        links = sorted({doi(r) for r in refs if doi(r) and doi(r)!=key})
+        records[key] = dict(title=title,url="https://doi.org/"+key,depth=level,
+                            overlap=score,references=links[:50])
+        for ref in links[:50]:
+            edges.add((key,ref))
+            enqueue(ref,level+1,score)
+    for record in results.get("records",[]):
+        key = doi(record["url"].removeprefix("https://doi.org/"))
+        if key:
+            ingest(key,record["title"],record["references"],0)
+    for s in seeds:
+        enqueue(doi(s),0,0)
+    seen = set(records)
+    count = 0
+    while queued and count<cap:
+        level,_,key = heappop(queued)
+        if key in seen:
+            continue
+        seen.add(key)
+        count += 1
+        try:
+            with urlopen("https://api.crossref.org/works/"+quote(key,safe=""),timeout=6) as r:
+                item = json.loads(r.read(2000000))["message"]
+            if doi(item.get("DOI"))!=key:
+                raise ValueError("DOI mismatch")
+            title = item["title"][0]
+            if type(title) is not str:
+                raise ValueError("title missing")
+            ingest(key,title[:500],[r.get("DOI") for r in item.get("reference",[])],level)
+        except (OSError,HTTPException,ValueError,KeyError,TypeError,AttributeError,IndexError):
+            errors.append(key)
+    return dict(records=sorted(records.values(),key=lambda r:(-r["overlap"],r["depth"],r["url"])),
+                edges=sorted(edges),failed_queries=results.get("failed_queries",[]),failed_dois=errors,
+                lookups=count,pending=len({key for _,_,key in queued}-seen),
+                scope="Crossref metadata and outgoing citations only. No proof status inferred.")

@@ -158,7 +158,7 @@ def dossier(q, nodes, paths):
 
 def run(q):
     start = perf_counter()
-    require(not set(q)-{"papers","lemma_limit","reading_budget","catalog","conjecture","target","routes","hypotheses","sources","budget","policy",
+    require(not set(q)-{"articles","papers","lemma_limit","reading_budget","catalog","conjecture","target","routes","hypotheses","sources","budget","policy",
                         "attempts","patience","direct_cost","per_check","evidence"}, "unknown ATLAS field")
     nodes, paths, records, generated = plan(q)
     literature = dossier(q, nodes, paths)
@@ -191,6 +191,17 @@ def run(q):
             candidate = study.get("compressed") or study.get("composed")
             if candidate:
                 evidence = {**evidence, digest(q["target"]):candidate}
+    if attempts and policy != "direct" and (q.get("target") or {}).get("kind")=="relational_consequence":
+        from .prism.theory import investigate
+        allowance = min(remaining//2, bounded(q.get("reading_budget",50000),0,100000))
+        if allowance:
+            theory = investigate(q["target"], articles=q.get("articles"), budget=allowance,
+                                 limit=bounded(q.get("lemma_limit",6),0,16))
+            literature["theory"] = theory
+            remaining -= theory["spent"]
+            tested_directions += len(theory["generated"])
+            if theory["certificate"]:
+                evidence = {**evidence,digest(q["target"]):theory["certificate"]}
     trace, tried, cache = [], set(), {}
     stale = 0
     costs = {k: h.get("cost", 1) for k,h in nodes.items()}

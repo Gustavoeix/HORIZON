@@ -1,0 +1,20 @@
+{
+  "conjecture":"Can two composable relations propagate a label across a four-step path?",
+  "budget":100000,
+  "lemma_limit":8,
+  "target":{
+    "kind":"relational_consequence",
+    "axioms":["R(x,y) & R(y,z) -> R(x,z)", "R(x,y) & Mark(x) -> Mark(y)"],
+    "goal":"Mark(a) & R(a,b) & R(b,c) & R(c,d) & R(d,e) -> Mark(e)"
+  },
+  "articles":[{
+    "source":"Demonstration record, divisibility preorder",
+    "domain":"order theory",
+    "problem":{
+      "kind":"relational_consequence",
+      "axioms":["Div(x,y) & Div(y,z) -> Div(x,z)"],
+      "goal":"Div(a,b) & Div(b,c) & Div(c,d) -> Div(a,d)"
+    },
+    "steps":["Div(a,b) & Div(b,c) & Div(c,d) -> Div(a,c)"]
+  }]
+}

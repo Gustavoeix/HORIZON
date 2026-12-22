@@ -1,5 +1,6 @@
 # HORIZON 5.1 RC1 · PRISM 1.1
 
+- Add checked universal relational proofs, model search, lemma synthesis, recursive DOI discovery, structural transfer and graph density certificates. [Examples and limits](docs/RELATIONAL-RESEARCH.md).
 - Require explicit single-request ATLAS activation. Old ATLAS commands now require the ACTIVATE prefix.
 - Add PRISM quadratic positivity and sharp-bound discovery, LENS formula extraction, source operator composition and replayed auxiliary models. See [scope and examples](docs/PRISM-THEORY.md).
 - Added the HORIZON command interface, component names, manifesto and architecture artwork.

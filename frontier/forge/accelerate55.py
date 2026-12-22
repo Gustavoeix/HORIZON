@@ -5,7 +5,7 @@ from time import perf_counter_ns
 
 from .ir import digest, wire
 
-KINDS = frozenset({"quadratic_sharp", "quadratic_nonnegative", "recurrence_shortcut", "minimum_horn_proof", "proof_macro_synthesis",
+KINDS = frozenset({"graph_density_bound", "relational_consequence", "quadratic_sharp", "quadratic_nonnegative", "recurrence_shortcut", "minimum_horn_proof", "proof_macro_synthesis",
                    "network_boundary_shortcut", "proof_macro_application",
                    "polynomial_path_sum", "equational_shortcut", "finite_operator_synthesis", "reasoning_bottleneck",
                    "finite_operator_transport", "adaptive_insight_selection",
@@ -27,6 +27,19 @@ def summarize(problem, certificate, verdict):
     """Canonical guidance derived only from a replayed certificate."""
     kind = problem["kind"]
     c = certificate["receipt"]
+    if kind == "graph_density_bound":
+        if "parts" in c:
+            return {"decision":"sidorenko_by_components","components":len(c["parts"]),
+                    "edge_exponent":len(problem["edges"])}
+        return {"decision":"sidorenko_via_folds","folds":len(c["folds"]),
+                "edge_exponent":len(problem["edges"])}
+    if kind == "relational_consequence":
+        if "chain" in c:
+            return {"decision":"composed_universal_proof","lemmas":len(c["chain"])}
+        if "model" in c:
+            return {"decision":"countermodel","order":len(set(c["model"]["values"]))}
+        return {"decision":"universal_implication","inferences":len(c["trace"]),
+                "splits":sum(type(i) is list or i<0 for i in c["trace"])}
     if kind == "quadratic_sharp":
         return {"decision":"sharp_directional_bound", "coefficient":c["coefficient"],
                 "contact":c["contact"]}

@@ -20,6 +20,17 @@ Through PRISM, we seek to uncover hidden structures, invent mathematical concept
 
 Our purpose is not to accelerate computation alone, but to expand the possibilities of mathematical thought.
 
+## PRISM · New relations and graph inequalities
+
+Describe an unfamiliar structure with universal axioms, search for intermediate lemmas and inspect a proof or countermodel. A second engine searches for graph folds proving density inequalities uniformly in the host order. [Mathematical foundations and limits](docs/RELATIONAL-RESEARCH.md) · [Verified controls](BENCHMARKS.md)
+
+```sh
+python -B -m horizon.harness 'HORIZON APEX' - < examples/prism-erdos60.json
+python -B -m benchmarks.replay_research
+```
+
+The Erdős 60 example certifies a local matching property. The global conjecture remains unresolved by this project.
+
 ## ATLAS · Research before proof
 
 **ATLAS is off by default.** Use `HORIZON ATLAS ACTIVATE` for a single request. Map a conjecture into competing routes, check shared lemmas and identify the obstacles left after each investigation. [Build a research map](docs/ATLAS.md) · [Try the example](examples/atlas-network.json)

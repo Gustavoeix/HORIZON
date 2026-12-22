@@ -1,0 +1,14 @@
+{
+  "prism": {
+    "kind": "relational_consequence",
+    "axioms": [
+      "-> !E(x,x)",
+      "E(x,y) -> E(y,x)",
+      "E(x0,x1) & E(x0,x2) & E(x1,x2) -> eq(x0,x1) | eq(x0,x2) | eq(x1,x2)",
+      "!E(x0,x1) & !E(x0,x2) & !E(x0,x3) & !E(x1,x2) & !E(x1,x3) & !E(x2,x3) -> eq(x0,x1) | eq(x0,x2) | eq(x0,x3) | eq(x1,x2) | eq(x1,x3) | eq(x2,x3)"
+    ],
+    "goal": "!eq(v0,v1) & !eq(v0,v2) & !eq(v0,v3) & !eq(v0,v4) & !eq(v0,v5) & !eq(v0,v6) & !eq(v0,v7) & !eq(v0,v8) & !eq(v1,v2) & !eq(v1,v3) & !eq(v1,v4) & !eq(v1,v5) & !eq(v1,v6) & !eq(v1,v7) & !eq(v1,v8) & !eq(v2,v3) & !eq(v2,v4) & !eq(v2,v5) & !eq(v2,v6) & !eq(v2,v7) & !eq(v2,v8) & !eq(v3,v4) & !eq(v3,v5) & !eq(v3,v6) & !eq(v3,v7) & !eq(v3,v8) & !eq(v4,v5) & !eq(v4,v6) & !eq(v4,v7) & !eq(v4,v8) & !eq(v5,v6) & !eq(v5,v7) & !eq(v5,v8) & !eq(v6,v7) & !eq(v6,v8) & !eq(v7,v8) ->"
+  },
+  "budget": 1000000,
+  "detail": "full"
+}

@@ -32,13 +32,21 @@ def invoke(command, data=None, root=".frontier"):
             from .atlas import show
             return show(request, root)
         if action == "LITERATURE":
-            from .lens import search
+            from .lens import search, follow
+            if {"seeds","depth","focus","max_lookups"} & request.keys():
+                return follow(request)
             return search(request)
         if action in ("STATUS", "ROLLBACK"):
             return native("FORGE LIBRARY " + action, request, root)
         raise ValueError("unknown ATLAS action")
     if "ATLAS" in cmd.split():
         raise PermissionError("ATLAS is off. Use HORIZON ATLAS ACTIVATE for one request.")
+    if cmd == "PRISM THEORY":
+        if set(request) - {"target","budget","limit"}:
+            raise ValueError("Use ATLAS ACTIVATE for literature inputs")
+        from frontier.forge_runtime import _bounded, _call
+        _bounded(request)
+        return _call("relational_theory", request, 30)
     if "prism" in request:
         if "forge" in request:
             raise ValueError("provide one problem")
@@ -58,6 +66,7 @@ def invoke(command, data=None, root=".frontier"):
     if isinstance(out, dict) and out.get("engine") in ("FORGE 1.1", "forge"):
         out["engine"] = "PRISM 1.1" if out["engine"] == "FORGE 1.1" else "prism"
     if cmd == "FORGE CAPABILITIES":
+        out["theory"] = {"command":"PRISM THEORY","kind":"relational_consequence"}
         out["atlas"] = {"default":"off","once":"ATLAS ACTIVATE","actions":["PLAN","RUN","LITERATURE","READ","SHOW","STATUS","ROLLBACK"]}
         for block in ("exploration", "inquiry", "accelerator"):
             for key, value in out[block].items():

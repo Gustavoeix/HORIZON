@@ -97,7 +97,7 @@ def dispatch(command, request, root):
         if detail not in ("compact", "full"):
             raise ValueError("MRA detail must be compact or full")
         out = _call("accelerate", {"problem":problem,
-                    "budget":_number(request.get("budget",10_000),_RESOURCE_MAX)},
+                    "budget":_number(request.get("budget",10_000),1000000 if problem.get("kind")=="relational_consequence" else _RESOURCE_MAX)},
                     _number(request.get("seconds",20),120))
         if detail == "compact" and out.get("certificate") is not None:
             proof = out.pop("certificate")
@@ -357,6 +357,9 @@ try:
     if sys.argv[3] == "research":
         from frontier.forge.engine import research
         result = research(**data)
+    elif sys.argv[3] == "relational_theory":
+        from horizon.prism.theory import investigate
+        result = investigate(**data)
     elif sys.argv[3] == "atlas":
         from horizon.atlas import run
         result = run(data)

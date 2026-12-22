@@ -1,5 +1,24 @@
 # HORIZON · Evidence
 
+## Relational reasoning and graph density controls
+
+Replay six stored certificates with `python -B -m benchmarks.replay_research`. Recompute from scratch with `python -B -m benchmarks.relational` and `python -B -m benchmarks.folding`. See [the kernel assumptions](docs/RELATIONAL-RESEARCH.md).
+
+| Control | Checked result |
+|---|---|
+| Local Erdős 60 matching argument | 9 relevant unit inferences after trimming a 25-line trace. Symmetry and irreflexivity removed. |
+| Ramsey R(3,3) | Countermodel on 5 vertices and contradiction at 6 |
+| Ramsey R(3,4) | Countermodel on 8 vertices and contradiction at 9 using 39 splits and 3,284 trace entries |
+| Even cycles C4, C6, C10 | Certified collapses of lengths 2, 3 and 4 |
+| Complete bipartite K3,4 | 12 → 6 → 3 → 2 → 1 edges |
+| Hypercube Q4 | 32 → 20 → 12 → 7 → 4 → 2 → 1 edges |
+| Path P4 | Certified by the tree entropy rule |
+| Four-cycle with a pendant edge | Open with these rules |
+
+The initial binary-only search exhausted one million work units on R(3,4) at order nine. The final search used 329,804 units. Symmetry can increase search work on satisfiable instances. The eight-vertex run used 124,289 units compared with 52,011 during development. These are development observations, not a controlled timing comparison. Unit counts do not include the cost of every permutation check.
+
+These are selected reproductions of known results and local controls. No held-out general intelligence score, mathematical priority or resolution of Erdős 60 follows from them. Tests include exhaustive small relation controls, direct checks of the eight-vertex witness and rejection of modified proofs, models, mappings and folds. Recursive Crossref behavior was tested using simulated records.
+
 ## PRISM · Variance identity
 
 Run `python -B -m benchmarks.prism_compression`. Both proofs establish $n\sum x_i^2-(\sum x_i)^2\ge0$ for all real inputs. The reference is the classical sum over all pairs. PRISM receives the matrix only. AXIOM checks both proofs. The benchmark measures one step per positive weighted square, with density and canonical certificate bytes reported separately.

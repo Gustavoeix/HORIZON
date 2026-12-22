@@ -6,6 +6,8 @@
 
 Begin with the precise statement, its domain and quantifiers. Preserve the original wording while revising individual routes. A typed target is optional. Without a target the host can organize evidence and test lemmas, but the conjecture stays open.
 
+For structured proof arguments, cross-domain transfer and recursive DOI traversal, see [relational research](RELATIONAL-RESEARCH.md). The example uses explicitly formalized articles. A positive source audit alone cannot establish a target lemma.
+
 ## First investigation
 
 ```sh

@@ -1,0 +1,13 @@
+{
+  "prism": {
+    "kind": "relational_consequence",
+    "axioms": [
+      "-> !E(x,x)",
+      "E(x,y) -> E(y,x)",
+      "E(x,a) & E(a,y) & E(x,b) & E(b,y) & !eq(x,y) -> eq(a,b)"
+    ],
+    "goal": "!E(u,v) & E(u,x) & E(x,a) & E(a,v) & E(x,b) & E(b,v) -> eq(a,b)"
+  },
+  "budget": 100000,
+  "detail": "full"
+}
