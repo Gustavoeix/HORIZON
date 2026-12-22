@@ -1,5 +1,7 @@
 # ATLAS · A research map for one conjecture
 
+For local citation graphs linked to first-order proof obligations and conditional Crossref lookup, see [recursive discovery](DISCOVERY.md).
+
 **Explicit activation only.** `HORIZON ATLAS ACTIVATE` runs one request and leaves ATLAS off afterward. Supply the packet as JSON on stdin using the trailing dash shown below. The previous unguarded commands are disabled. PLAN, READ, LITERATURE, SHOW, STATUS and ROLLBACK require the same activation prefix. Normal PRISM and APEX commands never launch this workflow. Direct internal Python functions are available for development and tests.
 
 [Read source mathematics, generate auxiliary models and discover sharp inequalities](PRISM-THEORY.md).

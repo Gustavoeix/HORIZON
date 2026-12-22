@@ -1,5 +1,7 @@
 # Limitations
 
+The new [discovery routes](docs/DISCOVERY.md) have separate scopes for finite structures, first-order entailment and polynomial selector criteria. Natural-language translation remains controlled. Originality and the accuracy of informal interpretations require external review.
+
 - The typed research contracts are specific mathematical fragments. PRISM is not a universal theorem prover, a general proof translator, or a guaranteed solver of open problems.
 - Local exact certificates establish their typed propositions. They do not validate unrestricted natural-language equivalence or show novelty in the literature. For Lean, use compatible historical formalization commands where the fragment and local toolchain permit it; there is no automatic Lean export for every PRISM certificate.
 - Search is resource-bounded. Failure, timeout or an unsupported contract does not refute the claim. Heuristic paths and local finite witnesses must not be promoted to global proofs.

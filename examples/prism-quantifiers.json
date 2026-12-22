@@ -1,0 +1,4 @@
+{
+  "text":"Hipótese: Todo pesquisador cita algum artigo.\nTeorema: Algum pesquisador cita todo artigo.",
+  "lexicon":{"pesquisador":"Researcher","artigo":"Article","cita":"Cites"}
+}

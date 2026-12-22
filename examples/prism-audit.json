@@ -1,0 +1,3 @@
+{
+  "text":"Assumption: f is an involution.\nLemma: forall x. f(x)=x.\nProof step: f is injective.\nTheorem: f is surjective."
+}

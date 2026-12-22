@@ -20,6 +20,19 @@ Through PRISM, we seek to uncover hidden structures, invent mathematical concept
 
 Our purpose is not to accelerate computation alone, but to expand the possibilities of mathematical thought.
 
+## PRISM · Discovering a coordinate system
+
+Given one operation table on 35 scrambled labels, PRISM recovered factors of orders 5 and 7. It then found a three-operation expression that selects one coordinate from each input. The expression led to a [theorem on exact selector complexity](docs/SELECTOR-THEOREM.md) for an infinite family of affine products.
+
+```sh
+python -B -m horizon.harness 'HORIZON PRISM DISCOVER' - < examples/prism-hidden.json
+python -B -m horizon.harness 'HORIZON PRISM TRANSLATE' - < examples/prism-text.json
+python -B -m horizon.harness 'HORIZON PRISM DISCOVER' - < examples/prism-text.json
+python -B -m benchmarks.replay_discovery
+```
+
+[Concept discovery, controlled translation and quantified proofs](docs/DISCOVERY.md) · [Measurements and limits](BENCHMARKS.md)
+
 ## PRISM · New relations and graph inequalities
 
 Describe an unfamiliar structure with universal axioms, search for intermediate lemmas and inspect a proof or countermodel. A second engine searches for graph folds proving density inequalities uniformly in the host order. [Mathematical foundations and limits](docs/RELATIONAL-RESEARCH.md) · [Verified controls](BENCHMARKS.md)

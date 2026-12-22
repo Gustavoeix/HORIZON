@@ -1,0 +1,229 @@
+{
+  "finite": {
+    "kind": "forge_extensible_discovery/1",
+    "problem": "8095af9e338801928bc9c5cea12a49fa322a1f92b5b9c03279693e3f7020c56c",
+    "receipt": {
+      "contract": "8095af9e338801928bc9c5cea12a49fa322a1f92b5b9c03279693e3f7020c56c",
+      "coordinates": [
+        [
+          0,
+          0,
+          1,
+          2,
+          3,
+          4,
+          3,
+          2,
+          4,
+          4,
+          2,
+          0,
+          0,
+          4,
+          0,
+          2,
+          3,
+          1,
+          4,
+          1,
+          3,
+          0,
+          2,
+          1,
+          3,
+          3,
+          4,
+          1,
+          4,
+          1,
+          3,
+          2,
+          2,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          2,
+          3,
+          4,
+          4,
+          0,
+          1,
+          3,
+          5,
+          3,
+          6,
+          2,
+          4,
+          1,
+          0,
+          2,
+          6,
+          5,
+          1,
+          2,
+          6,
+          0,
+          6,
+          5,
+          5,
+          3,
+          0,
+          6,
+          2,
+          4,
+          3,
+          4,
+          5
+        ]
+      ],
+      "selector": [
+        [
+          "x"
+        ],
+        [
+          "y"
+        ],
+        [
+          "mix",
+          0,
+          1
+        ],
+        [
+          "mix",
+          1,
+          2
+        ],
+        [
+          "mix",
+          2,
+          3
+        ]
+      ],
+      "truth": true
+    }
+  },
+  "family": {
+    "kind": "forge_extensible_discovery/1",
+    "problem": "78ebff191e7ec209c6868b29b20d4e680ba4b4d35b48bfa65f16c339b13fa209",
+    "receipt": {
+      "contract": "78ebff191e7ec209c6868b29b20d4e680ba4b4d35b48bfa65f16c339b13fa209",
+      "cost": 3,
+      "swap_inputs": false,
+      "polynomial": [
+        0,
+        1,
+        -1,
+        1
+      ],
+      "shift": [
+        1,
+        5,
+        4,
+        1
+      ]
+    }
+  },
+  "cuts": {
+    "kind": "forge_extensible_discovery/1",
+    "problem": "4a9972968118dec45d619c3165a4188e706b5e079a4bc5e497b187263ccc799b",
+    "receipt": {
+      "contract": "4a9972968118dec45d619c3165a4188e706b5e079a4bc5e497b187263ccc799b",
+      "steps": [
+        {
+          "claim": "forall w. exists w0. f(f(f(w0)))=w",
+          "inputs": [
+            0
+          ],
+          "receipt": {
+            "contract": "ac1c04026c10ef3b76e026334ec448723ec02c95cc15a9ff162c694e98ac1c49",
+            "consistency": {
+              "order": 1,
+              "symbols": {
+                "f": {
+                  "kind": "function",
+                  "arity": 1,
+                  "table": [
+                    0
+                  ]
+                }
+              }
+            },
+            "depth": 3,
+            "trace": [
+              0,
+              7
+            ]
+          }
+        },
+        {
+          "claim": "forall w. exists w0. f(f(w0))=w",
+          "inputs": [
+            1
+          ],
+          "receipt": {
+            "contract": "4c6e972f52c016c28eeb6a6bc0812a428d8494506e06c17665d356461efc3982",
+            "consistency": {
+              "order": 1,
+              "symbols": {
+                "f": {
+                  "kind": "function",
+                  "arity": 1,
+                  "table": [
+                    0
+                  ]
+                }
+              }
+            },
+            "depth": 2,
+            "trace": [
+              0,
+              11
+            ]
+          }
+        },
+        {
+          "claim": "forall x. exists y. f(y)=x",
+          "inputs": [
+            2
+          ],
+          "receipt": {
+            "contract": "cffd015d739118a9fdcd1966cad2dc9f6d533248c1f5e15cbf07cf2537498fbf",
+            "consistency": {
+              "order": 1,
+              "symbols": {
+                "f": {
+                  "kind": "function",
+                  "arity": 1,
+                  "table": [
+                    0
+                  ]
+                }
+              }
+            },
+            "depth": 2,
+            "trace": [
+              0,
+              11
+            ]
+          }
+        }
+      ],
+      "consistency": {
+        "order": 1,
+        "symbols": {
+          "f": {
+            "kind": "function",
+            "arity": 1,
+            "table": [
+              0
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -5,7 +5,7 @@ from time import perf_counter_ns
 
 from .ir import digest, wire
 
-KINDS = frozenset({"graph_density_bound", "relational_consequence", "quadratic_sharp", "quadratic_nonnegative", "recurrence_shortcut", "minimum_horn_proof", "proof_macro_synthesis",
+KINDS = frozenset({"selector_family", "first_order_consequence", "structure_sentence", "graph_density_bound", "relational_consequence", "quadratic_sharp", "quadratic_nonnegative", "recurrence_shortcut", "minimum_horn_proof", "proof_macro_synthesis",
                    "network_boundary_shortcut", "proof_macro_application",
                    "polynomial_path_sum", "equational_shortcut", "finite_operator_synthesis", "reasoning_bottleneck",
                    "finite_operator_transport", "adaptive_insight_selection",
@@ -27,6 +27,17 @@ def summarize(problem, certificate, verdict):
     """Canonical guidance derived only from a replayed certificate."""
     kind = problem["kind"]
     c = certificate["receipt"]
+    if kind == "selector_family":
+        return {"decision":"affine_selector_family","minimum_k":c["cost"],"polynomial":c["polynomial"]}
+    if kind == "first_order_consequence":
+        if "steps" in c:
+            return {"decision":"composed_first_order_proof","lemmas":len(c["steps"])-1}
+        if "countermodel" in c:
+            return {"decision":"countermodel","order":c["countermodel"]["order"]}
+        return {"decision":"first_order_proof","depth":c["depth"],"steps":len(c["trace"])}
+    if kind == "structure_sentence":
+        return {"decision":"finite_sentence","truth":c["truth"],
+                "factor_orders":[len(set(v)) for v in c["coordinates"] or []]}
     if kind == "graph_density_bound":
         if "parts" in c:
             return {"decision":"sidorenko_by_components","components":len(c["parts"]),

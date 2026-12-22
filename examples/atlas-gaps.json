@@ -1,0 +1,14 @@
+{
+  "conjecture": "Uma função cuja sexta iterada é a identidade é sobrejetora?",
+  "target": {
+    "kind": "first_order_consequence",
+    "axioms": ["forall x. f(f(f(f(f(f(x))))))=x"],
+    "goal": "forall x. exists y. f(y)=x"
+  },
+  "documents": [
+    {"id":"a-images","text":"Hipótese: A função f é injetora.\nLema: Para todo a, existe b tal que f(f(b)) = a.","references":["b-composition"]},
+    {"id":"b-composition","text":"Teorema: Para todo a, existe b tal que f(f(f(b)))=a.","references":["a-images"]},
+    {"id":"unrelated","text":"Teorema: g é sobrejetora.","references":[]}
+  ],
+  "budget":120000
+}

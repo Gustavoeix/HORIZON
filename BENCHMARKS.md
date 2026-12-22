@@ -1,5 +1,20 @@
 # HORIZON · Evidence
 
+## Hidden products and quantified discovery
+
+Run `python -B -m benchmarks.concepts`. Labels are shuffled with seed 42. The input includes the full operation table but no projections or hidden generators. Both algorithms have a cap of one million logical units. The direct evaluator short-circuits formula evaluation on the supplied table. The discovery route must first find and check coordinates. It charges translations, merges, projection checks, term evaluations and type operations. The units are different, so their ratio is not a speedup.
+
+| Order | Recovered factors | Discovery units | Separate replay units | Direct evaluation | Discovery + replay, ms | Direct, ms |
+|---:|---|---:|---:|---|---:|---:|
+| 15 | 5 × 3 | 7,760 | 8,406 | True | 23 | 123 |
+| 35 | 5 × 7 | 58,987 | 46,726 | Cap reached | 138 | 1,573 |
+| 45 | 9 × 5 | 176,726 | 137,934 | Cap reached | 416 | 1,584 |
+| 63 | 9 × 7 | 390,558 | 171,802 | Cap reached | 537 | 1,485 |
+
+These are illustrative in-process timings from one run. All four discovery results were verified. The direct evaluator completed only the first. These are constructed positive controls from one family, not a blind comparison with the best specialized algorithm. In particular, a short argument by invertibility is available when the generating formulas are known. The tests also exercise false sentences, damaged projections, bad transfers, unproved source lines and 80 comparisons of three semantics on small structures.
+
+Run `python -B -m benchmarks.selector_family` for the independent enumeration. For 16 parameter pairs at each cost 3, 4 and 5 the checks enumerate 576, 9,216 and 230,400 parameter/program combinations respectively, checking all earlier outputs as well. The [general proof](docs/SELECTOR-THEOREM.md) uses a different argument. Run `python -B -m benchmarks.replay_discovery` for the archived [certificates](benchmarks/discovery_receipts.json). These include a quantified proof from a Portuguese source, a finite result and the algebraic family criterion. Source-level novelty has not been assessed.
+
 ## Relational reasoning and graph density controls
 
 Replay six stored certificates with `python -B -m benchmarks.replay_research`. Recompute from scratch with `python -B -m benchmarks.relational` and `python -B -m benchmarks.folding`. See [the kernel assumptions](docs/RELATIONAL-RESEARCH.md).

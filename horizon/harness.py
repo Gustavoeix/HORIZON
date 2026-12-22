@@ -19,7 +19,13 @@ def invoke(command, data=None, root=".frontier"):
             from .atlas import dispatch
             if action == "PLAN":
                 request["attempts"] = 0
-            return dispatch(request, root)
+                return dispatch(request, root)
+            bibliography = request.pop("bibliography",None)
+            report = dispatch(request, root)
+            if bibliography is not None:
+                from .lens import on_obstacle
+                report["bibliography"] = on_obstacle(report,bibliography)
+            return report
         if action == "READ":
             from .atlas import dispatch
             from .lens import arxiv
@@ -41,6 +47,10 @@ def invoke(command, data=None, root=".frontier"):
         raise ValueError("unknown ATLAS action")
     if "ATLAS" in cmd.split():
         raise PermissionError("ATLAS is off. Use HORIZON ATLAS ACTIVATE for one request.")
+    if cmd in ("PRISM TRANSLATE","PRISM DISCOVER"):
+        from frontier.forge_runtime import _bounded, _call
+        _bounded(request)
+        return _call("semantic" if cmd=="PRISM TRANSLATE" else "concept_discovery",request,30)
     if cmd == "PRISM THEORY":
         if set(request) - {"target","budget","limit"}:
             raise ValueError("Use ATLAS ACTIVATE for literature inputs")
@@ -66,6 +76,7 @@ def invoke(command, data=None, root=".frontier"):
     if isinstance(out, dict) and out.get("engine") in ("FORGE 1.1", "forge"):
         out["engine"] = "PRISM 1.1" if out["engine"] == "FORGE 1.1" else "prism"
     if cmd == "FORGE CAPABILITIES":
+        out["discovery"] = ["PRISM TRANSLATE","PRISM DISCOVER"]
         out["theory"] = {"command":"PRISM THEORY","kind":"relational_consequence"}
         out["atlas"] = {"default":"off","once":"ATLAS ACTIVATE","actions":["PLAN","RUN","LITERATURE","READ","SHOW","STATUS","ROLLBACK"]}
         for block in ("exploration", "inquiry", "accelerator"):

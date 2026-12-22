@@ -357,6 +357,12 @@ try:
     if sys.argv[3] == "research":
         from frontier.forge.engine import research
         result = research(**data)
+    elif sys.argv[3] == "semantic":
+        from horizon.prism.semantic import dispatch
+        result = dispatch(data)
+    elif sys.argv[3] == "concept_discovery":
+        from horizon.prism.discover import discover
+        result = discover(**data)
     elif sys.argv[3] == "relational_theory":
         from horizon.prism.theory import investigate
         result = investigate(**data)

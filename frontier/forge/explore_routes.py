@@ -8,6 +8,9 @@ from .ir import digest
 # A checked route supplies a constructor and a replay, not authority to
 # accept its own status. All extension imports are lazy.
 _EXTENSION_ROUTES = {
+    "selector_family": ("selector_family","discover","verify"),
+    "first_order_consequence": ("first_order","discover","verify"),
+    "structure_sentence": ("concepts","discover","verify"),
     "graph_density_bound": ("folding", "discover", "verify"),
     "relational_consequence": ("relational", "discover", "verify"),
     "quadratic_sharp": ("quadratic", "discover_bound", "verify_bound"),

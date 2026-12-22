@@ -218,3 +218,25 @@ def follow(request):
                 edges=sorted(edges),failed_queries=results.get("failed_queries",[]),failed_dois=errors,
                 lookups=count,pending=len({key for _,_,key in queued}-seen),
                 scope="Crossref metadata and outgoing citations only. No proof status inferred.")
+
+
+def on_obstacle(report,settings):
+    """Use only explicit public seeds. Rank locally by the currently blocked obligation."""
+    if type(settings) is not dict or set(settings)-{"queries","seeds","focus","depth","max_lookups","limit"}:
+        raise ValueError("expected public literature settings")
+    if report.get("target_status") in ("proved","refuted"):
+        return dict(skipped="target already decided")
+    if "literature" not in report or report.get("stop")=="attempt_limit" and not report.get("trace"):
+        return dict(skipped="no completed investigation")
+    attempts = report["literature"].get("bridges",{}).get("attempts",[])
+    blocked = [a["goal"] for a in attempts if a["phase"]=="base" and a["status"]=="open"]
+    for key in report["unavoidable"]:
+        blocked.append(report["hypotheses"][key].get("statement",key))
+    if not blocked:
+        return dict(skipped="no recorded open obligation")
+    focus = settings.get("focus","")
+    if type(focus) is not str:
+        raise ValueError("expected a local focus string")
+    # follow uses focus locally. It transmits public queries and DOI identifiers only.
+    out = follow(dict(settings,focus=(" ".join(reversed(blocked))+" "+focus)[:2000]))
+    return dict(out,blocked=blocked)

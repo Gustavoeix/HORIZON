@@ -1,5 +1,7 @@
 # HORIZON 5.1 RC1 · PRISM 1.1
 
+- Add bounded first-order reasoning with functions, controlled source translation, proof-directed reading, hidden-coordinate discovery and a [selector family criterion](docs/SELECTOR-THEOREM.md).
+
 - Add checked universal relational proofs, model search, lemma synthesis, recursive DOI discovery, structural transfer and graph density certificates. [Examples and limits](docs/RELATIONAL-RESEARCH.md).
 - Require explicit single-request ATLAS activation. Old ATLAS commands now require the ACTIVATE prefix.
 - Add PRISM quadratic positivity and sharp-bound discovery, LENS formula extraction, source operator composition and replayed auxiliary models. See [scope and examples](docs/PRISM-THEORY.md).

@@ -1,5 +1,7 @@
 # Research with PRISM
 
+Use [PRISM DISCOVER and TRANSLATE](docs/DISCOVERY.md) for finite structures, quantified first-order formulas and controlled records. Distinguish finite truth from a theorem over all models.
+
 Run CHECK first. Use a typed problem in `prism` and set a finite work budget. A stable mission name records private checkpoints. An `evaluation:true` request does not update the store or train on its task.
 
 For example, integer lattice slices
