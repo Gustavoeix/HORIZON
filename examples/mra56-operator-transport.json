@@ -1,0 +1,263 @@
+{
+  "kind": "finite_operator_transport",
+  "source": {
+    "kind": "finite_operator_synthesis",
+    "sorts": {
+      "Level": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ]
+    },
+    "inputs": [
+      "Level"
+    ],
+    "output": "Level",
+    "operations": {
+      "rise": {
+        "inputs": [
+          "Level"
+        ],
+        "output": "Level",
+        "table": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "6"
+        ]
+      },
+      "low": {
+        "inputs": [
+          "Level",
+          "Level"
+        ],
+        "output": "Level",
+        "table": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "0",
+          "1",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2",
+          "0",
+          "1",
+          "2",
+          "3",
+          "3",
+          "3",
+          "3",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "4",
+          "4",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "5",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ]
+      },
+      "level_zero": {
+        "inputs": [],
+        "output": "Level",
+        "table": [
+          "0"
+        ]
+      }
+    },
+    "target": [
+      "5",
+      "6",
+      "6",
+      "6",
+      "6",
+      "6",
+      "6"
+    ]
+  },
+  "source_certificate": {
+    "kind": "finite_term_operator.v1",
+    "source": "e9a4ac13ed27f8d1bfb62bb23d4d96216d90cbf122b43d7bc5578c2d9748c90f",
+    "program": {
+      "nodes": [
+        {
+          "var": 0
+        },
+        {
+          "op": "rise",
+          "args": [
+            0
+          ]
+        },
+        {
+          "op": "rise",
+          "args": [
+            1
+          ]
+        },
+        {
+          "op": "rise",
+          "args": [
+            2
+          ]
+        },
+        {
+          "op": "rise",
+          "args": [
+            3
+          ]
+        },
+        {
+          "op": "rise",
+          "args": [
+            4
+          ]
+        }
+      ],
+      "root": 5
+    }
+  },
+  "target": {
+    "kind": "finite_operator_synthesis",
+    "sorts": {
+      "Other": [
+        "dot",
+        "ash",
+        "m",
+        "eel",
+        "z",
+        "tau",
+        "pear"
+      ]
+    },
+    "inputs": [
+      "Other"
+    ],
+    "output": "Other",
+    "operations": {
+      "go": {
+        "inputs": [
+          "Other"
+        ],
+        "output": "Other",
+        "table": [
+          "eel",
+          "z",
+          "tau",
+          "eel",
+          "pear",
+          "ash",
+          "dot"
+        ]
+      },
+      "lower": {
+        "inputs": [
+          "Other",
+          "Other"
+        ],
+        "output": "Other",
+        "table": [
+          "dot",
+          "ash",
+          "m",
+          "dot",
+          "z",
+          "tau",
+          "pear",
+          "ash",
+          "ash",
+          "m",
+          "ash",
+          "ash",
+          "tau",
+          "ash",
+          "m",
+          "m",
+          "m",
+          "m",
+          "m",
+          "m",
+          "m",
+          "dot",
+          "ash",
+          "m",
+          "eel",
+          "z",
+          "tau",
+          "pear",
+          "z",
+          "ash",
+          "m",
+          "z",
+          "z",
+          "tau",
+          "z",
+          "tau",
+          "tau",
+          "m",
+          "tau",
+          "tau",
+          "tau",
+          "tau",
+          "pear",
+          "ash",
+          "m",
+          "pear",
+          "z",
+          "tau",
+          "pear"
+        ]
+      },
+      "floor": {
+        "inputs": [],
+        "output": "Other",
+        "table": [
+          "m"
+        ]
+      }
+    },
+    "target": [
+      "eel",
+      "eel",
+      "dot",
+      "eel",
+      "eel",
+      "eel",
+      "eel"
+    ]
+  }
+}

@@ -1,7 +1,7 @@
 # Limitations
 
-- The typed research contracts are specific mathematical fragments. FORGE is not a universal theorem prover, a general proof translator, or a guaranteed solver of open problems.
-- Local exact certificates establish their typed propositions. They do not validate unrestricted natural-language equivalence or show novelty in the literature. For Lean, use compatible historical formalization commands where the fragment and local toolchain permit it; there is no automatic Lean export for every FORGE certificate.
+- The typed research contracts are specific mathematical fragments. PRISM is not a universal theorem prover, a general proof translator, or a guaranteed solver of open problems.
+- Local exact certificates establish their typed propositions. They do not validate unrestricted natural-language equivalence or show novelty in the literature. For Lean, use compatible historical formalization commands where the fragment and local toolchain permit it; there is no automatic Lean export for every PRISM certificate.
 - Search is resource-bounded. Failure, timeout or an unsupported contract does not refute the claim. Heuristic paths and local finite witnesses must not be promoted to global proofs.
 - Historical corpus provenance is retained separately from semantic grounding and checked operator learning. The 24,749 structural records and 756 manuscripts are not 24,749 checked proof trajectories.
 - Active learning is local symbolic library acquisition. It neither changes Astra's weights nor does expensive fine-tuning. General mathematical intelligence amplification and an equal-budget host advantage are **scientifically unverified**.
@@ -9,7 +9,7 @@
 
 The polynomial synthesis packet supports one to four variables, small exact rational coefficients and bounded exponents/terms. The binomial moment specialization is a polynomial fragment; it is not general hypergeometric summation. The lattice transfer needs globally valid affine bounds and independent slice coordinates. The poset transfer requires a pivot covering every Hasse edge. No claim of full domain coverage is made for number theory, additive or extremal combinatorics, Fourier analysis, or optimization.
 
-## FORGE 1.1
+## PRISM 1.1
 
 Structural routing is executable for registered typed objects, relations and
 goals. New combinations can share an obligation graph without a bespoke
@@ -63,8 +63,14 @@ itself. Workbench replay validates typed claims only, and a checked return
 requires a valid mathematical bridge. The Erdős 60 inquiry remains open.
 No paired live-host inference result or broad creativity score is claimed.
 
-The MRA minimizes cost only in declared proof models when an exact
+The APEX minimizes cost only in declared proof models when an exact
 lower-bound certificate meets a checked proof. Outside those fragments,
 bounds or open results are normal. Verified macros do not extend the
 trusted axioms, and compact proof delivery is not a measurement of model
 reasoning, provider tokens, or scientific creativity.
+
+An adaptive APEX bottleneck is necessary only within its explicitly declared
+proof graph and candidate assumptions. Fresh symbolic signatures require
+explicit laws; finite operator synthesis and reuse require exact tables.
+There is no verified universal shortcut or predictive access to a host's
+hidden reasoning. Search failure does not refute the target.

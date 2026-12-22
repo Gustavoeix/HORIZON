@@ -1,0 +1,57 @@
+{
+  "kind": "finite_operator_synthesis",
+  "sorts": {
+    "S": [
+      "basement",
+      "entry",
+      "roof"
+    ]
+  },
+  "operations": {
+    "join": {
+      "inputs": [
+        "S",
+        "S"
+      ],
+      "output": "S",
+      "table": [
+        "basement",
+        "entry",
+        "roof",
+        "entry",
+        "entry",
+        "roof",
+        "roof",
+        "roof",
+        "roof"
+      ]
+    },
+    "turn": {
+      "inputs": [
+        "S"
+      ],
+      "output": "S",
+      "table": [
+        "roof",
+        "entry",
+        "basement"
+      ]
+    }
+  },
+  "inputs": [
+    "S",
+    "S"
+  ],
+  "output": "S",
+  "target": [
+    "basement",
+    "basement",
+    "basement",
+    "basement",
+    "entry",
+    "entry",
+    "basement",
+    "entry",
+    "roof"
+  ]
+}

@@ -1,6 +1,20 @@
-# Benchmarks and evidence
+# HORIZON · Evidence
 
-Run `python -B -m frontier.harness 'FRONTIER BENCHMARK'` for the local deterministic study. Report exact work counts separately from wall time and do not compare unlike work units. Report host tokens only from comparable measured receipts.
+## Polynomial path sums
+
+Run `python -B -m benchmarks.path_sum` from the root. Python 3.12.14, SymPy 1.14.0, budget 10,000 per case. The same [generator](benchmarks/path_sum.py) ran against commit `9a1083f14a6d5c5d07215d42c704fc303d371f2a` plus the supplied adaptive patch and against this candidate.
+
+| Implementation | Verified / 36 | Refuted / 20 | Open | Wrong verdict |
+| --- | ---: | ---: | ---: | ---: |
+| Adaptive baseline | 0 | 0 | 56 | 0 |
+| HORIZON with APEX | 36 | 20 | 0 | 0 |
+
+The baseline lacks the new contract. This is a coverage comparison. The authored controls consist of 20 bidirectional shifts, 16 pairs of shears and 20 duplicated transitions with contradictory costs. They share templates and were available during development. The generator checks replay and expected polarity. No external assessment or global score follows from these counts.
+
+## Other studies
+
+
+Run `python -B -m horizon.harness 'HORIZON BENCHMARK'` for the local deterministic study. Report exact work counts separately from wall time and do not compare unlike work units. Report host tokens only from comparable measured receipts.
 
 A controlled host study should use the same Astra build, enunciations, admissible tools, limits, and independent proof rubric for A (Astra alone), B (4.0/LOGOS 2.0) and C (5.0/FORGE 1.0). Keep entire mathematical families out of training, freeze policy and library snapshots before evaluation, and separate new proof, partial lemma, finite control, and inconclusive. Equal budgets include setup and replay. Token telemetry, when unavailable, is **unmeasured**, not zero.
 
@@ -15,7 +29,7 @@ Ablate synthesis, verified library reuse and reformulation individually and toge
 | Without learned library | 6 |
 | Without reformulation | 2 |
 
-The remaining full-system case returned a verified interval, not an exact answer. On this same packet, library reuse reduced counted FORGE work from **405 to 222** without changing the 6 exact outcomes. These counts are internal operations, not tokens or FLOPs. The separate common-fragment comparison gave **5/5** exact natural-index polynomial summations for both the pinned 4.0 kernel and cold FORGE; neither won on completions. See [all eight local ablations and per-case replay receipts](benchmarks/forge50_observed.json) and [pinned 4.0 checkout receipt](benchmarks/forge50_pinned_legacy.json).
+The remaining full-system case returned a verified interval, not an exact answer. On this same packet, library reuse reduced counted PRISM work from **405 to 222** without changing the 6 exact outcomes. These counts are internal operations, not tokens or FLOPs. The separate common-fragment comparison gave **5/5** exact natural-index polynomial summations for both the pinned 4.0 kernel and cold PRISM; neither won on completions. See [all eight local ablations and per-case replay receipts](benchmarks/forge50_observed.json) and [pinned 4.0 checkout receipt](benchmarks/forge50_pinned_legacy.json).
 
 Run `python -B benchmarks/forge_poset_scope.py` from the checkout to reproduce the restricted-poset coverage census. This is a scope check, not part of the seven-case benchmark or evidence of a host advantage.
 
@@ -23,7 +37,7 @@ Run `python -B benchmarks/forge_poset_scope.py` from the checkout to reproduce t
 
 Before development, the pinned 5.0 tree (`6f37b3c985f859e2602951250cd99151132728c7`) reproduced the frozen packet `b542796e1b239dbfe859c0b971f66c941ff2d76138badaa4dce74a95a8581d77`. It verified 6 exact answers out of 7 both with and without library reuse; logical search work was 222 vs 405 respectively. See the [fresh receipt](benchmarks/forge51_reproduced_baseline.json). These remain internal counts and rule out no end-to-end or host-token overhead.
 
-Rerun the previously shipped suite with `FRONTIER BENCHMARK` (default 5.0). Run the new bounded evaluation with `FRONTIER BENCHMARK '{"suite":"5.1"}'`. The [Erdős #60 pilot](docs/RESEARCH51-ERDOS60.md) is reported separately, not as a solved or previously unseen benchmark item.
+Rerun the previously shipped suite with `HORIZON BENCHMARK` (default 5.0). Run the new bounded evaluation with `HORIZON BENCHMARK '{"suite":"5.1"}'`. The [Erdős #60 pilot](docs/RESEARCH51-ERDOS60.md) is reported separately, not as a solved or previously unseen benchmark item.
 
 All 183 saved baseline work units came from three affine-fiber cases
 (41→11, 76→19 and 134→38). The other four cases were unchanged. Separately,
@@ -62,10 +76,10 @@ and 4/4 with the generalized route. A classical minority-weight solver also
 obtained 4/4 and was faster locally. No controlled Astra-alone result or
 comparative host-token measurement was made.
 
-## FRONTIER 5.1 discovery refactor
+## HORIZON 5.1 discovery refactor
 
 See the [independent locked controls](docs/DISCOVERY51-INDEPENDENT-AUDIT.md)
 and [report, including the later shortcut and negative results](docs/REPORT51-DISCOVERY.md).
 These compare bounded local executable paths, not Astra with and without FORGE.
 The original 5.1 evidence remains historical. Corpus validation is now explicit
-under `FRONTIER FORGE CORPUS AUDIT`, not a regular benchmark side effect.
+under `HORIZON PRISM CORPUS AUDIT`, not a regular benchmark side effect.

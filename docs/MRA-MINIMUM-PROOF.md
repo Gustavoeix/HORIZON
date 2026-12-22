@@ -1,4 +1,4 @@
-# Minimum cost of a shared proof (FORGE 1.1 / MRA)
+# Minimum cost of a shared proof (PRISM 1.1 / APEX)
 
 **Contract.** A finite set of atoms, initial facts `hypotheses`, one `goal`,
 and primitive *assumptions* `{id,premises,conclusion,cost}`. Each rule is a

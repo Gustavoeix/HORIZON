@@ -1,6 +1,6 @@
-# Independent MRA audit: scoped mathematical claims and host boundary
+# Independent APEX audit: scoped mathematical claims and host boundary
 
-Five fixtures and outcomes were frozen in `benchmarks/mra55_independent_lock.json` (SHA-256 `e0165a4612f1aaac2f222ca653d56badafdf159946eef135be1792bca037e068`) before viewing candidate outputs. The harness uses the public operations RESEARCH, VERIFY, FORGE ACCELERATE and FORGE ACCELERATE REPLAY, not a simulated response. Oracles do not import discovery or replay implementations.
+Five fixtures and outcomes were frozen in `benchmarks/mra55_independent_lock.json` (SHA-256 `e0165a4612f1aaac2f222ca653d56badafdf159946eef135be1792bca037e068`) before viewing candidate outputs. The harness uses the public operations RESEARCH, VERIFY, APEX and APEX REPLAY, not a simulated response. Oracles do not import discovery or replay implementations.
 
 | Case | Independent mathematical answer | Public result |
 |---|---|---|
@@ -16,7 +16,7 @@ The independent recurrence oracle uses the annihilation dimension bound for the 
 
 The unrelated pre-existing nonlinear observation problem was run in an A/B/B/A order against the supplied baseline and candidate, each in a fresh Python process with a 1,000-unit allowance, no inference and no learning. Both verified it in **290 logical work units** on both runs. Wall-clock observations are retained for reproducibility, not presented as a statistically supported runtime advantage. No comparison with a host model reasoning without the tool was performed. Smaller certificate displays in bytes do not imply lower billed tokens, and edge weights represent a declared cost model, not the number of thoughts a human or model needed.
 
-The legacy FORGE proof module, FORGE core engine, and LOGOS Apodeixis verifier were unchanged byte for byte from the supplied baseline. The new route-specific certificate checkers extend the trusted implementation and require their own review; byte identity of old kernels is not a universal soundness theorem. Horn rules are explicitly assumed for the local contract and are never promoted to mathematical axioms.
+The legacy PRISM proof module, PRISM core engine, and LOGOS Apodeixis verifier were unchanged byte for byte from the supplied baseline. The new route-specific certificate checkers extend the trusted implementation and require their own review; byte identity of old kernels is not a universal soundness theorem. Horn rules are explicitly assumed for the local contract and are never promoted to mathematical axioms.
 
 Run from the repository root:
 

@@ -20,6 +20,14 @@ _EXTENSION_ROUTES = {
     "proof_macro_synthesis": ("macros55", "discover", "verify"),
     "proof_macro_application": ("macros55", "discover", "verify"),
     "network_boundary_shortcut": ("reduce55", "discover", "verify"),
+    "polynomial_path_sum": ("potential", "discover", "verify"),
+    "equational_shortcut": ("equational56", "discover", "verify"),
+    "finite_operator_synthesis": ("operator56", "discover", "verify"),
+    "reasoning_bottleneck": ("bottleneck56", "discover", "verify"),
+    "finite_operator_transport": ("transfer56", "discover", "verify"),
+    "finite_operator_macro_synthesis": ("rebind56", "discover", "verify"),
+    "finite_operator_reinterpretation": ("rebind56", "discover_reinterpretation", "verify_reinterpretation"),
+    "adaptive_insight_selection": ("select56", "discover", "verify"),
 }
 
 

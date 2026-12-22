@@ -1,0 +1,14 @@
+{
+  "forge": {
+    "kind": "reasoning_bottleneck",
+    "hypotheses": ["verified_data"],
+    "rules": [
+      {"id":"compose_geometry","premises":["verified_data","geometric_model","return_bridge"],"conclusion":"target"},
+      {"id":"compose_algebra","premises":["verified_data","algebraic_model","return_bridge"],"conclusion":"target"}
+    ],
+    "goal": "target",
+    "gaps": ["geometric_model","algebraic_model","return_bridge"]
+  },
+  "budget": 20000,
+  "detail": "full"
+}

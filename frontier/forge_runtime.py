@@ -21,7 +21,7 @@ def handles(command, request):
     return command in {"RESEARCH", "BENCHMARK", "FORGE CORPUS AUDIT", "FORGE LIBRARY STATUS", "FORGE LIBRARY ROLLBACK", "FORGE CAPABILITIES", "FORGE ALLOCATE", "FORGE CHECK PROGRAM",
                        "FORGE EXPLORE", "FORGE EXPLORE VERIFY", "FORGE EXPLORE UNDO", "FORGE EXPLORE BATCH",
                        "FORGE INQUIRY", "FORGE INQUIRY VERIFY", "FORGE INQUIRY BATCH", "FORGE INQUIRY PORTFOLIO",
-                       "FORGE ACCELERATE", "FORGE ACCELERATE REPLAY"} or (
+                       "FORGE ACCELERATE", "FORGE ACCELERATE REPLAY", "FORGE ACCELERATE ASSIST"} or (
         command in {"VERIFY", "STATUS", "RESUME"} and
         ("forge" in request or request.get("engine") == "forge")
     )
@@ -84,6 +84,10 @@ def _head(name):
 
 def dispatch(command, request, root):
     _bounded(request)
+    if command == "FORGE ACCELERATE ASSIST":
+        _fields(request, "frontier bindings candidates budget policy candidate_limit per_candidate_budget seconds")
+        payload = {k:v for k,v in request.items() if k not in {"engine","agents","seconds"}}
+        return _call("accelerator_assist", payload, _number(request.get("seconds",20),120))
     if command == "FORGE ACCELERATE":
         _fields(request, "forge budget seconds detail")
         problem = request.get("forge")
@@ -198,6 +202,7 @@ def dispatch(command, request, root):
     if command == "FORGE CAPABILITIES":
         _fields(request, "")
         from .forge.structural import capability_catalog
+        from .forge.accelerate55 import KINDS as mra_routes
         return {"engine": "FORGE 1.1", "capabilities": capability_catalog(),
                 "discovery_routes": [
                     {"kind": "research_hypergraph", "scope": "finite ground Horn", "resumable": True},
@@ -218,6 +223,8 @@ def dispatch(command, request, root):
                             "portfolio": "FORGE INQUIRY PORTFOLIO", "batch": "FORGE INQUIRY BATCH",
                             "prose_is_never_a_certificate": True, "host_inference_default": False},
                 "accelerator": {"command":"FORGE ACCELERATE", "native_replay":"FORGE ACCELERATE REPLAY",
+                                "adaptive_assist":"FORGE ACCELERATE ASSIST",
+                                "typed_routes":sorted(mra_routes),
                                 "compact_receipt":True, "host_inference_default":False,
                                 "cost_scope":"declared bounded mathematical model only"},
                 "archive_default": False, "training_default": False}
@@ -350,6 +357,9 @@ try:
     if sys.argv[3] == "research":
         from frontier.forge.engine import research
         result = research(**data)
+    elif sys.argv[3] == "accelerator_assist":
+        from frontier.forge.select56 import run
+        result = run(data)
     elif sys.argv[3] == "accelerate":
         from frontier.forge.accelerate55 import compute
         result = compute(**data)

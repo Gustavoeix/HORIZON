@@ -40,7 +40,7 @@ def integrity():
 
     return {
         str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
-        for folder in ("logos", "frontier", "frontier/forge")
+        for folder in ("logos", "frontier", "frontier/forge", "horizon", "horizon/prism")
         for p in sorted((ROOT / folder).glob("*.py"))
     }
 

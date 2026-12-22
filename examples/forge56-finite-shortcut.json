@@ -1,0 +1,16 @@
+{
+  "forge": {
+    "kind": "finite_operator_synthesis",
+    "sorts": {"marks": ["empty", "left", "right", "full"]},
+    "operations": {
+      "reflect": {"inputs": ["marks"], "output": "marks", "table": ["full","right","left","empty"]},
+      "combine": {"inputs": ["marks","marks"], "output": "marks",
+        "table": ["empty","left","right","full","left","left","full","full","right","full","right","full","full","full","full","full"]}
+    },
+    "inputs": ["marks", "marks"],
+    "output": "marks",
+    "target": ["empty","empty","empty","empty","empty","left","empty","left","empty","empty","right","right","empty","left","right","full"]
+  },
+  "budget": 30000,
+  "detail": "full"
+}

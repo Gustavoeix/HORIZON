@@ -1,0 +1,128 @@
+{
+  "forge": {
+    "kind": "equational_shortcut",
+    "sorts": [
+      "Tile",
+      "Color"
+    ],
+    "signature": {
+      "turn": {
+        "inputs": [
+          "Tile"
+        ],
+        "output": "Tile"
+      },
+      "glue": {
+        "inputs": [
+          "Tile",
+          "Tile"
+        ],
+        "output": "Tile"
+      },
+      "paint": {
+        "inputs": [
+          "Color",
+          "Tile"
+        ],
+        "output": "Tile"
+      }
+    },
+    "variables": {
+      "x": "Tile",
+      "y": "Tile",
+      "t": "Color"
+    },
+    "laws": [
+      {
+        "name": "flip",
+        "variables": {
+          "u": "Tile",
+          "v": "Tile"
+        },
+        "left": [
+          "turn",
+          [
+            "glue",
+            "u",
+            "v"
+          ]
+        ],
+        "right": [
+          "glue",
+          [
+            "turn",
+            "v"
+          ],
+          [
+            "turn",
+            "u"
+          ]
+        ]
+      },
+      {
+        "name": "transport",
+        "variables": {
+          "h": "Color",
+          "z": "Tile"
+        },
+        "left": [
+          "turn",
+          [
+            "paint",
+            "h",
+            "z"
+          ]
+        ],
+        "right": [
+          "paint",
+          "h",
+          [
+            "turn",
+            "z"
+          ]
+        ]
+      },
+      {
+        "name": "involution",
+        "variables": {
+          "w": "Tile"
+        },
+        "left": [
+          "turn",
+          [
+            "turn",
+            "w"
+          ]
+        ],
+        "right": "w"
+      }
+    ],
+    "left": [
+      "turn",
+      [
+        "glue",
+        [
+          "paint",
+          "t",
+          "x"
+        ],
+        [
+          "turn",
+          "y"
+        ]
+      ]
+    ],
+    "right": [
+      "glue",
+      "y",
+      [
+        "paint",
+        "t",
+        [
+          "turn",
+          "x"
+        ]
+      ]
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 372 357" width="1116" height="1071"><rect width="372" height="357" rx="12" fill="#090909"/><g transform="translate(16 16)" font-family="Arial, sans-serif">
+<g fill="none" stroke="#F5F5F5" stroke-width="1.4">
+<path d="M140 17 L170 2 L200 17 L170 32 Z"/>
+<path d="M140 26 L170 11 L200 26 L170 41 Z"/>
+<path d="M140 35 L170 20 L200 35 L170 50 Z"/>
+<path d="M140 44 L170 29 L200 44 L170 59 Z"/>
+</g>
+<text x="170" y="85" font-size="19" letter-spacing="4" text-anchor="middle" fill="#F5F5F5">HORIZON</text>
+<text x="170" y="101" font-size="7" letter-spacing="1.4" text-anchor="middle" fill="#858585">NEXT-GENERATION MATHEMATICAL INTELLIGENCE</text>
+<path d="M170 111 V129" stroke="#666"/>
+<rect x="95" y="129" width="150" height="43" rx="4" stroke="#999" fill="#171717"/>
+<text x="170" y="148" font-size="15" letter-spacing="3" text-anchor="middle" fill="#F5F5F5">PRISM</text>
+<text x="170" y="161" font-size="8" letter-spacing="0" text-anchor="middle" fill="#999">MATHEMATICAL INTELLIGENCE ENGINE</text>
+<path d="M170 172 V188" stroke="#777"/>
+<rect x="105" y="188" width="130" height="39" rx="4" stroke="#777" fill="#171717"/>
+<text x="170" y="205" font-size="13" letter-spacing="3" text-anchor="middle" fill="#F5F5F5">APEX</text>
+<text x="170" y="217" font-size="8" letter-spacing="0" text-anchor="middle" fill="#999">REASONING ACCELERATOR</text>
+<path d="M10 242 H330" stroke="#333"/>
+<rect x="3" y="254" width="64" height="39" rx="3" stroke="#555" fill="#171717"/>
+<text x="35" y="270" font-size="10" letter-spacing="0.6" text-anchor="middle" fill="#F5F5F5">ATLAS</text>
+<text x="35" y="282" font-size="7.5" letter-spacing="0" text-anchor="middle" fill="#999">Knowledge</text>
+<rect x="70" y="254" width="64" height="39" rx="3" stroke="#555" fill="#171717"/>
+<text x="102" y="270" font-size="10" letter-spacing="0.6" text-anchor="middle" fill="#F5F5F5">VECTOR</text>
+<text x="102" y="282" font-size="7.5" letter-spacing="0" text-anchor="middle" fill="#999">Computation</text>
+<rect x="137" y="254" width="64" height="39" rx="3" stroke="#555" fill="#171717"/>
+<text x="169" y="270" font-size="10" letter-spacing="0.6" text-anchor="middle" fill="#F5F5F5">LENS</text>
+<text x="169" y="282" font-size="7.5" letter-spacing="0" text-anchor="middle" fill="#999">Research</text>
+<rect x="204" y="254" width="64" height="39" rx="3" stroke="#555" fill="#171717"/>
+<text x="236" y="270" font-size="10" letter-spacing="0.6" text-anchor="middle" fill="#F5F5F5">AXIOM</text>
+<text x="236" y="282" font-size="7.5" letter-spacing="0" text-anchor="middle" fill="#999">Verification</text>
+<rect x="271" y="254" width="64" height="39" rx="3" stroke="#555" fill="#171717"/>
+<text x="303" y="270" font-size="10" letter-spacing="0.6" text-anchor="middle" fill="#F5F5F5">PULSE</text>
+<text x="303" y="282" font-size="7.5" letter-spacing="0" text-anchor="middle" fill="#999">Runtime</text>
+<text x="170" y="316" font-size="9" letter-spacing="1.8" text-anchor="middle" fill="#858585">INTELLIGENCE THROUGH INSIGHT.</text>
+</g></svg>

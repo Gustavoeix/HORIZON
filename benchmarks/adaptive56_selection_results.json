@@ -1,0 +1,82 @@
+{
+  "scope": "feature-aware demonstration, not a host benchmark or a proof of optimal scheduling",
+  "rows": [
+    {
+      "cap": 2,
+      "policy": "adaptive",
+      "status": "verified",
+      "work": 1978,
+      "dispatches": 2,
+      "history": [
+        [
+          "justify_return",
+          "proof"
+        ],
+        [
+          "representation_b",
+          "proof"
+        ]
+      ]
+    },
+    {
+      "cap": 2,
+      "policy": "declared",
+      "status": "open",
+      "work": 172,
+      "dispatches": 2,
+      "history": [
+        [
+          "polish_unneeded",
+          "proof"
+        ],
+        [
+          "representation_a",
+          "refutation"
+        ]
+      ]
+    },
+    {
+      "cap": 4,
+      "policy": "adaptive",
+      "status": "verified",
+      "work": 1978,
+      "dispatches": 2,
+      "history": [
+        [
+          "justify_return",
+          "proof"
+        ],
+        [
+          "representation_b",
+          "proof"
+        ]
+      ]
+    },
+    {
+      "cap": 4,
+      "policy": "declared",
+      "status": "verified",
+      "work": 2078,
+      "dispatches": 4,
+      "history": [
+        [
+          "polish_unneeded",
+          "proof"
+        ],
+        [
+          "representation_a",
+          "refutation"
+        ],
+        [
+          "representation_b",
+          "proof"
+        ],
+        [
+          "justify_return",
+          "proof"
+        ]
+      ]
+    }
+  ],
+  "host_tokens": null
+}

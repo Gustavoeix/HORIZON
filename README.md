@@ -1,73 +1,70 @@
-![FRONTIER — Autonomous Mathematical Intelligence. Powered by FORGE. Beyond known mathematics.](assets/frontier-banner.svg)
+<p align="center">
+  <img src="assets/HORIZON.svg" width="600" alt="HORIZON · Powered by PRISM · Intelligence through insight.">
+</p>
 
-# FRONTIER 5.1 RC1
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#architecture">Architecture</a> ·
+  <a href="RESEARCH.md">Research</a> ·
+  <a href="BENCHMARKS.md">Evidence</a> ·
+  <a href="LIMITATIONS.md">Limits</a>
+</p>
 
-**Powered by FORGE 1.1** · Beyond known mathematics.
+## Manifesto
 
-FRONTIER is a native mathematical research harness for Codex and compatible ChatGPT workspaces. It uses exact local computation to discover, compose and replay mathematical arguments. It does not supply a standalone assistant, call a model API, or launch agents on its own.
+Mathematical discovery is not merely the accumulation of deductions. It is the invention of perspectives that make the previously inaccessible intelligible.
 
-This is a **release candidate**, not evidence that FRONTIER increases the general mathematical ability of its host. See [measured evidence](BENCHMARKS.md) and [limits](LIMITATIONS.md).
+HORIZON is built upon the conviction that the next frontier of mathematical intelligence lies not in reasoning more, but in discovering better ways to reason.
 
-## Mathematical Reasoning Accelerator
+Through PRISM, we seek to uncover hidden structures, invent mathematical concepts, compress complex reasoning, and reveal paths that conventional exploration may never encounter.
 
-[MRA](docs/FORGE-MRA.md) is a checked FORGE 1.1 route for decisive
-mathematical transformations and low-cost proof plans. Run
-`FRONTIER FORGE ACCELERATE` for a compact handoff and
-`FRONTIER FORGE ACCELERATE REPLAY` to recheck its local receipt.
+Our purpose is not to accelerate computation alone, but to expand the possibilities of mathematical thought.
 
-## Open mathematical inquiry
+## One identity for every path
 
-[The inquiry workflow](docs/FORGE51-OPEN-INQUIRY.md) starts from the original
-statement and open gaps, tests rival ideas and only then composes checked
-consequences. It includes a bounded native agenda and a one-worker batch path.
-The prose goal does not become a theorem because a related lemma is verified.
+Start at a rational point $(x,y)$. At each step, choose either move.
 
-## Nonlinear and branching discovery
+| Move | Cost before the move |
+| --- | --- |
+| $(x,y) \mapsto (x+y,y)$ | $y^2$ |
+| $(x,y) \mapsto (x,y+x)$ | $x^2$ |
 
-[The next 5.1 update](docs/FORGE51-GENERALIZATION.md) composes conjectured
-representations with checked conservation laws, synthesizes evaluators
-for finite branching terms and accelerates existing rational computation.
-Old commands, certificates and the private research archive keep their scope.
+How much did an arbitrary finite path cost? PRISM discovers **$P(x,y)=xy$**. Each move increases this product by exactly its cost. All intermediate products cancel, leaving
 
-## Extensible mathematical exploration
+$$\text{total cost}=x_{\mathrm{end}}y_{\mathrm{end}}-x_{\mathrm{start}}y_{\mathrm{start}}.$$
 
-[The checked host loop](docs/EXTENSIBLE-FORGE.md) accepts new type declarations
-and executable mathematical definitions in an active session. The host can
-propose the next question after seeing verified procedures or counterexamples.
-The same local replay boundary verifies the original typed claim.
+AXIOM checks both identities symbolically. The argument covers every ordering and length of the declared moves. [Explore the algorithm and its limits](docs/APEX-PATH-SUM.md).
 
-## Discovery refactor (same FRONTIER 5.1 / FORGE 1.1)
+## Quick start
 
-The active route does not train models or ingest historical manuscripts.
-FORGE now derives and checks contextual ranking programs, invents finite
-separator lemmas and resumes a scoped dependency graph. The host can submit
-typed programs; the verifier does not accept model confidence as evidence.
-See [implementation and limits](docs/REPORT51-DISCOVERY.md).
-
-## Start here
-
-Open the repository in a Linux workspace with Python 3.11+ and SymPy 1.12–1.x. Invoke the adapter from the repository root.
+Use Python 3.11+ and SymPy 1.12–1.x from the repository root on Linux.
 
 ```sh
-python -B -m frontier.harness 'FRONTIER CHECK'
-python -B -m frontier.harness 'FRONTIER RESEARCH' - < examples/forge-lattice.json
-python -B -m frontier.harness 'FRONTIER STATUS' '{"engine":"forge","mission":"lattice-demo"}'
-python -B -m frontier.harness 'FRONTIER BENCHMARK'
+python -B -m horizon.harness 'HORIZON CHECK'
+python -B -m horizon.harness 'HORIZON APEX' - < examples/prism-path.json
+python -B -m horizon.harness 'HORIZON PRISM CAPABILITIES'
+python -B -m benchmarks.path_sum
+python -B -m unittest discover -s tests
 ```
 
-A research response separates its status, checked result, certificate, trace and work. To recheck the exact claim, submit its original `forge` object and its returned `certificate` to `FRONTIER VERIFY`. Use `FRONTIER RESUME` with `engine:"forge"` to reopen a named mission. Legacy commands and snapshots remain available; see [migration](MIGRATION.md).
+The example returns a full certificate. For a local receipt, omit `detail` and use `HORIZON APEX REPLAY` with the returned receipt ID. [Research workflow](RESEARCH.md) · [Adaptive selection](docs/MRA56-ADAPTIVE.md) · [Open inquiry](docs/FORGE51-OPEN-INQUIRY.md)
 
 ## Architecture
 
-![The six FRONTIER components](assets/frontier-architecture.svg)
+<p align="center">
+  <img src="assets/HORIZON_Architecture.svg" width="560" alt="PRISM and APEX connect ATLAS, VECTOR, LENS, AXIOM and PULSE">
+</p>
 
-- **FORGE** synthesizes mathematical programs, learns verified executable abstractions and searches for alternative representations.
-- **LIBRARY** preserves and reuses operators with explicit mathematical contracts.
-- **WORKBENCH** runs bounded symbolic and finite calculations.
-- **SCOUT** identifies applicable knowledge and keeps provenance separate from proof.
-- **PROOF** replays evidence against the given problem, independently of search.
-- **RUNTIME** handles the native host interface, limits and persistence.
+| Component | Responsibility |
+| --- | --- |
+| **PRISM** | Mathematical intelligence and discovery |
+| **ATLAS** | Mathematical knowledge and reuse of abstractions |
+| **VECTOR** | Exact and symbolic computation |
+| **LENS** | Research and identification of relevant knowledge |
+| **AXIOM** | Mathematical verification and certification |
+| **PULSE** | Orchestration, integration and resource management |
+| **APEX** | Acceleration and compression of mathematical reasoning |
 
-[Architecture](ARCHITECTURE.md) · [Research workflow](RESEARCH.md) · [Benchmarks](BENCHMARKS.md) · [Migration](MIGRATION.md) · [Limitations](LIMITATIONS.md) · [Technical report](docs/REPORT51.md) · [Changelog](CHANGELOG.md)
+HORIZON 5.1 RC1 runs locally with a compatible host. It makes no model API calls and starts no agents on its own. Results apply to the supplied mathematical contracts. Historical releases and artifacts retain their original terms. No repository-wide license is declared.
 
-Historical releases, artifacts and terminology remain in Git and the repository. For the previous generation's theory and certificates see the [4.0 report](docs/REPORT40.md) and [checked translation graph dossier](docs/RESEARCH40.md). No repository-wide license is declared; historical material retains its original terms.
+[Architecture](ARCHITECTURE.md) · [Migration](MIGRATION.md) · [Changelog](CHANGELOG.md) · [Technical report](docs/REPORT51.md)

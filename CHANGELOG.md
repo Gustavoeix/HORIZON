@@ -1,4 +1,15 @@
-# FRONTIER 5.1.0-rc.1 · FORGE 1.1
+# HORIZON 5.1 RC1 · PRISM 1.1
+
+- Added the HORIZON command interface, component names, manifesto and architecture artwork.
+- Integrated the supplied adaptive patch and added APEX polynomial path sums with independently checked potentials and bounded impossibility certificates.
+- Added a reproducible comparison and tests for replay, tampering, budget exhaustion and degree bounds.
+
+## FRONTIER 5.1.0-rc.1 · FORGE 1.1
+
+Adaptive MRA: sorted conditional equation proofs, finite operator synthesis
+and checked transfer, complete small Horn gap boundaries, and conditional
+insight selection. Same FORGE engine, compact receipts and archive posture.
+See [checked scope](docs/MRA56-ADAPTIVE.md).
 
 MRA Next-Gen candidate: exact recurrence projections, certified minimum
 ground-proof DAGs, reusable checked macros, terminal-network reductions,

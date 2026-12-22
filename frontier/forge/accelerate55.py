@@ -6,7 +6,10 @@ from time import perf_counter_ns
 from .ir import digest, wire
 
 KINDS = frozenset({"recurrence_shortcut", "minimum_horn_proof", "proof_macro_synthesis",
-                   "network_boundary_shortcut", "proof_macro_application"})
+                   "network_boundary_shortcut", "proof_macro_application",
+                   "polynomial_path_sum", "equational_shortcut", "finite_operator_synthesis", "reasoning_bottleneck",
+                   "finite_operator_transport", "adaptive_insight_selection",
+                   "finite_operator_macro_synthesis", "finite_operator_reinterpretation"})
 
 
 def _int_fields(d, keys):
@@ -25,6 +28,8 @@ def summarize(problem, certificate, verdict):
     kind = problem["kind"]
     c = certificate["receipt"]
     if verdict.get("polarity") == "refutation":
+        if kind == "polynomial_path_sum":
+            return {"decision": "refutation", "scope": verdict["scope"], "weights": len(c["obstruction"])}
         insight = {"decision":"refutation","scope":"the declared claim, not another conjecture"}
         for k in ("index","actual","claimed","closed","model"):
             if k in c and _fits(c[k], 500):
@@ -62,6 +67,61 @@ def summarize(problem, certificate, verdict):
                     insight[k] = verdict[k]
         if _fits(c.get("operator"), 1400):
             insight["operator"] = c["operator"]
+    elif kind == "polynomial_path_sum":
+        insight = {"decision": "sum_by_endpoints", "identity": "P(end) - P(start)",
+                   "terms": len(c["potential"]), "scope": verdict["scope"]}
+        if _fits(c["potential"], 1400):
+            insight["potential"] = c["potential"]
+    elif kind == "equational_shortcut":
+        steps = c.get("steps",[])
+        insight = {"decision":"use_checked_equational_shortcut",
+                   "scope":"only under the declared sorted laws",
+                   "rewrite_steps":len(steps)}
+        path = [{k: step[k] for k in ("law","direction","path") if k in step}
+                for step in steps if type(step) is dict]
+        if _fits(path, 1200):
+            insight["checked_rewrites"] = path
+    elif kind == "finite_operator_synthesis":
+        insight = {"decision":"invoke_synthesized_operator",
+                   "scope":"exact output on every input tuple of the declared finite carriers"}
+        for k in ("program","expression","nodes","root","operator","cost"):
+            if k in c and _fits(c[k], 750):
+                insight[k] = c[k]
+    elif kind == "finite_operator_macro_synthesis":
+        insight = {"decision":"reuse_checked_temporary_grammar",
+                   "scope":"the expanded new operator was checked on every input over the original primitives",
+                   "symbol":problem["symbol"]}
+        program = c["target_certificate"].get("program")
+        if _fits(program,1200):
+            insight["program"] = program
+    elif kind == "finite_operator_reinterpretation":
+        insight = {"decision":"reuse_same_program_under_checked_new_semantics",
+                   "scope":"all input tuples of the new finite structure, not an isomorphism claim"}
+        prog=c["target_certificate"].get("program")
+        if _fits(prog,1200):
+            insight["program"] = prog
+    elif kind == "finite_operator_transport":
+        insight = {"decision":"reuse_operator_after_checked_reinterpretation",
+                   "scope":"the declared finite carriers, primitive operations and transported target"}
+        for k in ("sorts","operations","elements","target_certificate"):
+            if k in c and _fits(c[k],600):
+                insight[k] = c[k]
+    elif kind == "adaptive_insight_selection":
+        insight = {"decision":"join_replayed_subresults_at_the_declared_gap",
+                   "scope":"only the supplied Horn rules and exact gap interpretations"}
+        insight["goal"] = problem["frontier"]["goal"]
+        insight["discharged"] = sorted(c["positive"])
+        insight["horn_steps"] = len(c["steps"])
+        if verdict.get("lead") is not None and _fits(verdict["lead"],1300):
+            insight["lead"] = verdict["lead"]
+    elif kind == "reasoning_bottleneck":
+        insight = {"decision":"inspect_declared_proof_bottleneck",
+                   "scope":"conditional diagnostic in the supplied proof graph; not a proof that any proposed gap holds"}
+        report = verdict.get("diagnosis",{})
+        for k in ("state","mandatory","repairs","cuts"):
+            v = report.get(k)
+            if v is not None and _fits(v,600):
+                insight[k] = v
     else:
         insight = {"decision":"work_on_terminal_model",
                    "scope":"same Dirichlet response and minimum energy for every boundary assignment",

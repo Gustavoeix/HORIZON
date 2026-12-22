@@ -1,4 +1,4 @@
-# Executable proof macros (FORGE 1.1)
+# Executable proof macros (PRISM 1.1)
 
 A learned macro is a **conditional, hygienic proof schema**, not an axiom.
 It can package repeated local derivations and guide a *new* goal by running

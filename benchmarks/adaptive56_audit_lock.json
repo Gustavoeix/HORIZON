@@ -1,0 +1,12 @@
+{
+  "protocol":"adaptive-mra-independent/v1",
+  "base":"9a1083f14a6d5c5d07215d42c704fc303d371f2a",
+  "blinding":"Inputs and independent expected behaviors frozen before inspecting candidate implementation or results. Feature-aware, not a blind hosted-model comparison.",
+  "cases":[
+    {"id":"cold-furnace-palette","meaning":"Four positions under a cyclic conveyor, viewed by a three-label quantity. Operators step:Slot->Slot and read:Slot->Ink. The new target is read after three steps. Independent exhaustive closure of all unary behavior columns.","slots":["lim","och","pon","kel"],"inks":["fir","ice","ash"],"step":["och","pon","kel","lim"],"read":["fir","ice","ash","ice"],"target":["ice","fir","ice","ash"],"negative":["fir","fir","ash","ash"]},
+    {"id":"sealed-racks","meaning":"Two sorts Rack and Bin, with wrap:Rack->Bin, unwrap:Bin->Rack, push:Rack->Rack and lift:Bin->Bin. Laws unwrap(wrap(x))=x and lift(wrap(x))=wrap(push(x)). Show unwrap(lift(lift(wrap(t))))=push(push(t)). Independent rewrite justification, finite model enumeration and explicit countermodel without lift law."},
+    {"id":"water-split","facts":["seed"],"gaps":["map","parity","balance","closure","pretty"],"rules":[[["seed","map","parity"],"goal"],[["seed","map","balance","closure"],"goal"],[["ghost"],"shadow"],[["shadow"],"ghost"]],"goal":"goal","expected_minimal_repairs":[["map","parity"],["balance","closure","map"]],"expected_minimal_cuts":[["map"],["balance","parity"],["closure","parity"]],"irrelevant_gap":"pretty","mandatory_gap":"map"},
+    {"id":"delayed-sign","meaning":"A missing proof of the map gap cannot be replaced by a refuted candidate. Use an invalid recurrence formula with y0=1,y1=4, c=[-2,3] claiming 2^(n+1)-1, and a valid recurrence with y1=3 as evidence for independent named gap. A recommendation/assumed gap is not a proof of an untyped physical claim."}
+  ],
+  "prespecified_tests":["recheck positive and independently refuted targets through public VERIFY","changed premise or target rejects original certificate","empty/undersized budget does not prove","original-goal closure independent of data source names","sample-free proof not inferred from finite oracle","if symbolically unsupported report OPEN rather than non-entailment","matched parent support for prior recurrence","compact MRA receipt replay vs changed displayed card when integrated"]
+}

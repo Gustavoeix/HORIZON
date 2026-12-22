@@ -1,0 +1,324 @@
+{
+  "forge": {
+    "kind": "adaptive_insight_selection",
+    "frontier": {
+      "kind": "reasoning_bottleneck",
+      "hypotheses": [
+        "verified_data"
+      ],
+      "rules": [
+        {
+          "id": "compose_geometry",
+          "premises": [
+            "verified_data",
+            "geometric_model",
+            "return_bridge"
+          ],
+          "conclusion": "target"
+        },
+        {
+          "id": "compose_algebra",
+          "premises": [
+            "verified_data",
+            "algebraic_model",
+            "return_bridge"
+          ],
+          "conclusion": "target"
+        }
+      ],
+      "goal": "target",
+      "gaps": [
+        "geometric_model",
+        "algebraic_model",
+        "return_bridge",
+        "presentation_extra"
+      ]
+    },
+    "bindings": {
+      "geometric_model": {
+        "kind": "finite_operator_synthesis",
+        "sorts": {
+          "marks": [
+            "empty",
+            "left",
+            "right",
+            "full"
+          ]
+        },
+        "operations": {},
+        "inputs": [
+          "marks",
+          "marks"
+        ],
+        "output": "marks",
+        "target": [
+          "empty",
+          "empty",
+          "empty",
+          "empty",
+          "empty",
+          "left",
+          "empty",
+          "left",
+          "empty",
+          "empty",
+          "right",
+          "right",
+          "empty",
+          "left",
+          "right",
+          "full"
+        ]
+      },
+      "algebraic_model": {
+        "kind": "finite_operator_synthesis",
+        "sorts": {
+          "marks": [
+            "empty",
+            "left",
+            "right",
+            "full"
+          ]
+        },
+        "operations": {
+          "reflect": {
+            "inputs": [
+              "marks"
+            ],
+            "output": "marks",
+            "table": [
+              "full",
+              "right",
+              "left",
+              "empty"
+            ]
+          },
+          "combine": {
+            "inputs": [
+              "marks",
+              "marks"
+            ],
+            "output": "marks",
+            "table": [
+              "empty",
+              "left",
+              "right",
+              "full",
+              "left",
+              "left",
+              "full",
+              "full",
+              "right",
+              "full",
+              "right",
+              "full",
+              "full",
+              "full",
+              "full",
+              "full"
+            ]
+          }
+        },
+        "inputs": [
+          "marks",
+          "marks"
+        ],
+        "output": "marks",
+        "target": [
+          "empty",
+          "empty",
+          "empty",
+          "empty",
+          "empty",
+          "left",
+          "empty",
+          "left",
+          "empty",
+          "empty",
+          "right",
+          "right",
+          "empty",
+          "left",
+          "right",
+          "full"
+        ]
+      },
+      "return_bridge": {
+        "kind": "equational_shortcut",
+        "sorts": [
+          "Tile",
+          "Color"
+        ],
+        "signature": {
+          "turn": {
+            "inputs": [
+              "Tile"
+            ],
+            "output": "Tile"
+          },
+          "glue": {
+            "inputs": [
+              "Tile",
+              "Tile"
+            ],
+            "output": "Tile"
+          },
+          "paint": {
+            "inputs": [
+              "Color",
+              "Tile"
+            ],
+            "output": "Tile"
+          }
+        },
+        "variables": {
+          "x": "Tile",
+          "y": "Tile",
+          "t": "Color"
+        },
+        "laws": [
+          {
+            "name": "flip",
+            "variables": {
+              "u": "Tile",
+              "v": "Tile"
+            },
+            "left": [
+              "turn",
+              [
+                "glue",
+                "u",
+                "v"
+              ]
+            ],
+            "right": [
+              "glue",
+              [
+                "turn",
+                "v"
+              ],
+              [
+                "turn",
+                "u"
+              ]
+            ]
+          },
+          {
+            "name": "transport",
+            "variables": {
+              "h": "Color",
+              "z": "Tile"
+            },
+            "left": [
+              "turn",
+              [
+                "paint",
+                "h",
+                "z"
+              ]
+            ],
+            "right": [
+              "paint",
+              "h",
+              [
+                "turn",
+                "z"
+              ]
+            ]
+          },
+          {
+            "name": "involution",
+            "variables": {
+              "w": "Tile"
+            },
+            "left": [
+              "turn",
+              [
+                "turn",
+                "w"
+              ]
+            ],
+            "right": "w"
+          }
+        ],
+        "left": [
+          "turn",
+          [
+            "glue",
+            [
+              "paint",
+              "t",
+              "x"
+            ],
+            [
+              "turn",
+              "y"
+            ]
+          ]
+        ],
+        "right": [
+          "glue",
+          "y",
+          [
+            "paint",
+            "t",
+            [
+              "turn",
+              "x"
+            ]
+          ]
+        ]
+      },
+      "presentation_extra": {
+        "kind": "recurrence_shortcut",
+        "coefficients": [
+          -2,
+          3
+        ],
+        "initial": [
+          1,
+          3
+        ],
+        "target": [
+          {
+            "base": 2,
+            "polynomial": [
+              2
+            ]
+          },
+          {
+            "base": 1,
+            "polynomial": [
+              -1
+            ]
+          }
+        ]
+      }
+    },
+    "candidates": [
+      {
+        "id": "polish_unneeded",
+        "gap": "presentation_extra",
+        "estimated_work": 1
+      },
+      {
+        "id": "representation_a",
+        "gap": "geometric_model",
+        "estimated_work": 8000
+      },
+      {
+        "id": "representation_b",
+        "gap": "algebraic_model",
+        "estimated_work": 1800
+      },
+      {
+        "id": "justify_return",
+        "gap": "return_bridge",
+        "estimated_work": 50
+      }
+    ],
+    "candidate_limit": 2
+  },
+  "budget": 30000,
+  "detail": "full"
+}

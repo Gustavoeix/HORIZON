@@ -1,0 +1,218 @@
+{
+  "adaptive_selection": [
+    {
+      "case": "false_mandatory",
+      "certificate_present": false,
+      "goal_reached": false,
+      "history": [
+        [
+          "parity",
+          "proof"
+        ],
+        [
+          "map",
+          "refutation"
+        ]
+      ],
+      "status": "open",
+      "work": 204
+    },
+    {
+      "case": "true_required",
+      "certificate_present": true,
+      "goal_reached": true,
+      "history": [
+        [
+          "parity",
+          "proof"
+        ],
+        [
+          "map",
+          "proof"
+        ]
+      ],
+      "status": "verified",
+      "work": 208
+    }
+  ],
+  "budget_1_finite": "open",
+  "host_comparison": null,
+  "lock_sha256": "67cf785ff1e999aee97441ea126c8f26c1319a7edc608b5afa6a8817b551c1cf",
+  "matched_previous_recurrence": {
+    "base_status": "verified",
+    "base_work": 34,
+    "baseline_commit": "9a1083f14a6d5c5d07215d42c704fc303d371f2a",
+    "candidate_work": 34
+  },
+  "nested_refutation_substitution_rejected": true,
+  "oracles": {
+    "eq+": {
+      "admissible": 8,
+      "failing_assignments": 0,
+      "first_countermodel": null,
+      "models_checked": 256
+    },
+    "eq-": {
+      "admissible": 32,
+      "failing_assignments": 24,
+      "first_countermodel": {
+        "left": 1,
+        "lift": [
+          0,
+          1
+        ],
+        "push": [
+          0,
+          0
+        ],
+        "right": 0,
+        "t": 1,
+        "unwrap": [
+          0,
+          1
+        ],
+        "wrap": [
+          0,
+          1
+        ]
+      },
+      "models_checked": 256
+    },
+    "gaps": {
+      "cuts": [
+        [
+          "map"
+        ],
+        [
+          "balance",
+          "parity"
+        ],
+        [
+          "closure",
+          "parity"
+        ]
+      ],
+      "evaluated": 32,
+      "repairs": [
+        [
+          "map",
+          "parity"
+        ],
+        [
+          "balance",
+          "closure",
+          "map"
+        ]
+      ]
+    },
+    "op+": {
+      "ink_columns": 4,
+      "realizable": true,
+      "slot_columns": 4
+    },
+    "op-": {
+      "ink_columns": 4,
+      "realizable": false,
+      "slot_columns": 4
+    }
+  },
+  "provider_tokens": null,
+  "rejects": {
+    "eq+_against_eq-": true,
+    "eq+_tampered_display": true,
+    "eq+_tampered_inner": true,
+    "gaps_tampered_display": true,
+    "gaps_tampered_inner": true,
+    "op+_against_op-": true,
+    "op+_tampered_display": true,
+    "op+_tampered_inner": true,
+    "op-_tampered_inner": true,
+    "seq-_against_seq+": true
+  },
+  "research": {
+    "eq+": {
+      "status": "verified",
+      "verified_polarity": "proof",
+      "work": 42
+    },
+    "eq-": {
+      "status": "open",
+      "work": 5000
+    },
+    "gaps": {
+      "status": "verified",
+      "verified_polarity": "proof",
+      "work": 138
+    },
+    "op+": {
+      "status": "verified",
+      "verified_polarity": "proof",
+      "work": 52
+    },
+    "op-": {
+      "status": "refuted",
+      "verified_polarity": "refutation",
+      "work": 100
+    },
+    "seq+": {
+      "status": "verified",
+      "verified_polarity": "proof",
+      "work": 34
+    },
+    "seq-": {
+      "status": "refuted",
+      "verified_polarity": "refutation",
+      "work": 30
+    }
+  },
+  "supplemental_order_controls": [
+    {
+      "declared_order": [
+        "pretty",
+        "parity",
+        "map"
+      ],
+      "dispatch_cap": 2,
+      "dispatches": 2,
+      "policy": "declared",
+      "status": "open",
+      "work": 208
+    },
+    {
+      "declared_order": [
+        "pretty",
+        "parity",
+        "map"
+      ],
+      "dispatch_cap": 2,
+      "dispatches": 2,
+      "policy": "adaptive",
+      "status": "verified",
+      "work": 208
+    },
+    {
+      "declared_order": [
+        "parity",
+        "map",
+        "pretty"
+      ],
+      "dispatch_cap": 2,
+      "dispatches": 2,
+      "policy": "declared",
+      "status": "verified",
+      "work": 208
+    },
+    {
+      "declared_order": [
+        "parity",
+        "map",
+        "pretty"
+      ],
+      "dispatch_cap": 2,
+      "dispatches": 2,
+      "policy": "adaptive",
+      "status": "verified",
+      "work": 208
+    }
+  ]
+}
