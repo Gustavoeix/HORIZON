@@ -43,11 +43,11 @@ def discover(target=None,budget=1000000,limit=12,text=None,lexicon=None):
     result = engine.research(target,budget=budget,evaluation=True)
     result["engine"] = "PRISM 1.1"
     cert = result.get("certificate")
-    if not cert or not engine.verify(target,cert)["accepted"]:
+    if not cert or not result.get("replay",{}).get("accepted"):
         return result
     c = cert["receipt"]
-    if "classes" in c or "witness" in c:
-        result["concepts"] = {k:c[k] for k in ("classes","witness") if k in c}
+    if "coordinates" not in c:
+        result["concepts"] = {k:c[k] for k in ("classes","witness","automorphism") if k in c}
         return result
     if c["coordinates"] is None:
         return result

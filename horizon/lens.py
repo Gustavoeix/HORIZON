@@ -180,7 +180,7 @@ def follow(request):
     records,queued,edges,errors = {},[],set(),[]
     def enqueue(key,level,priority):
         if key and level<=depth:
-            heappush(queued,(level,-priority,key))
+            heappush(queued,(0 if level==0 else 1,level-priority,level,key))
     def ingest(key,title,refs,level):
         score = len(words(title)&vocabulary)
         links = sorted({doi(r) for r in refs if doi(r) and doi(r)!=key})
@@ -198,7 +198,7 @@ def follow(request):
     seen = set(records)
     count = 0
     while queued and count<cap:
-        level,_,key = heappop(queued)
+        _,_,level,key = heappop(queued)
         if key in seen:
             continue
         seen.add(key)
@@ -216,7 +216,7 @@ def follow(request):
             errors.append(key)
     return dict(records=sorted(records.values(),key=lambda r:(-r["overlap"],r["depth"],r["url"])),
                 edges=sorted(edges),failed_queries=results.get("failed_queries",[]),failed_dois=errors,
-                lookups=count,pending=len({key for _,_,key in queued}-seen),
+                lookups=count,pending=len({key for _,_,_,key in queued}-seen),
                 scope="Crossref metadata and outgoing citations only. No proof status inferred.")
 
 

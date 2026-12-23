@@ -2,8 +2,9 @@
 from itertools import combinations,product
 from math import isqrt
 
-from .representation import quotient, synthesize, check_witness
+from .representation import quotient, synthesize, check_witness, second_order
 from .ir import digest
+from . import symmetry
 from .logic import Fuel, Limit, Reader, atomic, holds, lookup, need, prenex, structure
 
 KIND = "structure_sentence"
@@ -204,6 +205,9 @@ def by_types(form,factors,fuel):
 def discover(problem, *, budget):
     fuel = Fuel(budget)
     try:
+        if "prefix" in problem:
+            truth = second_order(problem,fuel)
+            return dict(work=fuel.used,certificate=dict(contract=digest(problem),truth=truth))
         if "synthesize" in problem:
             need(set(problem)=={"kind","synthesize","structure","sentence"} and problem["kind"]==KIND)
             witness = synthesize(problem,fuel)
@@ -219,6 +223,29 @@ def discover(problem, *, budget):
                 fuel.take(attempt.used)
                 truth = holds(form,reduced,fuel)
                 return dict(work=fuel.used,certificate=dict(contract=digest(problem),classes=labels,truth=truth))
+        if ("selector" not in problem and form[0] in ("forall","exists")
+                and form[2][0] in ("forall","exists") and m["order"]>=6):
+            names = symmetry.vocabulary(problem["sentence"])
+            if ("function",1) in names.values():
+                # Resolve cheap cases before spending work on symmetry discovery.
+                probe = Fuel(min(64,budget//20))
+                try:
+                    truth = holds(form,m,probe)
+                except Limit:
+                    fuel.take(probe.used)
+                else:
+                    fuel.take(probe.used)
+                    return dict(work=fuel.used,certificate=dict(contract=digest(problem),
+                                coordinates=None,selector=None,truth=truth))
+                attempt = Fuel(min(50000,(budget-fuel.used)//8))
+                try:
+                    perm = symmetry.invent(m,names,attempt)
+                except Limit:
+                    perm = None
+                fuel.take(attempt.used)
+                if perm:
+                    truth = symmetry.evaluate(m,form,perm,fuel)
+                    return dict(work=fuel.used,certificate=dict(contract=digest(problem),automorphism=perm,truth=truth))
         branch = Fuel(min(budget//2,300000))
         try:
             found = rebind(problem["selector"],m,branch) if "selector" in problem else split(m,branch)
@@ -251,12 +278,23 @@ def verify(p,c):
     try:
         fuel = Fuel(2000000)
         need(type(c) is dict and c["contract"]==digest(p))
+        if "prefix" in p:
+            need(set(c)=={"contract","truth"})
+            truth = second_order(p,fuel)
+            need(c["truth"] is truth)
+            return dict(accepted=True,polarity="proof" if truth else "refutation",work=fuel.used,scope="finite second order")
         if "synthesize" in p:
             need(set(p)=={"kind","synthesize","structure","sentence"} and p["kind"]==KIND)
             need(set(c)=={"contract","witness","truth"} and c["truth"] is True)
             check_witness(p,c["witness"],fuel)
             return dict(accepted=True,polarity="proof",work=fuel.used,scope="finite expansion")
         m,form = parse(p)
+        if "automorphism" in c:
+            need(set(c)=={"contract","automorphism","truth"} and "selector" not in p)
+            symmetry.validate(m,symmetry.vocabulary(p["sentence"]),c["automorphism"],fuel)
+            truth = symmetry.evaluate(m,form,c["automorphism"],fuel)
+            need(c["truth"] is truth)
+            return dict(accepted=True,polarity="proof" if truth else "refutation",work=fuel.used,scope="finite orbits")
         if "classes" in c:
             need(set(c)=={"contract","classes","truth"} and "selector" not in p and c["classes"] is not None)
             _, reduced = quotient(m,p["sentence"],fuel,c["classes"])

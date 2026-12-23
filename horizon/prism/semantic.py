@@ -80,7 +80,14 @@ def translate(text,lexicon=None):
     need(type(text) is str and 0<len(text)<=32000)
     rows,unresolved = [],[]
     offset = 0
-    for number,raw in enumerate(text.splitlines(keepends=True),1):
+    lines = iter(enumerate(text.splitlines(keepends=True),1))
+    for number,raw in lines:
+        # Preserve the full source span of labeled display mathematics.
+        if re.fullmatch(r"[^:]+:\s*\\\[\s*",raw):
+            for _,continuation in lines:
+                raw += continuation
+                if continuation.strip() == r"\]":
+                    break
         source = raw.rstrip("\r\n")
         loc = dict(line=number,start=offset,end=offset+len(source),source=source)
         offset += len(raw)
@@ -97,6 +104,8 @@ def translate(text,lexicon=None):
             unresolved.append(dict(loc,reason="unclassified context"))
             continue
         try:
+            if rest.strip().startswith(r"\[") and rest.strip().endswith(r"\]"):
+                rest = "$" + " ".join(rest.strip()[2:-2].split()) + "$"
             expr = normalize(rest,lexicon)
             reader = Reader()
             form = reader.read(expr)

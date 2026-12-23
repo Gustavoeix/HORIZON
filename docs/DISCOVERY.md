@@ -77,3 +77,19 @@ The 31-element control yields three classes of sizes 11, 10 and 10. Search used 
 For existential second-order search, list fresh names under `synthesize` on a structure_sentence. The matrix determines each arity and sort. PRISM branches on demanded table cells, backtracks on failed constraints and fills unused cells with zero. Verification evaluates the original sentence against the complete expansion. The example asks for an alternating predicate and a left inverse simultaneously. The search allows up to 12 fresh symbols and 256 nested cell decisions. An unsuccessful search leaves the question open. A witness is specific to the input model.
 
 Numbered theorem and lemma lines support a subset of inline dollar-delimited LaTeX. With explicit ATLAS activation, local citation traversal can follow a reference through a change of vocabulary. The local reader accepts up to 512 documents and a lemma_limit up to 256 within packet and work limits. Extracted lines from partially understood articles are conjectural candidates. Each used claim must follow independently from the target premises. Unparsed passages remain visible in the reading report.
+
+## Symmetry and quantification over functions
+
+For a finite sentence with two leading individual quantifiers and an observed unary function, PRISM can propagate a proposed image of element zero through all observed unary operations. If zero generates the domain this determines a candidate permutation. The checker tests bijectivity and every tuple of every observed symbol. Such a permutation preserves equality and atom truth, hence also Boolean operations and quantification by bijectivity. Powers of the permutation therefore preserve the truth of the outer binder's body. Evaluating that body once per orbit suffices. Fixing additional free parameters would require preserving their values too, so the reduction applies only to the outer binder. A short direct probe precedes this search.
+
+Run `python -B -m benchmarks.orbits` to reproduce the controlled comparison. Columns give order, direct work, search plus replay work, percent saved and elapsed milliseconds for each path. The four relabelings of cyclic shifts gave 77.55%, 89.35%, 93.90% and 95.90% savings. Work counts include atom evaluations, propagation steps and table checks. They exclude Python overhead. These are four sizes of one family. On asymmetric inputs a failed search can add work.
+
+For alternating finite second-order quantifiers, pass this packet to HORIZON PRISM DISCOVER.
+
+```json
+{"target":{"kind":"structure_sentence","structure":{"order":3,"symbols":{}},"prefix":[["forall","f"],["exists","g"]],"sentence":"forall x. f(x)=g(x)"}}
+```
+
+Here each function f admits a matching g. Reversing the prefix asks for one g matching every f and yields a refutation. Prefix order determines dependencies. The interpreter enumerates total tables with short-circuit evaluation and replays the decision by recomputation. Cost can grow exponentially. Use synthesize for existential witness tables. Exhaustion is inconclusive.
+
+The controlled translator also accepts labeled multiline display formulas delimited by `\[` and `\]`. Citation traversal keeps initial seeds first and prioritizes subsequent references by depth minus the parent title's vocabulary overlap with the local focus. This heuristic estimates relevance only.

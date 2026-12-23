@@ -114,3 +114,33 @@ def check_witness(p, witness, fuel):
     model = dict(base, symbols=base["symbols"] | witness)
     structure(model, sig, extra=True)
     need(holds(form, model, fuel))
+
+
+def second_order(p, fuel):
+    """Finite alternating quantification over total functions and relations."""
+    need(set(p)=={"kind","structure","sentence","prefix"} and p["kind"]=="structure_sentence")
+    prefix = p["prefix"]
+    need(type(prefix) is list and 1<=len(prefix)<=12)
+    need(all(type(row) is list and len(row)==2 and row[0] in ("forall","exists") for row in prefix))
+    form, sig = signature(dict(p,synthesize=[row[1] for row in prefix]))
+    base = p["structure"]
+    n = base["order"]
+    symbols = base["symbols"].copy()
+    model = dict(base,symbols=symbols)
+
+    def visit(i):
+        if i==len(prefix):
+            return holds(form,model,fuel)
+        op,name = prefix[i]
+        kind,arity = sig[name]
+        width = n**arity
+        need(width<=16000)
+        domain = range(n if kind=="function" else 2)
+        for values in product(domain,repeat=width):
+            fuel.take(width)
+            symbols[name] = dict(kind=kind,arity=arity,table=values)
+            if visit(i+1)==(op=="exists"):
+                return op=="exists"
+        return op=="forall"
+
+    return visit(0)

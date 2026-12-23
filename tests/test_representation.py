@@ -38,3 +38,29 @@ class Representation(TestCase):
     def test_numbered(self):
         report = translate(r"Theorem 2.4. $\forall x, P(x) \to P(x)$.")
         self.assertTrue(report["problem"])
+
+    def test_orbit_integrity(self):
+        from benchmarks.orbits import case
+        p = case(23)
+        result = discover(p)
+        c = result["certificate"]
+        self.assertTrue(engine.verify(p,c)["accepted"])
+        perm = c["receipt"]["automorphism"]
+        perm[0],perm[1] = perm[1],perm[0]
+        self.assertFalse(engine.verify(p,c)["accepted"])
+        p["structure"]["symbols"]["g"]["table"][0] = 0
+        self.assertEqual(discover(p)["status"],"refuted")
+
+    def test_second_order_dependencies(self):
+        p = dict(kind="structure_sentence",structure=dict(order=3,symbols={}),
+                 prefix=[["forall","f"],["exists","g"]],sentence="forall x. f(x)=g(x)")
+        self.assertEqual(discover(p)["status"],"verified")
+        p["prefix"].reverse()
+        self.assertEqual(discover(p)["status"],"refuted")
+        self.assertIsNone(discover(p,budget=1)["certificate"])
+
+    def test_display(self):
+        text = "Theorem: \\[\n\\forall x, P(x) \\to P(x)\n\\]"
+        report = translate(text)
+        self.assertTrue(report["problem"])
+        self.assertEqual(report["statements"][0]["source"],text)
