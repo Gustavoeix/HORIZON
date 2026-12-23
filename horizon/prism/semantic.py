@@ -78,7 +78,13 @@ def translate(text,lexicon=None):
         type(k) is str and k==k.casefold() and type(v) is str and re.fullmatch(r"[A-Za-z][A-Za-z0-9_]{0,39}",v)
         for k,v in lexicon.items()),"invalid lexicon")
     need(type(text) is str and 0<len(text)<=32000)
-    rows,unresolved = [],[]
+    from .patterns import translate_progression
+    progression = translate_progression(text) if not lexicon else None
+    if progression:
+        return dict(source_digest=digest(text),lexicon={},statements=[],unresolved=[],
+                    problem=progression,status="translated",source=text,
+                    scope="Existence of an infinite coloring avoiding the listed differences")
+    rows,unresolved,questions = [],[],[]
     offset = 0
     lines = iter(enumerate(text.splitlines(keepends=True),1))
     for number,raw in lines:
@@ -93,6 +99,12 @@ def translate(text,lexicon=None):
         offset += len(raw)
         if not source.strip():
             continue
+        if not lexicon and source.rstrip().endswith("?"):
+            question = translate_progression(source)
+            if question:
+                questions.append(dict(loc,problem=question))
+                unresolved.append(dict(loc,reason="separate infinite question, review surrounding hypotheses"))
+                continue
         label,colon,rest = source.partition(":")
         numbered = re.fullmatch(r"([A-Za-zÀ-ÿ ]+) +[0-9]+(?:[.][0-9]+)*[.:] +(.+)",source.strip())
         if numbered and numbered[1].lower() in ROLES:
@@ -131,7 +143,7 @@ def translate(text,lexicon=None):
             packet = candidate
         except (ValueError,RecursionError) as exc:
             unresolved.append(dict(reason=str(exc)[:150]))
-    return dict(source_digest=digest(text),lexicon=lexicon,statements=rows,unresolved=unresolved,
+    return dict(source_digest=digest(text),lexicon=lexicon,infinite_questions=questions,statements=rows,unresolved=unresolved,
                 problem=packet,status="translated" if packet else "needs_review",
                 scope="Controlled first-order reading. Lemma lines are proposals only. Review the original meaning.")
 

@@ -157,6 +157,9 @@ def dossier(q, nodes, paths):
 
 
 def run(q):
+    if isinstance(q.get("target"),dict) and q["target"].get("kind")=="infinite_avoidance":
+        from .prism.patterns import study
+        return study(q)
     start = perf_counter()
     require(not set(q)-{"documents","articles","papers","lemma_limit","reading_budget","catalog","conjecture","target","routes","hypotheses","sources","budget","policy",
                         "attempts","patience","direct_cost","per_check","evidence"}, "unknown ATLAS field")

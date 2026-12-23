@@ -13,7 +13,7 @@ from .ir import digest, wire
 
 # Explicit positive/negative native receipts only. This is not a fallback to
 # free-form prose, an arbitrary plugin, or a route whose Boolean says "handled".
-_NATIVE = frozenset({"recurrence_shortcut", "minimum_horn_proof", "proof_macro_synthesis",
+_NATIVE = frozenset({"infinite_avoidance", "structure_sentence", "first_order_consequence", "recurrence_shortcut", "minimum_horn_proof", "proof_macro_synthesis",
                      "proof_macro_application", "network_boundary_shortcut",
                      "polynomial_path_sum", "equational_shortcut", "finite_operator_synthesis", "finite_operator_transport"})
 SCOPE = ("Entailment in the supplied finite ground Horn model, conditional on its "
@@ -225,6 +225,31 @@ def run(request):
     work = diag_work = native_work = 0
     log, positive, negatives = [], {}, set()
     remaining = list(cs)
+    if policy == "adaptive":
+        for candidate in remaining:
+            if "estimated_work" in candidate or "certificate" in candidate:
+                continue
+            problem = b[candidate["gap"]]
+            if problem["kind"]=="structure_sentence":
+                from .logic import Reader
+                reader = Reader()
+                reader.read(problem["sentence"])
+                order = problem["structure"]["order"]
+                if _int(order,1,64):
+                    candidate["estimated_work"] = min(1000000,order**len(reader.variables))
+            elif problem["kind"]=="first_order_consequence":
+                from .first_order import parse
+                signature,_,_ = parse(problem)
+                branching = sum(arity for kind,arity in signature.values() if kind=="function")
+                candidate["estimated_work"] = min(1000000,(1+len(problem["axioms"])) *
+                                                   (1+branching)**problem.get("max_depth",3))
+            elif problem["kind"]=="infinite_avoidance":
+                from .infinite import parse
+                alphabet,patterns = parse(problem)
+                width = max(map(len,patterns),default=1)
+                # Estimate prefix compilation plus exploration of short histories.
+                candidate["estimated_work"] = min(1000000,sum(map(len,patterns)) +
+                                                  len(alphabet)**min(width,12))
     reason = "no_available_repair"
     def clean_derivation():
         # A refuted atom cannot justify a return path merely because the

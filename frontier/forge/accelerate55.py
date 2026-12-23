@@ -5,7 +5,7 @@ from time import perf_counter_ns
 
 from .ir import digest, wire
 
-KINDS = frozenset({"selector_family", "first_order_consequence", "structure_sentence", "graph_density_bound", "relational_consequence", "quadratic_sharp", "quadratic_nonnegative", "recurrence_shortcut", "minimum_horn_proof", "proof_macro_synthesis",
+KINDS = frozenset({"infinite_avoidance", "selector_family", "first_order_consequence", "structure_sentence", "graph_density_bound", "relational_consequence", "quadratic_sharp", "quadratic_nonnegative", "recurrence_shortcut", "minimum_horn_proof", "proof_macro_synthesis",
                    "network_boundary_shortcut", "proof_macro_application",
                    "polynomial_path_sum", "equational_shortcut", "finite_operator_synthesis", "reasoning_bottleneck",
                    "finite_operator_transport", "adaptive_insight_selection",
@@ -27,6 +27,8 @@ def summarize(problem, certificate, verdict):
     """Canonical guidance derived only from a replayed certificate."""
     kind = problem["kind"]
     c = certificate["receipt"]
+    if kind == "infinite_avoidance":
+        return dict(decision="infinite_avoidance",period=c.get("period"),longest_safe_length=c.get("height"))
     if kind == "selector_family":
         return {"decision":"affine_selector_family","minimum_k":c["cost"],"polynomial":c["polynomial"]}
     if kind == "first_order_consequence":

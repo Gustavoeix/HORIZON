@@ -93,3 +93,7 @@ For alternating finite second-order quantifiers, pass this packet to HORIZON PRI
 Here each function f admits a matching g. Reversing the prefix asks for one g matching every f and yields a refutation. Prefix order determines dependencies. The interpreter enumerates total tables with short-circuit evaluation and replays the decision by recomputation. Cost can grow exponentially. Use synthesize for existential witness tables. Exhaustion is inconclusive.
 
 The controlled translator also accepts labeled multiline display formulas delimited by `\[` and `\]`. Citation traversal keeps initial seeds first and prioritizes subsequent references by depth minus the parent title's vocabulary overlap with the local focus. This heuristic estimates relevance only.
+
+## Infinite domains
+
+[Infinite colorings and minimal forcing families](INFINITE.md) describes the infinite_avoidance target, the Portuguese and English question formats, ATLAS deletion trials and a sharp thirteen-position result with independently reproducible witnesses.

@@ -14,6 +14,8 @@ def discover(target=None,budget=1000000,limit=12,text=None,lexicon=None):
         if not report["problem"]:
             return dict(status="needs_review",translation=report,certificate=None)
         target = report["problem"]
+        if target["kind"]=="infinite_avoidance":
+            return dict(discover(target,budget,limit),translation=report)
         lines = [r for r in report["statements"] if r["role"]=="lemma"]
         audit = []
         balance = budget
@@ -37,6 +39,8 @@ def discover(target=None,budget=1000000,limit=12,text=None,lexicon=None):
         return dict(result,translation=report,line_audit=audit)
     need(lexicon is None,"a lexicon requires a source text")
     need(type(target) is dict and type(budget) is int and 0<=budget<=1000000)
+    if target.get("kind")=="infinite_avoidance":
+        return engine.research(target,budget=budget,evaluation=True)
     if target.get("kind")=="first_order_consequence":
         return investigate(target,budget=budget,limit=limit)
     need(target.get("kind")=="structure_sentence","expected finite structure or quantified consequence")
