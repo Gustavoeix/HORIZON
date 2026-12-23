@@ -27,6 +27,9 @@ def quotient(model, sentence, fuel, labels=None):
             if refined == labels:
                 break
             labels = refined
+            # Relational profiles do not depend on the previous partition.
+            if all(item["kind"] == "predicate" for item in symbols.values()):
+                break
     need(type(labels) is list and len(labels) == n and all(type(i) is int for i in labels))
     size = len(set(labels))
     need(set(labels) == set(range(size)) and size < n)

@@ -64,3 +64,30 @@ class Representation(TestCase):
         report = translate(text)
         self.assertTrue(report["problem"])
         self.assertEqual(report["statements"][0]["source"],text)
+
+    def test_mask_semantics(self):
+        from itertools import product
+        from random import Random
+        from frontier.forge import masks
+        from frontier.forge.logic import Reader, Fuel, holds
+        rng = Random(71)
+        n = 13
+        model = dict(order=n,symbols=dict(R=dict(kind="predicate",arity=2,
+                                                table=[rng.randrange(2) for _ in range(n*n)])))
+        for a,b,c in product(("forall","exists"),repeat=3):
+            for body in ("R(x,y) & R(y,z) -> !R(z,x)", "R(z,z) | x=z | R(x,z)",
+                         "!(R(x,z) & R(y,z)) -> (z=y | R(z,y))", "x!=z & z!=y"):
+                form = Reader().read(f"{a} x. {b} y. {c} z. {body}")
+                expected = holds(form,model,Fuel(100000))
+                for replay in (False,True):
+                    self.assertIs(masks.evaluate(model,masks.plan(form),Fuel(100000),replay),expected)
+
+    def test_masks_replay(self):
+        from benchmarks.compression import cases
+        p = dict(cases(32))["order"]
+        out = discover(p)
+        c = out["certificate"]
+        self.assertEqual(c["receipt"]["method"],"masks")
+        self.assertTrue(engine.verify(p,c)["accepted"])
+        c["receipt"]["truth"] = False
+        self.assertFalse(engine.verify(p,c)["accepted"])

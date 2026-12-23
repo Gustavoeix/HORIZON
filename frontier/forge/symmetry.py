@@ -27,7 +27,10 @@ def invent(model, names, fuel):
     if not moves:
         return None
     # A generating point determines an entire automorphism by its image.
-    for image in range(1,n):
+    images = dict.fromkeys([move[0] for move in moves] + list(range(1,n)))
+    for image in images:
+        if image == 0:
+            continue
         perm = [None]*n
         perm[0] = image
         used = {image}

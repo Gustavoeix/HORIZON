@@ -143,3 +143,19 @@ and [report, including the later shortcut and negative results](docs/REPORT51-DI
 These compare bounded local executable paths, not Astra with and without FORGE.
 The original 5.1 evidence remains historical. Corpus validation is now explicit
 under `HORIZON PRISM CORPUS AUDIT`, not a regular benchmark side effect.
+
+## Compression across finite structures
+
+Run `python -B -m benchmarks.compression`. Each row reports order, family, direct work, discovery plus replay work, percent saved and median milliseconds for both paths over three runs. The script checks agreement with direct interpretation and requires at least 80% work reduction for each of the twelve full traversal controls. The three early exits are included in the aggregate.
+
+| Control | Order 32 | Order 48 | Order 64 |
+| --- | ---: | ---: | ---: |
+| Commuting cyclic shifts | 92.80% | 95.44% | 96.66% |
+| Transitivity of a linear order | 85.80% | 90.80% | 93.19% |
+| Triangle exclusion in bipartite graphs | 84.95% | 92.47% | 95.03% |
+| Equivalence classes modulo four | 89.42% | 93.28% | 95.06% |
+| Immediate refutation | −100% | −100% | −100% |
+
+Across all 15 inputs, direct interpretation used 2,261,240 units and discovery with replay used 143,908 (93.64% saved by ratio of totals). Running the same input generator against commit a67bc5b gave 1,648,560 units including replay. The earliest refutations take two direct atom checks and four with replay. Input validation and serialization add elapsed time. These synthetic controls were used during development. Generalization to unseen problems requires separate measurement.
+
+For eligible three-variable relational sentences, a short probe precedes a sample of up to 16 relation rows. Repeated rows suggest trying a quotient. Otherwise PRISM packs the innermost variable into a word. Bit i is the truth value under assignment i. Pointwise Boolean operations preserve that interpretation, and testing for a full or nonempty word implements universal or existential quantification respectively. Replay builds words via scalar atom evaluation and shares the Boolean evaluator. Tests compare both paths against ordinary scalar evaluation for all eight quantifier orders. Work charges include sampled entries, mask construction per entry, mask lookups, scalar atoms and nontrivial binary word combinations. Units are internal counters, not CPU instructions.

@@ -4,7 +4,7 @@ from math import isqrt
 
 from .representation import quotient, synthesize, check_witness, second_order
 from .ir import digest
-from . import symmetry
+from . import masks, symmetry
 from .logic import Fuel, Limit, Reader, atomic, holds, lookup, need, prenex, structure
 
 KIND = "structure_sentence"
@@ -213,6 +213,20 @@ def discover(problem, *, budget):
             witness = synthesize(problem,fuel)
             return dict(work=fuel.used,certificate=dict(contract=digest(problem),witness=witness,truth=True))
         m,form = parse(problem)
+        packed = masks.plan(form) if "selector" not in problem and m["order"] >= 12 else None
+        if packed:
+            probe = Fuel(min(128,budget//20))
+            try:
+                truth = holds(form,m,probe)
+            except Limit:
+                fuel.take(probe.used)
+            else:
+                fuel.take(probe.used)
+                return dict(work=fuel.used,certificate=dict(contract=digest(problem),
+                            coordinates=None,selector=None,truth=truth))
+            if "=" in problem["sentence"] or not masks.repeated_rows(m,problem["sentence"],fuel):
+                truth = masks.evaluate(m,packed,fuel)
+                return dict(work=fuel.used,certificate=dict(contract=digest(problem),method="masks",truth=truth))
         if "=" not in problem["sentence"] and "selector" not in problem:
             attempt = Fuel(budget//4)
             try:
@@ -223,6 +237,9 @@ def discover(problem, *, budget):
                 fuel.take(attempt.used)
                 truth = holds(form,reduced,fuel)
                 return dict(work=fuel.used,certificate=dict(contract=digest(problem),classes=labels,truth=truth))
+        if packed:
+            truth = masks.evaluate(m,packed,fuel)
+            return dict(work=fuel.used,certificate=dict(contract=digest(problem),method="masks",truth=truth))
         if ("selector" not in problem and form[0] in ("forall","exists")
                 and form[2][0] in ("forall","exists") and m["order"]>=6):
             names = symmetry.vocabulary(problem["sentence"])
@@ -289,6 +306,11 @@ def verify(p,c):
             check_witness(p,c["witness"],fuel)
             return dict(accepted=True,polarity="proof",work=fuel.used,scope="finite expansion")
         m,form = parse(p)
+        if "method" in c:
+            need(set(c)=={"contract","method","truth"} and c["method"]=="masks" and "selector" not in p)
+            truth = masks.evaluate(m,masks.plan(form),fuel,replay=True)
+            need(c["truth"] is truth)
+            return dict(accepted=True,polarity="proof" if truth else "refutation",work=fuel.used,scope="finite relation masks")
         if "automorphism" in c:
             need(set(c)=={"contract","automorphism","truth"} and "selector" not in p)
             symmetry.validate(m,symmetry.vocabulary(p["sentence"]),c["automorphism"],fuel)
