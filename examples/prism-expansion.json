@@ -1,0 +1,10 @@
+{
+  "target": {
+    "kind": "structure_sentence",
+    "structure": {"order": 8, "symbols": {
+      "next": {"kind":"function","arity":1,"table":[3,4,5,1,7,0,2,6]}
+    }},
+    "synthesize": ["P","h"],
+    "sentence": "forall x. (P(x) -> !P(next(x))) & (!P(x) -> P(next(x))) & h(next(x))=x"
+  }
+}

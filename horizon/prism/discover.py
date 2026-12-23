@@ -46,6 +46,9 @@ def discover(target=None,budget=1000000,limit=12,text=None,lexicon=None):
     if not cert or not engine.verify(target,cert)["accepted"]:
         return result
     c = cert["receipt"]
+    if "classes" in c or "witness" in c:
+        result["concepts"] = {k:c[k] for k in ("classes","witness") if k in c}
+        return result
     if c["coordinates"] is None:
         return result
     factors = project(target["structure"],c["coordinates"],Fuel(2000000))

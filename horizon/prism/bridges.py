@@ -63,9 +63,9 @@ def concepts(problem):
 def investigate(target,budget=100000,limit=12,documents=None):
     sig,_,_ = parse(target)
     need(type(budget) is int and 0<=budget<=1000000)
-    need(type(limit) is int and 0<=limit<=32)
+    need(type(limit) is int and 0<=limit<=256)
     documents = [] if documents is None else documents
-    need(type(documents) is list and len(documents)<=64)
+    need(type(documents) is list and len(documents)<=512)
     library = {}
     for d in documents:
         need(type(d) is dict and set(d)=={"id","text","references"})
@@ -86,7 +86,7 @@ def investigate(target,budget=100000,limit=12,documents=None):
 
     def prove(axioms,goal,phase):
         nonlocal remaining
-        p = dict(kind=KIND,axioms=axioms,goal=goal)
+        p = dict(target,axioms=axioms,goal=goal)
         k = digest(p)
         if k in cache:
             return cache[k]
@@ -106,7 +106,7 @@ def investigate(target,budget=100000,limit=12,documents=None):
     def consult(wanted):
         # Traverse local citations only when an obligation did not close.
         names = set(shape(wanted)[1])
-        eligible = [k for k in unread if index[k] & names]
+        eligible = [k for k in unread if k in linked or index[k] & names]
         if not eligible or len(visited)>=limit:
             return False
         def relevance(key):
@@ -118,7 +118,7 @@ def investigate(target,budget=100000,limit=12,documents=None):
         report = translate(d["text"])
         records.append(dict(id=key,obstacle=wanted,via_reference=key in linked,translation=report))
         linked.update(d["references"])
-        if any(r.get("reason")!="one explicit conclusion is required" for r in report["unresolved"]):
+        if not report["statements"]:
             return True
         for row in report["statements"]:
             if row["role"]=="axiom":

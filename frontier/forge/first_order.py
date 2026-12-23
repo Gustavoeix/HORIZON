@@ -12,8 +12,9 @@ KIND = "first_order_consequence"
 
 
 def parse(p):
-    need(type(p) is dict and set(p)=={"kind","axioms","goal"} and p["kind"]==KIND)
+    need(type(p) is dict and set(p)-{"max_depth"}=={"kind","axioms","goal"} and p["kind"]==KIND)
     need(type(p["axioms"]) is list and len(p["axioms"])<=24)
+    need(type(p.get("max_depth",3)) is int and 0<=p.get("max_depth",3)<=32)
     reader = Reader()
     axioms = [reader.read(a) for a in p["axioms"]]
     goal = reader.read(p["goal"])
@@ -155,7 +156,7 @@ def discover(problem, *, budget):
                     witness = m
         if witness is None:
             raise Limit("no small consistency witness")
-        for depth in range(4):
+        for depth in range(problem.get("max_depth",3)+1):
             rows,_ = ground(problem,depth,fuel)
             model,trace,used = search(rows,budget-fuel.used,Binary)
             fuel.take(used)
@@ -187,7 +188,7 @@ def verify_leaf(p,c):
         m = c["consistency"]
         structure(m,sig)
         need(all(holds(f,m,fuel) for f in axioms))
-        need(type(c["depth"]) is int and 0<=c["depth"]<=3)
+        need(type(c["depth"]) is int and 0<=c["depth"]<=p.get("max_depth",3))
         rows,n = ground(p,c["depth"],fuel)
         trace = c["trace"]
         need(type(trace) is list and 0<len(trace)<=30000)
@@ -240,7 +241,7 @@ def verify(p,c):
             claim = step["claim"]
             reader.read(claim)
             need(reader.signature==sig,"cut introduces undeclared symbols")
-            sub = dict(kind=KIND,axioms=[known[i] for i in ids],goal=claim)
+            sub = dict(p,axioms=[known[i] for i in ids],goal=claim)
             r = verify_leaf(sub,step["receipt"])
             need(r.get("accepted") and r.get("polarity")=="proof")
             fuel.take(r["work"])

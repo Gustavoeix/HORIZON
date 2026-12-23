@@ -14,6 +14,13 @@ ROLES = {
 
 def normalize(text,lexicon=None):
     value = text.strip().removesuffix(".").strip()
+    if value.startswith("$") and value.endswith("$"):
+        value = value[1:-1].strip()
+        operators = {"forall":"forall ", "exists":"exists ", "land":" & ", "lor":" | ",
+                     "neg":"!", "to":" -> ", "implies":" -> ", "ne":"!=", "neq":"!="}
+        value = re.sub(r"\\([a-zA-Z]+)",lambda m:operators.get(m[1],m[0]),value)
+        value = re.sub(r"\b(forall|exists)\s+([a-zA-Z]\w*)\s*,\s+(?=[A-Za-z!]\w*\s*\(|forall\b|exists\b)",
+                       r"\1 \2. ",value)
     pattern = re.fullmatch(r"(Every|Some|Todo|Toda|Algum|Alguma) (\w+) (\w+) (every|some|todo|toda|algum|alguma) (\w+)",value,re.I)
     if pattern and lexicon:
         left,a,rel,right,b = [x.casefold() for x in pattern.groups()]
@@ -80,6 +87,9 @@ def translate(text,lexicon=None):
         if not source.strip():
             continue
         label,colon,rest = source.partition(":")
+        numbered = re.fullmatch(r"([A-Za-zÀ-ÿ ]+) +[0-9]+(?:[.][0-9]+)*[.:] +(.+)",source.strip())
+        if numbered and numbered[1].lower() in ROLES:
+            label,colon,rest = numbered[1],":",numbered[2]
         role = ROLES.get(label.strip().lower()) if colon else None
         if role is None and len(text.strip().splitlines())==1:
             role,rest = "goal",source

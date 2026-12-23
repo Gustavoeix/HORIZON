@@ -37,7 +37,7 @@ def summarize(problem, certificate, verdict):
         return {"decision":"first_order_proof","depth":c["depth"],"steps":len(c["trace"])}
     if kind == "structure_sentence":
         return {"decision":"finite_sentence","truth":c["truth"],
-                "factor_orders":[len(set(v)) for v in c["coordinates"] or []]}
+                "factor_orders":[len(set(v)) for v in c.get("coordinates") or []]}
     if kind == "graph_density_bound":
         if "parts" in c:
             return {"decision":"sidorenko_by_components","components":len(c["parts"]),

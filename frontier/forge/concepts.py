@@ -2,6 +2,7 @@
 from itertools import combinations,product
 from math import isqrt
 
+from .representation import quotient, synthesize, check_witness
 from .ir import digest
 from .logic import Fuel, Limit, Reader, atomic, holds, lookup, need, prenex, structure
 
@@ -203,7 +204,21 @@ def by_types(form,factors,fuel):
 def discover(problem, *, budget):
     fuel = Fuel(budget)
     try:
+        if "synthesize" in problem:
+            need(set(problem)=={"kind","synthesize","structure","sentence"} and problem["kind"]==KIND)
+            witness = synthesize(problem,fuel)
+            return dict(work=fuel.used,certificate=dict(contract=digest(problem),witness=witness,truth=True))
         m,form = parse(problem)
+        if "=" not in problem["sentence"] and "selector" not in problem:
+            attempt = Fuel(budget//4)
+            try:
+                labels, reduced = quotient(m,problem["sentence"],attempt)
+            except ValueError:
+                fuel.take(attempt.used)
+            else:
+                fuel.take(attempt.used)
+                truth = holds(form,reduced,fuel)
+                return dict(work=fuel.used,certificate=dict(contract=digest(problem),classes=labels,truth=truth))
         branch = Fuel(min(budget//2,300000))
         try:
             found = rebind(problem["selector"],m,branch) if "selector" in problem else split(m,branch)
@@ -234,7 +249,20 @@ def discover(problem, *, budget):
 
 def verify(p,c):
     try:
+        fuel = Fuel(2000000)
+        need(type(c) is dict and c["contract"]==digest(p))
+        if "synthesize" in p:
+            need(set(p)=={"kind","synthesize","structure","sentence"} and p["kind"]==KIND)
+            need(set(c)=={"contract","witness","truth"} and c["truth"] is True)
+            check_witness(p,c["witness"],fuel)
+            return dict(accepted=True,polarity="proof",work=fuel.used,scope="finite expansion")
         m,form = parse(p)
+        if "classes" in c:
+            need(set(c)=={"contract","classes","truth"} and "selector" not in p and c["classes"] is not None)
+            _, reduced = quotient(m,p["sentence"],fuel,c["classes"])
+            truth = holds(form,reduced,fuel)
+            need(c["truth"] is truth)
+            return dict(accepted=True,polarity="proof" if truth else "refutation",work=fuel.used,scope="finite quotient")
         need(type(c) is dict and set(c)=={"contract","coordinates","truth","selector"} and c["contract"]==digest(p))
         if "selector" in p:
             need(c["coordinates"] is not None and c["selector"]==p["selector"])

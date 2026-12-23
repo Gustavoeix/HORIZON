@@ -56,7 +56,24 @@ Optional `bibliography` settings on ACTIVATE can provide explicit Crossref DOI s
 
 ## Boundaries
 
-- The grammar is first-order over nonempty single-sorted structures. It allows alternating quantifiers and total function symbols up to arity six. It does not quantify over functions. Proof search is incomplete. The small consistency and countermodel search considers up to 256 candidates of orders one and two. Ground instantiation stops at depth three. Equality closure uses at most 36 ground terms.
+- The grammar is first-order over nonempty single-sorted structures. It allows alternating quantifiers and total function symbols up to arity six. It does not quantify over functions. Proof search is incomplete. The small consistency and countermodel search considers up to 256 candidates of orders one and two. Ground instantiation defaults to depth three. Set max_depth on a first_order_consequence target to an integer from 0 to 32. Work and term limits still apply. Equality closure uses at most 36 ground terms.
 - Finite input orders are 1–64 with at most 24 symbols and 16,000 entries per table, subject to the native packet cap. The search for two factors and a selector is bounded. Direct products are one possible abstraction. They are not guaranteed to exist. Selector synthesis explores operations of arity at most three and programs of at most 64 nodes.
 - Theoretical scope is distinct from discovery limits. A checked first-order contradiction applies to all models of the declared theory. A checked finite sentence applies only to its supplied table. A family certificate checks polynomial conditions for the stated affine theorem, whose remaining reasoning is explained in the mathematical note.
 - The native proof base includes the parser, normalization, Skolemization, grounding, algebraic rules and replay code. This is not independent formalization in a separate proof assistant. No open-problem resolution, novelty search or general intelligence score follows from the development examples.
+
+## Discovering finite representations
+
+Run both examples from the repository root.
+
+```sh
+python -B -m horizon.harness 'HORIZON PRISM DISCOVER' - < examples/prism-quotient.json
+python -B -m horizon.harness 'HORIZON PRISM DISCOVER' - < examples/prism-expansion.json
+```
+
+For an equality-free sentence PRISM starts with one class. It splits classes whenever replacing one argument changes a predicate value or the current class of a function output. Only symbols appearing in the sentence participate. The checker reconstructs the quotient from every original table entry and requires a surjection. Atom truth therefore agrees under projection, Boolean operations preserve agreement and surjectivity lifts quantified witnesses in either direction. Equality would distinguish members of a single class and disables this route.
+
+The 31-element control yields three classes of sizes 11, 10 and 10. Search used 371 work units and replay used 185. Direct evaluation exhausted one million units. These counts describe the supplied formula and table.
+
+For existential second-order search, list fresh names under `synthesize` on a structure_sentence. The matrix determines each arity and sort. PRISM branches on demanded table cells, backtracks on failed constraints and fills unused cells with zero. Verification evaluates the original sentence against the complete expansion. The example asks for an alternating predicate and a left inverse simultaneously. The search allows up to 12 fresh symbols and 256 nested cell decisions. An unsuccessful search leaves the question open. A witness is specific to the input model.
+
+Numbered theorem and lemma lines support a subset of inline dollar-delimited LaTeX. With explicit ATLAS activation, local citation traversal can follow a reference through a change of vocabulary. The local reader accepts up to 512 documents and a lemma_limit up to 256 within packet and work limits. Extracted lines from partially understood articles are conjectural candidates. Each used claim must follow independently from the target premises. Unparsed passages remain visible in the reading report.

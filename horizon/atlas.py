@@ -207,7 +207,7 @@ def run(q):
         allowance = min(remaining-2,bounded(q.get("reading_budget",100000),0,500000))
         if allowance>0:
             inquiry = investigate(q["target"],documents=q.get("documents"),budget=allowance,
-                                  limit=bounded(q.get("lemma_limit",12),0,32))
+                                  limit=bounded(q.get("lemma_limit",12),0,256))
             literature["bridges"] = inquiry
             remaining -= inquiry["work"]
             tested_directions += len(inquiry["invented"])
