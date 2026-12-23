@@ -72,3 +72,42 @@ def study(q):
                       transfer="For every positive stride, restrict the coloring to a residue class. The same family is forced at that stride.")
     report.update(search_work=budget-balance,replay_work=sum(t["replay"] for t in trials))
     return report
+
+
+def density_study(q):
+    """A relaxed upper bound and the original witness certify redundancy."""
+    from frontier.forge.density import patterns
+    need(set(q)<={"conjecture","target","budget","attempts"})
+    target = q["target"]
+    patterns(target)
+    budget = remaining = q.get("budget",100000)
+    cap = q.get("attempts",16)
+    need(type(cap) is int and 0<=cap<=129 and type(budget) is int and 0<=budget<=1000000)
+    trials = []
+    core = target["shapes"]
+    best = extension = None
+    necessary = []
+    for removed in [None]+sorted(core,key=lambda s:s[-1],reverse=True):
+        if len(trials)>=cap or not remaining:
+            break
+        subset = core if removed is None else [s for s in core if s!=removed]
+        problem = dict(target,shapes=subset)
+        result = engine.research(problem,budget=remaining,evaluation=True)
+        remaining -= result["work"]
+        trials.append(dict(problem=problem,certificate=result["certificate"],status=result["status"],
+                           work=result["work"],removed=removed))
+        if result["status"]!="verified":
+            if removed is None:
+                break
+            continue
+        rate = result["replay"]["density"]
+        if best is None:
+            best = rate
+            extension = result["replay"].get("additional_forbidden_triples")
+        elif rate==best:
+            core = subset
+        else:
+            necessary.append(removed)
+    return dict(status="verified" if best else "open",density=best,trials=trials,additional_forbidden_triples=extension,
+                reduced_shapes=core if best else None,work=budget-remaining,
+                inclusion_minimal=bool(best) and all(s in necessary for s in core))

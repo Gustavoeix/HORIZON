@@ -157,6 +157,9 @@ def dossier(q, nodes, paths):
 
 
 def run(q):
+    if isinstance(q.get("target"),dict) and q["target"].get("kind")=="avoidance_density":
+        from .prism.patterns import density_study
+        return density_study(q)
     if isinstance(q.get("target"),dict) and q["target"].get("kind")=="infinite_avoidance":
         from .prism.patterns import study
         return study(q)

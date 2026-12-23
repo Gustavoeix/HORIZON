@@ -13,7 +13,7 @@ from .ir import digest, wire
 
 # Explicit positive/negative native receipts only. This is not a fallback to
 # free-form prose, an arbitrary plugin, or a route whose Boolean says "handled".
-_NATIVE = frozenset({"infinite_avoidance", "structure_sentence", "first_order_consequence", "recurrence_shortcut", "minimum_horn_proof", "proof_macro_synthesis",
+_NATIVE = frozenset({"avoidance_density", "global_polynomial_sign", "infinite_avoidance", "structure_sentence", "first_order_consequence", "recurrence_shortcut", "minimum_horn_proof", "proof_macro_synthesis",
                      "proof_macro_application", "network_boundary_shortcut",
                      "polynomial_path_sum", "equational_shortcut", "finite_operator_synthesis", "finite_operator_transport"})
 SCOPE = ("Entailment in the supplied finite ground Horn model, conditional on its "
@@ -230,6 +230,14 @@ def run(request):
             if "estimated_work" in candidate or "certificate" in candidate:
                 continue
             problem = b[candidate["gap"]]
+            if problem["kind"]=="avoidance_density":
+                from .density import patterns
+                width = max(map(len,patterns(problem)),default=1)
+                candidate["estimated_work"] = min(1000000,4**min(width,10))
+            elif problem["kind"]=="global_polynomial_sign":
+                from .signs import reduce_problem
+                polynomial,_ = reduce_problem(problem)
+                candidate["estimated_work"] = len(polynomial)**3
             if problem["kind"]=="structure_sentence":
                 from .logic import Reader
                 reader = Reader()

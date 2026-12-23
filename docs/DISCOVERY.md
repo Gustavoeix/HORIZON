@@ -97,3 +97,5 @@ The controlled translator also accepts labeled multiline display formulas delimi
 ## Infinite domains
 
 [Infinite colorings and minimal forcing families](INFINITE.md) describes the infinite_avoidance target, the Portuguese and English question formats, ATLAS deletion trials and a sharp thirteen-position result with independently reproducible witnesses.
+
+[Global proofs and stopping rules](GLOBAL.md) covers exact extremal densities, global polynomial inequalities, symbolic summation and suppression of repeated mission attempts.

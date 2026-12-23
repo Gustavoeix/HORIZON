@@ -270,8 +270,9 @@ def dispatch(command, request, root):
         # An open symbolic search is deterministically restarted with the new
         # limit unless the engine exposes an explicit resumable cursor.
         cursor = old.get("discovery_cursor")
-        return _research(config, root, parent=previous, cursor=cursor) | {
-            "resumed": True, "restart": cursor is None}
+        outcome = _research(config, root, parent=previous, cursor=cursor)
+        ran = outcome.get("stop_reason") != "unchanged_search"
+        return outcome | {"resumed": ran, "restart": ran and cursor is None}
     _fields(request, "forge mission budget seconds ablate evaluation learn library_version")
     return _research(request, root)
 
@@ -316,10 +317,27 @@ def _research(request, root, parent=None, cursor=None):
     with connect(root) as db:
         previous = db.get(head)
         history = db.get("forge:library") if "library" not in ablate else None
+        prior = db.load(previous) if previous else None
     if parent is not None and previous != parent:
         raise ValueError("mission head changed; rerun STATUS")
     payload["library"] = history
     payload["learn"] = learn and "library" not in ablate
+    # A deterministic restart with no changed input cannot close another gap.
+    # Include the implementation and library so new knowledge invalidates a stop.
+    import hashlib
+    def fingerprint(state):
+        base = {**payload, "cursor": state}
+        return hashlib.sha256(wire(base).encode()).hexdigest()
+    revision = hashlib.sha256((ROOT / "manifest.json").read_bytes()).hexdigest()
+    context = fingerprint(None)
+    same = prior and prior.get("revision")==revision and prior.get("context")==context
+    seen = prior.get("attempted",[]) if same else []
+    key = fingerprint(cursor)
+    if same and prior["result"]["status"] in ("open","partial") and key in seen:
+        return dict(status=prior["result"]["status"],checkpoint=previous,mission=mission,
+                    evaluation=False,work=0,stop_reason="unchanged_search",
+                    next_requirement="Change the representation, premises, library or work budget.",
+                    obstacle=prior["result"].get("reason"),certificate=None)
     result = _call("research", payload, seconds)
     updated_library = result.pop("library", None)
     config = {"forge": problem, "mission": mission, "budget": budget, "seconds": seconds,
@@ -338,7 +356,8 @@ def _research(request, root, parent=None, cursor=None):
                 db.set("forge:library", updated_library)
                 db.set("forge:library:head", version)
                 result["library_update"] = version
-        checkpoint = db.put({"parent": previous, "request": config, "result": result})
+        checkpoint = db.put({"parent": previous, "request": config, "result": result,
+                             "context":context,"revision":revision,"attempted":seen+[key]})
         db.set(head, checkpoint)
     return result | {"checkpoint": checkpoint, "mission": mission, "evaluation": False}
 

@@ -78,6 +78,21 @@ def translate(text,lexicon=None):
         type(k) is str and k==k.casefold() and type(v) is str and re.fullmatch(r"[A-Za-z][A-Za-z0-9_]{0,39}",v)
         for k,v in lexicon.items()),"invalid lexicon")
     need(type(text) is str and 0<len(text)<=32000)
+    density = re.fullmatch(
+        r"(?:Maximum upper density in N avoiding 3-term arithmetic progressions with differences|"
+        r"Densidade superior máxima em N sem progressões aritméticas de 3 termos com razões) "
+        r"([1-9][0-9]?(?:, *[1-9][0-9]?)*)[?]?",text.strip(),re.I)
+    if density and not lexicon:
+        steps = sorted(set(map(int,density[1].split(","))))
+        if max(steps)<=63 and sum(2*d+1 for d in steps)<=2048:
+            return dict(source_digest=digest(text),source=text,lexicon={},statements=[],unresolved=[],
+                        status="translated",scope="Upper asymptotic density on N",
+                        problem=dict(kind="avoidance_density",shapes=[[0,d,2*d] for d in steps]))
+    from .polynomial import translate_sign
+    sign = translate_sign(text) if not lexicon else None
+    if sign:
+        return dict(source_digest=digest(text),lexicon={},statements=[],unresolved=[],
+                    problem=sign,status="translated",source=text,scope="Global polynomial sign. N includes zero.")
     from .patterns import translate_progression
     progression = translate_progression(text) if not lexicon else None
     if progression:
