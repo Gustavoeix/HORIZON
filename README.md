@@ -105,6 +105,10 @@ The example returns a full certificate. For a local receipt, omit `detail` and u
 | **PULSE** | Orchestration, integration and resource management |
 | **APEX** | Acceleration and compression of mathematical reasoning |
 
-HORIZON 5.1 RC1 runs locally with a compatible host. It makes no model API calls and starts no agents on its own. Results apply to the supplied mathematical contracts. Historical releases and artifacts retain their original terms. No repository-wide license is declared.
+HORIZON 5.1 RC1 runs locally with a compatible host. It makes no model API calls and starts no agents on its own. Results apply to the supplied mathematical contracts.
 
 [Architecture](ARCHITECTURE.md) · [Migration](MIGRATION.md) · [Changelog](CHANGELOG.md) · [Technical report](docs/REPORT51.md)
+
+## License
+
+HORIZON is open source under the [Apache License, Version 2.0](LICENSE). Historical releases and artifacts retain their original terms. Third-party materials remain subject to their respective licenses.

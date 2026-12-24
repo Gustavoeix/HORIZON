@@ -1,6 +1,7 @@
 [project]
 name="horizon-prism-harness"
 version="5.1.0-rc.1"
+license={file="LICENSE"}
 requires-python=">=3.11"
 dependencies=["sympy>=1.12,<2"]
 [project.optional-dependencies]
