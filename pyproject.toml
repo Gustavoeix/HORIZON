@@ -5,7 +5,7 @@ license={file="LICENSE"}
 requires-python=">=3.11"
 dependencies=["sympy>=1.12,<2"]
 [project.optional-dependencies]
-scale=["scale-miat @ git+https://github.com/Gustavoeix/SCALE.git@b05c08b0e2011af386db4a3f6b0a9f9acc967853"]
+scale=["scale-miat @ git+https://github.com/Gustavoeix/SCALE.git@d841cab0e9ecd1caafda7ef3077fe3884d1d161c"]
 graphs=["networkx>=3.4,<4", "scipy>=1.10,<2"]
 solvers=["z3-solver>=4.13,<5", "cvc5>=1.2,<2"]
 flint=["python-flint>=0.7,<1"]

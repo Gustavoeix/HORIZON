@@ -46,4 +46,6 @@ See [architecture, reproducible evidence and scope](docs/EXTENSIBLE-FORGE.md).
 
 ## Structural compilation
 
+PRISM acts as the Mathematical Intelligence Compiler for typed SCALE inputs. LENS can project relevant dependencies for a single optional proposal. APEX first checks a cheap proof, then admits nested supports, a closure cut or a shared frontier when the cheap witness misses its cap. Unary grouping reduces transitivity height only. VECTOR supplies exact arithmetic. AXIOM reconstructs from original rules or local tables. PULSE accounts for attempts and protects the replay allowance. Opt-in ATLAS series retain certified constructors for append-only submodular terms. Only the constructor inherits checked structure. Verification always uses the current full statement.
+
 See the [MIAT contracts and verification boundaries](docs/MIAT.md) for the optional SCALE dependency, operator admission, work accounting and proof replay.

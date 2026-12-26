@@ -1,6 +1,6 @@
 import json
-from importlib.util import find_spec
 import unittest
+from importlib.util import find_spec
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -140,3 +140,165 @@ class Integration(unittest.TestCase):
         self.assertIsNone(apex(target)["certificate"])
         with self.assertRaises(ValueError):
             transfer_plan(p, c, dict(p, rules=p["rules"][:-1]))
+
+    def test_prefix_compiler(self):
+        rules = []
+        goals = []
+        for i in range(10):
+            g = f"g{i}"
+            goals.append(g)
+            for name, prem, head, c in [
+                (g, [], g, 2),
+                (f"x{i}", [], str(i), 1),
+                (f"z{i}", [str(j) for j in range(i + 1)], g, 0),
+            ]:
+                rules.append(
+                    {"id": name, "premises": prem, "conclusion": head, "cost": c}
+                )
+        p = {
+            "kind": "shared_horn_proof",
+            "hypotheses": [],
+            "goals": goals,
+            "rules": rules,
+            "max_depth": 2,
+            "max_cost": 10,
+        }
+        answer = research(p)
+        self.assertEqual(answer["accounting"]["planning"], "prefix")
+        self.assertEqual(answer["accounting"]["complete_P2_join_floor"], 524800)
+        self.assertLess(answer["work"], answer["accounting"]["complete_P2_join_floor"])
+        r = self.checked(p)["receipt"]
+        self.assertEqual((r["depth"], r["cost"], len(r["steps"])), (2, 10, 20))
+        self.assertIsNone(research(dict(p, max_depth=1))["certificate"])
+
+    def test_timed_paths(self):
+        p = dict(self.shared, max_depth=2)
+        result = research(p)
+        self.assertEqual(result["accounting"]["planning"], "closure")
+        # Requiring an extra intermediate fact breaks the two-level contract.
+        from copy import deepcopy
+
+        chain = deepcopy(p)
+        chain["rules"][2]["premises"] = ["init"]
+        chain["rules"].append(
+            {"id": "start", "premises": ["base"], "conclusion": "init", "cost": 0}
+        )
+        planned = research(dict(chain, max_depth=3))
+        self.assertEqual(planned["accounting"]["planning"], "pending_maxima")
+        self.assertEqual(planned["certificate"]["receipt"]["depth"], 3)
+        self.assertIsNone(research(chain)["certificate"])
+        c = self.checked(p)
+        c["receipt"]["depth"] = 1
+        self.assertFalse(verify(p, c)["accepted"])
+        self.assertIsNone(apex(dict(p, max_depth=1))["certificate"])
+        self.assertIsNone(apex(dict(p, max_depth=True))["certificate"])
+        p = dict(
+            p,
+            hypotheses=["0"],
+            goals=["8"],
+            max_cost=8,
+            max_depth=8,
+            rules=[
+                {
+                    "id": str(i),
+                    "premises": [str(i - 1)],
+                    "conclusion": str(i),
+                    "cost": 1,
+                }
+                for i in range(1, 9)
+            ],
+        )
+        c = self.checked(p)
+        self.assertEqual(c["receipt"]["height"], 4)
+        c["receipt"]["height"] = 3
+        self.assertFalse(verify(p, c)["accepted"])
+        c["receipt"]["height"] = 4
+        c["receipt"]["groups"][0].reverse()
+        self.assertFalse(verify(p, c)["accepted"])
+        self.assertIsNone(apex(dict(p, max_depth=4))["certificate"])
+
+    def test_one_host_attempt(self):
+        from horizon.prism import resolve_once
+
+        p = dict(
+            self.shared,
+            rules=self.shared["rules"]
+            + [{"id": "sink", "premises": ["base"], "conclusion": "unused", "cost": 1}],
+        )
+        seen = []
+
+        def propose(view, cap):
+            seen.append(view)
+            return ["c", "d", "e"], 6
+
+        result = resolve_once(p, propose, budget=10000, host_work=40, token_cap=9)
+        self.assertTrue(verify(p, result["certificate"])["accepted"])
+        self.assertEqual((result["host_calls"], result["host_tokens"]), (1, 6))
+        self.assertNotIn("sink", seen[0]["rules"])
+        self.assertEqual(
+            [x[0] for x in result["accounting"]["operators"]],
+            ["projection", "host", "P1"],
+        )
+
+        def broken(view, cap):
+            raise TimeoutError()
+
+        result = resolve_once(p, broken, budget=10000, host_work=40, token_cap=9)
+        self.assertTrue(verify(p, result["certificate"])["accepted"])
+        self.assertIsNone(result["host_tokens"])
+        self.assertIn(["host", "refused", 40], result["accounting"]["operators"])
+        result = resolve_once(p, propose, budget=25, host_work=40, token_cap=9)
+        self.assertEqual((len(seen), result["host_calls"]), (1, 0))
+        self.assertLessEqual(result["work"], 25)
+
+    def test_factor_witness(self):
+        p = json.loads(
+            (Path(__file__).parents[1] / "examples/prism-partition.json").read_text()
+        )["prism"]
+        c = self.checked(p)
+        self.assertEqual(c["receipt"]["total"], 77)
+        for key, value in (
+            ("total", 76),
+            ("blocks", [15]),
+            ("factors", [11, 7]),
+            ("blocks", [True, 12]),
+            ("links", [[0, 0, 2, 0], [1, 0, 1, 0]]),
+        ):
+            self.assertFalse(
+                verify(p, dict(c, receipt=dict(c["receipt"], **{key: value})))[
+                    "accepted"
+                ]
+            )
+        for budget in (0, 50, 115, 180):
+            result = research(p, budget=budget)
+            ledger = result["accounting"]
+            self.assertEqual(
+                result["work"],
+                ledger["other_work"] + sum(x[2] for x in ledger["operators"]),
+            )
+            self.assertEqual(sum(ledger["stages"].values()), ledger["other_work"])
+            self.assertLessEqual(result["work"], budget)
+        for terms in (
+            [[[0, 1], [0, 0, 0, 1]]],
+            [[[1, 1], [0, 1, 1, 2]]],
+            [[[2], [1, 1]]],
+        ):
+            self.assertIsNone(apex(dict(p, terms=terms))["certificate"])
+
+    def test_partition_publication(self):
+        from horizon.atlas import PartitionSeries
+
+        s = PartitionSeries()
+        p = {"kind": "factor_product", "n": 4, "terms": [[[0, 1], [0, 1, 1, 1]]]}
+        first = s.advance(p)
+        self.assertTrue(first["accounting"]["retained"])
+        self.assertEqual(len(s.revisions), 1)
+        self.assertIsNone(s.advance(dict(p, terms=[]))["certificate"])
+        self.assertEqual(len(s.revisions), 1)
+        q = dict(p, terms=p["terms"] + [[[1, 3], [0, 1, 1, 1]]])
+        second = s.advance(q)
+        self.assertTrue(second["accounting"]["retained"])
+        self.assertTrue(verify(q, second["certificate"])["accepted"])
+        self.assertTrue(verify(p, first["certificate"])["accepted"])
+        self.assertEqual(second["certificate"], self.checked(q))
+        self.assertEqual(len(s.revisions), 2)

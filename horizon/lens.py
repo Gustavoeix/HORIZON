@@ -265,3 +265,21 @@ def next_observation(problem, certificate, history):
         return {"test":node["test"],"spent":price,"next_price":problem["tests"][node["test"]][0]}
     j = node["deliver"]
     return {"instruction":j,"spent":price,"next_price":problem["prices"][j]}
+
+
+def proof_view(problem, parsed, charge):
+    """Local backward projection. No retrieval, inference or new assumptions."""
+    from scale.strategy import cone
+
+    seeds, goals, rules = parsed
+    relevant = cone(seeds, rules, goals, charge)
+    touched = set(goals)
+    for prem, _, _ in relevant.values():
+        touched.update(prem)
+    return {
+        "hypotheses": sorted(seeds & touched),
+        "goals": list(goals),
+        "rules": {i: [list(prem), head, cost] for i, (prem, head, cost) in relevant.items()},
+        "max_cost": problem["max_cost"],
+        **({"max_depth": problem["max_depth"]} if "max_depth" in problem else {}),
+    }

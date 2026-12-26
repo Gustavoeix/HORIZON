@@ -432,3 +432,21 @@ def transfer_plan(source, certificate, target):
     if any(old[i]!=new.get(i) for i in steps):
         raise ValueError("event definition changed")
     return {**target,"proposal":list(steps)}
+
+
+class PartitionSeries:
+    """Opt-in, in-memory ATLAS series. Only checked publications advance it."""
+
+    def __init__(self, budget=10000):
+        self._budget = bounded(budget, 1, engine.MAX_BUDGET)
+        self._state = None
+
+    def advance(self, problem):
+        """Replay a full original packet. Extend the previous term prefix only."""
+        from .prism.structural import compile_proof
+        require(problem.get("kind") == "factor_product", "expected a partition product")
+        return compile_proof(problem, self._budget, series=self)
+
+    @property
+    def revisions(self):
+        return () if self._state is None else tuple(e.key for e in self._state.library)

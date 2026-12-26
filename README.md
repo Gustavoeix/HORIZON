@@ -20,11 +20,11 @@ Through PRISM, we seek to uncover hidden structures, invent mathematical concept
 
 Our purpose is not to accelerate computation alone, but to expand the possibilities of mathematical thought.
 
-## PRISM · Mathematical intelligence amplification
+## PRISM · Mathematical Intelligence Compiler
 
 [Mathematical foundations and technical report](docs/MIAT.md) · [Shared proof example](examples/prism-shared.json)
 
-PRISM can compile typed mathematical obligations using the independent [SCALE](https://github.com/Gustavoeix/SCALE) library. It can share a lemma across goals, construct finite guidance, recover a rational representative or certify graph constraints. Every successful route checks the result against the original premises. Model-level improvement remains an open question.
+PRISM can compile typed mathematical obligations using the independent [SCALE](https://github.com/Gustavoeix/SCALE) library. It shares proof strategies under cost and depth constraints, builds finite guidance, recovers rational representatives and certifies graph constraints. It can also [discover an additive partition](examples/prism-partition.json) and reuse its checked structure on later extensions. Every successful route checks the result against the original premises. Model-level improvement remains an open question.
 
 ## PRISM · Discovering a coordinate system
 

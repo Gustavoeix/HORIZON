@@ -16,7 +16,7 @@ from .structural import structural_packet, research_structural, replay as replay
 
 MECHANISMS = frozenset(("synthesis", "library", "reformulation", "structural", "lemma", "theory", "historical", "tangent", "subdivision", "quotient_refinement", "cegis", "equality_saturation", "evolution", "proof_hypergraph", "order", "recombine", "cycle_shortcut", "extensible_discovery", "nonlinear", "recombination", "cegis"))
 PACKING = frozenset(("independent_set", "set_packing"))
-SCALE_KINDS = frozenset(("shared_horn_proof","signed_assignment","tight_paths","finite_guidance","nuisance_completion"))
+SCALE_KINDS = frozenset(("shared_horn_proof","factor_product","signed_assignment","tight_paths","finite_guidance","nuisance_completion"))
 MAX_BUDGET = 1_000_000
 
 

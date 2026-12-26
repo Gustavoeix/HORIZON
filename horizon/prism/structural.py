@@ -18,6 +18,8 @@ def guard(ok):
 
 def parse(p):
     kind = p["kind"]
+    if kind == "factor_product":
+        return _tables(p)
     if kind == "finite_guidance":
         guard(set(p) == {"kind", "legal", "prices", "tests"})
         guard(all(type(p[k]) is dict for k in ("legal", "prices", "tests")))
@@ -50,9 +52,11 @@ def parse(p):
         return
     if kind == "shared_horn_proof":
         guard(
-            set(p) - {"proposal"}
+            set(p) - {"proposal", "max_depth"}
             == {"kind", "hypotheses", "goals", "rules", "max_cost"}
         )
+        if "max_depth" in p:
+            guard(type(p["max_depth"]) is int and 1 <= p["max_depth"] <= 512)
         if "proposal" in p:
             _ids(p["proposal"])
         goals = _ids(p["goals"])
@@ -96,6 +100,171 @@ def parse(p):
     return vertices, edges
 
 
+def _tables(p):
+    """Bound dimensions before any shifts, products or square loops."""
+    guard(set(p) == {"kind", "n", "terms"})
+    n, terms = p["n"], p["terms"]
+    guard(type(n) is int and 1 <= n <= 32 and type(terms) is list and len(terms) <= 128)
+    bound = n
+    for term in terms:
+        guard(type(term) is list and len(term) == 2)
+        ids, values = term
+        guard(
+            type(ids) is list
+            and 1 <= len(ids) <= 8
+            and all(type(i) is int and 0 <= i < n for i in ids)
+            and len(set(ids)) == len(ids)
+        )
+        guard(
+            type(values) is list
+            and len(values) == 1 << len(ids)
+            and all(type(x) is int and 0 <= x <= 255 for x in values)
+            and values[0] == 0
+        )
+        bound += max(values)
+    guard(bound <= 255)
+    return n, terms
+
+
+def _product_price(p, r):
+    n, terms = _tables(p)
+    guard(type(r) is dict and set(r) == {"blocks", "links", "factors", "total"})
+    blocks = r["blocks"]
+    guard(
+        type(blocks) is list
+        and 1 <= len(blocks) <= n
+        and all(
+            type(m) is int and 0 < m < 1 << n and m.bit_count() <= 16 for m in blocks
+        )
+    )
+    guard(type(r["links"]) is list and len(r["links"]) == n - len(blocks))
+    guard(type(r["factors"]) is list and len(r["factors"]) == len(blocks))
+    guard(all(type(x) is int and 0 < x < 1 << 256 for x in r["factors"] + [r["total"]]))
+    price = sum(len(table) * (len(ids) * (len(ids) - 1)) // 8 for ids, table in terms)
+    for block in blocks:
+        width = sum(len(ids) for ids, _ in terms if any(block & (1 << i) for i in ids))
+        price += 1 + len(terms) + ((1 << block.bit_count()) - 1) * (1 + width)
+    guard(price <= 1_000_000)
+    return price
+
+
+def _check_product(p, r):
+    """Check the separation equation, a strict spanning forest and each factor."""
+    from math import prod
+
+    price = _product_price(p, r)
+    n, terms = p["n"], p["terms"]
+    # Marginals may only decrease when adding another position.
+    for ids, table in terms:
+        for x in range(len(table)):
+            for i in range(len(ids)):
+                a = 1 << i
+                if x & a:
+                    continue
+                for j in range(i):
+                    b = 1 << j
+                    if not x & b:
+                        guard(
+                            table[x + a] - table[x] >= table[x + a + b] - table[x + b]
+                        )
+    components = [{i} for i in range(n)]
+    for link in r["links"]:
+        guard(
+            type(link) is list and len(link) == 4 and all(type(x) is int for x in link)
+        )
+        t, i, j, z = link
+        guard(0 <= t < len(terms))
+        ids, table = terms[t]
+        guard(0 <= i < j < len(ids) and 0 <= z < len(table))
+        a, b = 1 << i, 1 << j
+        guard(
+            not z & (a | b)
+            and table[z + a] + table[z + b] > table[z] + table[z + a + b]
+        )
+        left, right = components[ids[i]], components[ids[j]]
+        guard(left != right)
+        joined = left | right
+        for k in joined:
+            components[k] = joined
+    masks = sorted({sum(1 << i for i in c) for c in components})
+    guard(masks == r["blocks"])
+
+    def local_value(mask, tables):
+        return sum(
+            values[sum(1 << j for j, i in enumerate(ids) if mask & (1 << i))]
+            for ids, values in tables
+        )
+
+    guard(
+        sum(local_value(b, terms) for b in masks)
+        == sum(table[-1] for _, table in terms)
+    )
+    for block, factor in zip(masks, r["factors"]):
+        bits = [1 << i for i in range(n) if block & (1 << i)]
+        touches = [term for term in terms if any(block & (1 << i) for i in term[0])]
+        total = 0
+        for k in range(1 << len(bits)):
+            mask = sum(bit for i, bit in enumerate(bits) if k & (1 << i))
+            total += 1 << local_value(mask, touches)
+        guard(total == factor)
+    guard(prod(r["factors"]) == r["total"])
+    return price
+
+
+def _check_plan(p, r):
+    known, goals, rules = parse(p)
+    timed = "max_depth" in p
+    fields = {"steps", "cost"}
+    if timed:
+        fields.add("depth")
+        if "groups" in r:
+            fields.update(("groups", "height"))
+    guard(type(r) is dict and set(r) == fields and type(r["cost"]) is int)
+    steps = r["steps"]
+    guard(type(steps) is list and len(steps) <= len(rules))
+    arrival = dict.fromkeys(known, 0)
+    cost = 0
+    for i in steps:
+        prem, head, w = rules[i]
+        guard(head not in arrival and set(prem) <= arrival.keys())
+        arrival[head] = 1 + max((arrival[x] for x in prem), default=0)
+        cost += w
+    guard(set(goals) <= arrival.keys() and cost == r["cost"] <= p["max_cost"])
+    if timed:
+        guard(
+            type(r["depth"]) is int
+            and r["depth"] == max(arrival[x] for x in goals) <= p["max_depth"]
+        )
+    if "groups" not in r:
+        return 0
+    # Binary midpoint splitting fixes the proof tree without extra syntax.
+    groups = r["groups"]
+    guard(type(groups) is list and len(groups) <= len(steps))
+    heights = dict.fromkeys(known, 0)
+    todo = set(steps)
+    for group in groups:
+        guard(type(group) is list and 0 < len(group) <= len(todo))
+        prem, last, _ = rules[group[0]]
+        guard(set(prem) <= heights.keys())
+        todo.remove(group[0])
+        if len(group) > 1:
+            guard(len(prem) == 1)
+            for key in group[1:]:
+                nxt, head, _ = rules[key]
+                guard(nxt == (last,))
+                todo.remove(key)
+                last = head
+        heights[last] = 1 + max(
+            (len(group) - 1).bit_length(), max((heights[x] for x in prem), default=0)
+        )
+    guard(
+        not todo
+        and type(r["height"]) is int
+        and r["height"] == max(heights[x] for x in goals) <= r["depth"]
+    )
+    return 1 + len(steps)
+
+
 def check(p, c):
     """No SCALE import, trust in solver metadata, or search during replay."""
     guard(
@@ -103,6 +272,7 @@ def check(p, c):
         and c["kind"] == "structural_witness"
         and c["problem"] == digest(p)
     )
+    extra = 0
     r = c["receipt"]
     if p["kind"] == "nuisance_completion":
         parse(p)
@@ -149,20 +319,9 @@ def check(p, c):
             and r["worst"] == max(prices.values())
         )
     elif p["kind"] == "shared_horn_proof":
-        guard(type(r) is dict)
-        known, goals, rules = parse(p)
-        guard(
-            set(r) == {"steps", "cost"}
-            and type(r["steps"]) is list
-            and type(r["cost"]) is int
-        )
-        cost = 0
-        for i in r["steps"]:
-            prem, head, w = rules[i]
-            guard(head not in known and set(prem) <= known)
-            known.add(head)
-            cost += w
-        guard(set(goals) <= known and cost == r["cost"] <= p["max_cost"])
+        extra = _check_plan(p, r)
+    elif p["kind"] == "factor_product":
+        extra = _check_product(p, r)
     else:
         vs, edges = parse(p)
         guard(
@@ -179,7 +338,12 @@ def check(p, c):
                     u, v, w = edges[i]
                     guard(last == u and r[v] - r[u] == w)
                     last = v
-    return {"accepted": True, "scope": p["kind"], "polarity": "proof", "work": units(p)}
+    return {
+        "accepted": True,
+        "scope": p["kind"],
+        "polarity": "proof",
+        "work": units(p) + extra,
+    }
 
 
 def units(p):
@@ -187,12 +351,21 @@ def units(p):
     dense = (
         len(p.get("candidate", [])) ** 3 if p["kind"] == "nuisance_completion" else 0
     )
+    if p["kind"] == "factor_product":
+        dense = sum(len(table) for _, table in _tables(p)[1]) + p["n"]
+    if p["kind"] == "shared_horn_proof":
+        dense = sum(len(rule["premises"]) for rule in p["rules"])
     return 1 + dense + len(wire(p)) // 64 + len(p.get("rules", p.get("edges", [])))
 
 
-def compile_proof(p, budget):
+def compile_proof(p, budget, *, series=None, host=None):
     start = monotonic_ns()
     work, ops, peak = 0, [], 0
+    planning = None
+    enumeration_floor = None
+    stages = {"admission": 0, "reconstruction": 0, "replay": 0}
+    retained = False
+    calls = tokens = 0
 
     def finish(status, reason, cert=None, replay=None):
         return {
@@ -202,34 +375,46 @@ def compile_proof(p, budget):
             "replay": replay,
             "work": work,
             "budget": budget,
-            "host_calls": 0,
-            "host_tokens": 0,
+            "host_calls": calls,
+            "host_tokens": tokens,
             "accounting": {
                 "operators": ops,
+                "planning": planning,
+                "complete_P2_join_floor": enumeration_floor,
+                "stages": stages,
+                "retained": retained,
+                "other_work": work - sum(op[2] for op in ops),
                 "elapsed_ns": monotonic_ns() - start,
                 "peak_evidence_bytes": peak,
                 "work": work,
             },
         }
 
-    work = min(1, budget)
+    work = stages["admission"] = min(1, budget)
     if not budget:
         return finish("open", "exhausted")
     try:
         import scale
 
-        p = json.loads(wire(p))
+        encoded = wire(p)
+        read = 1 + len(encoded) // 64
+        work = stages["admission"] = min(budget, 1 + read)
+        if work >= budget:
+            return finish("open", "exhausted during input admission")
+        p = json.loads(encoded)
         price = units(p)
-        if budget - work < price:
+        work = stages["admission"] = min(budget, 1 + price)
+        if work >= budget:
             return finish("open", "exhausted during admission")
-        work += price
         if budget - work < 3 * price:
             return finish("open", "insufficient reconstruction and replay reserve")
         parsed = parse(p)
         key = digest(p)
         state = scale.State(
             scale.Frame(
-                key,
+                key
+                if series is None
+                else "append-only tables on " + str(p["n"]) + " positions",
                 "single",
                 "explicit premises",
                 "none",
@@ -240,12 +425,23 @@ def compile_proof(p, budget):
             ),
             work,
         )
+        parents = ()
+        if series is not None:
+            guard(p["kind"] == "factor_product")
+            if series._state is not None:
+                prior = series._state
+                guard(prior.frame.budget == budget)
+                peak = prior.peak_evidence_bytes
+                state = replace(prior, work=work)
+                parents = (prior.library[-1].key,)
         # Reconstruct, serialize and check even after a proposed plan.
         reserve = 3 * price
 
         def run(name, payload, extra=0):
             nonlocal state, work, peak
-            result = scale.apply(state, name, payload, reserve=reserve + extra)
+            result = scale.apply(
+                state, name, payload, dependencies=parents, reserve=reserve + extra
+            )
             state = result.state
             ops.append([name, result.outcome.value, state.work - work])
             work = state.work
@@ -264,6 +460,63 @@ def compile_proof(p, budget):
             # complete closure on the original rules before trying it.
             proposal = p.get("proposal", [])
             fallback = 4 * price + sum(1 + len(r[0]) for r in rules.values())
+            deadline = p.get("max_depth", max(1, len(rules)))
+
+            if host is not None and work + reserve + 3 * fallback + host[1] <= budget:
+                from horizon.lens import proof_view
+
+                def charge(n):
+                    nonlocal work
+                    guard(work + n <= budget - reserve)
+                    work += n
+
+                before = work
+                view = proof_view(p, parsed, charge)
+                charge(price)
+                ops.append(["projection", "checked", work - before])
+                if work + reserve + 2 * fallback + host[1] <= budget:
+                    propose, prepaid, cap = host
+                    calls, tokens = 1, None
+                    charge(prepaid)
+                    try:
+                        response, usage = propose(view, cap)
+                        guard(type(usage) is int and 0 <= usage <= cap)
+                        tokens = usage
+                        proposal = _ids(response)
+                        status = "proposed"
+                    except Exception:  # noqa: BLE001 - untrusted host failure
+                        # No inference retry or free recovery of the host grant.
+                        proposal, status = [], "refused"
+                    ops.append(["host", status, prepaid])
+                state = replace(state, work=work)
+
+            def trace_goals(packet, extra=0):
+                nonlocal work, state
+                known, trace = run("P1", packet, extra + price)
+                work += price
+                stages["reconstruction"] += price
+                state = replace(state, work=work)
+                if not set(goals) <= set(known):
+                    return None
+                needed = set(goals) - hs
+                steps = []
+                for i in reversed(trace):
+                    q, h, _ = rules[i]
+                    if h in needed:
+                        steps.append(i)
+                        needed.update(q)
+                return list(reversed(steps))
+
+            def metrics(steps):
+                arrivals = dict.fromkeys(hs, 0)
+                price_sum = 0
+                for i in steps:
+                    prem, head, w = rules[i]
+                    price_sum += w
+                    arrivals[head] = 1 + max((arrivals[x] for x in prem), default=0)
+                return price_sum, max(arrivals[x] for x in goals)
+
+            steps = None
             if (
                 proposal
                 and set(proposal) <= rules.keys()
@@ -271,43 +524,77 @@ def compile_proof(p, budget):
                 and sum(rules[i][2] for i in proposal) <= p["max_cost"]
             ):
                 narrow = dict(payload, rules={i: payload["rules"][i] for i in proposal})
-                known, trace = run("P1", narrow, fallback)
-                if not set(goals) <= set(known):
-                    known, trace = run("P1", payload)
-            else:
-                known, trace = run("P1", payload)
-            if not set(goals) <= set(known):
-                return finish(
-                    "open",
-                    "missing goals: " + str(sorted(set(goals) - set(known)))[:240],
-                )
-            work += price
-            state = replace(state, work=work)
-            needed = set(goals) - hs
-            steps = []
-            for i in reversed(trace):
-                q, h, _ = rules[i]
-                if h in needed:
-                    steps.append(i)
-                    needed.update(q)
-            steps.reverse()
-            cost = sum(rules[i][2] for i in steps)
-            if cost > p["max_cost"]:
-                # Only pay for the combinatorial pass if the linear proof fails.
-                if len(rules) > 48 or work + reserve >= budget:
-                    return finish("open", "shared plan beyond admission limit")
-                options = run("P2", dict(payload, goals=list(goals)))
-                if not options or options[0][0] > p["max_cost"]:
-                    return finish("open", "proof price exceeds cap")
-                cost, ids = options[0]
-                _, steps = run(
-                    "P1",
-                    {
-                        "facts": sorted(hs),
-                        "rules": {i: payload["rules"][i] for i in ids},
-                    },
-                )
+                try:
+                    steps = trace_goals(narrow, fallback)
+                    if steps is not None and metrics(steps)[1] > deadline:
+                        steps = None
+                except ValueError:
+                    steps = None
+            if steps is None:
+                steps = trace_goals(payload)
+            if steps is None:
+                return finish("open", "one or more goals were not derived")
+            cost, depth = metrics(steps)
+            if cost > p["max_cost"] or depth > deadline:
+                args = dict(payload, goals=list(goals))
+                if "max_depth" in p or len(rules) > 48 or len(goals) >= 4:
+                    # Only a concrete overrun justifies searching the quotient.
+                    rescue = 0
+                    if len(rules) <= 48 and "max_depth" not in p:
+                        rescue = max(0, (budget - work - reserve) // 2)
+                    try:
+                        plan = run(
+                            "P2_depth",
+                            dict(args, limit=p["max_cost"], deadline=deadline),
+                            rescue,
+                        )
+                        steps = plan["steps"]
+                        cost, depth = metrics(steps)
+                        planning = plan["method"]
+                        if planning == "prefix":
+                            # Every joint support picks a distinct event per
+                            # nonseed goal. This prices only exhaustive P2.
+                            count = 1 << len(set(goals) - hs)
+                            enumeration_floor = count + count * (count - 1) // 2
+                    except ValueError:
+                        if not rescue:
+                            raise
+                if planning is None:
+                    options = run("P2", args)
+                    if not options or options[0][0] > p["max_cost"]:
+                        return finish("open", "proof price exceeds cap")
+                    cost, ids = options[0]
+                    _, steps = run(
+                        "P1", dict(payload, rules={i: payload["rules"][i] for i in ids})
+                    )
+                    planning = "antichain"
             receipt = {"steps": steps, "cost": cost}
+            if "max_depth" in p:
+                receipt["depth"] = depth
+                if (
+                    depth > 3
+                    and work + reserve + fallback <= budget
+                    and sum(len(rules[k][0]) == 1 for k in steps) >= 4
+                ):
+                    # Failure to shorten a proof must never lose its original replay.
+                    try:
+                        result = run(
+                            "balance", dict(payload, steps=steps, goals=list(goals))
+                        )
+                        if result["height"] < depth:
+                            receipt.update(
+                                groups=result["groups"], height=result["height"]
+                            )
+                    except ValueError:
+                        pass
+        elif p["kind"] == "factor_product":
+            # Square validation and each subset evaluation are priced a second
+            # time for AXIOM. Never expose a partly evaluated local sum.
+            receipt = run(
+                "factor_product",
+                {"n": p["n"], "terms": p["terms"]},
+                (budget - work - reserve) // 2,
+            )
         else:
             args = {k: v for k, v in p.items() if k != "kind"}
             if p["kind"] == "finite_guidance":
@@ -321,13 +608,36 @@ def compile_proof(p, budget):
                 receipt = answer["signs"]
             else:
                 receipt = run("P3", args)
-        work += 2 * price
+        extra = 0
+        if p["kind"] == "factor_product":
+            extra = _product_price(p, receipt)
+        elif p["kind"] == "shared_horn_proof" and "groups" in receipt:
+            extra = 1 + len(receipt["steps"])
+        if work + 2 * price + extra > budget:
+            return finish("open", "insufficient replay reserve")
+        stages["reconstruction"] += price
+        stages["replay"] = price + extra
+        work += 2 * price + extra
         cert = {"kind": "structural_witness", "problem": key, "receipt": receipt}
         replay = check(p, cert)
+        guard(replay["work"] == price + extra)
+        if series is not None:
+            from scale.library import publish
+
+            proposal = publish(
+                replace(state, work=work), key, state.facts[-1], "operator"
+            )
+            ops.append(["publish", proposal.outcome.value, proposal.state.work - work])
+            work = proposal.state.work
+            peak = max(peak, proposal.state.peak_evidence_bytes)
+            if proposal.outcome == scale.Outcome.CERTIFIED:
+                series._state = proposal.state
+                retained = True
         return finish("verified", "checked on original premises", cert, replay)
     except ImportError:
         return finish("open", "install the SCALE mathematical library")
     except (
+        AttributeError,
         ValueError,
         TypeError,
         KeyError,
