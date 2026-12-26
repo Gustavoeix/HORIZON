@@ -83,7 +83,7 @@ AXIOM checks both identities symbolically. The argument covers every ordering an
 
 ## Quick start
 
-Use Python 3.11+ and SymPy 1.12–1.x from the repository root on Linux.
+Use Python 3.11+ and SymPy 1.12–1.x from the repository root on Linux. In an active virtual environment run `python -m pip install '.[scale]'` for the pinned SCALE operators and integration tests. A core installation with `python -m pip install .` supports the original routes and certificate replay.
 
 ```sh
 python -B -m horizon.harness 'HORIZON CHECK'
@@ -94,6 +94,24 @@ python -B -m unittest discover -s tests
 ```
 
 The example returns a full certificate. For a local receipt, omit `detail` and use `HORIZON APEX REPLAY` with the returned receipt ID. [Research workflow](RESEARCH.md) · [Adaptive selection](docs/MRA56-ADAPTIVE.md) · [Open inquiry](docs/FORGE51-OPEN-INQUIRY.md)
+
+### Source integrity
+
+Run `python -B -m frontier.manifest` to identify changed, missing and obsolete digests. On a mismatch in a downloaded copy, compare with a trusted checkout. Never regenerate the manifest just to clear an error.
+
+Contributors should review the tracked hooks and enable them once per clone with `git config --local core.hooksPath .githooks` (integrate with existing hooks if needed). The commit hook checks the index. The push hook checks each outgoing tip. Neither writes a manifest. GitHub Actions checks pushes and pull requests independently. Require the manifest check in branch rules to enforce it at merge time.
+
+After reviewing intentional edits and any new Python files, run the following from the repository root.
+
+```sh
+python -B -m frontier.manifest --write
+git diff -- manifest.json
+git add manifest.json
+python -B -m frontier.manifest --staged
+python -B -m horizon.harness 'HORIZON CHECK'
+```
+
+Stage the reviewed sources alongside the manifest. The generator reads the working tree. Commit and push check Git objects instead. The manifest detects source drift relative to a trusted revision. It cannot authenticate an adversary's replacement of both the verifier and its data.
 
 ## Architecture
 

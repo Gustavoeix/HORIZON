@@ -13,3 +13,7 @@ neural=["torch>=2.6,<3"]
 
 [tool.setuptools]
 packages=["horizon","horizon.prism","logos","frontier","frontier.forge","nous"]
+
+# Ship the reviewed source manifest at the same relative path as in a checkout.
+[tool.setuptools.package-data]
+frontier = ["../manifest.json"]

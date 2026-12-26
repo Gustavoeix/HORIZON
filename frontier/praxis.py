@@ -35,13 +35,13 @@ def capabilities():
     return out
 
 
-def integrity():
+def integrity(root=ROOT):
     import hashlib
 
     return {
-        str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
+        p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
         for folder in ("logos", "frontier", "frontier/forge", "horizon", "horizon/prism")
-        for p in sorted((ROOT / folder).glob("*.py"))
+        for p in sorted((root / folder).glob("*.py"))
     }
 
 

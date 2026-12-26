@@ -1,4 +1,5 @@
 import json
+from importlib.util import find_spec
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -7,6 +8,7 @@ from horizon.harness import invoke
 from horizon.prism import apex, research, verify
 
 
+@unittest.skipUnless(find_spec("scale"), "requires the optional SCALE library")
 class Integration(unittest.TestCase):
     def setUp(self):
         self.shared = json.loads(
