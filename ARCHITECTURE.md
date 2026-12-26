@@ -43,3 +43,7 @@ new representations and operators from checked proposals. It feeds reusable
 programs, transformations and counterexamples back to the host. The journal
 never licenses the unresolved prose goal and is verified before reuse.
 See [architecture, reproducible evidence and scope](docs/EXTENSIBLE-FORGE.md).
+
+## Structural compilation
+
+See the [MIAT contracts and verification boundaries](docs/MIAT.md) for the optional SCALE dependency, operator admission, work accounting and proof replay.

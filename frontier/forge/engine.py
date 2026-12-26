@@ -16,6 +16,7 @@ from .structural import structural_packet, research_structural, replay as replay
 
 MECHANISMS = frozenset(("synthesis", "library", "reformulation", "structural", "lemma", "theory", "historical", "tangent", "subdivision", "quotient_refinement", "cegis", "equality_saturation", "evolution", "proof_hypergraph", "order", "recombine", "cycle_shortcut", "extensible_discovery", "nonlinear", "recombination", "cegis"))
 PACKING = frozenset(("independent_set", "set_packing"))
+SCALE_KINDS = frozenset(("shared_horn_proof","signed_assignment","tight_paths","finite_guidance","nuisance_completion"))
 MAX_BUDGET = 1_000_000
 
 
@@ -35,6 +36,9 @@ def _mir(p):
 
 
 def _call_proof(problem, cert):
+    if problem.get("kind") in SCALE_KINDS:
+        from horizon.prism.structural import check
+        return check(problem, cert)
     if cert.get("kind") == EXPLORE_TAG:
         from .explore_routes import verify as verify_exploration
         return verify_exploration(problem, cert)
@@ -155,6 +159,11 @@ def research(problem, *, budget=10000, library=None, ablate=(), evaluation=True,
         raise PermissionError("held-out evaluation cannot learn")
     if type(ablate) not in (set, frozenset, tuple, list) or not set(ablate) <= MECHANISMS:
         raise ValueError("unknown ablation")
+    if type(problem) is dict and problem.get("kind") in SCALE_KINDS:
+        if "structural" in ablate:
+            return {"status":"open", "work":0, "certificate":None, "reason":"structural route disabled"}
+        from horizon.prism.structural import compile_proof
+        return compile_proof(problem, budget)
     if type(problem) is dict and problem.get("kind") in EXPLORE_KINDS:
         if "extensible_discovery" in ablate:
             return {"status": "open", "work": 0, "budget": budget, "reason": "exploration route ablated"}

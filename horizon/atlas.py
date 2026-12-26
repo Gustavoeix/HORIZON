@@ -417,3 +417,18 @@ def show(request, root):
                 require(sha256(row[0].encode()).hexdigest() == key, "snapshot digest mismatch")
                 return {"historical":True, **json.loads(row[0])}
     raise ValueError("unknown snapshot")
+
+
+def transfer_plan(source, certificate, target):
+    """Explicit opt-in reuse of an ordered rule set. Return a proposal only."""
+    from .prism import verify
+    from .prism.structural import parse as parse_structural
+    if (source.get("kind")!="shared_horn_proof" or target.get("kind")!="shared_horn_proof"
+            or not verify(source,certificate)["accepted"]):
+        raise ValueError("a checked source derivation is required")
+    old=parse_structural(source)[2]
+    new=parse_structural(target)[2]
+    steps=certificate["receipt"]["steps"]
+    if any(old[i]!=new.get(i) for i in steps):
+        raise ValueError("event definition changed")
+    return {**target,"proposal":list(steps)}

@@ -1,0 +1,16 @@
+{
+  "prism": {
+    "kind": "shared_horn_proof",
+    "hypotheses": ["base"],
+    "goals": ["left", "right"],
+    "max_cost": 5,
+    "rules": [
+      {"id":"a","premises":["base"],"conclusion":"left","cost":4},
+      {"id":"b","premises":["base"],"conclusion":"right","cost":4},
+      {"id":"c","premises":["base"],"conclusion":"lemma","cost":3},
+      {"id":"d","premises":["lemma"],"conclusion":"left","cost":1},
+      {"id":"e","premises":["lemma"],"conclusion":"right","cost":1}
+    ]
+  },
+  "detail": "full"
+}

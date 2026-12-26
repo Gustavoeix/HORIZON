@@ -240,3 +240,28 @@ def on_obstacle(report,settings):
     # follow uses focus locally. It transmits public queries and DOI identifiers only.
     out = follow(dict(settings,focus=(" ".join(reversed(blocked))+" "+focus)[:2000]))
     return dict(out,blocked=blocked)
+
+
+def next_observation(problem, certificate, history):
+    """Read a checked finite policy along a public observation history, offline.
+
+    The caller must acquire observations through the specified channel. This
+    function authenticates the policy, never the caller's observation claims.
+    """
+    from .prism import verify
+    if (type(problem) is not dict or problem.get("kind") != "finite_guidance"
+            or type(history) is not list or len(history)>12
+            or not verify(problem, certificate)["accepted"]):
+        raise ValueError("a replayed finite observation policy is required")
+    node = certificate["receipt"]["tree"]
+    price = 0
+    for row in history:
+        if (type(row) is not list or len(row)!=2 or "test" not in node or
+                row[0]!=node["test"] or type(row[1]) is not str or row[1] not in node["branches"]):
+            raise ValueError("observation outside the authorized branch")
+        price += problem["tests"][row[0]][0]
+        node = node["branches"][row[1]]
+    if "test" in node:
+        return {"test":node["test"],"spent":price,"next_price":problem["tests"][node["test"]][0]}
+    j = node["deliver"]
+    return {"instruction":j,"spent":price,"next_price":problem["prices"][j]}

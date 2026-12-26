@@ -20,6 +20,12 @@ Through PRISM, we seek to uncover hidden structures, invent mathematical concept
 
 Our purpose is not to accelerate computation alone, but to expand the possibilities of mathematical thought.
 
+## PRISM · Mathematical intelligence amplification
+
+[Mathematical foundations and technical report](docs/MIAT.md) · [Shared proof example](examples/prism-shared.json)
+
+PRISM can compile typed mathematical obligations using the independent [SCALE](https://github.com/Gustavoeix/SCALE) library. It can share a lemma across goals, construct finite guidance, recover a rational representative or certify graph constraints. Every successful route checks the result against the original premises. Model-level improvement remains an open question.
+
 ## PRISM · Discovering a coordinate system
 
 Given one operation table on 35 scrambled labels, PRISM recovered factors of orders 5 and 7. It then found a three-operation expression that selects one coordinate from each input. The expression led to a [theorem on exact selector complexity](docs/SELECTOR-THEOREM.md) for an infinite family of affine products.

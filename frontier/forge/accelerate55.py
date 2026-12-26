@@ -4,8 +4,9 @@ from __future__ import annotations
 from time import perf_counter_ns
 
 from .ir import digest, wire
+from .engine import SCALE_KINDS
 
-KINDS = frozenset({"avoidance_density", "global_polynomial_sign", "infinite_avoidance", "selector_family", "first_order_consequence", "structure_sentence", "graph_density_bound", "relational_consequence", "quadratic_sharp", "quadratic_nonnegative", "recurrence_shortcut", "minimum_horn_proof", "proof_macro_synthesis",
+KINDS = SCALE_KINDS | frozenset({"avoidance_density", "global_polynomial_sign", "infinite_avoidance", "selector_family", "first_order_consequence", "structure_sentence", "graph_density_bound", "relational_consequence", "quadratic_sharp", "quadratic_nonnegative", "recurrence_shortcut", "minimum_horn_proof", "proof_macro_synthesis",
                    "network_boundary_shortcut", "proof_macro_application",
                    "polynomial_path_sum", "equational_shortcut", "finite_operator_synthesis", "reasoning_bottleneck",
                    "finite_operator_transport", "adaptive_insight_selection",
@@ -27,6 +28,11 @@ def summarize(problem, certificate, verdict):
     """Canonical guidance derived only from a replayed certificate."""
     kind = problem["kind"]
     c = certificate["receipt"]
+    if kind in SCALE_KINDS:
+        insight = dict(decision=kind, scope="verified against the supplied finite contract")
+        if _fits(c,1200):
+            insight["witness"] = c
+        return insight
     if kind == "avoidance_density":
         return dict(decision="exact_density",density=c["density"],period=c["period"])
     if kind == "global_polynomial_sign":
@@ -181,6 +187,8 @@ def compute(problem, *, budget=10000):
     start=perf_counter_ns()
     result = engine.research(problem, budget=budget, evaluation=True)
     certificate = result.get("certificate")
+    if certificate is None and problem["kind"] in SCALE_KINDS:
+        return {**result,"host_calls":0,"host_tokens":0}
     if certificate is None:
         return {"status":"open","certificate":None,"work":result.get("work",0),"problem":digest(problem),
                 "limits":_int_fields(result, ("lower_bound","upper_bound","cost")),
@@ -200,5 +208,6 @@ def compute(problem, *, budget=10000):
                           "constructor_units":result["work"],
                           "public_boundary_replay_units":verdict.get("work"),
                           "local_elapsed_ns":perf_counter_ns()-start,
+                          **({"structural":result["accounting"]} if "accounting" in result and problem["kind"] in SCALE_KINDS else {}),
                           "unit_scope":"constructor accounting varies by native route; boundary replay and wall time are separate"},
-            "host_calls":0,"host_tokens":None}
+            "host_calls":0,"host_tokens":result.get("host_tokens")}
