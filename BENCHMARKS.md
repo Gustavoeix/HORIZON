@@ -1,5 +1,7 @@
 # HORIZON · Evidence
 
+[Structural admission under equal CPU, wall and memory limits](docs/ADMISSION.md)
+
 ## Hidden products and quantified discovery
 
 Run `python -B -m benchmarks.concepts`. Labels are shuffled with seed 42. The input includes the full operation table but no projections or hidden generators. Both algorithms have a cap of one million logical units. The direct evaluator short-circuits formula evaluation on the supplied table. The discovery route must first find and check coordinates. It charges translations, merges, projection checks, term evaluations and type operations. The units are different, so their ratio is not a speedup.

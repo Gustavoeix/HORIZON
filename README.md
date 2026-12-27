@@ -90,6 +90,8 @@ $$\text{total cost}=x_{\mathrm{end}}y_{\mathrm{end}}-x_{\mathrm{start}}y_{\mathr
 
 AXIOM checks both identities symbolically. The argument covers every ordering and length of the declared moves. [Explore the algorithm and its limits](docs/APEX-PATH-SUM.md).
 
+[Automatic structural selection](docs/ADMISSION.md) covers polynomial invariants, affine path potentials and independent proof obligations. See the verified comparisons with SymPy, Z3 and CP-SAT, including cases where selection costs more.
+
 ## Quick start
 
 Use Python 3.11+ and SymPy 1.12–1.x from the repository root on Linux. In an active virtual environment run `python -m pip install '.[scale]'` for the pinned SCALE operators and integration tests. A core installation with `python -m pip install .` supports the original routes and certificate replay.
