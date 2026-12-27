@@ -140,7 +140,8 @@ def solve(problem, budget, *, ablate=()):
     kind = problem["kind"]
     if kind in _EXTENSION_ROUTES:
         construct, _ = _extension(problem)
-        raw = construct(problem, budget=budget)
+        options = {"adaptive": "structural" not in ablate} if _orbit(problem) else {}
+        raw = construct(problem, budget=budget, **options)
     elif kind in {"universal_path_identity", "universal_path_inclusion"}:
         from .objects52 import compile_objects, prove_path_identity, path_inclusion
         try:

@@ -4,6 +4,7 @@ Samples constrain candidate equations. Only symbolic pullback identities
 justify induction. A rejected or incomplete search proves nothing.
 """
 
+import json
 from collections import deque
 from math import prod
 
@@ -317,32 +318,244 @@ def _candidate(n, d, actions, start, goal, data, k, fuel, active):
     return cert
 
 
-def discover(problem, *, budget):
-    fuel = iv._Fuel(budget)
+def _scale_op(name, payload, fuel, source):
+    """Only typed, certified SCALE results can suggest a proof. AXIOM still replays it."""
     try:
-        n, d, actions, start, goal, data, k = _read(problem, fuel)
-        # Optional restrictions together may spend at most half of the
-        # residual allowance. Unsuccessful attempts stay on the ledger.
-        reserve = (budget - fuel.used) // 2
-        for active in _supports(n, actions, goal, data, fuel):
-            projected = len(active) < n
-            trial = (
-                iv._Fuel(max(0, budget - fuel.used - reserve)) if projected else fuel
+        import scale
+    except ImportError as exc:
+        raise ValueError("SCALE unavailable") from exc
+    frame = scale.Frame(
+        source,
+        "exact",
+        "polynomial coefficients",
+        "none",
+        "original orbit",
+        "finite",
+        fuel.limit - fuel.used,
+        "empty",
+    )
+    result = scale.apply(scale.State(frame), name, payload)
+    fuel.spend(result.state.work)
+    iv._need(
+        result.outcome == scale.Outcome.CERTIFIED, result.reason or "SCALE refused"
+    )
+    return json.loads(result.receipt.output)
+
+
+def _direct_equation(n, actions, f, k, fuel):
+    """Check divisibility of every pullback by the goal itself."""
+    zero = (0,) * n
+    if not f:
+        return _pack([], [[] for _ in actions], [{}], fuel)
+    links = []
+    lead = max(f)
+    for action in actions:
+        residual = {}
+        for e, c in f.items():
+            term = {zero: 1}
+            for poly, b in zip(action, e):
+                for _ in range(b):
+                    term = iv._mul(term, poly, fuel)
+            iv._lincomb_add(residual, term, c, fuel)
+        quotient = {}
+        while residual:
+            fuel.spend(len(residual) + len(f))
+            top = max(residual)
+            shift = tuple(x - y for x, y in zip(top, lead))
+            iv._need(
+                min(shift) >= 0 and sum(shift) <= k, "requires auxiliary equations"
             )
-            try:
-                cert = _candidate(n, d, actions, start, goal, data, k, trial, active)
-                break
-            except (iv._Limit, ValueError):
-                if not projected:
-                    raise
-            finally:
-                if projected:
-                    fuel.spend(trial.used)
-        cert["source"] = digest(problem)
+            v = iv._small(iv._exact_quotient(residual[top], f[lead]))
+            quotient[0, shift] = v
+            shifted = {tuple(x + y for x, y in zip(e, shift)): c for e, c in f.items()}
+            iv._lincomb_add(residual, shifted, -v, fuel)
+        links.append([quotient])
+    return _pack([f], links, [{(0, zero): 1}], fuel)
+
+
+def _affine_law(n, actions, costs, fuel, source):
+    """Ask S3 whether coefficient matching forces every slope of P."""
+    eye = [tuple(int(i == j) for i in range(n)) for j in range(n)]
+    known = []
+    for action, cost in zip(actions, costs):
+        terms = set(eye).union(cost, *action)
+        fuel.spend(len(terms) * (n + 1))
+        for e in sorted(terms):
+            row = [f.get(e, 0) - int(e == eye[i]) for i, f in enumerate(action)]
+            if any(row):
+                known.append([row, cost.get(e, 0)])
+            else:
+                iv._need(not cost.get(e), "unmatched cost monomial")
+    iv._need(known, "no observable slope")
+    ans = _scale_op(
+        "S3", {"known": known, "exposed": list(map(list, eye))}, fuel, source
+    )
+    iv._need(ans["query"] is None, "slopes underdetermined")
+    slopes = [iv._rational(ans["forced"][str(i)], iv.MAX_BITS) for i in range(n)]
+    return {
+        "potential": [
+            [c.numerator, c.denominator, *e] for e, c in zip(eye, slopes) if c
+        ],
+        "equations": [],
+        "induction": [[] for _ in actions],
+        "conclusion": [[] for _ in actions],
+    }
+
+
+def _lift(n, d, actions, start, goal, data, fuel, source):
+    """Build only the monomials needed by a closed linear observation."""
+    zero = (0,) * n
+    features = sorted(data) if goal == "identity" else [zero] + iv._basis(n, 1)
+    seen = set(features)
+    images = [{} for _ in actions]
+    for e in features:
+        iv._need(len(features) <= 10, "dense lift too wide")
+        for action, cache in zip(actions, images):
+            term = {zero: 1}
+            for poly, b in zip(action, e):
+                for _ in range(b):
+                    term = iv._mul(term, poly, fuel)
+            fuel.spend(1 + len(term))
+            cache[e] = term
+            for a in sorted(term):
+                iv._need(sum(a) <= d, "monomial lift exceeds degree")
+                if a not in seen:
+                    seen.add(a)
+                    features.append(a)
+    m = len(features)
+    iv._need(0 < m <= 10, "empty or oversized linear lift")
+    # S2 is dense. Bound its hidden dot products as well as its pivot ticks.
+    dense = (1 + (goal == "identity")) * len(actions) * m**3 + m**2
+    iv._need(dense <= fuel.limit - fuel.used, "dense lift exceeds construction grant")
+    fuel.spend(dense)
+    matrices = [
+        [[str(cache[e].get(a, 0)) for a in features] for e in features]
+        for cache in images
+    ]
+    seed = [str(iv._value({e: 1}, start, fuel)) for e in features]
+    if goal == "identity":
+        payload = {
+            "goals": [[str(data.get(e, 0)) for e in features]],
+            "constants": [seed],
+            "unary": matrices,
+            "binary": [],
+        }
+        key = "rows"
+    else:
+        # Pullbacks of the seed by transposed maps span reachable observations.
+        # Their annihilator supplies candidates, never an exclusion on its own.
+        payload = {
+            "goals": [seed],
+            "constants": [],
+            "binary": [],
+            "unary": [list(map(list, zip(*a))) for a in matrices],
+        }
+        key = "kernel"
+    rows = _scale_op("S2", payload, fuel, source)[key]
+    eqs = [
+        {
+            e: iv._rational(x, iv.MAX_BITS)
+            for e, x in zip(features, row, strict=True)
+            if x != "0"
+        }
+        for row in rows
+    ]
+    iv._need(eqs, "lift has no annihilator")
+    eqs, links, ideal = _close(eqs, images, [zero], fuel)
+    if goal == "identity":
+        rem, w = ideal.reduce(data)
+        iv._need(not rem, "identity not in closure")
+    else:
+        i = next((i for i, f in enumerate(eqs) if iv._value(f, data, fuel)), None)
+        iv._need(i is not None, "target not separated by lift")
+        w = {(i, zero): 1}
+    return _pack(eqs, links, [w], fuel)
+
+
+def _recognize(packet, source, fuel, log):
+    n, d, actions, start, goal, data, k = packet
+    before = fuel.used
+    if (
+        goal == "identity"
+        and iv._value(data, start, fuel)
+        or goal == "exclude"
+        and data == start
+    ):
+        log.append(["initial", "counterexample", fuel.used - before])
+        return {"counterexample": []}
+    # Only apply cheap sufficient tests. Keep at least half for the original
+    # method and replay. A refusal never proves nonexistence.
+    options = []
+    if goal == "identity":
+        options.append(("principal", _direct_equation, (n, actions, data, k)))
+    elif goal == "sum":
+        options.append(("S3", _affine_law, (n, actions, data)))
+    if goal == "identity" or (goal == "exclude" and (not k or d > 1)):
+        options.append(("S2", _lift, (n, d, actions, start, goal, data)))
+    reserve = (fuel.limit - fuel.used + 1) // 2
+    for name, method, args in options:
+        room = fuel.limit - fuel.used - reserve
+        if room <= 0:
+            break
+        trial = iv._Fuel(room)
+        try:
+            cert = (
+                method(*args, trial)
+                if name == "principal"
+                else method(*args, trial, source)
+            )
+        except _ERRORS as exc:
+            log.append([name, "declined", trial.used, str(exc)[:96]])
+        else:
+            log.append([name, "candidate", trial.used])
+            return cert
+        finally:
+            fuel.spend(trial.used)
+    return None
+
+
+def discover(problem, *, budget, adaptive=True):
+    fuel = iv._Fuel(budget)
+    log = []
+    try:
+        packet = _read(problem, fuel)
+        n, d, actions, start, goal, data, k = packet
+        source = digest(problem)
+        cert = _recognize(packet, source, fuel, log) if adaptive else None
+        if cert is None:
+            reserve = (budget - fuel.used) // 2
+            for active in _supports(n, actions, goal, data, fuel):
+                projected = len(active) < n
+                name = "projection" if projected else "induction"
+                trial = (
+                    iv._Fuel(max(0, budget - fuel.used - reserve))
+                    if projected
+                    else fuel
+                )
+                before = trial.used
+                try:
+                    cert = _candidate(
+                        n, d, actions, start, goal, data, k, trial, active
+                    )
+                    log.append([name, "candidate", trial.used - before])
+                    break
+                except (iv._Limit, ValueError) as exc:
+                    log.append([name, "declined", trial.used - before, str(exc)[:96]])
+                    if not projected:
+                        raise
+                finally:
+                    if projected:
+                        fuel.spend(trial.used)
+        cert["source"] = source
         fuel.spend(1 + len(wire(cert)) // 64)
-        return {"certificate": cert, "work": fuel.used}
+        return {"certificate": cert, "work": fuel.used, "routes": log}
     except _ERRORS as exc:
-        return {"certificate": None, "reason": str(exc)[:180], "work": fuel.used}
+        return {
+            "certificate": None,
+            "reason": str(exc)[:180],
+            "work": fuel.used,
+            "routes": log,
+        }
 
 
 def _rhs(terms, eqs, n, k, fuel):

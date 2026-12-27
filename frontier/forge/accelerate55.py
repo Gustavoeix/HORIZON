@@ -204,7 +204,7 @@ def compute(problem, *, budget=10000):
     start=perf_counter_ns()
     result = engine.research(problem, budget=budget, evaluation=True)
     certificate = result.get("certificate")
-    if certificate is None and problem["kind"] in SCALE_KINDS:
+    if certificate is None and (problem["kind"] in SCALE_KINDS or _orbit(problem)):
         return {**result,"host_calls":0,"host_tokens":0}
     if certificate is None:
         return {"status":"open","certificate":None,"work":result.get("work",0),"problem":digest(problem),
@@ -226,6 +226,7 @@ def compute(problem, *, budget=10000):
                           "public_boundary_replay_units":verdict.get("work"),
                           "local_elapsed_ns":perf_counter_ns()-start,
                           **({"structural":result["accounting"]} if "accounting" in result and problem["kind"] in SCALE_KINDS else {}),
+                          **({"routes":result["routes"]} if "routes" in result else {}),
                           "unit_scope":("orbit work includes boundary replay; elapsed time is separate"
                                         if _orbit(problem) else
                                         "constructor accounting varies by native route; boundary replay and wall time are separate")},

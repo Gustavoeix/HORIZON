@@ -283,3 +283,42 @@ def proof_view(problem, parsed, charge):
         "max_cost": problem["max_cost"],
         **({"max_depth": problem["max_depth"]} if "max_depth" in problem else {}),
     }
+
+
+def independent_goals(seeds, goals, rules):
+    """Components of the full backward cone, including alternative producers.
+
+    Seeds are available for free. Every other dependency connects its head
+    to its inputs even if it was absent from the first successful trace.
+    The caller prepays a linear scan of rules and incidences.
+    """
+    from collections import defaultdict
+    from scale.strategy import cone
+
+    live = cone(seeds, rules, goals, lambda n: None)
+    neighbors = defaultdict(set)
+    producers = defaultdict(list)
+    for key, (premises, head, _) in live.items():
+        producers[head].append(key)
+        for atom in premises:
+            if atom not in seeds:
+                neighbors[head].add(atom)
+                neighbors[atom].add(head)
+    covered = set()
+    targets = set(goals) - seeds
+    parts = []
+    for root in sorted(targets):
+        if root in covered:
+            continue
+        todo, atoms = [root], {root}
+        while todo:
+            v = todo.pop()
+            unseen = neighbors[v] - atoms
+            atoms.update(unseen)
+            todo.extend(unseen)
+        covered.update(atoms)
+        ids = sorted(i for atom in atoms for i in producers[atom])
+        used = {x for i in ids for x in rules[i][0] if x in seeds}
+        parts.append({"facts": sorted(used), "goals": sorted(atoms & targets),
+                      "rules": {i: rules[i] for i in ids}})
+    return parts

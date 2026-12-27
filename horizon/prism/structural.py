@@ -358,10 +358,11 @@ def units(p):
     return 1 + dense + len(wire(p)) // 64 + len(p.get("rules", p.get("edges", [])))
 
 
-def compile_proof(p, budget, *, series=None, host=None):
+def compile_proof(p, budget, *, series=None, host=None, decompose=True):
     start = monotonic_ns()
     work, ops, peak = 0, [], 0
     planning = None
+    component_methods = []
     enumeration_floor = None
     stages = {"admission": 0, "reconstruction": 0, "replay": 0}
     retained = False
@@ -380,6 +381,7 @@ def compile_proof(p, budget, *, series=None, host=None):
             "accounting": {
                 "operators": ops,
                 "planning": planning,
+                "component_methods": component_methods,
                 "complete_P2_join_floor": enumeration_floor,
                 "stages": stages,
                 "retained": retained,
@@ -543,14 +545,35 @@ def compile_proof(p, budget, *, series=None, host=None):
                     if len(rules) <= 48 and "max_depth" not in p:
                         rescue = max(0, (budget - work - reserve) // 2)
                     try:
-                        plan = run(
-                            "P2_depth",
-                            dict(args, limit=p["max_cost"], deadline=deadline),
-                            rescue,
-                        )
-                        steps = plan["steps"]
+                        # Do not form a Cartesian product of independent
+                        # frontiers. Selection itself is a charged operation.
+                        parts = []
+                        if (
+                            decompose
+                            and len(goals) > 1
+                            and budget - work - reserve - rescue >= 3 * price
+                        ):
+                            from horizon.lens import independent_goals
+
+                            work += price
+                            state = replace(state, work=work)
+                            ops.append(["dependency_scan", "checked", price])
+                            parts = independent_goals(hs, goals, payload["rules"])
+                        if len(parts) < 2:
+                            parts = [args]
+                        steps = []
+                        remaining = p["max_cost"]
+                        for part in parts:
+                            plan = run(
+                                "P2_depth",
+                                dict(part, limit=remaining, deadline=deadline),
+                                rescue,
+                            )
+                            remaining -= plan["cost"]
+                            component_methods.append(plan["method"])
+                            steps.extend(plan["steps"])
                         cost, depth = metrics(steps)
-                        planning = plan["method"]
+                        planning = plan["method"] if len(parts) == 1 else "independent"
                         if planning == "prefix":
                             # Every joint support picks a distinct event per
                             # nonseed goal. This prices only exhaustive P2.
