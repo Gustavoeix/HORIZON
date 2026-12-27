@@ -53,3 +53,43 @@ acceptance and work charged under a supplied budget.
   Failure, equality on the endpoints or budget exhaustion yields **open**,
   never a reachability decision, proof of nonexistence in unrestricted
   degree, or completeness guarantee.
+
+## Discovering laws specific to a starting state
+
+A polynomial can stay zero on a whole orbit even when its value changes elsewhere. Ask PRISM to synthesize inductive equations with [polynomial_orbit](../examples/prism-orbit.json). The older first-integral contract still asks for global conservation.
+
+    python -B -m horizon.harness 'HORIZON APEX' - < examples/prism-orbit.json
+
+Use the same variables, degree and maps as above. Add an exact rational point `initial` and exactly one of the following obligations.
+
+* `exclude` gives a point claimed to be unreachable under every finite sequence of the declared actions.
+* `identity` gives a polynomial of at most the declared degree claimed to vanish on all reachable states, including the initial state.
+
+In the example PRISM discovers $f=x^2-y$. Under the first move $f$ becomes $xf$. Under the second it becomes $3f$. Starting at the origin both moves preserve $f=0$. At $(1000,999999)$ the value is one, so the target is impossible. The packet supplies no equation to use. In fact the first move alone admits no nonconstant globally conserved polynomial. In coordinates $(x,f)$ it sends $(x,f)$ to $(x+1,xf)$. A coefficient $a_j(x)$ of $f^j$ in a conserved polynomial would satisfy $a_j(x)=x^j a_j(x+1)$. Degree comparison eliminates all positive $j$, and a periodic polynomial over the rationals is constant.
+
+### How the compiler finds auxiliary equations
+
+PRISM tries dependency-closed coordinates first and keeps the original exponent slots for replay. For an identity or cost it follows dependencies backwards from the requested terms. For exclusion it can try closed coordinate projections. Hitting a projected point never suffices to refute an exclusion. Failed projections consume work and leave a reserve for the full system.
+
+Let $V_d$ contain the monomials through degree $d$, including the constant. Expand a sampled state only when its monomial evaluation vector increases rank. This expands at most $\binom{n+d}{d}$ states in that pass. Linear dependence permits skipping a sample during discovery. It cannot justify induction for nonlinear maps.
+
+Start with the subspace $K_0$ of polynomials vanishing on the retained states. For maximum action degree $r$ use $k=\max(0,r-1)$ and define
+
+$$
+J_k(K)=\mathrm{span}\{x^a f:f\in K,\ |a|\le k\},\qquad
+K_{i+1}=\{f\in K_i: f\circ T\in J_k(K_i)\text{ for every action }T\}.
+$$
+
+Sparse elimination computes the kernel of the stacked pullback remainders. All coordinates of the expanded polynomials participate, including terms above $d$. Every strict step reduces dimension. Every family closed under these bounded multipliers and vanishing initially also vanishes on the samples by induction. It stays inside each successive space by monotonicity of $J_k$. Thus a completed calculation gives the greatest such subspace in the selected variables. This algebraic statement assumes exact operations and sufficient resources. It gives no completeness guarantee for arbitrary polynomial proofs.
+
+The final receipt keeps only equations needed for the conclusion and their transitive dependencies. AXIOM checks initial vanishing and, for every action and equation, expands the identity
+
+$$f_i(T(x))=\sum_j q_{ij,T}(x)f_j(x).$$
+
+This proves simultaneous preservation even when no single equation closes alone. AXIOM checks the final combination against the requested identity or evaluates it at the excluded point. The same synthesis can discharge [endpoint sums](APEX-PATH-SUM.md#paths-from-a-specified-initial-state).
+
+### Negative evidence and costs
+
+If an identity survives sampling but fails symbolic closure, the compiler may refine its sampling coordinates once with monomials in the pulled-back goal. For $x'=x+1$ and $y'=y+x(x-1)(x-2)$ from $(0,0)$, the first four states have $y=0$. A linear sample can miss the next change. Adding the quadratic and cubic terms exposes the violation. A refutation contains an actual word of up to 70 actions, indexed in sorted map-name order. AXIOM executes the word on the full original state, including for a zero-step refutation. An unproved claim with no checked counterexample remains open.
+
+The budget includes input and evidence blocks, sampled evaluations, sparse arithmetic, elimination, failed restrictions and independent replay. The replay field is part of total work. The counter prices logical operations, not CPU cycles or heap bytes. Arithmetic has a 2048-bit coefficient guard. Large intermediate expressions, unavailable multipliers or a failed replay can leave the goal open. See the [implementation](../frontier/forge/orbit.py) and [adversarial checks](../tests/test_orbit.py).

@@ -213,7 +213,7 @@ def dispatch(command, request, root):
                 "exploration": {"command": "FORGE EXPLORE", "feedback": True,
                                 "batch_command": "FORGE EXPLORE BATCH",
                                 "nonlinear_routes": [
-                                    "polynomial_first_integrals", "polynomial_observation_model",
+                                    "polynomial_first_integrals", "polynomial_orbit", "polynomial_observation_model",
                                     "polynomial_projected_separation",
                                     "finite_term_synthesis", "finite_term_equivalence"
                                 ],

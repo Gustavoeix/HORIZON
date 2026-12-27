@@ -26,6 +26,15 @@ Our purpose is not to accelerate computation alone, but to expand the possibilit
 
 PRISM can compile typed mathematical obligations using the independent [SCALE](https://github.com/Gustavoeix/SCALE) library. It shares proof strategies under cost and depth constraints, builds finite guidance, recovers rational representatives and certifies graph constraints. It can also [discover an additive partition](examples/prism-partition.json) and reuse its checked structure on later extensions. Every successful route checks the result against the original premises. Model-level improvement remains an open question.
 
+## PRISM · Discovering hidden equations
+
+Can two moves take the origin to $(1000,999999)$? The [problem](examples/prism-orbit.json) provides the moves and endpoints. PRISM finds $x^2-y$ and proves that each move multiplies it by a known factor. Zero stays zero. At the target the expression equals one. The same method can turn a sum over arbitrarily many moves into a [formula using just the endpoints](docs/APEX-PATH-SUM.md#paths-from-a-specified-initial-state).
+
+    python -B -m horizon.harness 'HORIZON APEX' - < examples/prism-orbit.json
+    python -B -m horizon.harness 'HORIZON APEX' - < examples/prism-seeded-path.json
+
+[Induction, counterexamples and limits](docs/POLYNOMIAL-FIRST-INTEGRALS.md#discovering-laws-specific-to-a-starting-state)
+
 ## PRISM · Discovering a coordinate system
 
 Given one operation table on 35 scrambled labels, PRISM recovered factors of orders 5 and 7. It then found a three-operation expression that selects one coordinate from each input. The expression led to a [theorem on exact selector complexity](docs/SELECTOR-THEOREM.md) for an infinite family of affine products.

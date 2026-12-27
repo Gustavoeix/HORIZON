@@ -15,7 +15,7 @@ from .ir import digest, wire
 # free-form prose, an arbitrary plugin, or a route whose Boolean says "handled".
 _NATIVE = frozenset({"avoidance_density", "global_polynomial_sign", "infinite_avoidance", "structure_sentence", "first_order_consequence", "recurrence_shortcut", "minimum_horn_proof", "proof_macro_synthesis",
                      "proof_macro_application", "network_boundary_shortcut",
-                     "polynomial_path_sum", "equational_shortcut", "finite_operator_synthesis", "finite_operator_transport"})
+                     "polynomial_path_sum", "polynomial_orbit", "equational_shortcut", "finite_operator_synthesis", "finite_operator_transport"})
 SCOPE = ("Entailment in the supplied finite ground Horn model, conditional on its "
          "hypotheses, rules and the user's interpretation of each bound atom; "
          "not a proof that a prose conjecture or its translation is correct.")

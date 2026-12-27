@@ -197,20 +197,22 @@ def _encode(p):
             for e,a in sorted(p.items(), key=lambda pair:(sum(pair[0]), pair[0]))]
 
 
+def _independent_image(p, action, n, fuel):
+    # Distribute original factors without the discovery multiplier or pivot cache.
+    delta = {}
+    for e, a in p.items():
+        factors = [tuple(action[j].items()) for j,m in enumerate(e) for _ in range(m)]
+        fuel.spend(1 + prod(map(len, factors)) * (1 + n + len(factors)))
+        for choice in product(*factors):
+            powers = tuple(sum(t[0][j] for t in choice) for j in range(n))
+            coeff = a*prod(t[1] for t in choice)
+            delta[powers] = _small(delta.get(powers, 0) + coeff)
+    return {e:a for e,a in delta.items() if a}
+
+
 def _independent_check(p, actions, n, fuel):
-    # Replay does not invoke the search, pullback cache, multiplication or RREF.
-    # Expand the distributive law directly: every choice of one term per
-    # factor contributes to exactly one output coefficient.
     for action in actions:
-        delta = {e:-a for e,a in p.items()}
-        for e, a in p.items():
-            factors = [tuple(action[j].items()) for j,m in enumerate(e) for _ in range(m)]
-            fuel.spend(1 + prod(map(len, factors)) * (1 + n + len(factors)))
-            for choice in product(*factors):
-                powers = tuple(sum(t[0][j] for t in choice) for j in range(n))
-                coeff = a*prod(t[1] for t in choice)
-                delta[powers] = _small(delta.get(powers, 0) + coeff)
-        if any(delta.values()):
+        if _independent_image(p, action, n, fuel) != p:
             return False
     return True
 

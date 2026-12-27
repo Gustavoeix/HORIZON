@@ -31,3 +31,17 @@ If a residual survives the entire basis, choose a nonzero coordinate and apply t
 One work unit constructs one monomial for one branch. That counter excludes symbolic replay and coefficient arithmetic costs. A budget cutoff returns open. The worker has a separate time limit. The checker bounds certificate integers to 4096 bits.
 
 [Implementation](../frontier/forge/potential.py) · [Tests](../tests/test_horizon.py) · [Comparison](../BENCHMARKS.md)
+
+## Paths from a specified initial state
+
+With an optional exact rational vector `initial`, the claim covers only paths from that point. Omitting it preserves the global contract and its degree-bounded obstruction certificates. The two claims have different proof obligations.
+
+    python -B -m horizon.harness 'HORIZON APEX' - < examples/prism-seeded-path.json
+
+In [this example](../examples/prism-seeded-path.json) the common quadratic potential problem over all states has a checked obstruction. From $(0,0)$ the compiler discovers $x^2-y=0$. The two moves multiply this difference by two and three respectively. On this orbit it obtains
+
+$$P(x,y)=\frac{xy}{3}-\frac{y}{2}+\frac{x}{6}.$$
+
+The two step costs are $y$ and $2y+2x+1$. Any order and any number of the moves give the same endpoint rule. For example reaching $(3,9)$ costs five.
+
+The same [inductive-equation construction](POLYNOMIAL-FIRST-INTEGRALS.md#discovering-laws-specific-to-a-starting-state) reduces each difference column and each cost modulo the bounded space of equation multiples. The solver fits one common potential in the resulting linear system. AXIOM independently verifies every original branch by checking that $P(T(x))-P(x)-g_T(x)$ equals the stated combination of vanishing equations. Summing telescopes along the path. The ledger for this route includes discovery and verification. Failure to fit the conditional law stays open.

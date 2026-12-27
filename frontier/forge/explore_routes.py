@@ -31,6 +31,7 @@ _EXTENSION_ROUTES = {
     "proof_macro_application": ("macros55", "discover", "verify"),
     "network_boundary_shortcut": ("reduce55", "discover", "verify"),
     "polynomial_path_sum": ("potential", "discover", "verify"),
+    "polynomial_orbit": ("orbit", "discover", "verify"),
     "equational_shortcut": ("equational56", "discover", "verify"),
     "finite_operator_synthesis": ("operator56", "discover", "verify"),
     "reasoning_bottleneck": ("bottleneck56", "discover", "verify"),
@@ -41,7 +42,13 @@ _EXTENSION_ROUTES = {
 }
 
 
-def _extension(kind):
+def _orbit(problem):
+    return problem["kind"] == "polynomial_orbit" or (
+        problem["kind"] == "polynomial_path_sum" and "initial" in problem)
+
+
+def _extension(problem):
+    kind = "polynomial_orbit" if _orbit(problem) else problem["kind"]
     from importlib import import_module
     mod, constructor, replay = _EXTENSION_ROUTES[kind]
     package = import_module("." + mod, __package__)
@@ -74,7 +81,7 @@ def _args(p):
     return {k: p[k] for k in fields}
 
 
-def verify(problem, certificate):
+def verify(problem, certificate, *, replay_budget=None):
     try:
         if (set(certificate) != {"kind", "problem", "receipt"} or certificate["kind"] != TAG
                 or certificate["problem"] != digest(problem)):
@@ -84,12 +91,15 @@ def verify(problem, certificate):
         kind = problem["kind"]
         polarity = "proof"
         if kind in _EXTENSION_ROUTES:
-            _, replay = _extension(kind)
-            outcome = replay(problem, c)
+            _, replay = _extension(problem)
+            if _orbit(problem) and replay_budget is not None:
+                outcome = replay(problem, c, budget=replay_budget)
+            else:
+                outcome = replay(problem, c)
             if type(outcome) is dict:
                 if outcome.get("accepted") is True and outcome.get("polarity") in {"proof","refutation"}:
                     return outcome
-                return {"accepted": False, "scope": kind,
+                return {"accepted": False, "scope": kind, "work":outcome.get("work",0),
                         "reason": outcome.get("reason", "untyped replay outcome")}
             safe = outcome
         elif kind == "universal_path_inclusion":
@@ -129,7 +139,7 @@ def solve(problem, budget, *, ablate=()):
     fields = _args(problem)
     kind = problem["kind"]
     if kind in _EXTENSION_ROUTES:
-        construct, _ = _extension(kind)
+        construct, _ = _extension(problem)
         raw = construct(problem, budget=budget)
     elif kind in {"universal_path_identity", "universal_path_inclusion"}:
         from .objects52 import compile_objects, prove_path_identity, path_inclusion
@@ -163,7 +173,14 @@ def solve(problem, budget, *, ablate=()):
         raise RuntimeError("discovery work contract violated")
     cert = raw.get("certificate")
     receipt = {"kind": TAG, "problem": digest(problem), "receipt": cert}
-    verdict = verify(problem, receipt) if cert is not None else {"accepted": False}
+    verdict = verify(problem, receipt, replay_budget=budget-spent) if cert is not None else {"accepted": False}
+    if _orbit(problem) and cert is not None:
+        replay_work = verdict.get("work", 0)
+        if type(replay_work) is not int or not 0 <= replay_work <= budget-spent:
+            raise RuntimeError("orbit replay exceeded its grant")
+        spent += replay_work
+        if verdict["accepted"] is not True:
+            raw["reason"] = verdict.get("reason", "orbit replay rejected")
     checked = verdict["accepted"] is True
     return raw | {"status": ("refuted" if verdict["polarity"] == "refutation" else "verified") if checked else "open", "budget": budget, "work": spent,
                   "certificate": receipt if checked else None, "replay": verdict,

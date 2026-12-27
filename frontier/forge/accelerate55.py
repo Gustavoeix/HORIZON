@@ -8,7 +8,7 @@ from .engine import SCALE_KINDS
 
 KINDS = SCALE_KINDS | frozenset({"avoidance_density", "global_polynomial_sign", "infinite_avoidance", "selector_family", "first_order_consequence", "structure_sentence", "graph_density_bound", "relational_consequence", "quadratic_sharp", "quadratic_nonnegative", "recurrence_shortcut", "minimum_horn_proof", "proof_macro_synthesis",
                    "network_boundary_shortcut", "proof_macro_application",
-                   "polynomial_path_sum", "equational_shortcut", "finite_operator_synthesis", "reasoning_bottleneck",
+                   "polynomial_path_sum", "polynomial_orbit", "equational_shortcut", "finite_operator_synthesis", "reasoning_bottleneck",
                    "finite_operator_transport", "adaptive_insight_selection",
                    "finite_operator_macro_synthesis", "finite_operator_reinterpretation"})
 
@@ -28,6 +28,20 @@ def summarize(problem, certificate, verdict):
     """Canonical guidance derived only from a replayed certificate."""
     kind = problem["kind"]
     c = certificate["receipt"]
+    if kind == "polynomial_orbit":
+        insight = {"scope":verdict["scope"]}
+        if "counterexample" in c:
+            actions = sorted(problem["maps"])
+            insight.update(decision="refutation", path=[actions[i] for i in c["counterexample"]])
+            if not _fits(insight, 2500):
+                insight.pop("path")
+                insight["path_length"] = len(c["counterexample"])
+        else:
+            insight.update(decision="unreachable" if "exclude" in problem else "orbit_identity",
+                           equations=len(c["equations"]))
+            if _fits(c["equations"], 1400):
+                insight["inductive_equations"] = c["equations"]
+        return insight
     if kind in SCALE_KINDS:
         insight = dict(decision=kind, scope="verified against the supplied finite contract")
         if _fits(c,1200):
@@ -114,6 +128,8 @@ def summarize(problem, certificate, verdict):
     elif kind == "polynomial_path_sum":
         insight = {"decision": "sum_by_endpoints", "identity": "P(end) - P(start)",
                    "terms": len(c["potential"]), "scope": verdict.get("scope", "polynomial potential under the declared degree bound")}
+        if "initial" in problem:
+            insight.update(initial=problem["initial"], equations=len(c["equations"]))
         if _fits(c["potential"], 1400):
             insight["potential"] = c["potential"]
     elif kind == "equational_shortcut":
@@ -180,6 +196,7 @@ def summarize(problem, certificate, verdict):
 
 def compute(problem, *, budget=10000):
     from . import engine
+    from .explore_routes import _orbit
     if type(problem) is not dict or type(problem.get("kind")) is not str or problem["kind"] not in KINDS:
         return {"status":"open","certificate":None,"work":0,
                 "reason":"No MRA route for this contract. Choose another typed tool or leave the question open.",
@@ -209,5 +226,7 @@ def compute(problem, *, budget=10000):
                           "public_boundary_replay_units":verdict.get("work"),
                           "local_elapsed_ns":perf_counter_ns()-start,
                           **({"structural":result["accounting"]} if "accounting" in result and problem["kind"] in SCALE_KINDS else {}),
-                          "unit_scope":"constructor accounting varies by native route; boundary replay and wall time are separate"},
+                          "unit_scope":("orbit work includes boundary replay; elapsed time is separate"
+                                        if _orbit(problem) else
+                                        "constructor accounting varies by native route; boundary replay and wall time are separate")},
             "host_calls":0,"host_tokens":result.get("host_tokens")}
