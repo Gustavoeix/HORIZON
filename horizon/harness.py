@@ -82,6 +82,7 @@ def invoke(command, data=None, root=".frontier"):
     if cmd == "FORGE CAPABILITIES":
         out["inquiry"].update(directed="RESEARCH with spec", mission_engine="inquiry",
                               independent_brief=True, empirical_contrast=True,
+                              correspondence="additive_density and schematic analogies",
                               metasynthesis="facts, universal rules and a goal with witness holes")
         out["discovery"] = ["PRISM TRANSLATE","PRISM DISCOVER"]
         out["theory"] = {"command":"PRISM THEORY","kind":"relational_consequence"}

@@ -193,3 +193,17 @@ Run `python -B -m benchmarks.metasynthesis` for the [conditional coloring exampl
 The additional 75 units comprise one cut attempt and 74 units of search with the extended basis. The selected derivation uses 15 applications and two inferences to establish the bridge. Removing one separating family leaves the goal open. The residual identifies the missing graph. A fresh asymmetric three-leaf tree replays without calling the planner.
 
 The finite interpretation checks all 64 simple labelled graphs on four vertices paired with all 256 ordered pairs of binary cuts. All 7,108 separating cases gave proper colorings. The other 9,276 cases gave failures. This checks the intended operation on small inputs. Neither this control nor the shorter proof measures improvement on a research problem.
+
+## Correspondence discovery
+
+Run `python -B -m benchmarks.correspondence` to reproduce the [development controls](docs/CORRESPONDENCE.md). Each starting system receives 10,000 logical search units. The two generated systems use the learned construction directly.
+
+| Source | Arity found | Boundary coordinates → sufficient linear coordinates | Work used | Generated system |
+| --- | ---: | ---: | ---: | --- |
+| a+b=c+d | 2 | 2 → 1 | 147 | 6 coordinates |
+| a+b+c=d+e+f | 2 | 2 → 1 | 502 | 9 coordinates |
+| Four equations on eight coordinates | 3 | 4 → 2 | 632 | Outside the size limit |
+
+For each of the five systems a separate enumerator checks all solutions, uniformity of fibers, preservation of extension counts and the variance bound. It uses every subset of the cyclic groups of orders 2, 3 and 4 and the four-element group with every nonidentity element of order two. Across 220 cases, 180 gave a strictly stronger lower bound than the density power. These small checks complement the integer identities and moment argument. They include neither a test of originality nor a comparison with a live model.
+
+The schematic analogy between vector families and graphs remains conjectural. The Erdős 60 pilot retains its original open status. Both outputs are included in the report.

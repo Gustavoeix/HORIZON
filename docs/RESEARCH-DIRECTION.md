@@ -44,6 +44,12 @@ An optional `test` is a native typed contract. Set `expect` to `proof` or `refut
 
 The [manual INQUIRY protocol](OPEN-INQUIRY54.md) remains available for explicitly chosen experiments and historical replay. Its full agenda can include noncentral exploratory work. The direction policy applies to RESEARCH with a spec. Ordinary RESEARCH with `prism` still answers one declared contract.
 
+## Discovering a correspondence
+
+When there are distinct mathematical vocabularies, give [metasynthesis](METASYNTHESIS.md) their separate inference rules. Keep the proposed dictionary and the desired bridge out of the premises. On a stalled goal the controller can [align theories and test new conjectures](CORRESPONDENCE.md). Treat the transported implication as an obligation. A countermodel to the formal premises is a reason to check the interpretation.
+
+For linear additive counts, supply the equations as an `additive_density` problem. The same discovery mechanism can propose a group model of a graph pattern. Check the sampling measure, repetitions and return to the original problem before using any quantitative bound.
+
 ## Mathematical equivalence and strategy
 
 A strategy key includes the gap, normalized mathematical question, predicted polarity and the recursively normalized set of premise strategies. The same question with different dependencies can share a search while retaining independent routes. A differently encoded question with the same dependencies counts once for diversity. If the first language is inconclusive a different language can still be tried. Each exact certificate is replayed only against its original packet.

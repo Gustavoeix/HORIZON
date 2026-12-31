@@ -1,0 +1,22 @@
+{
+  "evaluation": true,
+  "spec": {
+    "statement": "Show that a connected finite simple graph with one fewer edge than vertices is acyclic.",
+    "gaps": [{"id": "structure", "question": "What forces a minimal connected structure?"}],
+    "goal": {
+      "kind": "metasynthesis",
+      "facts": [["connected","G"], ["oneLess","G"]],
+      "rules": {
+        "a": {"premises":[["independent","?v"],["rankSize","?v"]],"conclusion":["basis","?v"]},
+        "b": {"premises":[["basis","?v"]],"conclusion":["spans","?v"]},
+        "c": {"premises":[["basis","?v"]],"conclusion":["independent","?v"]},
+        "d": {"premises":[["spans","?v"],["rankSize","?v"]],"conclusion":["minimalSpanning","?v"]},
+        "e": {"premises":[["minimalSpanning","?v"]],"conclusion":["basis","?v"]},
+        "x": {"premises":[["oneLess","?g"],["acyclic","?g"]],"conclusion":["tree","?g"]},
+        "y": {"premises":[["tree","?g"]],"conclusion":["connected","?g"]},
+        "z": {"premises":[["tree","?g"]],"conclusion":["acyclic","?g"]}
+      },
+      "goal": ["acyclic","G"]
+    }
+  }
+}

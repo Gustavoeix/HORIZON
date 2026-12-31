@@ -165,6 +165,14 @@ def direction(st):
             result["task"] = ("Compare the required copy count with the edge term. "
                               "Bound the remaining variance and codegree defect jointly or "
                               "build graphs where both stay small.")
+        if stage not in ("repair", "review"):
+            law = auxiliary[-1]["law"]
+            if "analogue" in law:
+                result["task"] = ("Compare the rooted observable with its additive quotient. "
+                                  "Separate collisions and prove the required gap for injective copies.")
+            elif "correspondence" in law:
+                result["task"] = ("Audit the solution measure and coincidences. "
+                                  "Test whether the variance term supplies the missing bound.")
     if goal in st.theories:
         result["derived_theory"] = st.theories[goal]
     if stage == "review" and goal in st.certs:
@@ -261,6 +269,7 @@ def run(spec, proposals=None, checkpoint=None, *, budget=10000, inspect=False, b
 
     if can_search and goal is None and budget - work >= 3:
         from .motif import related
+        from .correspondence import related as additive
         from .ir import digest
         test = related(st.s["statement"])
         if test and digest(test) not in st.by_target:
@@ -269,6 +278,14 @@ def run(spec, proposals=None, checkpoint=None, *, budget=10000, inspect=False, b
                        idea="Delete interchangeable vertices and count extensions of their common boundary.",
                        discriminator="Can the extension multiplicity be reconstructed from the pattern?",
                        bridge="A uniform lower bound on the resulting moment would force many copies."), budget-work)
+        test = additive(st.s["statement"])
+        if test and digest(test) not in st.by_target and work < budget:
+            name = next("add"+str(i) for i in range(len(st.routes)+1) if "add"+str(i) not in st.routes)
+            apply(dict(action="approach", id=name, gap=st.central, test=test,
+                       idea="Seek a latent incidence structure with exactly the same solution measure.",
+                       discriminator="Can repeated rooted configurations force the random density bound?",
+                       bridge="Check group, multiplicities and forbidden coincidences before transferring the bound."),
+                  budget-work)
     if can_search and status == "open" and unresolved():
         if goal and goal not in st.results and goal not in st.attempts and budget - work >= 2:
             apply({"action": "check_goal"}, budget - work)
@@ -288,6 +305,12 @@ def run(spec, proposals=None, checkpoint=None, *, budget=10000, inspect=False, b
     plan = direction(st)
     if status == "open" and unresolved():
         for step in steps:
+            if "analogy" in step and (step["action"] == "check_goal" or
+                        st.routes[step["route"]][0]["gap"] == st.central):
+                plan.update(stage="invent", analogy=step.pop("analogy"),
+                            task="Prove or refute the transported obligation in the intended theory. "
+                                 "Inspect the gap between formal premises and intended objects.")
+                break
             if step["action"] == "check_goal" and "residual" in step:
                 plan.update(stage="invent", residual=step["residual"],
                             task="Derive or falsify the sufficient premise independently. Keep the original goal fixed.")

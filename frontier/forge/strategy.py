@@ -130,10 +130,28 @@ def _schemata(test):
         ("rule", digest(r)) for r in assumptions} | {("witness", digest(goal))}
 
 
+def _equations(test):
+    from .correspondence import parse
+    a = parse(test)
+    # Equation orientation is free, but scaling can change torsion solutions.
+    equations = sorted({min(tuple(r),tuple(-x for x in r)) for r in a})
+    rows = [(("variable",0),False,(j,)) for j in range(len(a[0]))]
+    for i,r in enumerate(equations):
+        poles = ((i,1),(i,-1))
+        rows.append((("equation",0),True,poles))
+        for j,x in enumerate(r):
+            if x:
+                rows.append((("weight",abs(x)),False,(poles[int(x<0)],j)))
+    return digest([test["kind"],canonical(rows)]), {
+        ("support", tuple(sorted(abs(x) for x in r if x))) for r in a}
+
+
 def profile(test, audit):
     """Conservative fallback to the existing interpreted or exact key."""
     kind = test.get("kind")
     try:
+        if kind == "additive_density":
+            return _equations(test)
         if kind == "metasynthesis":
             return _schemata(test)
         if kind in ("graph_density_bound", "motif_count_identity"):

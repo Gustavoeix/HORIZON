@@ -9,6 +9,8 @@ For an open problem, use [directed research](../../../docs/RESEARCH-DIRECTION.md
 
 When the missing step is a construction, try [metasynthesis](../../../docs/METASYNTHESIS.md). Introduce independent principles from the relevant domains and leave the witness open. Use a separate auxiliary test if the principles cover only part of the statement. Audit their mathematical content. Attack any sufficient missing premise returned by the search. Compare proof cost including the derived lemmas and try the learned method on new inputs.
 
+For [cross-theory discovery](../../../docs/CORRESPONDENCE.md), provide independent rule sets without a dictionary. Challenge any proposed analogy on the intended objects. Eliminate auxiliary names and prove the resulting obligation. For additive counts, inspect the discovered incidence relation, failed statistics, quotient and variance bound. Preserve the distinction between all solutions and distinct configurations.
+
 For extremal graphs and homomorphism questions inspect [automatic constructions](../../../docs/TREE-GLUING.md) and replay any generated evidence. Preserve the distinction between copies and homomorphisms. Express genuine proof dependencies through `via` on approaches. Compare strategies by the predicted mathematical consequence and its premises. Continue a promising chain while new inferences become available. Never discard it solely for using the same solver.
 
 1. Work backwards from a complete solution. Identify the first inference you cannot justify. Before coding a test, say which possible result would kill or change the approach. Drop a contract that already encodes its own conclusion.

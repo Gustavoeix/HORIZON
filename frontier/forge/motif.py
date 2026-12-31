@@ -153,6 +153,12 @@ def discover(problem, *, budget):
             fuel.take(used)
             if experiment:
                 cert["experiment"] = experiment
+        if budget > fuel.used:
+            from .correspondence import dual
+            analogy, spent = dual(problem, budget-fuel.used)
+            fuel.take(spent)
+            if analogy:
+                cert["dual"] = analogy
         return dict(work=fuel.used, certificate=cert)
     except (Limit, ValueError, TypeError, KeyError):
         return dict(work=fuel.used, certificate=None, reason="invalid pattern or exhausted symmetry search")
@@ -161,7 +167,7 @@ def discover(problem, *, budget):
 def verify(p, c):
     adj = _parse(p)
     n = len(adj)
-    need(type(c) is dict and set(c) - {"experiment"} == {"remove", "symmetries"})
+    need(type(c) is dict and set(c) - {"experiment","dual"} == {"remove", "symmetries"})
     removed = c["remove"]
     need(type(removed) is list and 1 <= len(removed) < n and
          all(type(i) is int and 0 <= i < n for i in removed) and len(set(removed)) == len(removed))
@@ -199,5 +205,14 @@ def verify(p, c):
             theory["separation"] = _check_experiment(a, r, c["experiment"])
     else:
         need("experiment" not in c)
+    if "dual" in c:
+        from .correspondence import verify as replay
+        dual = c["dual"]
+        need(set(dual) == {"problem", "receipt"})
+        need(dual["receipt"]["edges"] == [sorted(e) for e in p["edges"]])
+        check = replay(dual["problem"], dual["receipt"])
+        need(check["accepted"])
+        theory["analogue"] = dict(equations=dual["problem"]["equations"], theory=check["theory"],
+                                  gap="Edge sums permit coincidences. Injective counts require a collision correction.")
     return dict(accepted=True, polarity="proof", scope="non-induced unlabelled copies in every nonempty finite simple graph",
                 theory=theory)

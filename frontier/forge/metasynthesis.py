@@ -521,6 +521,11 @@ def discover(problem, *, budget=10000, synthesize=True):
                 if cert is None or size < len(baseline):
                     cert = candidate
         if cert is None:
+            if synthesize:
+                from .analogy import propose
+                suggestion = propose(lang, trial)
+                if suggestion:
+                    report["analogy"] = suggestion
             report["residual"] = _residual(lang, _priority(lang, rules), bridges, missing, synthesis)
     except ERRORS as exc:
         report["reason"] = str(exc)[:160]
