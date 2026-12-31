@@ -1,54 +1,70 @@
 """Exact reductions for scheduling. These keys are never evidence."""
-from itertools import permutations, product
+from collections import defaultdict
 from math import gcd, lcm
 
+from .canonical import canonical
 from .ir import digest
-from .logic import Reader, need, prenex
+from .logic import Fuel, Reader, need, prenex
 
 
-def _clause(literals):
-    # Universally quantified, function-free clauses. Canonicalize bound
-    # variables irrespective of binder order, equality orientation and
-    # disjunct order. Predicate vocabulary remains part of the signature.
-    names = sorted({x for _, _, args in literals for x in args})
-    need(len(names) <= 5 and len(literals) <= 32)
-    def encode(order):
-        indices = dict(zip(order, range(len(order))))
-        row = set()
-        for sign, name, args in literals:
-            values = tuple(indices[x] for x in args)
-            row.add((sign, name, tuple(sorted(values)) if name == "=" else values))
-        return tuple(sorted(row))
-    return min(map(encode, permutations(names)))
+def _clause(literals, fuel):
+    # Preserve argument order, nested terms and shared variables. An equality
+    # alone has an unordered pair of endpoints. Function nodes are separate
+    # vertices with an ordered row naming their result and arguments.
+    rows, terms = [], {}
+
+    def vertex(t):
+        if type(t) in (int, str):
+            return t
+        if t not in terms:
+            v = ("term", len(terms))
+            terms[t] = v
+            args = tuple(vertex(x) for x in t[1])
+            rows.append(((0, True, t[0]), False, (v, *args)))
+        return terms[t]
+
+    for sign, name, args in literals:
+        rows.append(((1, sign, name), name == "=", tuple(vertex(x) for x in args)))
+    return canonical(rows, fuel=fuel)
 
 
-def _formula(text):
+def _formula(text, fuel):
     prefix, body = prenex(Reader().read(text))
     need(all(universal for universal, _ in prefix))
 
-    def flatten(node):
-        if node[0] == "|":
-            yield from flatten(node[1])
-            yield from flatten(node[2])
-        else:
-            need(node[0] == "lit" and all(type(a) is int for a in node[3]))
-            yield (node[1], node[2], node[3])
-    return _clause(list(flatten(body)))
+    def cnf(node):
+        if node[0] == "lit":
+            return [(node[1:],)]
+        a, b = cnf(node[1]), cnf(node[2])
+        if node[0] == "&":
+            return a+b
+        fuel.take(len(a)*sum(map(len,b)) + len(b)*sum(map(len,a)))
+        return [x+y for x in a for y in b]
+
+    return [_clause(row, fuel) for row in cnf(body)]
 
 
 def _logical(p):
+    fuel = Fuel(250_000)
     if p["kind"] == "relational_consequence":
-        from .relational import parse
-        _, axioms, goal, _ = parse(p)
+        from .relational import clause
+        need(set(p) == {"kind", "axioms", "goal"} and type(p["axioms"]) is list and len(p["axioms"]) <= 64)
+        signature = {"eq": 2}
+        axioms = [clause(a, signature) for a in p["axioms"]]
+        goal = clause(p["goal"], signature)
+
         def normalize(row):
-            return _clause([(s > 0, "=" if k == "eq" else k, a) for s, k, a in row])
+            return [_clause([(s > 0, "=" if k == "eq" else k, a) for s,k,a in row], fuel)]
     else:
         from .first_order import parse
         parse(p)
         axioms, goal = p["axioms"], p["goal"]
-        normalize = _formula
-    assumptions = tuple(sorted(set(map(normalize, axioms))))
-    return ["universal_clauses", assumptions, normalize(goal)]
+
+        def normalize(row):
+            return _formula(row, fuel)
+
+    assumptions = tuple(sorted({c for a in axioms for c in normalize(a)}))
+    return ["universal_clauses", assumptions, tuple(sorted(set(normalize(goal))))]
 
 
 def _sign(p):
@@ -70,33 +86,56 @@ def _sign(p):
 
 
 def _graph(test):
-    if test["kind"] == "motif_count_identity":
-        from .motif import _parse
-        adj = _parse(test)
-        goal = "injective_count"
-    else:
-        from .folding import parse
-        adj = parse(test)
-        goal = "hom_density"
-    # Isolated vertices cancel only for homomorphism densities. The
-    # injective counting parser rejects them. Avoid factorial work above 7.
-    active = [v for v, row in enumerate(adj) if row]
-    need(len(active) <= 7)
-    groups = {}
-    for v in active:
-        groups.setdefault(len(adj[v]), []).append(v)
-    orders = product(*(permutations(groups[k]) for k in sorted(groups)))
-    def adjacency(parts):
-        order = [v for row in parts for v in row]
-        return tuple(int(x in adj[y]) for i,x in enumerate(order) for y in order[:i])
+    # Schedule independently of solver-specific enumeration/grounding caps.
+    need(set(test) == {"kind", "vertices", "edges"})
+    n, edges = test["vertices"], test["edges"]
+    need(type(n) is int and type(edges) is list and 0 < len(edges) <= 4096)
+    adj = defaultdict(set)
+    for edge in edges:
+        need(type(edge) is list and len(edge) == 2 and all(type(x) is int and 0 <= x < n for x in edge))
+        x, y = edge
+        need(x != y and y not in adj[x])
+        adj[x].add(y)
+        adj[y].add(x)
+    goal = "injective_count" if test["kind"] == "motif_count_identity" else "hom_density"
+    active = list(adj)
+    form = canonical(("edge", True, edge) for edge in edges)
     features = {(goal, len(adj[v]), tuple(sorted(len(adj[w]) for w in adj[v]))) for v in active}
-    return digest([goal, len(active), min(map(adjacency, orders))]), features
+    return digest([goal, n if goal == "injective_count" else len(active), form]), features
+
+
+def _schemata(test):
+    from .metasynthesis import Language, _var
+    lang = Language(test)
+    fuel = Fuel(250_000)
+
+    def normalize(body, head):
+        def skeleton(t, args):
+            if _var(t):
+                args.append(t)
+                return (0,)
+            if type(t) is str:
+                return (1, t)
+            return (2, t[0], tuple(skeleton(x, args) for x in t[1:]))
+        rows = []
+        for i, t in enumerate((*body, head)):
+            args = []
+            label = (i == len(body), skeleton(t, args))
+            rows.append((label, False, args))
+        return canonical(rows, fuel=fuel)
+
+    assumptions = {normalize(r.body, r.head) for r in lang.rules.values()}
+    goal = normalize([], lang.goal)
+    return digest([test["kind"], sorted(lang.facts, key=digest), sorted(assumptions), goal]), {
+        ("rule", digest(r)) for r in assumptions} | {("witness", digest(goal))}
 
 
 def profile(test, audit):
     """Conservative fallback to the existing interpreted or exact key."""
     kind = test.get("kind")
     try:
+        if kind == "metasynthesis":
+            return _schemata(test)
         if kind in ("graph_density_bound", "motif_count_identity"):
             return _graph(test)
         if kind in ("global_polynomial_sign", "quadratic_nonnegative"):
@@ -106,7 +145,7 @@ def profile(test, audit):
             return digest(form), features
         if kind in ("first_order_consequence", "relational_consequence"):
             form = _logical(test)
-            features = {("goal", sign, symbol, args) for sign, symbol, args in form[2]}
+            features = {("goal", row) for row in form[2]}
             features.update(("premise", row) for row in form[1])
             return digest(form), features
         if kind == "uniform_reachability":

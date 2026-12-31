@@ -170,13 +170,26 @@ Six scripted rounds of the same boundary problem took 23 logical units in each m
 
 | Payloads in both directions | UTF-8 bytes | o200k_base tokens |
 | --- | ---: | ---: |
-| Portable journal sent every round | 26,479 | 8,117 |
-| Private mission with compact replies | 15,443 | 4,474 |
+| Portable journal sent every round | 26,541 | 8,127 |
+| Private mission with compact replies | 15,505 | 4,484 |
 
-The 44.9% token reduction concerns JSON traffic on this example. The measurement uses js-tiktoken 1.0.21 and excludes reasoning, preparation, code generation and billing. Both arms use the same research policy. The comparison measures transport only.
+The 44.8% token reduction concerns JSON traffic on this example. The measurement uses js-tiktoken 1.0.21 and excludes reasoning, preparation, code generation and billing. Both arms use the same research policy. The comparison measures transport only.
 
 In a separate control at 100,000 units, direct first-order search on the sixfold iterate example stayed open. The directed run reused the existing discovery procedure, found two intermediate claims and replayed a proof of surjectivity in 43,902 units including scheduling. A synthetic set of 26 renamed singleton implications reduced to one parked control and zero native searches. These are development checks, with no live-host or open-problem performance claim.
 
 ### Autonomous discovery controls
 
 Run `python -B -m unittest discover -s tests -p test_invention.py`. These are development tests with no host callback. With the untyped Erdős 60 example, automatic auxiliary search used 6,480 units of the default 10,000. Replay confirmed the general counting law and two graphs at one edge above the order-six extremum. The global question is open. The tree gluing controls cover one to four leaves attached to one vertex of a four-cycle. The original fold search remained open in each case at 10,000 units. The new procedure solved each case within that limit and instantiated three additional copies without search. The one-counter test compared 648 small systems against explicit reachability and validated a symbolic word with more than 100 million repetitions.
+
+## Metasynthesis
+
+Run `python -B -m benchmarks.metasynthesis` for the [conditional coloring example](docs/METASYNTHESIS.md). Both configurations have a grant of 10,000 logical search units.
+
+| Configuration | Search work used | Proof inferences |
+| --- | ---: | ---: |
+| Primitive planner alone | 90 | 23 |
+| Full comparison, including the primitive planner | 165 | 17 |
+
+The additional 75 units comprise one cut attempt and 74 units of search with the extended basis. The selected derivation uses 15 applications and two inferences to establish the bridge. Removing one separating family leaves the goal open. The residual identifies the missing graph. A fresh asymmetric three-leaf tree replays without calling the planner.
+
+The finite interpretation checks all 64 simple labelled graphs on four vertices paired with all 256 ordered pairs of binary cuts. All 7,108 separating cases gave proper colorings. The other 9,276 cases gave failures. This checks the intended operation on small inputs. Neither this control nor the shorter proof measures improvement on a research problem.

@@ -7,6 +7,8 @@ Start with `python -B -m horizon.harness 'HORIZON CHECK'`. If there is no compat
 
 For an open problem, use [directed research](../../../docs/RESEARCH-DIRECTION.md) first. Supply `spec.statement`, `spec.gaps`, the central gap ID and a private mission to `HORIZON RESEARCH`. Preserve every quantifier, the original assumptions and the missing implication. Choose the central obstacle yourself from the statement. Leave `goal` absent until a faithful encoding is available. Continue via `HORIZON RESUME` with `engine:"inquiry"`, the mission and short `proposals`.
 
+When the missing step is a construction, try [metasynthesis](../../../docs/METASYNTHESIS.md). Introduce independent principles from the relevant domains and leave the witness open. Use a separate auxiliary test if the principles cover only part of the statement. Audit their mathematical content. Attack any sufficient missing premise returned by the search. Compare proof cost including the derived lemmas and try the learned method on new inputs.
+
 For extremal graphs and homomorphism questions inspect [automatic constructions](../../../docs/TREE-GLUING.md) and replay any generated evidence. Preserve the distinction between copies and homomorphisms. Express genuine proof dependencies through `via` on approaches. Compare strategies by the predicted mathematical consequence and its premises. Continue a promising chain while new inferences become available. Never discard it solely for using the same solver.
 
 1. Work backwards from a complete solution. Identify the first inference you cannot justify. Before coding a test, say which possible result would kill or change the approach. Drop a contract that already encodes its own conclusion.

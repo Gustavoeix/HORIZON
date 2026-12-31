@@ -85,12 +85,12 @@ def drive(spec, propose, *, budget, turns, token_cap, checkpoint=None):
             break
         plan = result["direction"]
         stage = "invent" if stalled else plan["stage"]
-        if calls == 1 and not checkpoint and not stalled and stage == "invent":
+        if calls == 1 and not checkpoint and not stalled and stage == "invent" and "residual" not in plan:
             stage = "challenge"
         packet = dict(statement=spec["statement"], central=plan["central"],
                       obstacle=plan["obstacle"], task=PROMPTS[stage])
         if stage not in ("construct", "challenge") or (calls > 0 and "auxiliary" in plan):
-            packet["task"] = plan["task"] if "auxiliary" in plan else packet["task"]
+            packet["task"] = plan["task"] if "auxiliary" in plan or "residual" in plan else packet["task"]
             packet.update(direction=plan, last_tests=result["steps"][-3:])
         grant = max(1, (token_cap - reserved) // (turns - calls))
         reserved += grant

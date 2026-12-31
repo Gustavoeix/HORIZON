@@ -60,6 +60,11 @@ def assess(problem):
     """Conservative warnings. No attempted equivalence of arbitrary theories."""
     try:
         kind = problem.get("kind")
+        if kind == "metasynthesis":
+            from .metasynthesis import Language, _match
+            lang = Language(problem)
+            if any(_match(lang.goal, fact, {}) for fact in lang.facts):
+                return dict(scope="conditional_rules", control="conclusion_assumed")
         if kind == "structure_sentence":
             return _finite(problem)
         if kind == "first_order_consequence":

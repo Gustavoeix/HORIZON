@@ -1,0 +1,173 @@
+{
+  "evaluation": true,
+  "budget": 10000,
+  "prism": {
+    "kind": "metasynthesis",
+    "facts": [
+      [
+        "separates",
+        "G0",
+        "F0",
+        "m"
+      ],
+      [
+        "separates",
+        "G1",
+        "F1",
+        "m"
+      ],
+      [
+        "separates",
+        "G2",
+        "F2",
+        "m"
+      ],
+      [
+        "separates",
+        "G3",
+        "F3",
+        "m"
+      ],
+      [
+        "separates",
+        "G4",
+        "F4",
+        "m"
+      ],
+      [
+        "separates",
+        "G5",
+        "F5",
+        "m"
+      ],
+      [
+        "separates",
+        "G6",
+        "F6",
+        "m"
+      ],
+      [
+        "separates",
+        "G7",
+        "F7",
+        "m"
+      ]
+    ],
+    "rules": {
+      "incidence": {
+        "premises": [
+          [
+            "separates",
+            "?G",
+            "?F",
+            "?n"
+          ]
+        ],
+        "conclusion": [
+          "edgeMap",
+          "?G",
+          [
+            "bits",
+            "?n"
+          ],
+          [
+            "membership",
+            "?F"
+          ]
+        ]
+      },
+      "enumerate": {
+        "premises": [
+          [
+            "edgeMap",
+            "?X",
+            [
+              "bits",
+              "?m"
+            ],
+            "?f"
+          ]
+        ],
+        "conclusion": [
+          "colors",
+          "?X",
+          [
+            "pow2",
+            "?m"
+          ],
+          [
+            "binaryIndex",
+            "?f"
+          ]
+        ]
+      },
+      "pieces": {
+        "premises": [
+          [
+            "colors",
+            "?A",
+            "?k",
+            "?p"
+          ],
+          [
+            "colors",
+            "?B",
+            "?k",
+            "?q"
+          ]
+        ],
+        "conclusion": [
+          "colors",
+          [
+            "union",
+            "?A",
+            "?B"
+          ],
+          "?k",
+          [
+            "cases",
+            "?p",
+            "?q"
+          ]
+        ]
+      }
+    },
+    "goal": [
+      "colors",
+      [
+        "union",
+        [
+          "union",
+          [
+            "union",
+            "G0",
+            "G1"
+          ],
+          [
+            "union",
+            "G2",
+            "G3"
+          ]
+        ],
+        [
+          "union",
+          [
+            "union",
+            "G4",
+            "G5"
+          ],
+          [
+            "union",
+            "G6",
+            "G7"
+          ]
+        ]
+      ],
+      [
+        "pow2",
+        "m"
+      ],
+      "?coloring"
+    ]
+  }
+}

@@ -81,7 +81,8 @@ def invoke(command, data=None, root=".frontier"):
         out["engine"] = "PRISM 1.1" if out["engine"] == "FORGE 1.1" else "prism"
     if cmd == "FORGE CAPABILITIES":
         out["inquiry"].update(directed="RESEARCH with spec", mission_engine="inquiry",
-                              independent_brief=True, empirical_contrast=True)
+                              independent_brief=True, empirical_contrast=True,
+                              metasynthesis="facts, universal rules and a goal with witness holes")
         out["discovery"] = ["PRISM TRANSLATE","PRISM DISCOVER"]
         out["theory"] = {"command":"PRISM THEORY","kind":"relational_consequence"}
         out["atlas"] = {"default":"off","once":"ATLAS ACTIVATE","actions":["PLAN","RUN","LITERATURE","READ","SHOW","STATUS","ROLLBACK"]}

@@ -322,7 +322,11 @@ def _one(st, proposal, budget, *, directed=False):
             _require(type(used) is int and 0<=used<=avail,'native operator exceeded allowance')
             work+=used; cert=raw.get('certificate')
             if cert is None:
-                st.apply({'action':'search_note','key':key,'allowance':avail}); return done('open','search found no certificate; not mathematical evidence')
+                st.apply({'action':'search_note','key':key,'allowance':avail})
+                out = done('open','search found no certificate; not mathematical evidence')
+                if directed and target.get('kind') == 'metasynthesis' and raw.get('residual'):
+                    out['residual'] = raw['residual']
+                return out
         st.apply({'action':'evidence','key':key,'certificate':cert}); return done('checked_'+st.results[key])
     except _ERRORS as exc:
         return {'status':'rejected','reason':str(exc)[:240],'work':work}

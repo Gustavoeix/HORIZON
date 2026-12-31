@@ -15,7 +15,7 @@ python -B -m horizon.harness 'HORIZON RESUME' '{"engine":"inquiry","mission":"bo
 
 A spec has a statement and one or more gaps with IDs and questions. With several gaps, set `central` to one ID. The host chooses it by inspecting the desired conclusion. A goal supplied at the start is a typed interpretation of the stated problem. Without one, work can begin immediately. A later [formalize proposal](OPEN-INQUIRY54.md) records an interpretation and outstanding modeling assumptions. Changing the statement, assumptions or bound goal requires a separate branch of the investigation.
 
-The host supplies new ideas in `proposals` on RESEARCH or RESUME. Here is a minimal untyped rival for the example.
+For a missing witness, use [metasynthesis](METASYNTHESIS.md) with the available principles and leave the operation to be constructed open. The host can also supply new ideas in `proposals` on RESEARCH or RESUME. Here is a minimal untyped rival for the example.
 
 ```json
 {
@@ -49,9 +49,11 @@ The [manual INQUIRY protocol](OPEN-INQUIRY54.md) remains available for explicitl
 A strategy key includes the gap, normalized mathematical question, predicted polarity and the recursively normalized set of premise strategies. The same question with different dependencies can share a search while retaining independent routes. A differently encoded question with the same dependencies counts once for diversity. If the first language is inconclusive a different language can still be tried. Each exact certificate is replayed only against its original packet.
 
 - Real binary quadratic forms and real univariate quadratics are compared by dehomogenization. Continuity handles the missing line. Positive rescaling, trailing zeros and supported polynomial sums are normalized while retaining the domain.
-- Function-free universal clauses can cross between relational and first-order syntax. The comparison uses disjuncts, equality orientation, variable permutations, premises and conclusion, up to five variables and 32 literals per clause. Predicate names remain significant.
-- Small graph patterns are canonicalized under relabelling up to seven active vertices. Injective counts and homomorphism densities remain separate. Guarded translations ignore rule order and exact duplicates.
+- Universal formulas are distributed into clauses within a work limit. Function-free clauses can cross between relational and first-order syntax. Ordered arguments, nested function terms, equality orientation, variable sharing and the distinction between premises and conclusion are preserved. Equality endpoints can be exchanged. Predicate names remain significant.
+- Graph patterns are canonicalized under relabelling independently of the enumeration limits of individual solvers. Injective counts and homomorphism densities remain separate. Guarded translations ignore rule order and exact duplicates.
 - Unsupported languages keep their interpreted or exact packet identity. Prose-only routes use normalized bridge and discriminator text. No semantic equivalence is inferred from arbitrary prose.
+
+Graphs, clauses and schematic rules share a finite relation canonicalizer. It splits components, refines partitions and branches on unresolved vertices. It suppresses a branch only after checking a transposition preserves the relation. Keys use the full labelled rows. Local colors alone cannot distinguish a long cycle from several short ones. Schematic rule names, local variable names and premise order can change while the constraints on shared arguments remain fixed. On exhaustion of the 250,000-unit normalization budget, the scheduler falls back to interpreted or exact identity. Input parsers still have size limits. This can miss equivalences.
 
 The [graph experiments](TREE-GLUING.md) show automatic auxiliary discovery from a recognizable extremal expression, obstruction search, and a learned gluing operator for an infinite family. Use the separate `derived_theory` and `auxiliary` fields to distinguish results on the target from related consequences.
 

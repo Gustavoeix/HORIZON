@@ -8,6 +8,7 @@ from .ir import digest
 # A checked route supplies a constructor and a replay, not authority to
 # accept its own status. All extension imports are lazy.
 _EXTENSION_ROUTES = {
+    "metasynthesis": ("metasynthesis", "discover", "verify"),
     "motif_count_identity": ("motif","discover","verify"),
     "uniform_reachability": ("reachability","discover","verify"),
     "avoidance_density": ("density","discover","verify"),
@@ -148,6 +149,8 @@ def solve(problem, budget, *, ablate=()):
     if kind in _EXTENSION_ROUTES:
         construct, _ = _extension(problem)
         options = {"adaptive": "structural" not in ablate} if _orbit(problem) else {}
+        if kind == "metasynthesis":
+            options["synthesize"] = "synthesis" not in ablate
         raw = construct(problem, budget=budget, **options)
     elif kind in {"universal_path_identity", "universal_path_inclusion"}:
         from .objects52 import compile_objects, prove_path_identity, path_inclusion

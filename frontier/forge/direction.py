@@ -109,7 +109,7 @@ PROMPTS = {
     "construct": "Work backwards from the central quantifiers. Construct the witness or reduction and name a falsifier.",
     "develop": "Test the next inference enabled by the checked predictions. Keep its link to the goal explicit.",
     "challenge": "Start independently from the negation. Seek a minimal obstruction or a family escaping every proposed bound.",
-    "invent": "Build two cases the current representation cannot distinguish but the target separates. Define a new observable or operation and derive a falsifiable consequence.",
+    "invent": "Build two cases the current representation cannot distinguish but the target separates. Invent a representation. For a missing witness, supply independent principles and facts to metasynthesis. Challenge the missing premise.",
     "extend": "Separate the indicated opposite cases with an observable defined without using their outcomes.",
     "lift": "Try to break the joint observable on unseen cases. Prove a uniform lifting lemma or identify its missing hypothesis.",
     "review": "Replay the typed result and audit its quantifiers and assumptions against the original wording.",
@@ -286,6 +286,12 @@ def run(spec, proposals=None, checkpoint=None, *, budget=10000, inspect=False, b
                     break
                 apply({"action": "compose_goal", "routes": ids}, budget - work)
     plan = direction(st)
+    if status == "open" and unresolved():
+        for step in steps:
+            if step["action"] == "check_goal" and "residual" in step:
+                plan.update(stage="invent", residual=step["residual"],
+                            task="Derive or falsify the sufficient premise independently. Keep the original goal fixed.")
+                break
     if plan["stage"] == "review" and status == "open":
         status = "typed_" + st.results[goal]
     if can_search and status == "open" and budget - work < 2 and (plan.get("next_test") or
