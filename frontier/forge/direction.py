@@ -2,7 +2,7 @@
 from collections import Counter
 from itertools import combinations
 
-from .ir import digest
+from .strategy import plan_key, prediction, semantic_key
 from .logic import need
 
 
@@ -51,47 +51,27 @@ def refine(previous, event):
                              scope="host observations only"))
 
 
-def _family(test):
-    # A deliberately coarse scheduling feature. Never used to share proofs.
-    kind = test.get("kind", "structural")
-    if kind == "structural" and type(test.get("target")) is dict:
-        return "structural/" + str(test["target"].get("type"))[:64]
-    return kind
-
-
-def _prediction(p):
-    return digest([" ".join(p[x].casefold().split()) for x in ("bridge", "discriminator")])
-
-
-def signature(st, route):
-    p, k, _ = st.routes[route]
-    if k is None:
-        return _prediction(p)
-    return st.audits[k].get("effective_key", k)
-
-
 def schedule(st):
-    """Rank central discriminators by disagreement and underexplored family."""
-    seen, used, blocked = {}, Counter(), {}
-    candidates = []
-    # A new empirical distinction can justify revisiting a family with a
-    # *different* question. It never erases past tests or reopens a losing bet.
-    start = st.last_split
-    recent = {e["key"] for e in st.cp["events"][start+1:] if e["action"] in ("evidence", "search_note")}
-    for k in set(st.results) | set(st.attempts):
-        seen[st.audits[k].get("effective_key", k)] = k
-        if k == st.goal_key or st.audits[k].get("control"):
-            continue
-        if k in recent and any(st.routes[i][0]["gap"] == st.central for i in st.by_target[k]):
-            used[_family(st.targets[k])] += 1
+    """Shared tests, distinct proof dependencies, no per-family cutoff."""
+    answered = {st.questions[k] for k, state in st.results.items()
+                if state in ("proof", "refutation")}
+    exhausted = {st.questions[k] for k in st.attempts}
+    eligible, blocked, support = {}, {}, {}
+    explored = [st.features[k] for k in st.results.keys() | st.attempts.keys()]
+    required = {j for p, _, _ in st.routes.values() for j in p.get("via", [])}
+    # A matching test does not establish its proposed premises. Propagate
+    # failure only down the declared DAG, never across a provider family.
     for i, (p, k, expected) in st.routes.items():
-        if p["gap"] != st.central:
+        parents = p.get("via", [])
+        if any(not support[j] for j in parents):
+            blocked[i] = "missing_premise"
+        support[i] = i not in blocked and st.state(k, expected) == "condition_met"
+        if i in blocked:
+            continue
+        if p["gap"] != st.central and i not in required:
             blocked[i] = "outside_central_gap"
         elif k is None:
-            sig = signature(st, i)
-            if sig in seen:
-                blocked[i] = "repeated_bridge_and_prediction"
-            seen[sig] = None
+            continue
         elif st.audits[k].get("control"):
             blocked[i] = st.audits[k]["control"]
         elif k in st.results:
@@ -100,23 +80,34 @@ def schedule(st):
         elif k in st.attempts:
             blocked[i] = "exhausted_test"
         elif k != st.goal_key:
-            sig = signature(st, i)
-            family = _family(p["test"])
-            if sig in seen:
-                blocked[i] = "shared_test" if seen[sig] == k else "same_effective_input"
-                continue
-            seen[sig] = k
-            votes = Counter(st.routes[j][2] for j in st.by_target[k] if st.routes[j][0]["gap"] == st.central)
-            opposed = len(votes) > 1
-            if used[family] >= 2:
-                blocked[i] = "stalled_family"
-                continue
-            candidates.append((not opposed, used[family], i))
-    return [i for _, _, i in sorted(candidates)], blocked, used
+            question = st.questions[k]
+            if question in answered and i not in required:
+                blocked[i] = "same_effective_input"
+            else:
+                eligible.setdefault(question, []).append(i)
+    candidates = []
+    for question, ids in eligible.items():
+        # Prefer a checked chain, then a stable tie break. Equivalent formal
+        # languages can be tried as fallbacks if the first solver cuts off.
+        def priority(i):
+            return (-len(st.routes[i][0].get("via", [])), i)
+        best = min(ids, key=priority)
+        for i in ids:
+            if i != best:
+                blocked[i] = "shared_test"
+        opposed = len({st.routes[i][2] for i in ids}) > 1
+        # Minimize overlap with the nearest attempted representation.
+        # This affects ordering only, never eligibility or truth.
+        features = st.features[st.routes[best][1]]
+        overlap = max((len(features & other)/len(features | other) for other in explored), default=0)
+        supported = bool(st.routes[best][0].get("via"))
+        candidates.append((not opposed, not supported, question in exhausted, overlap, best))
+    return [row[-1] for row in sorted(candidates)], blocked
 
 
 PROMPTS = {
     "construct": "Work backwards from the central quantifiers. Construct the witness or reduction and name a falsifier.",
+    "develop": "Test the next inference enabled by the checked predictions. Keep its link to the goal explicit.",
     "challenge": "Start independently from the negation. Seek a minimal obstruction or a family escaping every proposed bound.",
     "invent": "Build two cases the current representation cannot distinguish but the target separates. Define a new observable or operation and derive a falsifiable consequence.",
     "extend": "Separate the indicated opposite cases with an observable defined without using their outcomes.",
@@ -128,29 +119,32 @@ PROMPTS = {
 
 def direction(st):
     goal = st.goal_key
-    available, blocked, used = schedule(st)
+    available, blocked = schedule(st)
     panel = st.panels.get(st.central)
     audit = st.audits.get(goal, {})
-    # Count distinct stalled predictions, never descriptions or file names.
-    stalled = {signature(st, i) for i, (p, k, _) in st.routes.items()
-               if p["gap"] == st.central and (k is None or k in st.attempts or k in st.results
+    # A checked prediction that enables a further inference is useful support.
+    supporting = {j for p, _, _ in st.routes.values() for j in p.get("via", [])
+                  if st.state(*st.routes[j][1:]) == "condition_met" and blocked.get(j) != "missing_premise"}
+    stalled = {st.questions[k] if k else st.plans[i] for i, (p, k, _) in st.routes.items()
+               if i not in supporting and p["gap"] == st.central and (k is None or k in st.attempts or k in st.results
                                                or st.audits[k].get("control"))}
     if st.results.get(goal) in ("partial", "inconsistent_premises") or (goal in st.attempts and goal not in st.results):
-        stalled.add(audit.get("effective_key", goal))
+        stalled.add(st.questions[goal])
     if audit.get("control"):
         stage = "repair"
     elif st.results.get(goal) in ("proof", "refutation"):
         stage = "review"
     elif panel:
         stage = "extend" if panel["remaining"] else "lift"
-    elif (any(a.get("control") for a in st.audits.values()) or len(stalled) >= 2
-          or "stalled_family" in blocked.values()):
+    elif available and st.routes[available[0]][0].get("via"):
+        stage = "develop"
+    elif any(a.get("control") for a in st.audits.values()) or len(stalled) >= 2:
         stage = "invent"
     else:
         stage = "challenge" if stalled or st.routes else "construct"
     result = dict(central=st.central, obstacle=st.gaps[st.central]["question"],
                   stage=stage, task=PROMPTS[stage], distinct_stalls=len(stalled),
-                  suspended_families=sorted(k for k, n in used.items() if n >= 2),
+                  strategies=len(set(st.plans.values())), distinct_questions=len(set(st.questions.values())),
                   blocked=dict(Counter(blocked.values())))
     if available and stage not in ("repair", "review"):
         result["next_test"] = available[0]
@@ -164,6 +158,15 @@ def direction(st):
         result["contrast"] = dict(panel["summary"], cases=panel["cases"])
     if audit:
         result["goal_relevance"] = audit
+    auxiliary = [dict(test=st.targets[k], law=t) for k, t in st.theories.items() if k != goal]
+    if auxiliary:
+        result["auxiliary"] = auxiliary[-2:]
+        if "decomposition" in auxiliary[-1]["law"] and stage not in ("repair", "review"):
+            result["task"] = ("Compare the required copy count with the edge term. "
+                              "Bound the remaining variance and codegree defect jointly or "
+                              "build graphs where both stay small.")
+    if goal in st.theories:
+        result["derived_theory"] = st.theories[goal]
     if stage == "review" and goal in st.certs:
         receipt = st.certs[goal].get("receipt")
         kind = st.targets[goal].get("kind")
@@ -179,12 +182,11 @@ def _duplicate(st, p):
     from .relevance import assess
     _approach(p, st.gaps)
     target = p.get("test")
-    if target is None:
-        key = _prediction(p)
-    else:
-        key = (assess(target) or {}).get("effective_key") or digest(target)
-    return any(q["gap"] == p["gap"] and expected == p.get("expect", "proof")
-               and signature(st, i) == key for i, (q, _, expected) in st.routes.items())
+    key = prediction(p) if target is None else semantic_key(target, assess(target) or {})
+    plan = plan_key(p, key, st.plans)
+    return any(saved == plan and (target is None or
+               st.routes[i][0]["test"].get("kind") == target.get("kind"))
+               for i, saved in st.plans.items())
 
 
 def _return_paths(st):
@@ -257,7 +259,17 @@ def run(spec, proposals=None, checkpoint=None, *, budget=10000, inspect=False, b
     def unresolved():
         return st.results.get(goal) not in ("proof", "refutation")
 
-    if can_search and unresolved():
+    if can_search and goal is None and budget - work >= 3:
+        from .motif import related
+        from .ir import digest
+        test = related(st.s["statement"])
+        if test and digest(test) not in st.by_target:
+            name = next("motif"+str(i) for i in range(len(st.routes)+1) if "motif"+str(i) not in st.routes)
+            apply(dict(action="approach", id=name, gap=st.central, test=test,
+                       idea="Delete interchangeable vertices and count extensions of their common boundary.",
+                       discriminator="Can the extension multiplicity be reconstructed from the pattern?",
+                       bridge="A uniform lower bound on the resulting moment would force many copies."), budget-work)
+    if can_search and status == "open" and unresolved():
         if goal and goal not in st.results and goal not in st.attempts and budget - work >= 2:
             apply({"action": "check_goal"}, budget - work)
         # Re-rank after each observation. Do not spend the whole allowance on

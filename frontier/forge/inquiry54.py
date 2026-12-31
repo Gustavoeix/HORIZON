@@ -11,6 +11,7 @@ import re
 from .ir import digest, wire, Obligation
 from . import engine
 from .relevance import assess
+from .strategy import profile, plan_key, prediction
 
 FORMAT = 'forge.open_inquiry/1'
 MAX_GAPS, MAX_ROUTES, MAX_ATTEMPTS = 32, 96, 128
@@ -59,11 +60,15 @@ def _spec(raw):
 
 
 def _approach(p, gaps):
-    _keys(p, ('action', 'gap', 'id', 'idea', 'bridge', 'discriminator'), ('test', 'expect'))
+    _keys(p, ('action', 'gap', 'id', 'idea', 'bridge', 'discriminator'), ('test', 'expect', 'via'))
     _require(p['action'] == 'approach' and type(p['gap']) is str and p['gap'] in gaps, 'unknown gap')
     _identifier(p['id'])
     for field in ('idea', 'bridge', 'discriminator'):
         _text(p[field])
+    if 'via' in p:
+        via = p['via']
+        _require(type(via) is list and 1 <= len(via) <= 16 and all(type(i) is str for i in via)
+                 and len(via) == len(set(via)), 'expected distinct premise routes')
     if 'test' in p:
         Obligation.parse(p['test'])
     _require('expect' not in p or ('test' in p and p['expect'] in ('proof', 'refutation')), 'invalid expected test polarity')
@@ -81,7 +86,7 @@ class _State:
         self.by_target = defaultdict(list); self.certs = {}; self.bridge_keys = set(); self.evidence_events = {}
         self.byte_count = len(wire(self.cp))
         self.audits = {}; self.panels = {}; self.tried_bridges = set()
-        self.last_split = -1
+        self.questions = {}; self.plans = {}; self.theories = {}; self.features = {}
         self.central = s.get("central", next(iter(self.gaps)))
         self.goal_key = None; self.goal_source = 'not_supplied'
         if 'goal' in s:
@@ -93,6 +98,7 @@ class _State:
         if k not in self.targets:
             self.targets[k] = t
             self.audits[k] = assess(t) or {}
+            self.questions[k], self.features[k] = profile(t, self.audits[k])
         return k
 
     def bridge(self, keys):
@@ -116,20 +122,21 @@ class _State:
             _require(event['id'] not in self.routes and len(self.routes) < MAX_ROUTES, 'route id already exists or route limit reached')
             expected = event.get('expect', 'proof'); key = None
             if 'test' in event: key = digest(event['test'])
-            sig = (event['gap'], _norm(event['idea']), _norm(event['bridge']), _norm(event['discriminator']), key, expected)
+            _require(all(i in self.routes and self.routes[i][1] is not None for i in event.get('via', [])),
+                     'via requires earlier executable predictions')
+            sig = (tuple(sorted(event.get('via', []))), event['gap'], _norm(event['idea']), _norm(event['bridge']), _norm(event['discriminator']), key, expected)
             _require(sig not in self.signatures, 'duplicate approach, regardless of route id')
             self.signatures.add(sig)
             if key is not None:
                 self.register(event['test']); self.by_target[key].append(event['id'])
             self.routes[event['id']] = (event, key, expected)
+            self.plans[event['id']] = plan_key(event, self.questions[key] if key else prediction(event), self.plans)
         elif mode == 'contrast':
             from .direction import refine
             _keys(event, ('action','gap','observables'), ('cases','outcomes'))
             gap = event['gap']
             _require(gap in self.gaps, 'unknown contrast gap')
             self.panels[gap] = refine(self.panels.get(gap), event)
-            if gap == self.central and self.panels[gap]["summary"]["newly_separated"]:
-                self.last_split = len(self.cp["events"])
         elif mode == 'formalize':
             _keys(event, ('action','goal','interpretation','unverified_assumptions'))
             _require(self.goal_key is None, 'a typed target is already bound to this inquiry')
@@ -155,6 +162,8 @@ class _State:
                 kind = t.get('kind')
                 bounds = kind in engine.PACKING or kind in ('bipartite_common_neighborhood','restricted_linear_image')
                 pol = 'partial' if bounds and not engine._exact_goal(t,c) else 'proof'
+            if pol == "proof" and "theory" in v:
+                self.theories[key] = v["theory"]
             self.results[key] = pol; self.certs[key] = c
             self.evidence_events[key] = len(self.cp['events'])
         elif mode == 'bridge_note':

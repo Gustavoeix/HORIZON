@@ -89,7 +89,8 @@ def drive(spec, propose, *, budget, turns, token_cap, checkpoint=None):
             stage = "challenge"
         packet = dict(statement=spec["statement"], central=plan["central"],
                       obstacle=plan["obstacle"], task=PROMPTS[stage])
-        if stage not in ("construct", "challenge"):
+        if stage not in ("construct", "challenge") or (calls > 0 and "auxiliary" in plan):
+            packet["task"] = plan["task"] if "auxiliary" in plan else packet["task"]
             packet.update(direction=plan, last_tests=result["steps"][-3:])
         grant = max(1, (token_cap - reserved) // (turns - calls))
         reserved += grant
@@ -107,7 +108,7 @@ def drive(spec, propose, *, budget, turns, token_cap, checkpoint=None):
             spent = budget
             break
         spent += new["work"]
-        # More archived text in a suspended family is not a reason to persist.
+        # More text without a new test or distinction does not justify a loop.
         stuck = (new["checkpoint"] == cp or
                  (not new["steps"] and plan["stage"] in ("invent", "extend", "lift")
                   and plan.get("contrast") == new["direction"].get("contrast")))

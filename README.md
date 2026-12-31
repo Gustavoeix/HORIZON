@@ -22,10 +22,11 @@ Our purpose is not to accelerate computation alone, but to expand the possibilit
 
 ## Open problems · Directing the investigation
 
-Start from a statement and the inference blocking a proof. HORIZON ranks competing predictions, suspends stalled families, and asks for a new observable when the current one cannot separate opposite cases. The host supplies open-ended ideas. PRISM can independently synthesize intermediate lemmas and [terminating policies](examples/prism-reachability.json) in supported languages.
+Start from a statement and the inference blocking a proof. HORIZON compares mathematical predictions across encodings and follows checked dependencies. It can [derive an auxiliary counting law or synthesize a reusable tree gluing](docs/TREE-GLUING.md) without model proposals. The host can introduce additional ideas. PRISM can independently synthesize intermediate lemmas and [terminating policies](examples/prism-reachability.json) in supported languages.
 
 ```sh
 python -B -m horizon.harness 'HORIZON RESEARCH' - < examples/research-direction.json
+python -B -m horizon.harness 'HORIZON RESEARCH' - < examples/inquiry54_erdos60.json
 python -B -m benchmarks.research_direction
 ```
 

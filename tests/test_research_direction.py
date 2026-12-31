@@ -87,21 +87,21 @@ class EffectiveInput(TestCase):
 
 
 class ResearchPolicy(TestCase):
-    def test_diversity_permanent_exclusion_and_controlled_reentry(self):
+    def test_fresh_questions_survive_without_repeating_old_ones(self):
         candidates = [idea("a", sign(1)), idea("b", sign(2)), idea("c", sign(3)),
                       idea("d", finite(right=(0,))), idea("parked", sign(4), gap="local")]
         r = run(SPEC, candidates)
-        self.assertEqual([x["route"] for x in r["steps"]], ["a", "d", "b"])
-        self.assertEqual(r["direction"]["suspended_families"], ["global_polynomial_sign"])
+        self.assertEqual([x["route"] for x in r["steps"]], ["a", "d", "b", "c"])
+        self.assertNotIn("stalled_family", r["direction"]["blocked"])
         self.assertEqual(r["direction"]["blocked"]["outside_central_gap"], 1)
         self.assertEqual(r["direction"]["stage"], "invent")
         with patch.object(engine, "research", side_effect=AssertionError):
             self.assertEqual(run(SPEC, checkpoint=r["checkpoint"], budget=100000)["work"], 0)
             dup = run(SPEC, [idea("renamed", sign(1))], r["checkpoint"])
             self.assertEqual(dup["checkpoint"], r["checkpoint"])
-        # A distinction buys the new question c, never another run of a or b.
+        # A distinction must not rerun already checked tests.
         next_round = run(SPEC, [PANEL], r["checkpoint"])
-        self.assertEqual([x["route"] for x in next_round["steps"]], ["c"])
+        self.assertEqual(next_round["steps"], [])
         self.assertEqual(next_round["text_status"], "open")
 
     def test_opposed_predictions_first_only_one_search(self):

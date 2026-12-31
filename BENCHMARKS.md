@@ -30,7 +30,7 @@ Replay six stored certificates with `python -B -m benchmarks.replay_research`. R
 | Complete bipartite K3,4 | 12 → 6 → 3 → 2 → 1 edges |
 | Hypercube Q4 | 32 → 20 → 12 → 7 → 4 → 2 → 1 edges |
 | Path P4 | Certified by the tree entropy rule |
-| Four-cycle with a pendant edge | Open with these rules |
+| Four-cycle with a pendant edge | Fold search stayed open. [Tree gluing](docs/TREE-GLUING.md) obtained a proof and repeatable extension. |
 
 The initial binary-only search exhausted one million work units on R(3,4) at order nine. The final search used 329,804 units. Symmetry can increase search work on satisfiable instances. The eight-vertex run used 124,289 units compared with 52,011 during development. These are development observations, not a controlled timing comparison. Unit counts do not include the cost of every permutation check.
 
@@ -170,9 +170,13 @@ Six scripted rounds of the same boundary problem took 23 logical units in each m
 
 | Payloads in both directions | UTF-8 bytes | o200k_base tokens |
 | --- | ---: | ---: |
-| Portable journal sent every round | 26,405 | 8,101 |
-| Private mission with compact replies | 15,355 | 4,455 |
+| Portable journal sent every round | 26,479 | 8,117 |
+| Private mission with compact replies | 15,443 | 4,474 |
 
-The 45.0% token reduction concerns JSON traffic on this example. The measurement uses js-tiktoken 1.0.21 and excludes reasoning, preparation, code generation and billing. Both arms use the same research policy. The comparison measures transport only.
+The 44.9% token reduction concerns JSON traffic on this example. The measurement uses js-tiktoken 1.0.21 and excludes reasoning, preparation, code generation and billing. Both arms use the same research policy. The comparison measures transport only.
 
 In a separate control at 100,000 units, direct first-order search on the sixfold iterate example stayed open. The directed run reused the existing discovery procedure, found two intermediate claims and replayed a proof of surjectivity in 43,902 units including scheduling. A synthetic set of 26 renamed singleton implications reduced to one parked control and zero native searches. These are development checks, with no live-host or open-problem performance claim.
+
+### Autonomous discovery controls
+
+Run `python -B -m unittest discover -s tests -p test_invention.py`. These are development tests with no host callback. With the untyped Erdős 60 example, automatic auxiliary search used 6,480 units of the default 10,000. Replay confirmed the general counting law and two graphs at one edge above the order-six extremum. The global question is open. The tree gluing controls cover one to four leaves attached to one vertex of a four-cycle. The original fold search remained open in each case at 10,000 units. The new procedure solved each case within that limit and instantiated three additional copies without search. The one-counter test compared 648 small systems against explicit reachability and validated a symbolic word with more than 100 million repetitions.

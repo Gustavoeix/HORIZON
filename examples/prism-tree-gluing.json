@@ -1,0 +1,7 @@
+{
+  "spec": {
+    "statement": "Does the five-edge pattern consisting of a four-cycle and a leaf satisfy the Sidorenko inequality in every finite nonempty simple graph?",
+    "gaps": [{"id":"uniform","question":"Obtain the uniform homomorphism lower bound despite the asymmetric leaf."}],
+    "goal": {"kind":"graph_density_bound","vertices":5,"edges":[[0,1],[1,2],[2,3],[3,0],[0,4]]}
+  }
+}

@@ -37,12 +37,23 @@ An optional `test` is a native typed contract. Set `expect` to `proof` or `refut
 ## What changes the direction
 
 1. Try the bound target first. For first-order consequences, use term images and recursive cuts if the direct proof misses. After checking compatible relations, try composing them back to the exact original endpoints. Applicable comparison problems can also use automatic quotient synthesis.
-2. Prioritize a test on which central rivals disagree. Next favor a less attempted contract family. Noncentral proposals stay available for inspection. The scheduler tries each effective question once. A budget increase alone cannot revive it. A supplied certificate on a registered test or the goal is checked against the exact packet.
-3. After two distinct local searches in one family, suspend new tests in that family. A newly separated pair on the central panel can reopen the family for fresh questions. Existing evidence and failed searches persist. The threshold is a heuristic and the family is the contract kind, refined by target type for structural packets. Neither suspension nor a resource cutoff implies impossibility.
+2. Rank disagreement first, then predictions supported by checked premises. For fresh tests prefer a representation with low overlap with its nearest attempted neighbour. The overlap score uses Jaccard similarity on mathematical features, including signed polynomial supports, clause literals, guarded moves and graph neighbourhood degrees. This ordering is heuristic.
+3. Each approach may list earlier executable routes in `via`, for example `"via":["count","lift"]`. The route requires all of their declared predictions, recursively. This is a scheduling constraint. It carries no logical authority. A failed prediction blocks its dependent branch. A new test in the same language remains eligible regardless of the number of past attempts. A successful chain can continue through the whole budget. No contract family is suspended.
 4. The next assignment moves from construction to a challenge from the negation. After two stalled predictions or a vacuous control, ask for a new instrument. Follow the obstacle into cases the current language conflates. Seek a prediction, a counterexample and a proof of how it lifts. No score is awarded for the name or amount of prose.
 5. A replayed exact goal leads to review of the correspondence with the statement. The flags `typed_goal_status` and `text_status` deliberately remain separate. Inconsistent premises, partial bounds and host observations cannot solve the question.
 
 The [manual INQUIRY protocol](OPEN-INQUIRY54.md) remains available for explicitly chosen experiments and historical replay. Its full agenda can include noncentral exploratory work. The direction policy applies to RESEARCH with a spec. Ordinary RESEARCH with `prism` still answers one declared contract.
+
+## Mathematical equivalence and strategy
+
+A strategy key includes the gap, normalized mathematical question, predicted polarity and the recursively normalized set of premise strategies. The same question with different dependencies can share a search while retaining independent routes. A differently encoded question with the same dependencies counts once for diversity. If the first language is inconclusive a different language can still be tried. Each exact certificate is replayed only against its original packet.
+
+- Real binary quadratic forms and real univariate quadratics are compared by dehomogenization. Continuity handles the missing line. Positive rescaling, trailing zeros and supported polynomial sums are normalized while retaining the domain.
+- Function-free universal clauses can cross between relational and first-order syntax. The comparison uses disjuncts, equality orientation, variable permutations, premises and conclusion, up to five variables and 32 literals per clause. Predicate names remain significant.
+- Small graph patterns are canonicalized under relabelling up to seven active vertices. Injective counts and homomorphism densities remain separate. Guarded translations ignore rule order and exact duplicates.
+- Unsupported languages keep their interpreted or exact packet identity. Prose-only routes use normalized bridge and discriminator text. No semantic equivalence is inferred from arbitrary prose.
+
+The [graph experiments](TREE-GLUING.md) show automatic auxiliary discovery from a recognizable extremal expression, obstruction search, and a learned gluing operator for an infinite family. Use the separate `derived_theory` and `auxiliary` fields to distinguish results on the target from related consequences.
 
 ## A control can be mathematically true
 
@@ -79,6 +90,12 @@ If a word sends eᵢ to v, it sends eᵢ + z to v + z for every nonnegative resi
 In the example, the first two moves consume one x together. The third replaces one y by two x. First convert all y, then consume all x. Repeating the first move forever is also possible whenever x is positive. This illustrates the difference between existence and termination of every trajectory.
 
 For a negative certificate, search for a nonempty coordinate subset S on which positive mass persists. The smallest possible enabled output mass from a state positive on S is max(1, Σ gᵢ) + Σ δᵢ with sums over S. Replay checks that this is positive for every move. A unit on S is then a counterexample. Search supports 1–8 dimensions, 1–32 moves, words of length at most 32 and 4,096 visited states per axis per search. Failure of both constructions leaves the goal open.
+
+### Complete decision with one counter
+
+For one nonnegative counter, unit reachability is necessary and sufficient by translation. With sufficient work the procedure decides every valid one-counter packet. It first handles a direct drain from one and the absence of a possible last step. Otherwise a move adding a positive amount at one is necessary, since the only possible decrease there is a direct drain. A common divisor larger than one of all increments is an obstruction.
+
+For sufficiency take a drain of size b enabled at b. With gcd one, extended Euclidean division supplies a linear combination of increments congruent to −1 modulo b. Reduce each coefficient modulo b to make it nonnegative. Pump by a multiple of b moves until above every guard plus the total negative cost of the combination. Execute the combination and drain the resulting multiple of b. Replay checks the first and last pre-state of every constant-step run, which suffices for all intermediate guards by monotonicity. This avoids any word-length limit on the expanded one-counter path. The bounded multidimensional search can still return open.
 
 ## Private state, inference and evidence
 

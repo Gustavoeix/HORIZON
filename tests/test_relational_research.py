@@ -138,9 +138,12 @@ class Density(unittest.TestCase):
         c["receipt"]["parts"].pop()
         self.assertFalse(engine.verify(p,c)["accepted"])
 
-    def test_unresolved_patterns(self):
-        for p in (cycle(5),pattern(5,[(0,1),(1,2),(2,3),(3,0),(0,4)])):
-            self.assertEqual(engine.research(p,budget=10000)["status"],"open")
+    def test_odd_cycle_and_new_pendant_proof(self):
+        self.assertEqual(engine.research(cycle(5),budget=10000)["status"],"open")
+        p = pattern(5,[(0,1),(1,2),(2,3),(3,0),(0,4)])
+        r = engine.research(p,budget=10000)
+        self.assertEqual(r["status"], "verified")
+        self.assertEqual(r["replay"]["theory"]["extensions"][0]["add_edges"], 2)
 
 
 class Bibliography(unittest.TestCase):

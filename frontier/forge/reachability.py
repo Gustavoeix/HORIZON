@@ -67,6 +67,63 @@ def _macro(d, pending, rules, fuel):
                 queue.append((i, y, path + [j]))
 
 
+def _counter(rules, fuel):
+    """After the support check, some move drains b units at guard b."""
+    fuel.take(len(rules))
+    steps = [d[0] for g, d in rules]
+    for i, (g, d) in enumerate(rules):
+        if g[0] == 1 and d[0] == -1:
+            return dict(kind="counter_runs", runs=[[i, 1]])
+    pump = next((i for i, (g,d) in enumerate(rules) if g[0] <= 1 and d[0] > 0), None)
+    if pump is None:
+        return dict(kind="fixed_unit")
+    drain = next(i for i, (g,d) in enumerate(rules) if g[0] and g[0] == -d[0])
+    b = -steps[drain]
+    # Maintain a representation of the gcd modulo b. Euclidean division
+    # reduces both coefficient rows modulo b, including for negative moves.
+    h, coeff = b, [0]*len(rules)
+    for i, delta in enumerate(steps):
+        t = delta % b
+        row = [int(j == i) for j in range(len(rules))]
+        while t:
+            fuel.take()
+            q, rem = divmod(h, t)
+            coeff, row = row, [(x-q*y) % b for x,y in zip(coeff,row)]
+            h, t = t, rem
+    if h > 1:
+        return dict(kind="invariant_modulus", modulus=h)
+    counts = [(-v) % b for v in coeff]
+    # Lift above every guard and all negative costs, preserving residue.
+    height = max(g[0] for g, _ in rules) + sum(max(0, -d)*n for d,n in zip(steps, counts))
+    total = steps[pump]*b
+    repetitions = b*((height+total-1)//total)
+    end = 1 + repetitions*steps[pump] + sum(n*d for n,d in zip(counts,steps))
+    runs = [[pump, repetitions]] + [[i,n] for i,n in enumerate(counts) if n] + [[drain, end//b]]
+    return dict(kind="counter_runs", runs=runs)
+
+
+def _check_counter(rules, c):
+    if c["kind"] == "fixed_unit":
+        need(set(c) == {"kind"} and all(g[0] > 1 or d[0] == 0 for g,d in rules))
+        return dict(accepted=True, polarity="refutation", scope=SCOPE, counterexample=[1])
+    if c["kind"] == "invariant_modulus":
+        m = c["modulus"]
+        need(set(c) == {"kind", "modulus"} and type(m) is int and 1 < m < 2**32
+             and all(d[0] % m == 0 for _,d in rules))
+        return dict(accepted=True, polarity="refutation", scope=SCOPE, counterexample=[1])
+    need(set(c) == {"kind", "runs"} and type(c["runs"]) is list and 1 <= len(c["runs"]) <= 34)
+    x = 1
+    for run in c["runs"]:
+        need(type(run) is list and len(run) == 2)
+        i, n = run
+        need(type(i) is int and 0 <= i < len(rules) and type(n) is int and 0 < n < 2**128)
+        g, delta = rules[i]
+        need(min(x, x + (n-1)*delta[0]) >= g[0], "disabled move in run")
+        x += n*delta[0]
+    need(x == 0, "the unit was not drained")
+    return dict(accepted=True, polarity="proof", scope=SCOPE)
+
+
 def discover(problem, *, budget):
     fuel = Fuel(budget)
     pending = set()
@@ -77,6 +134,9 @@ def discover(problem, *, budget):
         trap = _trap(d, rules, fuel)
         if trap:
             return dict(work=fuel.used, certificate=dict(kind="persistent_support", trap=trap))
+        if d == 1:
+            cert = _counter(rules, fuel)
+            return dict(work=fuel.used, certificate=cert)
         while pending:
             m = _macro(d, pending, rules, fuel)
             if m is None:
@@ -93,6 +153,8 @@ def verify(problem, c):
     """Replay words and guards directly. No search result or claimed rank is trusted."""
     d, rules = _parse(problem)
     need(type(c) is dict, "missing certificate")
+    if d == 1 and c.get("kind") in ("counter_runs", "fixed_unit", "invariant_modulus"):
+        return _check_counter(rules, c)
     if c.get("kind") == "persistent_support":
         need(set(c) == {"kind", "trap"}, "invalid support")
         trap = c["trap"]

@@ -72,7 +72,7 @@ class Reachability(TestCase):
             self.assertLessEqual(r["work"], budget)
             self.assertIn(r["status"], ("open", "verified"))
         # Losing the positive-support invariant does not prove reachability.
-        unresolved = problem(move([2], [-2]))
+        unresolved = problem(move([2, 0], [-2, 0]), move([0, 1], [0, -1]))
         self.assertEqual(engine.research(unresolved)["status"], "open")
         for p in (problem(), problem(move([0], [-1])), problem(move([True], [-1])),
                   problem(move([1, 0], [1])), P | {"target": [1, 0]}):

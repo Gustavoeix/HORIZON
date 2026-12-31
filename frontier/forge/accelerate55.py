@@ -49,7 +49,7 @@ def summarize(problem, certificate, verdict):
         return insight
     if kind == "uniform_reachability":
         return dict(decision=c["kind"], scope=verdict["scope"], **{
-            k: c[k] for k in ("macros", "trap") if k in c})
+            k: c[k] for k in ("macros", "trap", "runs", "modulus") if k in c})
     if kind == "avoidance_density":
         return dict(decision="exact_density",density=c["density"],period=c["period"])
     if kind == "global_polynomial_sign":
@@ -68,6 +68,8 @@ def summarize(problem, certificate, verdict):
         return {"decision":"finite_sentence","truth":c["truth"],
                 "factor_orders":[len(set(v)) for v in c.get("coordinates") or []]}
     if kind == "graph_density_bound":
+        if "bags" in c:
+            return dict(decision="tree_gluing", theory=verdict["theory"])
         if "parts" in c:
             return {"decision":"sidorenko_by_components","components":len(c["parts"]),
                     "edge_exponent":len(problem["edges"])}

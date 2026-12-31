@@ -207,7 +207,17 @@ def discover(problem, *, budget):
         return dict(work=0,certificate=None,reason="expected a simple bipartite pattern")
     groups = components(adj)
     if len(groups)==1 and len(groups[0][1])!=len(problem["edges"]):
-        return folding_search(problem,budget=budget)
+        from .tree_gluing import search
+        # Protect an alternative language when the automorphism search stalls.
+        reserve = budget // 2 if sum(map(bool, adj)) <= 12 else 0
+        first = folding_search(problem, budget=budget-reserve)
+        if first["certificate"] or not reserve:
+            return first
+        bags, spent = search(adj, budget-first["work"])
+        work = first["work"] + spent
+        if bags:
+            return dict(work=work, certificate=dict(contract=digest(problem), bags=bags))
+        return dict(first, work=work, reason="fold and compatible tree searches remain open")
     spent,parts = 0,[]
     for vertices,tree in groups:
         sub = induced(adj,vertices)
@@ -226,6 +236,10 @@ def discover(problem, *, budget):
 
 
 def verify(p,c):
+    if type(c) is dict and "bags" in c:
+        from .tree_gluing import replay
+        require(set(c) == {"contract", "bags"} and c["contract"] == digest(p))
+        return replay(parse(p), c["bags"])
     if type(c) is not dict or "parts" not in c:
         return check_folds(p,c)
     try:
