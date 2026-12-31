@@ -78,12 +78,15 @@ class Correspondence(TestCase):
         self.assertNotEqual(semantic_key(p,{}), semantic_key(doubled,{}))
         c = co.discover(p)["certificate"]
         self.assertFalse(co.verify(doubled,c)["accepted"])
-        self.assertEqual(engine.research(doubled, budget=10000)["status"], "open")
+        self.assertEqual(engine.research(doubled, ablate=["laboratory"])["status"], "open")
+        improved = engine.research(doubled)
+        self.assertEqual(improved["replay"]["theory"]["rule"], "pairs")
+        self.assertTrue(engine.verify(doubled,improved["certificate"])["accepted"])
         for cap in (0,1,10,50,100):
             r = engine.research(p,budget=cap)
             self.assertLessEqual(r["work"],cap)
             if cap < 20:
-                self.assertIsNone(r["certificate"])
+                self.assertIsNone(engine.research(p,budget=cap,ablate=["laboratory"])["certificate"])
             if r["certificate"]:
                 self.assertTrue(engine.verify(p,r["certificate"])["accepted"])
         for a in ([[1]*11], [[1,2,3,True]], [[0]*4], [[1]*4, [2]*5]):

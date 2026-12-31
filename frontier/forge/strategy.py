@@ -166,6 +166,17 @@ def profile(test, audit):
             features = {("goal", row) for row in form[2]}
             features.update(("premise", row) for row in form[1])
             return digest(form), features
+        if kind in ("avoidance_density","infinite_avoidance"):
+            from .windows import _shapes
+            k, shapes = _shapes(test)
+            if shapes:
+                # Dilation splits N into independent residue classes. Global
+                # reflection preserves finite windows and periodic witnesses.
+                g = gcd(*(x for e in shapes for x in e)) or 1
+                norm = [tuple(x//g for x in e) for e in shapes]
+                reflected = sorted(tuple(e[-1]-x for x in reversed(e)) for e in norm)
+                form = min(norm,reflected)
+                return digest(["translated",k,form]), set(form)
         if kind == "uniform_reachability":
             from .reachability import _parse
             _, rules = _parse(test)

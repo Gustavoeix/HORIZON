@@ -159,6 +159,13 @@ def discover(problem, *, budget):
             fuel.take(spent)
             if analogy:
                 cert["dual"] = analogy
+        if len(twins) == len(other) == 2 and set(adj[twins[0]]) == other and all(
+                adj[i] == set(twins) for i in other):
+            from .envelopes import frontier
+            envelope, spent = frontier(budget-fuel.used)
+            fuel.take(spent)
+            if envelope:
+                cert["envelope"] = envelope
         return dict(work=fuel.used, certificate=cert)
     except (Limit, ValueError, TypeError, KeyError):
         return dict(work=fuel.used, certificate=None, reason="invalid pattern or exhausted symmetry search")
@@ -167,7 +174,7 @@ def discover(problem, *, budget):
 def verify(p, c):
     adj = _parse(p)
     n = len(adj)
-    need(type(c) is dict and set(c) - {"experiment","dual"} == {"remove", "symmetries"})
+    need(type(c) is dict and set(c) - {"experiment","dual","envelope"} == {"remove", "symmetries"})
     removed = c["remove"]
     need(type(removed) is list and 1 <= len(removed) < n and
          all(type(i) is int and 0 <= i < n for i in removed) and len(set(removed)) == len(removed))
@@ -205,6 +212,10 @@ def verify(p, c):
             theory["separation"] = _check_experiment(a, r, c["experiment"])
     else:
         need("experiment" not in c)
+    if "envelope" in c:
+        from .envelopes import replay as check_envelope
+        need("decomposition" in theory, "requires the four-cycle identity")
+        theory["supersaturation"] = check_envelope(c["envelope"])
     if "dual" in c:
         from .correspondence import verify as replay
         dual = c["dual"]

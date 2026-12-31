@@ -28,6 +28,15 @@ def summarize(problem, certificate, verdict):
     """Canonical guidance derived only from a replayed certificate."""
     kind = problem["kind"]
     c = certificate["receipt"]
+    if type(c) is dict and c.get("method") == "laboratory/1":
+        proof = c["derivation"]
+        insight = dict(decision=proof.get("rule",kind),scope=verdict["scope"])
+        for key in ("counterexample","density","upper","theory"):
+            if key in verdict and _fits(verdict[key],1200):
+                insight[key] = verdict[key]
+        if _fits(proof,1200):
+            insight["witness"] = proof
+        return insight
     if kind == "polynomial_orbit":
         insight = {"scope":verdict["scope"]}
         if "counterexample" in c:

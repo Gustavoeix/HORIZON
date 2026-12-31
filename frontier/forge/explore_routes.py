@@ -91,6 +91,11 @@ def verify(problem, certificate, *, replay_budget=None):
                 or certificate["problem"] != digest(problem)):
             return {"accepted": False, "reason": "original discovery claim differs"}
         c = certificate["receipt"]
+        if type(c) is dict and "derivation" in c and certificate["receipt"].get("method") == "laboratory/1":
+            from .laboratory import check
+            if set(c) != {"method", "derivation"}:
+                raise ValueError("unexpected laboratory receipt fields")
+            return check(problem,c["derivation"])
         fields = _args(problem)
         kind = problem["kind"]
         polarity = "proof"

@@ -102,18 +102,26 @@ def _check_split(a, edges, split):
 
 
 def _objects(a, fuel):
+    for event in _object_steps(a):
+        if event is None:
+            fuel.take()
+        else:
+            yield event
+
+
+def _object_steps(a):
     """Synthesize a uniform relation by assembling sparse compatible supports."""
     n = len(a[0])
     supports = []
     for size in range(1, n):
         for block in combinations(range(n), size):
-            fuel.take()
+            yield None
             if all(sum(r[i] for i in block) == 0 for r in a):
                 supports.append(block)
     # Each input coordinate must see exactly k latent objects. Branch first
     # on its full missing neighbourhood, then seal that coordinate.
     def complete(k, chosen, remaining, unfilled):
-        fuel.take()
+        yield None
         if not unfilled:
             edges = [[j for j,b in enumerate(chosen) if i in b] for i in range(n)]
             if len(set(map(tuple, edges))) == n:
@@ -122,7 +130,7 @@ def _objects(a, fuel):
         i = min(unfilled, key=lambda j:(unfilled[j],j))
         choices = [b for b in remaining if i in b]
         for batch in combinations(choices, unfilled[i]):
-            fuel.take()
+            yield None
             if len(chosen)+len(batch) > 16:
                 continue
             rem = {j:t-sum(j in b for b in batch) for j,t in unfilled.items()}

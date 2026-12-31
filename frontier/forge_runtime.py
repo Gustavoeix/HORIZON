@@ -376,6 +376,9 @@ try:
     if sys.argv[3] == "research":
         from frontier.forge.engine import research
         result = research(**data)
+    elif sys.argv[3] == "scout":
+        from frontier.forge.laboratory import scout
+        result = scout(data)
     elif sys.argv[3] == "semantic":
         from horizon.prism.semantic import dispatch
         result = dispatch(data)

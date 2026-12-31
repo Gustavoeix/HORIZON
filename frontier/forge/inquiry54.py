@@ -324,6 +324,8 @@ def _one(st, proposal, budget, *, directed=False):
             if cert is None:
                 st.apply({'action':'search_note','key':key,'allowance':avail})
                 out = done('open','search found no certificate; not mathematical evidence')
+                if directed and raw.get('investigation'):
+                    out['investigation'] = raw['investigation']
                 if directed and target.get('kind') == 'metasynthesis':
                     for field in ('residual', 'analogy'):
                         if raw.get(field):

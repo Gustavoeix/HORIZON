@@ -56,14 +56,19 @@ def schedule(st):
     answered = {st.questions[k] for k, state in st.results.items()
                 if state in ("proof", "refutation")}
     exhausted = {st.questions[k] for k in st.attempts}
-    eligible, blocked, support = {}, {}, {}
+    eligible, blocked, support, ancestors = {}, {}, {}, {}
     explored = [st.features[k] for k in st.results.keys() | st.attempts.keys()]
     required = {j for p, _, _ in st.routes.values() for j in p.get("via", [])}
     # A matching test does not establish its proposed premises. Propagate
     # failure only down the declared DAG, never across a provider family.
     for i, (p, k, expected) in st.routes.items():
         parents = p.get("via", [])
-        if any(not support[j] for j in parents):
+        previous = set().union(*(ancestors[j] for j in parents))
+        question = st.questions.get(k)
+        ancestors[i] = previous | {question}
+        if question and question in previous:
+            blocked[i] = "circular_reduction"
+        elif any(not support[j] for j in parents):
             blocked[i] = "missing_premise"
         support[i] = i not in blocked and st.state(k, expected) == "condition_met"
         if i in blocked:
@@ -124,7 +129,7 @@ def direction(st):
     audit = st.audits.get(goal, {})
     # A checked prediction that enables a further inference is useful support.
     supporting = {j for p, _, _ in st.routes.values() for j in p.get("via", [])
-                  if st.state(*st.routes[j][1:]) == "condition_met" and blocked.get(j) != "missing_premise"}
+                  if st.state(*st.routes[j][1:]) == "condition_met" and blocked.get(j) not in ("missing_premise","circular_reduction")}
     stalled = {st.questions[k] if k else st.plans[i] for i, (p, k, _) in st.routes.items()
                if i not in supporting and p["gap"] == st.central and (k is None or k in st.attempts or k in st.results
                                                or st.audits[k].get("control"))}
@@ -173,6 +178,9 @@ def direction(st):
             elif "correspondence" in law:
                 result["task"] = ("Audit the solution measure and coincidences. "
                                   "Test whether the variance term supplies the missing bound.")
+        if "supersaturation" in auxiliary[-1]["law"] and stage not in ("repair", "review"):
+            result["task"] = ("Check the edge threshold at the indicated orders. For other orders "
+                              "recover the parity or replace it by a different lower bound on the defect.")
     if goal in st.theories:
         result["derived_theory"] = st.theories[goal]
     if stage == "review" and goal in st.certs:
@@ -305,6 +313,10 @@ def run(spec, proposals=None, checkpoint=None, *, budget=10000, inspect=False, b
     plan = direction(st)
     if status == "open" and unresolved():
         for step in steps:
+            if step["action"] == "check_goal" and "investigation" in step:
+                plan["investigation"] = step.pop("investigation")
+                if "interval" in plan["investigation"]:
+                    plan["task"] = "Separate the best construction from the universal bound. Challenge the missing inequality."
             if "analogy" in step and (step["action"] == "check_goal" or
                         st.routes[step["route"]][0]["gap"] == st.central):
                 plan.update(stage="invent", analogy=step.pop("analogy"),

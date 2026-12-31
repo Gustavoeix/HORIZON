@@ -9,12 +9,13 @@ from __future__ import annotations
 
 import json
 from time import perf_counter_ns
+from . import laboratory
 from .ir import ObligationGraph, Obligation, wire
 from .discovery51 import KINDS as DISCOVERY_KINDS
 from .explore_routes import KINDS as EXPLORE_KINDS, TAG as EXPLORE_TAG
 from .structural import structural_packet, research_structural, replay as replay_structural, disproves
 
-MECHANISMS = frozenset(("synthesis", "library", "reformulation", "structural", "decomposition", "lemma", "theory", "historical", "tangent", "subdivision", "quotient_refinement", "cegis", "equality_saturation", "evolution", "proof_hypergraph", "order", "recombine", "cycle_shortcut", "extensible_discovery", "nonlinear", "recombination", "cegis"))
+MECHANISMS = laboratory.ABLATIONS | frozenset(("synthesis", "library", "reformulation", "structural", "decomposition", "lemma", "theory", "historical", "tangent", "subdivision", "quotient_refinement", "cegis", "equality_saturation", "evolution", "proof_hypergraph", "order", "recombine", "cycle_shortcut", "extensible_discovery", "nonlinear", "recombination", "cegis"))
 PACKING = frozenset(("independent_set", "set_packing"))
 SCALE_KINDS = frozenset(("shared_horn_proof","factor_product","signed_assignment","tight_paths","finite_guidance","nuisance_completion"))
 MAX_BUDGET = 1_000_000
@@ -167,6 +168,8 @@ def research(problem, *, budget=10000, library=None, ablate=(), evaluation=True,
     if type(problem) is dict and problem.get("kind") in EXPLORE_KINDS:
         if "extensible_discovery" in ablate:
             return {"status": "open", "work": 0, "budget": budget, "reason": "exploration route ablated"}
+        if problem["kind"] in laboratory.KINDS and "laboratory" not in ablate:
+            return laboratory.research(problem, budget, ablate)
         from .explore_routes import solve as solve_exploration
         return solve_exploration(problem, budget, ablate=ablate)
     if type(problem) is dict and problem.get("kind") in DISCOVERY_KINDS:

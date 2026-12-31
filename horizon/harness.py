@@ -51,6 +51,10 @@ def invoke(command, data=None, root=".frontier"):
             or (cmd in ("STATUS", "RESUME") and request.get("engine") == "inquiry")):
         from .investigation import dispatch
         return dispatch(cmd, request, root)
+    if cmd == "SCOUT":
+        from frontier.forge_runtime import _bounded, _call
+        _bounded(request)
+        return _call("scout", request, 30)
     if cmd in ("PRISM TRANSLATE","PRISM DISCOVER"):
         from frontier.forge_runtime import _bounded, _call
         _bounded(request)
@@ -85,6 +89,8 @@ def invoke(command, data=None, root=".frontier"):
                               correspondence="additive_density and schematic analogies",
                               metasynthesis="facts, universal rules and a goal with witness holes")
         out["discovery"] = ["PRISM TRANSLATE","PRISM DISCOVER"]
+        from frontier.forge.laboratory import KINDS
+        out["scout"] = {"command":"SCOUT","typed_targets":sorted(KINDS)}
         out["theory"] = {"command":"PRISM THEORY","kind":"relational_consequence"}
         out["atlas"] = {"default":"off","once":"ATLAS ACTIVATE","actions":["PLAN","RUN","LITERATURE","READ","SHOW","STATUS","ROLLBACK"]}
         for block in ("exploration", "inquiry", "accelerator"):
