@@ -1,0 +1,13 @@
+{
+  "budget": 1200,
+  "candidates": [
+    {"id": "reflected_triples", "problem": {"kind": "avoidance_density", "shapes": [[0,17,39],[0,22,39]]}},
+    {"id": "two_steps", "problem": {"kind": "avoidance_density", "shapes": [[0,13],[0,22]]}},
+    {"id": "image_fibers", "problem": {"kind": "additive_density", "equations": [[2,-2,3,-3]]}},
+    {"id": "termination", "problem": {"kind": "uniform_reachability", "moves": [
+      {"guard": [1,0], "delta": [1,0]},
+      {"guard": [1001,0], "delta": [-1001,0]},
+      {"guard": [0,1], "delta": [0,-1]}
+    ]}}
+  ]
+}

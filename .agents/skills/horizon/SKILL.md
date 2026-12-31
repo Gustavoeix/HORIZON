@@ -5,6 +5,8 @@ description: Direct open mathematical investigations, invent and test rival expl
 
 Start with `python -B -m horizon.harness 'HORIZON CHECK'`. If there is no compatible executor, say so. Work in the user's language. For unsupported or direct questions, keep the host in charge instead of forcing a contract.
 
+To select among explicit questions in the supported languages, use [SCOUT](../../../docs/LABORATORY.md) on the candidate pool. Leave sources empty for independent evaluation. Recheck each result on its own target. When competitive search returns an interval or a barrier, examine the missing inequality or failing coordinate before repeating the search. In the [four-cycle application](../../../docs/ERDOS60-ENVELOPE.md), keep the order, parity and edge threshold in every claim.
+
 For an open problem, use [directed research](../../../docs/RESEARCH-DIRECTION.md) first. Supply `spec.statement`, `spec.gaps`, the central gap ID and a private mission to `HORIZON RESEARCH`. Preserve every quantifier, the original assumptions and the missing implication. Choose the central obstacle yourself from the statement. Leave `goal` absent until a faithful encoding is available. Continue via `HORIZON RESUME` with `engine:"inquiry"`, the mission and short `proposals`.
 
 When the missing step is a construction, try [metasynthesis](../../../docs/METASYNTHESIS.md). Introduce independent principles from the relevant domains and leave the witness open. Use a separate auxiliary test if the principles cover only part of the statement. Audit their mathematical content. Attack any sufficient missing premise returned by the search. Compare proof cost including the derived lemmas and try the learned method on new inputs.

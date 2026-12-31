@@ -2,6 +2,12 @@
 
 For open problems, start with [a directed mission](docs/RESEARCH-DIRECTION.md). Supply `spec` with the original wording, gaps and one central obstacle. A typed target is optional. See the [Erdős 60 question](examples/inquiry54_erdos60.json) and [six-round example](benchmarks/research_direction.py). Use `engine:"inquiry"` for that mission's STATUS and RESUME. Local evidence and a proof of the original typed target have separate statuses.
 
+## Select and develop questions
+
+[SCOUT](docs/LABORATORY.md) probes supplied typed problems under one allowance. Send `examples/scout.json` to `HORIZON SCOUT`. Its rankings guide selection. Check any resulting certificate against the question it actually answers. The same experiments run automatically in standalone and directed research on supported goals.
+
+The [four-cycle case study](docs/ERDOS60-ENVELOPE.md) gives a proof for a restricted family and identifies the remaining hypothesis for the original question.
+
 ## Standalone typed work
 
 Use [PRISM DISCOVER and TRANSLATE](docs/DISCOVERY.md) for finite structures, quantified first-order formulas and controlled records. Distinguish finite truth from a theorem over all models.

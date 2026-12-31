@@ -1,5 +1,7 @@
 # HORIZON · Evidence
 
+[Controlled discovery comparison](docs/LABORATORY-RESULTS.md) covers 131 paired targets, a prospective split, 13 ablations, replay, elapsed cost and a separate Erdős 60 pilot.
+
 [Structural admission under equal CPU, wall and memory limits](docs/ADMISSION.md)
 
 ## Hidden products and quantified discovery

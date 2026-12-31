@@ -1,5 +1,7 @@
 # Limitations
 
+The [competitive search](docs/LABORATORY.md) currently operates in five typed languages. The [evaluation](docs/LABORATORY-RESULTS.md) includes regressions and higher aggregate elapsed time. Its priority policy tied equal allocation on the primary count. The four-cycle proof requires a particular order and edge threshold.
+
 The new [discovery routes](docs/DISCOVERY.md) have separate scopes for finite structures, first-order entailment and polynomial selector criteria. Natural-language translation remains controlled. Originality and the accuracy of informal interpretations require external review.
 
 - The typed research contracts are specific mathematical fragments. PRISM is not a universal theorem prover, a general proof translator, or a guaranteed solver of open problems.

@@ -22,6 +22,8 @@ Our purpose is not to accelerate computation alone, but to expand the possibilit
 
 ## Open problems · Directing the investigation
 
+[Compare competing mathematical constructions](docs/LABORATORY.md) with `HORIZON SCOUT` on a [sample portfolio](examples/scout.json). In five typed languages, RESEARCH can alternate between a proof and a search for obstructions under one allowance. See the [controlled comparison and losses](docs/LABORATORY-RESULTS.md) and the [restricted four-cycle bound](docs/ERDOS60-ENVELOPE.md).
+
 [Discover a correspondence](docs/CORRESPONDENCE.md) between two inference systems or construct a latent hypergraph from equations alone. HORIZON can propose a missing principle, attack an auxiliary statistic and derive a new system from a reusable boundary. The research brief separates conjectures from checked consequences.
 
 Start from a statement and the inference blocking a proof. HORIZON compares mathematical predictions across encodings and follows checked dependencies. It can [derive an auxiliary counting law or synthesize a reusable tree gluing](docs/TREE-GLUING.md) without model proposals. For a missing witness, [combine domain principles into a new operator](docs/METASYNTHESIS.md) and test the resulting method against the original goal. PRISM can independently synthesize intermediate lemmas and [terminating policies](examples/prism-reachability.json) in supported languages.
