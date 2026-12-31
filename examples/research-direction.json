@@ -1,0 +1,11 @@
+{
+  "mission": "boundary-demo",
+  "spec": {
+    "statement": "Start at any (x,y) in N². You may add one y if x is positive, remove one of each if both are positive, or replace one y by two x. Can you always choose a finite path to (0,0)?",
+    "gaps": [
+      {"id": "local", "question": "Which moves increase the total population?"},
+      {"id": "policy", "question": "Give a policy that reaches zero for every input despite arbitrarily long increasing paths."}
+    ],
+    "central": "policy"
+  }
+}

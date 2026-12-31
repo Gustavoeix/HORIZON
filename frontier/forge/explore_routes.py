@@ -8,6 +8,7 @@ from .ir import digest
 # A checked route supplies a constructor and a replay, not authority to
 # accept its own status. All extension imports are lazy.
 _EXTENSION_ROUTES = {
+    "uniform_reachability": ("reachability","discover","verify"),
     "avoidance_density": ("density","discover","verify"),
     "global_polynomial_sign": ("signs","discover","verify"),
     "infinite_avoidance": ("infinite","discover","verify"),
@@ -96,6 +97,11 @@ def verify(problem, certificate, *, replay_budget=None):
                 outcome = replay(problem, c, budget=replay_budget)
             else:
                 outcome = replay(problem, c)
+            if kind in ("structure_sentence", "first_order_consequence") and type(outcome) is dict:
+                from .relevance import assess
+                audit = assess(problem)
+                if audit and (kind == "structure_sentence" or "control" in audit):
+                    outcome = dict(outcome, relevance=audit)
             if type(outcome) is dict:
                 if outcome.get("accepted") is True and outcome.get("polarity") in {"proof","refutation"}:
                     return outcome

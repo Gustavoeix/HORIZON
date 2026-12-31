@@ -76,3 +76,7 @@ proof graph and candidate assumptions. Fresh symbolic signatures require
 explicit laws; finite operator synthesis and reuse require exact tables.
 There is no verified universal shortcut or predictive access to a host's
 hidden reasoning. Search failure does not refute the target.
+
+## Directed research
+
+The [research policy](docs/RESEARCH-DIRECTION.md) has no oracle for semantic relevance or novelty. It uses a central gap chosen by the host, a few exact control checks and a coarse scheduling heuristic. Equal names or different contract kinds cannot establish mathematical independence. A blind projection removes prior results from the message. Context isolation and token enforcement belong to the host. The included comparisons measure scripted cases and serialized traffic. Improvement on unsolved problems and total model cost remain unmeasured.

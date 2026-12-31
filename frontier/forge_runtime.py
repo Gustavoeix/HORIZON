@@ -394,6 +394,9 @@ try:
     elif sys.argv[3] == "accelerate":
         from frontier.forge.accelerate55 import compute
         result = compute(**data)
+    elif sys.argv[3] == "directed_inquiry":
+        from frontier.forge.direction import run
+        result = run(**data)
     elif sys.argv[3] == "inquiry_portfolio":
         from frontier.forge.schedule54 import run
         result = run(data)

@@ -1,5 +1,9 @@
 # Research with PRISM
 
+For open problems, start with [a directed mission](docs/RESEARCH-DIRECTION.md). Supply `spec` with the original wording, gaps and one central obstacle. A typed target is optional. See the [Erdős 60 question](examples/inquiry54_erdos60.json) and [six-round example](benchmarks/research_direction.py). Use `engine:"inquiry"` for that mission's STATUS and RESUME. Local evidence and a proof of the original typed target have separate statuses.
+
+## Standalone typed work
+
 Use [PRISM DISCOVER and TRANSLATE](docs/DISCOVERY.md) for finite structures, quantified first-order formulas and controlled records. Distinguish finite truth from a theorem over all models.
 
 Run CHECK first. Use a typed problem in `prism` and set a finite work budget. A stable mission name records private checkpoints. An `evaluation:true` request does not update the store or train on its task.

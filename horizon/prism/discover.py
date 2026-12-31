@@ -39,7 +39,7 @@ def discover(target=None,budget=1000000,limit=12,text=None,lexicon=None):
         return dict(result,translation=report,line_audit=audit)
     need(lexicon is None,"a lexicon requires a source text")
     need(type(target) is dict and type(budget) is int and 0<=budget<=1000000)
-    if target.get("kind") in ("infinite_avoidance","global_polynomial_sign","avoidance_density"):
+    if target.get("kind") in ("uniform_reachability","infinite_avoidance","global_polynomial_sign","avoidance_density"):
         return engine.research(target,budget=budget,evaluation=True)
     if target.get("kind")=="first_order_consequence":
         return investigate(target,budget=budget,limit=limit)

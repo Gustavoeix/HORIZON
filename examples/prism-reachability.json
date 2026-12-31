@@ -1,0 +1,11 @@
+{
+  "prism": {
+    "kind": "uniform_reachability",
+    "moves": [
+      {"guard": [1, 0], "delta": [0, 1]},
+      {"guard": [1, 1], "delta": [-1, -1]},
+      {"guard": [0, 1], "delta": [2, -1]}
+    ]
+  },
+  "evaluation": true
+}

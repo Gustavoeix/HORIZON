@@ -6,7 +6,7 @@ from time import perf_counter_ns
 from .ir import digest, wire
 from .engine import SCALE_KINDS
 
-KINDS = SCALE_KINDS | frozenset({"avoidance_density", "global_polynomial_sign", "infinite_avoidance", "selector_family", "first_order_consequence", "structure_sentence", "graph_density_bound", "relational_consequence", "quadratic_sharp", "quadratic_nonnegative", "recurrence_shortcut", "minimum_horn_proof", "proof_macro_synthesis",
+KINDS = SCALE_KINDS | frozenset({"uniform_reachability", "avoidance_density", "global_polynomial_sign", "infinite_avoidance", "selector_family", "first_order_consequence", "structure_sentence", "graph_density_bound", "relational_consequence", "quadratic_sharp", "quadratic_nonnegative", "recurrence_shortcut", "minimum_horn_proof", "proof_macro_synthesis",
                    "network_boundary_shortcut", "proof_macro_application",
                    "polynomial_path_sum", "polynomial_orbit", "equational_shortcut", "finite_operator_synthesis", "reasoning_bottleneck",
                    "finite_operator_transport", "adaptive_insight_selection",
@@ -47,6 +47,9 @@ def summarize(problem, certificate, verdict):
         if _fits(c,1200):
             insight["witness"] = c
         return insight
+    if kind == "uniform_reachability":
+        return dict(decision=c["kind"], scope=verdict["scope"], **{
+            k: c[k] for k in ("macros", "trap") if k in c})
     if kind == "avoidance_density":
         return dict(decision="exact_density",density=c["density"],period=c["period"])
     if kind == "global_polynomial_sign":
@@ -219,6 +222,7 @@ def compute(problem, *, budget=10000):
         raise RuntimeError("cannot deliver an uncertified MRA result")
     return {"status":result["status"],"work":result["work"],"problem":digest(problem),
             "insight":summarize(problem,certificate,verdict),"certificate":certificate,
+            **({"relevance":verdict["relevance"]} if "relevance" in verdict else {}),
             "scope":verdict.get("scope",problem["kind"]),
             "polarity":verdict.get("polarity"),
             "accounting":{"native_search_allowance":budget,

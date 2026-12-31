@@ -12,7 +12,9 @@ PRISM 1.1 is the reasoning engine. The active system comprises six core componen
 | AXIOM | Exact replay of submitted evidence against the original typed problem |
 | PULSE | Native JSON interface, isolated bounded work, scoped persistence, and operational benchmarks |
 
-The execution path is one loop, not a dialogue among software components: scope → select a representation → discharge its obligations → replay the original claim → optionally admit a reusable operator. Unsupported or exhausted routes return an open obligation. The host remains responsible for checking that its typed encoding means what the user asked.
+For open investigations, [RESEARCH with spec](docs/RESEARCH-DIRECTION.md) runs a policy over the existing inquiry journal. It projects a compact or independent view, selects tests, blocks repeated work and tries checked returns. Private inquiry missions have a separate reference namespace. The trusted host can supply new proposals through a bounded callback. Empirical contrasts have no authority in AXIOM.
+
+For typed claims the execution path is scope → select a representation → discharge its obligations → replay the original claim → optionally admit a reusable operator. Unsupported or exhausted routes return an open obligation. The host remains responsible for checking that its typed encoding means what the user asked.
 
 ATLAS and retrieval can suggest what to attempt; they cannot bless an argument. AXIOM does not trust the route label, whether the proposal came from symbolic synthesis, memory, or a human. No generated Python is executed. Missing premises do not turn into assumptions. Learning is selective and explicit; no inference campaign or neural training occurs on activation.
 

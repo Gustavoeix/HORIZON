@@ -10,6 +10,7 @@ import json
 import re
 from .ir import digest, wire, Obligation
 from . import engine
+from .relevance import assess
 
 FORMAT = 'forge.open_inquiry/1'
 MAX_GAPS, MAX_ROUTES, MAX_ATTEMPTS = 32, 96, 128
@@ -42,7 +43,7 @@ def _text(x, cap=4096):
 
 def _spec(raw):
     s = _copy(raw, MAX_SPEC)
-    _keys(s, ('statement', 'gaps'), ('goal',))
+    _keys(s, ('statement', 'gaps'), ('goal', 'central'))
     _text(s['statement'], 16000)
     gs = s['gaps']
     _require(type(gs) is list and 1 <= len(gs) <= MAX_GAPS, 'provide explicit open gaps')
@@ -50,6 +51,8 @@ def _spec(raw):
     for g in gs:
         _keys(g, ('id', 'question')); _identifier(g['id']); _text(g['question'])
         _require(g['id'] not in names, 'duplicate gap id'); names.add(g['id'])
+    if 'central' in s:
+        _require(s['central'] in names, 'unknown central gap')
     if 'goal' in s:
         Obligation.parse(s['goal'])
     return s
@@ -77,13 +80,20 @@ class _State:
         self.routes = {}; self.signatures = set(); self.targets = {}; self.results = {}; self.attempts = defaultdict(int)
         self.by_target = defaultdict(list); self.certs = {}; self.bridge_keys = set(); self.evidence_events = {}
         self.byte_count = len(wire(self.cp))
+        self.audits = {}; self.panels = {}; self.tried_bridges = set()
+        self.last_split = -1
+        self.central = s.get("central", next(iter(self.gaps)))
         self.goal_key = None; self.goal_source = 'not_supplied'
         if 'goal' in s:
             self.goal_source = 'declared_in_original_spec'
             self.goal_key = self.register(s['goal'])
 
     def register(self, t):
-        k = digest(t); self.targets[k] = t; return k
+        k = digest(t)
+        if k not in self.targets:
+            self.targets[k] = t
+            self.audits[k] = assess(t) or {}
+        return k
 
     def bridge(self, keys):
         _require(self.goal_key is not None, 'supply a typed original goal to compose a return')
@@ -110,8 +120,16 @@ class _State:
             _require(sig not in self.signatures, 'duplicate approach, regardless of route id')
             self.signatures.add(sig)
             if key is not None:
-                self.targets[key] = event['test']; self.by_target[key].append(event['id'])
+                self.register(event['test']); self.by_target[key].append(event['id'])
             self.routes[event['id']] = (event, key, expected)
+        elif mode == 'contrast':
+            from .direction import refine
+            _keys(event, ('action','gap','observables'), ('cases','outcomes'))
+            gap = event['gap']
+            _require(gap in self.gaps, 'unknown contrast gap')
+            self.panels[gap] = refine(self.panels.get(gap), event)
+            if gap == self.central and self.panels[gap]["summary"]["newly_separated"]:
+                self.last_split = len(self.cp["events"])
         elif mode == 'formalize':
             _keys(event, ('action','goal','interpretation','unverified_assumptions'))
             _require(self.goal_key is None, 'a typed target is already bound to this inquiry')
@@ -126,7 +144,8 @@ class _State:
             _require(type(key) is str and key in self.targets and key not in self.results, 'unregistered or duplicate test result')
             t, c = self.targets[key], event['certificate']; v = engine.verify(t, c)
             _require(v.get('accepted') is True, 'certificate rejected on exact registered contract')
-            if v.get('finish') == 'inconsistent_premises': pol = 'inconsistent_premises'
+            if self.audits[key].get('control'): pol = 'control_only'
+            elif v.get('finish') == 'inconsistent_premises': pol = 'inconsistent_premises'
             elif v.get('polarity') == 'refutation': pol = 'refutation'
             else:
                 # Conjunction replay already checks exactness of every child.
@@ -138,6 +157,10 @@ class _State:
                 pol = 'partial' if bounds and not engine._exact_goal(t,c) else 'proof'
             self.results[key] = pol; self.certs[key] = c
             self.evidence_events[key] = len(self.cp['events'])
+        elif mode == 'bridge_note':
+            _keys(event, ('action','keys'))
+            self.bridge(event['keys'])
+            self.tried_bridges.add(tuple(event['keys']))
         elif mode == 'composed_goal':
             _keys(event, ('action','keys','certificate'))
             _require(self.goal_key not in self.results, 'original already checked')
@@ -163,6 +186,7 @@ class _State:
         self.byte_count += added
 
     def state(self, key, expected):
+        if self.audits.get(key, {}).get('control'): return 'control_only'
         observed = self.results.get(key)
         if key is None: return 'needs_typed_test'
         if not observed: return 'inconclusive' if key in self.attempts else 'untested'
@@ -175,7 +199,7 @@ class _State:
         # then coverage. Unrelated gaps never contribute apparent discrimination.
         choices = []
         for k, ids in self.by_target.items():
-            if k in self.results: continue
+            if k in self.results or self.audits[k].get('control'): continue
             groups = defaultdict(lambda:[0,0])
             for i in ids:
                 q,_,e = self.routes[i]; groups[q['gap']][e=='refutation'] += 1
@@ -185,9 +209,14 @@ class _State:
         agenda = [item for _,item in sorted(choices)]
         gap_rows = []
         for g,row in self.gaps.items():
-            active = [i for i,v in routes.items() if v['gap']==g and v['status']!='blocked_on_declared_test']
+            active = [i for i,v in routes.items() if v['gap']==g and v['status'] not in ('blocked_on_declared_test','control_only')]
             gap_rows.append({**row,'active_routes':active,'request': 'propose_a_rival' if len(active)<2 else 'discriminate_or_justify_bridge'})
-        return {'statement':self.s['statement'], 'gaps':gap_rows,'routes':routes,'next_tests':agenda,
+        from .direction import direction
+        for k, ids in self.by_target.items():
+            if self.audits[k]:
+                for i in ids:
+                    routes[i]['relevance'] = self.audits[k]
+        return {'direction':direction(self), 'statement':self.s['statement'], 'gaps':gap_rows,'routes':routes,'next_tests':agenda,
                 'text_status':'open', 'typed_goal_source':self.goal_source,'typed_goal_status':self.results.get(self.goal_key,'open') if self.goal_key else 'not_supplied',
                 'scope':'A discriminator checks a proposed condition, not its prose bridge. The original text is not certified.'}
 
@@ -214,7 +243,7 @@ def replay(spec, checkpoint):
         return {'accepted':False,'reason':str(exc)[:240]}
 
 
-def _one(st, proposal, budget):
+def _one(st, proposal, budget, *, directed=False):
     work = 0
     try:
         def done(status,reason=None):
@@ -228,6 +257,8 @@ def _one(st, proposal, budget):
         mode = p.get('action')
         if mode=='approach':
             st.apply(p); return done('recorded_conjectural_approach')
+        if mode=='contrast':
+            st.apply(p); return done('recorded_empirical_contrast')
         if mode=='formalize':
             st.apply(p); return done('recorded_unverified_formalization')
         if mode=='test':
@@ -253,7 +284,10 @@ def _one(st, proposal, budget):
             raw=engine.research(bridge,budget=avail,evaluation=True,learn=False); used=raw['work']
             _require(type(used) is int and 0<=used<=avail,'bridge exceeded allowance')
             work+=used
-            if raw.get('certificate') is None: return done('open','no return bridge found; text remains open')
+            if raw.get('certificate') is None:
+                if directed:
+                    st.apply({'action':'bridge_note','keys':keys})
+                return done('open','no return bridge found; text remains open')
             st.apply({'action':'composed_goal','keys':keys,'certificate':raw['certificate']})
             return done('composed_'+st.results[st.goal_key])
         elif mode=='check_goal':
@@ -261,6 +295,8 @@ def _one(st, proposal, budget):
             _require(key is not None,'the original spec has no typed goal')
         else: raise ValueError('unknown proposal action')
         target = st.targets[key]; avail=budget-work
+        if st.audits[key].get('control'):
+            return done('control_only',st.audits[key]['control'])
         if key in st.results:
             _require('certificate' not in p, 'test already checked; remove redundant certificate')
             return done('reused_checked_test')
@@ -268,7 +304,12 @@ def _one(st, proposal, budget):
             cert=p['certificate']
         else:
             if avail<=st.attempts.get(key,0): return done('open','same or smaller search allowance, no repeated search')
-            raw=engine.research(target,budget=avail,evaluation=True,learn=False); used=raw['work']
+            if directed and mode == 'check_goal' and target.get('kind') == 'first_order_consequence':
+                from horizon.prism.bridges import investigate
+                raw = investigate(target, budget=avail)
+            else:
+                raw = engine.research(target, budget=avail, evaluation=True, learn=False)
+            used = raw['work']
             _require(type(used) is int and 0<=used<=avail,'native operator exceeded allowance')
             work+=used; cert=raw.get('certificate')
             if cert is None:

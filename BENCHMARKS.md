@@ -161,3 +161,18 @@ Run `python -B -m benchmarks.compression`. Each row reports order, family, direc
 Across all 15 inputs, direct interpretation used 2,261,240 units and discovery with replay used 143,908 (93.64% saved by ratio of totals). Running the same input generator against commit a67bc5b gave 1,648,560 units including replay. The earliest refutations take two direct atom checks and four with replay. Input validation and serialization add elapsed time. These synthetic controls were used during development. Generalization to unseen problems requires separate measurement.
 
 For eligible three-variable relational sentences, a short probe precedes a sample of up to 16 relation rows. Repeated rows suggest trying a quotient. Otherwise PRISM packs the innermost variable into a word. Bit i is the truth value under assignment i. Pointwise Boolean operations preserve that interpretation, and testing for a full or nonempty word implements universal or existential quantification respectively. Replay builds words via scalar atom evaluation and shares the Boolean evaluator. Tests compare both paths against ordinary scalar evaluation for all eight quantifier orders. Work charges include sampled entries, mask construction per entry, mask lookups, scalar atoms and nontrivial binary word combinations. Units are internal counters, not CPU instructions.
+
+## Directed research
+
+[Protocol and reproduction](docs/RESEARCH-DIRECTION.md#reproduce-the-controls) · [Script](benchmarks/research_direction.py)
+
+Six scripted rounds of the same boundary problem took 23 logical units in each mode. The final checkpoint and decisions matched exactly. The compact run includes a full export and both runs end in journal verification.
+
+| Payloads in both directions | UTF-8 bytes | o200k_base tokens |
+| --- | ---: | ---: |
+| Portable journal sent every round | 26,405 | 8,101 |
+| Private mission with compact replies | 15,355 | 4,455 |
+
+The 45.0% token reduction concerns JSON traffic on this example. The measurement uses js-tiktoken 1.0.21 and excludes reasoning, preparation, code generation and billing. Both arms use the same research policy. The comparison measures transport only.
+
+In a separate control at 100,000 units, direct first-order search on the sixfold iterate example stayed open. The directed run reused the existing discovery procedure, found two intermediate claims and replayed a proof of surjectivity in 43,902 units including scheduling. A synthetic set of 26 renamed singleton implications reduced to one parked control and zero native searches. These are development checks, with no live-host or open-problem performance claim.
