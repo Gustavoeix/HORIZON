@@ -112,7 +112,7 @@ AXIOM checks both identities symbolically. The argument covers every ordering an
 
 ## Quick start
 
-The optional [PENTASYNTHESIS integration](docs/PENTASYNTHESIS.md) adds bounded Erdős investigations, exact moment obstructions and finite automata to RESEARCH and VERIFY. Install it with `python -m pip install '.[pentasynthesis]'` and run `python -B -m horizon.harness 'HORIZON PENTASYNTHESIS CHECK'`.
+The optional [PENTASYNTHESIS integration](docs/PENTASYNTHESIS.md) adds bounded Erdős investigations, exact moment obstructions, finite automata and algebra discovery for binary recurrences to RESEARCH and VERIFY. Install it with `python -m pip install '.[pentasynthesis]'` and run `python -B -m horizon.harness 'HORIZON PENTASYNTHESIS CHECK'`.
 
 Use Python 3.11+ and SymPy 1.12–1.x from the repository root on Linux. In an active virtual environment run `python -m pip install '.[scale]'` for the pinned SCALE operators and integration tests. A core installation with `python -m pip install .` supports the original routes and certificate replay.
 

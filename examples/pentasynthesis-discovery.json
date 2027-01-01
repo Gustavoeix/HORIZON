@@ -1,0 +1,14 @@
+{
+  "engine": "pentasynthesis",
+  "problem": {
+    "kind": "discover",
+    "initial": [0,0],
+    "rules": [
+      [[[1,1,0]],[[1,0,1],[1,0,0]]],
+      [[[1,1,0],[1,0,1]],[[1,0,1]]]
+    ]
+  },
+  "search": {"seed": 42},
+  "edits": [["0","1"]],
+  "width": 31
+}

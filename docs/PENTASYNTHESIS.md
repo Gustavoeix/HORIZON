@@ -1,7 +1,7 @@
 # PENTASYNTHESIS in HORIZON
 
 [PENTASYNTHESIS](https://github.com/Gustavoeix/PENTASYNTHESIS) is a separate
-Python package. The optional extra pins the reviewed 0.1.0 revision. Core
+Python package. The optional extra pins the reviewed 0.2.0 revision. Core
 HORIZON commands work without the package. Use a Python 3.11+ environment
 with Git available for the optional install.
 
@@ -57,6 +57,45 @@ requires two coordinates to identify zero. For arbitrary distributions on the
 declared support, single-coordinate means suffice. Check the returned
 obstruction and support before inferring anything about a larger domain.
 
-The [independent input contracts](https://github.com/Gustavoeix/PENTASYNTHESIS/blob/7e08aa8655ebe2c19e0d46a0a6b8745c8206f487/README.md)
-specify the bounds and [proof arguments](https://github.com/Gustavoeix/PENTASYNTHESIS/blob/7e08aa8655ebe2c19e0d46a0a6b8745c8206f487/docs/RESULTADOS.md).
+The [independent input contracts](https://github.com/Gustavoeix/PENTASYNTHESIS/blob/dd94d54367adbd10cf575f0ec56802d3cbcda938/README.md)
+specify the bounds and [proof arguments](https://github.com/Gustavoeix/PENTASYNTHESIS/blob/dd94d54367adbd10cf575f0ec56802d3cbcda938/docs/RESULTADOS.md).
 A finite packet is never a PRISM proof of the enclosing conjecture.
+
+## Experimental discovery for binary recurrences
+
+The [discovery example](../examples/pentasynthesis-discovery.json) requests a
+composition law for counting ordered 01 subsequences, then an exact averaging
+plan for 31 independently selectable bits. A direct certificate gives a
+minimal associative rational algebra with linear readout for all binary words
+of the supplied recurrence. A lifted certificate changes the observable.
+Its algebra and dimension claim refer to the exponent only. The parent
+conjecture remains open in both cases.
+
+```python
+from pathlib import Path
+from horizon.harness import invoke
+import json
+
+request = json.loads(Path("examples/pentasynthesis-discovery.json").read_text())
+result = invoke("HORIZON RESEARCH", request)
+assert result["status"] == "recurrence_result"
+assert result["text_status"] == "open"
+assert result["interaction"]["degree"] == 2
+assert len(result["plan"]["masks"]) == 32
+request.pop("search")
+replay = dict(request, certificate=result["certificate"], plan=result["plan"])
+assert invoke("HORIZON VERIFY", replay)["accepted"]
+```
+
+Optional search settings are seed, rounds and reuse (a previous direct
+program). They control proposals only. Omit them when verifying. The default
+seed is random and returned in search_trace. An open search has no proof.
+Use edits to request the exact interaction profile over arbitrary contexts
+and repetitions of those pairs. Add width to request an averaging plan.
+A nonzero stable space proves unbounded interaction order over that family.
+A plan is optional and applies only after verification against the intended
+edits and width. To check the recurrence alone, send only problem, certificate
+and engine. Never apply a law for an exponent to the raw observable.
+
+Read the [full algorithm and limits](https://github.com/Gustavoeix/PENTASYNTHESIS/blob/dd94d54367adbd10cf575f0ec56802d3cbcda938/docs/DESCOBERTA.md)
+for common identities, plan execution and proofs.

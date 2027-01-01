@@ -1,9 +1,9 @@
-"""Optional finite investigations. Import the pinned dependency only in a worker."""
+"""Optional finite investigations and verified word recurrences. Import the pinned dependency only in a worker."""
 
 from frontier.forge_runtime import _bounded, _call, _number
 
 ENGINE = "pentasynthesis"
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 
 
 def dispatch(command, request):
@@ -13,6 +13,22 @@ def dispatch(command, request):
     )
     keys = {"check": set(), "run": {"problem"}, "verify": {"problem", "certificate"}}
     supplied = set(request) - {"engine", "seconds", "agents"}
+    problem = request.get("problem")
+    if action != "check" and isinstance(problem, dict) and problem.get("kind") == "discover":
+        if action == "run" and "search" in supplied:
+            options = request["search"]
+            if type(options) is not dict or options.keys() - {"seed", "reuse", "rounds"}:
+                raise ValueError("invalid discovery options")
+            keys[action].add("search")
+        if "edits" in supplied:
+            keys[action].add("edits")
+            if type(request["edits"]) is not list:
+                raise ValueError("expected edit pairs")
+            if "width" in supplied:
+                _number(request["width"], 31)
+                keys[action].add("width")
+                if action == "verify":
+                    keys[action].add("plan")
     if request.get("engine", ENGINE) != ENGINE or supplied != keys[action]:
         raise ValueError("wrong PENTASYNTHESIS request fields")
     payload = {"action": action, **{k: request[k] for k in supplied}}
@@ -22,7 +38,8 @@ def dispatch(command, request):
     return result
 
 
-def execute(action, problem=None, certificate=None):
+def execute(action, problem=None, certificate=None, search=None, edits=None,
+            width=None, plan=None):
     """Executed by the existing isolated worker, never by the parent CLI."""
     try:
         import pentasynthesis as ps
@@ -36,10 +53,50 @@ def execute(action, problem=None, certificate=None):
         return ps.check()
     if action == "verify":
         ok = ps.verify(problem, certificate)
-        return {"accepted": ok, "status": "verified" if ok else "rejected",
+        evidence = {}
+        if ok and edits is not None:
+            from pentasynthesis.plan_proof import interaction, certify
+            try:
+                evidence["interaction"] = interaction(problem, certificate, edits)
+                if width is not None:
+                    certify(problem, certificate, edits, plan)
+                    ok = plan["width"] == width
+            except (TypeError, ValueError, ArithmeticError, LookupError):
+                ok = False
+        return {**evidence, "accepted": ok, "status": "verified" if ok else "rejected",
                 "text_status": "open", "engine": ENGINE}
     if action != "run":
         raise ValueError("unknown PENTASYNTHESIS action")
+    if isinstance(problem, dict) and problem.get("kind") == "discover":
+        options = search or {}
+        packet, trace = ps.investigate(problem, **options)
+        response = {"engine": ENGINE, "status": "open", "text_status": "open",
+                    "search_trace": trace}
+        if packet is None:
+            return dict(response, direction={"obstacle": trace["reason"]})
+        if not ps.verify(problem, packet):
+            raise ValueError("failed recurrence verification")
+        outcome = packet["result"]["status"]
+        gap = "Show that the recurrence represents the original target and transfer the result."
+        if outcome == "lifted":
+            gap = "The algebra describes the exponent. Transfer through the inverse observable."
+        if edits is not None:
+            if outcome != "proved":
+                response["plan_status"] = "unsupported_on_lifted_observable"
+            else:
+                from pentasynthesis.plan_proof import interaction
+                from pentasynthesis.plans import synthesize
+                profile = interaction(problem, packet, edits)
+                response["interaction"] = profile
+                if profile["status"] == "unbounded":
+                    gap = "No uniform interaction degree. Restrict the edits or change observable."
+                if width is not None:
+                    candidate, info = synthesize(problem, packet, edits, width, seed=trace["seed"])
+                    response["plan_status"] = info["status"]
+                    if candidate is not None:
+                        response["plan"] = candidate
+        return dict(response, status="recurrence_result", outcome=outcome,
+                    scope=packet["scope"], certificate=packet, direction={"obstacle": gap})
     packet = ps.run(problem)
     if not ps.verify(problem, packet):
         raise ValueError("PENTASYNTHESIS internal verification failed")

@@ -42,3 +42,32 @@ class Pentasynthesis(unittest.TestCase):
             self.assertTrue(invoke("HORIZON VERIFY", replay)["accepted"])
             packet["scope"] = "universal"
             self.assertFalse(invoke("HORIZON PENTASYNTHESIS VERIFY", replay)["accepted"])
+
+    def test_discovery(self):
+        req = json.loads((Path(__file__).parents[1] /
+                          "examples/pentasynthesis-discovery.json").read_text())
+        result = invoke("HORIZON RESEARCH", req)
+        if result.get("reason") == "Install the pentasynthesis extra":
+            self.skipTest("PENTASYNTHESIS extra not installed")
+        self.assertEqual(result["status"], "recurrence_result")
+        self.assertEqual(result["text_status"], "open")
+        self.assertEqual(result["interaction"]["degree"], 2)
+        self.assertEqual(len(result["plan"]["masks"]), 32)
+        req.pop("search")
+        replay = dict(req, certificate=result["certificate"], plan=result["plan"])
+        self.assertTrue(invoke("HORIZON VERIFY", replay)["accepted"])
+        replay["plan"]["masks"].pop()
+        self.assertFalse(invoke("HORIZON VERIFY", replay)["accepted"])
+        replay["plan"] = None
+        self.assertFalse(invoke("HORIZON VERIFY", replay)["accepted"])
+        request = {"engine": "pentasynthesis", "problem": {
+            "kind": "discover", "initial": [2], "rules": [[[[1, 2], [1, 0]]]]*2}}
+        failed = invoke("HORIZON RESEARCH", request)
+        self.assertEqual(failed["status"], "open")
+        self.assertNotIn("certificate", failed)
+
+    def test_search_boundaries(self):
+        for options in ({"search": {"code": "no"}}, {"width": 2}, {"plan": {}},
+                        {"edits": [], "width": True}):
+            with self.assertRaises(ValueError):
+                invoke("HORIZON PENTASYNTHESIS", dict(problem={"kind": "discover"}, **options))
