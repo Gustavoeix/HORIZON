@@ -9,6 +9,11 @@ COMPONENTS = ["PRISM", "ATLAS", "VECTOR", "LENS", "AXIOM", "PULSE", "APEX"]
 def invoke(command, data=None, root=".frontier"):
     cmd = command.upper().strip().removeprefix("HORIZON ")
     request = dict(data or {})
+    if cmd in ("PENTASYNTHESIS", "PENTASYNTHESIS CHECK", "PENTASYNTHESIS VERIFY") or (
+        cmd in ("RESEARCH", "VERIFY") and request.get("engine") == "pentasynthesis"
+    ):
+        from .pentasynthesis_bridge import dispatch
+        return dispatch(cmd, request)
     if cmd == "ATLAS ACTIVATE" or cmd.startswith("ATLAS ACTIVATE "):
         action = cmd[len("ATLAS ACTIVATE"):].strip() or "RUN"
         if not request and action == "RUN":
@@ -88,6 +93,10 @@ def invoke(command, data=None, root=".frontier"):
                               independent_brief=True, empirical_contrast=True,
                               correspondence="additive_density and schematic analogies",
                               metasynthesis="facts, universal rules and a goal with witness holes")
+        out["pentasynthesis"] = {
+            "optional": True, "engine": "pentasynthesis", "check": "PENTASYNTHESIS CHECK",
+            "commands": ["RESEARCH", "VERIFY"], "scope": "typed finite results only",
+        }
         out["discovery"] = ["PRISM TRANSLATE","PRISM DISCOVER"]
         from frontier.forge.laboratory import KINDS
         out["scout"] = {"command":"SCOUT","typed_targets":sorted(KINDS)}

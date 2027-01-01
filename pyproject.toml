@@ -5,6 +5,7 @@ license={file="LICENSE"}
 requires-python=">=3.11"
 dependencies=["sympy>=1.12,<2"]
 [project.optional-dependencies]
+pentasynthesis=["pentasynthesis @ git+https://github.com/Gustavoeix/PENTASYNTHESIS.git@7e08aa8655ebe2c19e0d46a0a6b8745c8206f487"]
 scale=["scale-miat @ git+https://github.com/Gustavoeix/SCALE.git@d841cab0e9ecd1caafda7ef3077fe3884d1d161c"]
 graphs=["networkx>=3.4,<4", "scipy>=1.10,<2"]
 solvers=["z3-solver>=4.13,<5", "cvc5>=1.2,<2"]

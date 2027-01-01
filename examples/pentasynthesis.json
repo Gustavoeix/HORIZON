@@ -1,0 +1,4 @@
+{
+  "engine": "pentasynthesis",
+  "problem": {"kind": "moments", "costs": [1, 1, 1], "support": [0, 3, 5, 6]}
+}
