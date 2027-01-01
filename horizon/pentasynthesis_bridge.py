@@ -1,9 +1,9 @@
-"""Optional finite investigations and verified word recurrences. Import the pinned dependency only in a worker."""
+"""Optional finite tasks, word recurrences and evolutionary polynomial proofs. Import the pinned dependency only in a worker."""
 
 from frontier.forge_runtime import _bounded, _call, _number
 
 ENGINE = "pentasynthesis"
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 
 
 def dispatch(command, request):
@@ -14,6 +14,20 @@ def dispatch(command, request):
     keys = {"check": set(), "run": {"problem"}, "verify": {"problem", "certificate"}}
     supplied = set(request) - {"engine", "seconds", "agents"}
     problem = request.get("problem")
+    if action == "run" and isinstance(problem, dict) and problem.get("kind") == "swarm":
+        if "method" in supplied:
+            keys[action].add("method")
+            if type(request["method"]) is not dict:
+                raise ValueError("expected residual program")
+        elif "search" in supplied:
+            options = request["search"]
+            allowed = {"steps", "active", "budget", "fuel", "seed", "exhaustive",
+                       "economy", "scripts", "resume", "with_state"}
+            if type(options) is not dict or options.keys() - allowed:
+                raise ValueError("invalid swarm options")
+            if type(options.get("with_state", False)) is not bool:
+                raise ValueError("invalid checkpoint option")
+            keys[action].add("search")
     if action != "check" and isinstance(problem, dict) and problem.get("kind") == "discover":
         if action == "run" and "search" in supplied:
             options = request["search"]
@@ -39,7 +53,7 @@ def dispatch(command, request):
 
 
 def execute(action, problem=None, certificate=None, search=None, edits=None,
-            width=None, plan=None):
+            width=None, plan=None, method=None):
     """Executed by the existing isolated worker, never by the parent CLI."""
     try:
         import pentasynthesis as ps
@@ -67,6 +81,35 @@ def execute(action, problem=None, certificate=None, search=None, edits=None,
                 "text_status": "open", "engine": ENGINE}
     if action != "run":
         raise ValueError("unknown PENTASYNTHESIS action")
+    if isinstance(problem, dict) and problem.get("kind") == "swarm":
+        from pentasynthesis.swarm import explore
+        from pentasynthesis.methods import apply_method
+        response = {"engine": ENGINE, "text_status": "open", "status": "open"}
+        gap = "Supply a new invariant or find a concrete counterexample."
+        if method is not None:
+            packet = apply_method(problem, method)
+            gap = "The proposed residual program failed. Try fresh discovery."
+        else:
+            options = dict(search or {})
+            carry = options.pop("with_state", False)
+            report, state = explore(problem, **options)
+            packet = report["certificate"]
+            response["brief"] = report["brief"]
+            if carry:
+                from pentasynthesis.bounds import wire
+                if len(wire(state))+len(wire(problem)) < 245000:
+                    response["checkpoint"] = state
+                else:
+                    response["checkpoint_status"] = "too_large_for_worker_replay"
+        if packet is None:
+            return dict(response, direction={"obstacle": gap})
+        if not ps.verify(problem, packet):
+            raise ValueError("swarm certificate rejected")
+        outcome = packet["result"]["status"]
+        gap = ("Check how the identity implies the original claim under its quantifiers."
+               if outcome == "proved" else "Revisit the failed identity using the witness.")
+        return dict(response, status="swarm_result", outcome=outcome, scope=packet["scope"],
+                    certificate=packet, direction={"obstacle": gap})
     if isinstance(problem, dict) and problem.get("kind") == "discover":
         options = search or {}
         packet, trace = ps.investigate(problem, **options)

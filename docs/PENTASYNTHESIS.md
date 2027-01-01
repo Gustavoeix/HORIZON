@@ -1,7 +1,7 @@
 # PENTASYNTHESIS in HORIZON
 
 [PENTASYNTHESIS](https://github.com/Gustavoeix/PENTASYNTHESIS) is a separate
-Python package. The optional extra pins the reviewed 0.2.0 revision. Core
+Python package. The optional extra pins the reviewed 0.3.0 revision. Core
 HORIZON commands work without the package. Use a Python 3.11+ environment
 with Git available for the optional install.
 
@@ -57,8 +57,8 @@ requires two coordinates to identify zero. For arbitrary distributions on the
 declared support, single-coordinate means suffice. Check the returned
 obstruction and support before inferring anything about a larger domain.
 
-The [independent input contracts](https://github.com/Gustavoeix/PENTASYNTHESIS/blob/dd94d54367adbd10cf575f0ec56802d3cbcda938/README.md)
-specify the bounds and [proof arguments](https://github.com/Gustavoeix/PENTASYNTHESIS/blob/dd94d54367adbd10cf575f0ec56802d3cbcda938/docs/RESULTADOS.md).
+The [independent input contracts](https://github.com/Gustavoeix/PENTASYNTHESIS/blob/38187aae584e83af67c8e9399c001f29eff6b0f0/README.md)
+specify the bounds and [proof arguments](https://github.com/Gustavoeix/PENTASYNTHESIS/blob/38187aae584e83af67c8e9399c001f29eff6b0f0/docs/RESULTADOS.md).
 A finite packet is never a PRISM proof of the enclosing conjecture.
 
 ## Experimental discovery for binary recurrences
@@ -97,5 +97,54 @@ A plan is optional and applies only after verification against the intended
 edits and width. To check the recurrence alone, send only problem, certificate
 and engine. Never apply a law for an exponent to the raw observable.
 
-Read the [full algorithm and limits](https://github.com/Gustavoeix/PENTASYNTHESIS/blob/dd94d54367adbd10cf575f0ec56802d3cbcda938/docs/DESCOBERTA.md)
+Read the [full algorithm and limits](https://github.com/Gustavoeix/PENTASYNTHESIS/blob/38187aae584e83af67c8e9399c001f29eff6b0f0/docs/DESCOBERTA.md)
 for common identities, plan execution and proofs.
+
+## Evolutionary search for polynomial induction
+
+Use [the prefix example](../examples/pentasynthesis-swarm.json) to test
+discovery and independent replay in the optional worker.
+
+```sh
+python -B -m horizon.harness 'HORIZON RESEARCH' - < examples/pentasynthesis-swarm.json
+```
+
+```python
+from horizon.harness import invoke
+from pathlib import Path
+import json
+
+request = json.loads(Path("examples/pentasynthesis-swarm.json").read_text())
+response = invoke("HORIZON RESEARCH", request)
+assert response["status"] == "swarm_result"
+assert response["outcome"] == "proved"
+assert response["text_status"] == "open"
+task = {"engine": "pentasynthesis", "problem": request["problem"]}
+audit = invoke("HORIZON VERIFY", dict(task, certificate=response["certificate"]))
+assert audit["accepted"]
+```
+
+The result covers the encoded identity for every integer parameter assignment
+and finite transition sequence. In this case the proof discovers a = n + k.
+The representation question still requires existence of a suitable word.
+A refuted outcome supplies a replayable counterexample to the typed claim.
+An open response carries no proof. A verified refutation is still a refutation.
+
+Search accepts steps, active, budget, fuel, seed, exhaustive, economy, scripts,
+resume and with_state. The brief budget counts bytes in compact JSON only.
+Keep the certificate outside the model context when the host can verify it
+directly. The full trace is available in the standalone package. An explicit
+with_state request returns a bounded checkpoint when it fits in the worker
+envelope. Pass that object as search.resume with the same problem to continue
+in a new batch. The bridge does not persist mission state.
+
+For transfer, replace the search field with a top-level method produced by
+the standalone distill command. For example, the prefix program
+`{"order":0,"moves":[[0,0]]}` regenerates one auxiliary invariant by a
+residual calculation. A failed method leaves the new research question open.
+In every case, VERIFY takes the original typed problem and the resulting
+certificate without any search or method fields.
+
+See the pinned [guide](https://github.com/Gustavoeix/PENTASYNTHESIS/blob/38187aae584e83af67c8e9399c001f29eff6b0f0/docs/SWARM.md),
+[proof argument](https://github.com/Gustavoeix/PENTASYNTHESIS/blob/38187aae584e83af67c8e9399c001f29eff6b0f0/docs/INDUCTION.md)
+and [experiments](https://github.com/Gustavoeix/PENTASYNTHESIS/blob/38187aae584e83af67c8e9399c001f29eff6b0f0/docs/EXPERIMENTS.md).

@@ -71,3 +71,37 @@ class Pentasynthesis(unittest.TestCase):
                         {"edits": [], "width": True}):
             with self.assertRaises(ValueError):
                 invoke("HORIZON PENTASYNTHESIS", dict(problem={"kind": "discover"}, **options))
+
+    def test_swarm_in_worker(self):
+        req = json.loads((Path(__file__).parents[1] /
+                          "examples/pentasynthesis-swarm.json").read_text())
+        req["search"].update(with_state=True)
+        result = invoke("HORIZON RESEARCH", req)
+        if result.get("reason") == "Install the pentasynthesis extra":
+            self.skipTest("PENTASYNTHESIS extra not installed")
+        self.assertEqual(result["status"], "swarm_result")
+        self.assertEqual(result["text_status"], "open")
+        original = dict(engine="pentasynthesis", problem=req["problem"])
+        replay = dict(original, certificate=result["certificate"])
+        self.assertTrue(invoke("HORIZON VERIFY", replay)["accepted"])
+        replay["certificate"]["result"]["target"][0] = 0
+        self.assertFalse(invoke("HORIZON VERIFY", replay)["accepted"])
+        resumed = invoke("HORIZON RESEARCH", dict(original, search={
+            "seed": 42, "resume": result["checkpoint"], "steps": 24}))
+        self.assertEqual(resumed["outcome"], "proved")
+        transferred = invoke("HORIZON RESEARCH", dict(original, method={
+            "moves": [[0, 0]], "order": 0}))
+        self.assertEqual(transferred["outcome"], "proved")
+        failed = invoke("HORIZON RESEARCH", dict(original, method={"moves": [], "order": 0}))
+        self.assertEqual(failed["status"], "open")
+        self.assertNotIn("certificate", failed)
+        bad = dict(req["problem"], goal=[[1, "n"]])
+        report = invoke("HORIZON RESEARCH", dict(original, problem=bad))
+        self.assertEqual(report["outcome"], "refuted")
+        self.assertEqual(report["text_status"], "open")
+
+    def test_swarm_boundaries(self):
+        for options in ({"search": {"with_state": 1}}, {"search": {"log": "private"}},
+                        {"method": {}, "search": {}}, {"method": "execute"}):
+            with self.assertRaises(ValueError):
+                invoke("HORIZON PENTASYNTHESIS", dict(problem={"kind": "swarm"}, **options))

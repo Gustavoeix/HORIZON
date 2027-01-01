@@ -95,7 +95,7 @@ def invoke(command, data=None, root=".frontier"):
                               metasynthesis="facts, universal rules and a goal with witness holes")
         out["pentasynthesis"] = {
             "optional": True, "engine": "pentasynthesis", "check": "PENTASYNTHESIS CHECK",
-            "commands": ["RESEARCH", "VERIFY"], "scope": "finite tasks and verified binary recurrences",
+            "commands": ["RESEARCH", "VERIFY"], "scope": "finite tasks, binary recurrences and polynomial induction",
         }
         out["discovery"] = ["PRISM TRANSLATE","PRISM DISCOVER"]
         from frontier.forge.laboratory import KINDS
